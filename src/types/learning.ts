@@ -80,6 +80,9 @@ export interface TelemetrySummary {
   todaySeconds: number;
   weekSeconds: number;
   totalSeconds: number;
+  todayListenSeconds: number;
+  weekListenSeconds: number;
+  totalListenSeconds: number;
   totalChaptersCompleted: number;
   totalWordsSaved: number;
   totalCardsReviewed: number;

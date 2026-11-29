@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   Snowflake,
   Target,
+  Headphones,
 } from "lucide-react";
 import { useUser } from "@/context/UserContext";
 import { STORIES } from "@/data/stories";
@@ -39,6 +40,9 @@ export default function ProgressPage() {
   const todayMinutes = Math.floor(todaySeconds / 60);
   const weekMinutes = Math.round(weekSeconds / 60);
   const totalMinutes = Math.round(totalSeconds / 60);
+  const todayListenMin = Math.floor((telemetrySummary?.todayListenSeconds || 0) / 60);
+  const weekListenMin = Math.round((telemetrySummary?.weekListenSeconds || 0) / 60);
+  const totalListenMin = Math.round((telemetrySummary?.totalListenSeconds || 0) / 60);
   const goalPct = Math.min(100, Math.round((todaySeconds / (dailyGoalMinutes * 60)) * 100));
 
   const maxDailySec = useMemo(() => {
@@ -200,6 +204,19 @@ export default function ProgressPage() {
           </div>
           <div className="text-[11px] text-muted mt-1">
             Hoje: {todayMinutes} min · 7 dias: {weekMinutes} min
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-border bg-surface p-4">
+          <div className="flex items-center justify-between text-xs text-muted">
+            <span>Tempo de Escuta</span>
+            <Headphones className="w-4 h-4 text-jade" />
+          </div>
+          <div className="text-2xl sm:text-3xl font-bold text-ink mt-1 font-mono">
+            {totalListenMin} <span className="text-sm font-normal text-muted">min</span>
+          </div>
+          <div className="text-[11px] text-muted mt-1">
+            Hoje: {todayListenMin} min · 7 dias: {weekListenMin} min
           </div>
         </div>
 

@@ -123,7 +123,7 @@ export async function getTelemetrySummary(
   const sql = getDb();
   const weekStartStr = addDaysToDayString(todayStr, -6);
 
-  const [dailyRows, completedRows, vocabCountRows, sessionRows, badgeEval] =
+  const [dailyRows, completedRows, vocabCountRows, sessionRows, listenRows, badgeEval] =
     await Promise.all([
       sql`
         SELECT day, active_seconds, chapters_completed, words_saved, cards_reviewed
@@ -147,8 +147,25 @@ export async function getTelemetrySummary(
         WHERE username = ${username}
         GROUP BY story_slug
       `,
+      sql`
+        SELECT client_day AS day, SUM(audio_ms_played)::bigint AS ms
+        FROM reading_sessions
+        WHERE username = ${username}
+        GROUP BY client_day
+      `,
       evaluateAndUnlockBadges(username, todayStr),
     ]);
+
+  let todayListenSeconds = 0;
+  let weekListenSeconds = 0;
+  let totalListenSeconds = 0;
+  for (const r of listenRows) {
+    const day = formatPgDate(r.day);
+    const secs = Math.round(Number(r.ms || 0) / 1000);
+    totalListenSeconds += secs;
+    if (day === todayStr) todayListenSeconds = secs;
+    if (day >= weekStartStr && day <= todayStr) weekListenSeconds += secs;
+  }
 
   const statsMap = new Map<string, DailyStat>();
   let todaySeconds = 0;
@@ -216,6 +233,9 @@ export async function getTelemetrySummary(
     todaySeconds,
     weekSeconds,
     totalSeconds,
+    todayListenSeconds,
+    weekListenSeconds,
+    totalListenSeconds,
     totalChaptersCompleted: completedRows.length,
     totalWordsSaved: Number(vocabCountRows[0]?.cnt || 0),
     totalCardsReviewed,

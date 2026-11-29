@@ -115,7 +115,7 @@ export default function StoryReaderPage() {
     window.addEventListener("keydown", markActive, { passive: true });
 
     const flushSession = (useBeacon: boolean) => {
-      if (activeSecondsRef.current <= 0) return;
+      if (activeSecondsRef.current <= 0 && audioMsPlayedRef.current <= 0) return;
       recordReadingSession(
         {
           id: sessionIdRef.current,
@@ -132,14 +132,24 @@ export default function StoryReaderPage() {
       );
     };
 
+    let lastTickAt = Date.now();
+    let hiddenTicks = 0;
     const tickInterval = setInterval(() => {
-      if (document.visibilityState !== "visible") return;
-      const idleMs = Date.now() - lastActivityAtRef.current;
+      const now = Date.now();
+      const elapsed = Math.min(now - lastTickAt, 65000);
+      lastTickAt = now;
+      // Listening time: counted only while audio is actually playing,
+      // even if the tab is in background (timers may be throttled).
+      if (isPlayingRef.current) {
+        audioMsPlayedRef.current += elapsed;
+      }
+      if (document.visibilityState !== "visible") {
+        if (isPlayingRef.current && ++hiddenTicks % 15 === 0) flushSession(false);
+        return;
+      }
+      const idleMs = now - lastActivityAtRef.current;
       if (isPlayingRef.current || idleMs < 60000) {
         activeSecondsRef.current += 1;
-        if (isPlayingRef.current) {
-          audioMsPlayedRef.current += 1000;
-        }
         setSessionActiveSeconds(activeSecondsRef.current);
         if (activeSecondsRef.current % 15 === 0) {
           flushSession(false);

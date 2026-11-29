@@ -402,6 +402,16 @@ export function getGuestTelemetrySummary(
     }
   }
 
+  let todayListenSeconds = 0;
+  let weekListenSeconds = 0;
+  let totalListenSeconds = 0;
+  for (const sess of store.sessions) {
+    const secs = Math.round((sess.audioMsPlayed || 0) / 1000);
+    totalListenSeconds += secs;
+    if (sess.clientDay === todayStr) todayListenSeconds += secs;
+    if (sess.clientDay >= weekStartStr && sess.clientDay <= todayStr) weekListenSeconds += secs;
+  }
+
   const totalChaptersCompleted = Object.values(chapterProgress).filter(
     (p) => p.completed
   ).length;
@@ -461,6 +471,9 @@ export function getGuestTelemetrySummary(
     todaySeconds,
     weekSeconds,
     totalSeconds,
+    todayListenSeconds,
+    weekListenSeconds,
+    totalListenSeconds,
     totalChaptersCompleted,
     totalWordsSaved,
     totalCardsReviewed,
