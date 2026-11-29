@@ -25,8 +25,12 @@ export function BadgeToastContainer() {
             key={key}
             className="pointer-events-auto rounded-xl border border-jade-border bg-canvas shadow-lg p-3.5 flex items-start gap-3 animate-in fade-in slide-in-from-bottom-2"
           >
-            <div className="w-9 h-9 rounded-lg bg-jade-soft text-jade flex items-center justify-center shrink-0">
-              <Award className="w-5 h-5" />
+            <div className="w-11 h-11 rounded-lg bg-jade-soft/60 flex items-center justify-center shrink-0 overflow-hidden">
+              <img
+                src={`/badges/${b.badgeId}.png`}
+                alt={def?.namePt || b.badgeId}
+                className="w-10 h-10 object-contain drop-shadow"
+              />
             </div>
             <div className="flex-1 min-w-0">
               <div className="text-[11px] font-bold uppercase tracking-wider text-jade">

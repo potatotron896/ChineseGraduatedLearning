@@ -1,53 +1,99 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
   Award,
   BookOpen,
   BookmarkCheck,
-  Brain,
-  CalendarHeart,
-  CheckCircle2,
   Clock,
-  Compass,
   Flame,
-  Library,
-  Lock,
-  MoonStar,
-  Puzzle,
-  Type,
 } from "lucide-react";
 import { BADGE_DEFINITIONS } from "@/data/badges";
 import { useUser } from "@/context/UserContext";
-
-const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
-  Flame,
-  Clock,
-  BookOpen,
-  Library,
-  Compass,
-  BookmarkCheck,
-  Brain,
-  Award,
-  MoonStar,
-  CalendarHeart,
-  Puzzle,
-  Type,
-};
+import type { BadgeDefinition } from "@/types/learning";
+import {
+  AchievementBadgeCard,
+  BadgeDetailModal,
+} from "@/components/AchievementBadge";
 
 export default function AchievementsPage() {
   const { telemetrySummary } = useUser();
+  const [selectedBadge, setSelectedBadge] = useState<BadgeDefinition | null>(
+    null
+  );
+
   const unlocked = telemetrySummary?.unlockedBadges || [];
   const unlockedMap = new Map(
     unlocked.map((b) => [`${b.badgeId}:${b.tier}`, b.unlockedAt])
   );
 
-  const totalTiers = BADGE_DEFINITIONS.reduce((acc, b) => acc + b.tiers.length, 0);
+  const totalTiers = BADGE_DEFINITIONS.reduce(
+    (acc, b) => acc + b.tiers.length,
+    0
+  );
+
+  const longestStreak = telemetrySummary?.streak?.longestStreak ?? 0;
+  const totalHours =
+    Math.round(((telemetrySummary?.totalSeconds ?? 0) / 3600) * 10) / 10;
+  const totalChapters = telemetrySummary?.totalChaptersCompleted ?? 0;
+  const totalWords = telemetrySummary?.totalWordsSaved ?? 0;
+
+  const personalRecords = [
+    {
+      id: "streak",
+      label: "Maior Sequência",
+      value: `${longestStreak}`,
+      sublabel: longestStreak === 1 ? "dia seguido" : "dias seguidos",
+      icon: Flame,
+      cardClass:
+        "from-[#3B1810] via-[#2A120D] to-[#1A0D0B] border-orange-500/30",
+      glowClass: "bg-orange-500/25",
+      iconClass: "text-orange-400",
+      valueClass: "text-orange-300",
+    },
+    {
+      id: "hours",
+      label: "Tempo de Leitura",
+      value: `${totalHours}h`,
+      sublabel: "horas acumuladas",
+      icon: Clock,
+      cardClass:
+        "from-[#122D1A] via-[#0F2415] to-[#0B180E] border-emerald-500/30",
+      glowClass: "bg-emerald-500/25",
+      iconClass: "text-emerald-400",
+      valueClass: "text-emerald-300",
+    },
+    {
+      id: "chapters",
+      label: "Capítulos Lidos",
+      value: `${totalChapters}`,
+      sublabel: totalChapters === 1 ? "capítulo concluído" : "capítulos concluídos",
+      icon: BookOpen,
+      cardClass:
+        "from-[#33240B] via-[#261B09] to-[#171107] border-amber-500/30",
+      glowClass: "bg-amber-400/25",
+      iconClass: "text-amber-400",
+      valueClass: "text-amber-300",
+    },
+    {
+      id: "words",
+      label: "Vocabulário Salvo",
+      value: `${totalWords}`,
+      sublabel: totalWords === 1 ? "palavra salva" : "palavras salvas",
+      icon: BookmarkCheck,
+      cardClass:
+        "from-[#1D1B3F] via-[#171532] to-[#100E22] border-indigo-500/30",
+      glowClass: "bg-indigo-500/25",
+      iconClass: "text-indigo-400",
+      valueClass: "text-indigo-300",
+    },
+  ];
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-6">
+    <div className="max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-8">
+      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border">
         <div>
           <Link
@@ -66,86 +112,77 @@ export default function AchievementsPage() {
           </p>
         </div>
 
-        <div className="px-4 py-2.5 rounded-lg border border-jade-border bg-jade-soft text-jade text-xs font-semibold shrink-0">
+        <div className="px-4 py-2.5 rounded-xl border border-jade-border bg-jade-soft text-jade text-xs font-bold shrink-0 self-start sm:self-auto">
           {unlocked.length} / {totalTiers} níveis desbloqueados
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {BADGE_DEFINITIONS.map((badge) => {
-          const IconComp = ICON_MAP[badge.icon] || Award;
-          const earnedTiers = badge.tiers.filter((t) =>
-            unlockedMap.has(`${badge.id}:${t.tier}`)
-          );
-          const highestEarned = earnedTiers[earnedTiers.length - 1];
-
-          return (
-            <article
-              key={badge.id}
-              className={`rounded-lg border p-5 flex flex-col gap-3 transition-colors ${
-                highestEarned
-                  ? "border-jade-border bg-surface"
-                  : "border-border bg-surface/60"
-              }`}
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-3">
+      {/* Personal Records Section (Duolingo-inspired) */}
+      <section className="space-y-3">
+        <h2 className="text-base sm:text-lg font-bold text-ink">
+          Recordes Pessoais
+        </h2>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          {personalRecords.map((rec) => {
+            const IconComp = rec.icon;
+            return (
+              <div
+                key={rec.id}
+                className={`relative overflow-hidden rounded-2xl border bg-gradient-to-b p-4 sm:p-5 flex flex-col items-center text-center shadow-sm ${rec.cardClass}`}
+              >
+                <div className="relative mb-2 flex items-center justify-center w-12 h-12">
                   <div
-                    className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
-                      highestEarned
-                        ? "bg-jade text-canvas"
-                        : "bg-canvas border border-border text-muted"
-                    }`}
-                  >
-                    <IconComp className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-muted">
-                      {badge.category}
-                    </div>
-                    <h2 className="text-sm font-bold text-ink">{badge.namePt}</h2>
-                  </div>
+                    className={`absolute inset-0 rounded-full blur-md ${rec.glowClass}`}
+                  />
+                  <IconComp
+                    className={`relative w-7 h-7 ${rec.iconClass}`}
+                  />
                 </div>
-                {highestEarned && (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-jade-soft text-jade border border-jade-border">
-                    {highestEarned.label}
-                  </span>
-                )}
+                <div
+                  className={`text-2xl sm:text-3xl font-black tracking-tight ${rec.valueClass}`}
+                >
+                  {rec.value}
+                </div>
+                <div className="mt-1.5 text-xs sm:text-sm font-bold text-white">
+                  {rec.label}
+                </div>
+                <div className="text-[11px] text-white/60 mt-0.5">
+                  {rec.sublabel}
+                </div>
               </div>
+            );
+          })}
+        </div>
+      </section>
 
-              <div className="space-y-1.5 pt-1">
-                {badge.tiers.map((tierDef) => {
-                  const unlockedAt = unlockedMap.get(`${badge.id}:${tierDef.tier}`);
-                  const isUnlocked = Boolean(unlockedAt);
-                  return (
-                    <div
-                      key={tierDef.tier}
-                      className={`px-3 py-2 rounded-md border text-xs flex items-center justify-between gap-2 ${
-                        isUnlocked
-                          ? "border-jade-border bg-jade-soft/50 text-ink"
-                          : "border-border bg-canvas text-muted"
-                      }`}
-                    >
-                      <div className="flex items-center gap-2 min-w-0">
-                        {isUnlocked ? (
-                          <CheckCircle2 className="w-3.5 h-3.5 text-jade shrink-0" />
-                        ) : (
-                          <Lock className="w-3.5 h-3.5 text-muted/60 shrink-0" />
-                        )}
-                        <span className="truncate">
-                          <strong className="font-semibold">{tierDef.label}:</strong>{" "}
-                          {tierDef.descriptionPt}
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </article>
-          );
-        })}
-      </div>
+      {/* Awards Grid (3 columns on desktop, 2 on mobile) */}
+      <section className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-base sm:text-lg font-bold text-ink">
+            Medalhas
+          </h2>
+          <span className="text-xs text-muted">
+            Toque em uma medalha para ver todos os níveis
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5">
+          {BADGE_DEFINITIONS.map((badge) => (
+            <AchievementBadgeCard
+              key={badge.id}
+              badge={badge}
+              unlockedMap={unlockedMap}
+              onSelect={setSelectedBadge}
+            />
+          ))}
+        </div>
+      </section>
+
+      <BadgeDetailModal
+        badge={selectedBadge}
+        unlockedMap={unlockedMap}
+        onClose={() => setSelectedBadge(null)}
+      />
     </div>
   );
 }
-
