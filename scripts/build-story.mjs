@@ -280,6 +280,9 @@ async function generateChapterAudio(
         cursorMs += pauseMs;
       }
     }
+  } catch (err) {
+    console.warn(`  [WARN] TTS unavailable for ${path.basename(outFile)}: ${err.message}`);
+    return { ok: false, durationMs: 0, bytes: 0, sentenceTimings: null };
   } finally {
     try {
       tts?.close();

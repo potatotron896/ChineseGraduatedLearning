@@ -3369,6 +3369,144 @@ export const CHARACTER_DICTIONARY: Record<string, CharacterEtymology> = {
       { symbol: "𠂇", pinyin: "shǒu", meaningPt: "mão", role: "pictográfico" },
       { symbol: "口", pinyin: "kǒu", meaningPt: "boca", role: "semântico" }
     ]
+  },
+  "话": {
+    char: "话", pinyin: "huà", hskLevel: 1,
+    isolatedMeaningPt: "fala / palavra / conversa",
+    formationExplanationPt: "Composto fono-semântico: radical de fala (讠) à esquerda + língua (舌) à direita → palavras faladas.",
+    components: [
+      { symbol: "讠", pinyin: "yán", meaningPt: "fala / palavras", role: "semântico" },
+      { symbol: "舌", pinyin: "shé", meaningPt: "língua (também fonético)", role: "semântico" }
+    ]
+  },
+  "机": {
+    char: "机", pinyin: "jī", hskLevel: 1,
+    isolatedMeaningPt: "máquina / aparelho / oportunidade",
+    formationExplanationPt: "Radical de madeira (木) à esquerda + componente 几 à direita → originalmente um mecanismo de madeira, hoje qualquer aparelho (como 手机).",
+    components: [
+      { symbol: "木", pinyin: "mù", meaningPt: "madeira", role: "semântico" },
+      { symbol: "几", pinyin: "jǐ", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "房": {
+    char: "房", pinyin: "fáng", hskLevel: 2,
+    isolatedMeaningPt: "casa / quarto / cômodo",
+    formationExplanationPt: "Composto fono-semântico: radical de porta/abrigo (户) acima + 方 (fonético) abaixo → espaço fechado de uma casa.",
+    components: [
+      { symbol: "户", pinyin: "hù", meaningPt: "porta / lar", role: "semântico" },
+      { symbol: "方", pinyin: "fāng", meaningPt: "direção / quadrado (fonético)", role: "fonético" }
+    ]
+  },
+  "后": {
+    char: "后", pinyin: "hòu", hskLevel: 1,
+    isolatedMeaningPt: "atrás / depois",
+    formationExplanationPt: "Originalmente ligado à ideia de seguir ou estar atrás na ordem; usado hoje para posição traseira e tempo posterior.",
+    components: [
+      { symbol: "厂", pinyin: "hǎn", meaningPt: "abrigo / inclinação", role: "estrutural" },
+      { symbol: "口", pinyin: "kǒu", meaningPt: "boca / comando", role: "semântico" }
+    ]
+  },
+  "租": {
+    char: "租", pinyin: "zū", hskLevel: 1,
+    isolatedMeaningPt: "alugar / aluguel",
+    formationExplanationPt: "Radical de grão/colheita (禾) + 且 (fonético) → originalmente imposto em grãos, hoje 'alugar' (como em 出租车, carro alugado/táxi).",
+    components: [
+      { symbol: "禾", pinyin: "hé", meaningPt: "cereal / colheita", role: "semântico" },
+      { symbol: "且", pinyin: "qiě", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "女": {
+    char: "女", pinyin: "nǚ", hskLevel: 1,
+    isolatedMeaningPt: "mulher / feminino",
+    formationExplanationPt: "Pictograma antigo de uma figura feminina ajoelhada com os braços cruzados.",
+    components: [
+      { symbol: "女", pinyin: "nǚ", meaningPt: "mulher", role: "pictográfico" }
+    ]
+  },
+  "衣": {
+    char: "衣", pinyin: "yī", hskLevel: 1,
+    isolatedMeaningPt: "roupa / vestimenta",
+    formationExplanationPt: "Pictograma de uma túnica tradicional com gola no topo e mangas abertas nas laterais.",
+    components: [
+      { symbol: "衣", pinyin: "yī", meaningPt: "vestimenta", role: "pictográfico" }
+    ]
+  },
+  "块": {
+    char: "块", pinyin: "kuài", hskLevel: 1,
+    isolatedMeaningPt: "pedaço / unidade monetária (yuan coloquial)",
+    formationExplanationPt: "Radical de terra (土) + 夬 (fonético) → torrão de terra, pedaço, e na fala cotidiana a moeda chinesa (块钱).",
+    components: [
+      { symbol: "土", pinyin: "tǔ", meaningPt: "terra", role: "semântico" },
+      { symbol: "夬", pinyin: "guài", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "回": {
+    char: "回", pinyin: "huí", hskLevel: 1,
+    isolatedMeaningPt: "voltar / retornar / vez",
+    formationExplanationPt: "Pictograma de um redemoinho ou movimento circular que retorna ao ponto de origem.",
+    components: [
+      { symbol: "囗", pinyin: "wéi", meaningPt: "cerco externo", role: "pictográfico" },
+      { symbol: "口", pinyin: "kǒu", meaningPt: "centro interno", role: "pictográfico" }
+    ]
+  },
+  "东": {
+    char: "东", pinyin: "dōng", hskLevel: 1,
+    isolatedMeaningPt: "leste / oriente",
+    formationExplanationPt: "Forma simplificada de 東, que mostrava o sol (日) nascendo atrás de uma árvore (木) — o ponto cardeal leste.",
+    components: [
+      { symbol: "东", pinyin: "dōng", meaningPt: "leste", role: "pictográfico" }
+    ]
+  },
+  "九": {
+    char: "九", pinyin: "jiǔ", hskLevel: 1,
+    isolatedMeaningPt: "nove (9)",
+    formationExplanationPt: "Pictograma antigo de um braço dobrado; usado para o número nove.",
+    components: [
+      { symbol: "九", pinyin: "jiǔ", meaningPt: "nove", role: "pictográfico" }
+    ]
+  },
+  "号": {
+    char: "号", pinyin: "hào", hskLevel: 1,
+    isolatedMeaningPt: "número / dia do mês / sinal",
+    formationExplanationPt: "Boca (口) no topo gritando um sinal ou número → usado para números de endereço, telefone e datas.",
+    components: [
+      { symbol: "口", pinyin: "kǒu", meaningPt: "boca / chamar", role: "semântico" },
+      { symbol: "丂", pinyin: "kǎo", meaningPt: "som / sopro", role: "estrutural" }
+    ]
+  },
+  "片": {
+    char: "片", pinyin: "piàn", hskLevel: 2,
+    isolatedMeaningPt: "fatia / lâmina / foto",
+    formationExplanationPt: "Pictograma da metade direita de uma tábua de madeira dividida → qualquer superfície fina como folha ou fotografia (照片).",
+    components: [
+      { symbol: "片", pinyin: "piàn", meaningPt: "lâmina / folha fina", role: "pictográfico" }
+    ]
+  },
+  "声": {
+    char: "声", pinyin: "shēng", hskLevel: 2,
+    isolatedMeaningPt: "som / voz",
+    formationExplanationPt: "Forma simplificada de 聲, associada a instrumentos de percussão de pedra e ao ouvido → som ou voz.",
+    components: [
+      { symbol: "士", pinyin: "shì", meaningPt: "parte superior", role: "estrutural" },
+      { symbol: "尸", pinyin: "shī", meaningPt: "corpo / base", role: "estrutural" }
+    ]
+  },
+  "音": {
+    char: "音", pinyin: "yīn", hskLevel: 2,
+    isolatedMeaningPt: "som / nota / tom",
+    formationExplanationPt: "Derivado de 言 (fala) com um traço dentro da boca (曰) indicando som musical ou voz articulada.",
+    components: [
+      { symbol: "立", pinyin: "lì", meaningPt: "parte superior", role: "estrutural" },
+      { symbol: "日", pinyin: "rì", meaningPt: "boca / ressonância", role: "semântico" }
+    ]
+  },
+  "水": {
+    char: "水", pinyin: "shuǐ", hskLevel: 1,
+    isolatedMeaningPt: "água / líquido",
+    formationExplanationPt: "Pictograma de um rio correndo com gotas laterais.",
+    components: [
+      { symbol: "水", pinyin: "shuǐ", meaningPt: "água corrente", role: "pictográfico" }
+    ]
   }
 };
 
