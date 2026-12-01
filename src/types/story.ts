@@ -7,6 +7,8 @@ export type StoryCategory =
   | "Cotidiano"
   | "Cultura & Folclore"
   | "Mistério & Aventura"
+  | "Mistério & Suspense"
+  | "Mistério & Sci-Fi"
   | "Viagem & Gastronomia"
   | "Diálogos Práticos";
 
