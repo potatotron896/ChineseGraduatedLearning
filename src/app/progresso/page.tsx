@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -27,6 +27,8 @@ const GOAL_OPTIONS = [5, 10, 15, 20, 30];
 
 export default function ProgressPage() {
   const { profile, telemetrySummary, updatePreferences, srsDueCount } = useUser();
+  const [hoveredDay, setHoveredDay] = useState<string | null>(null);
+  const [selectedDay, setSelectedDay] = useState<string | null>(null);
 
   const dailyGoalMinutes = profile.preferences.dailyGoalMinutes ?? 10;
   const todaySeconds = telemetrySummary?.todaySeconds || 0;
@@ -49,6 +51,29 @@ export default function ProgressPage() {
     const m = Math.max(...daily30.map((d) => d.activeSeconds), 60);
     return m;
   }, [daily30]);
+
+  const activeDay = hoveredDay ?? selectedDay;
+  const activeDayStat = useMemo(
+    () => (activeDay ? daily30.find((d) => d.day === activeDay) ?? null : null),
+    [activeDay, daily30]
+  );
+
+  function formatDayPt(dayStr: string) {
+    const parsed = new Date(`${dayStr}T12:00:00`);
+    if (Number.isNaN(parsed.getTime())) return dayStr;
+    return parsed.toLocaleDateString("pt-BR", {
+      weekday: "short",
+      day: "2-digit",
+      month: "short",
+    });
+  }
+
+  function formatReadMinutes(seconds: number) {
+    if (seconds <= 0) return "0 min";
+    const mins = Math.round(seconds / 60);
+    if (mins === 0) return "< 1 min";
+    return `${mins} min`;
+  }
 
   // Estimativa de nível: palavras únicas vistas por nível HSK em capítulos concluídos + vocabulário salvo
   const seenHskWords = useMemo(() => {
@@ -319,21 +344,58 @@ export default function ProgressPage() {
 
       {/* 30-day Activity Chart */}
       <section className="rounded-lg border border-border bg-surface p-5 space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-bold text-ink">Atividade nos Últimos 30 Dias</h2>
           <span className="text-xs text-muted">Tempo ativo (minutos/dia)</span>
         </div>
-        <div className="h-36 flex items-end gap-1 sm:gap-1.5 pt-4">
-          {daily30.map((d) => {
-            const mins = Math.round(d.activeSeconds / 60);
+        <div
+          className="h-40 flex items-end gap-1 sm:gap-1.5 pt-10 relative"
+          onMouseLeave={() => setHoveredDay(null)}
+        >
+          {daily30.map((d, idx) => {
+            const readLabel = formatReadMinutes(d.activeSeconds);
             const heightPct = d.activeSeconds > 0 ? Math.max(8, Math.round((d.activeSeconds / maxDailySec) * 100)) : 3;
             const metGoal = d.activeSeconds >= dailyGoalMinutes * 60;
+            const isHovered = hoveredDay === d.day;
+            const isSelected = selectedDay === d.day;
+            const isActive = activeDay === d.day;
+            const tooltipAlign =
+              idx <= 2
+                ? "left-0"
+                : idx >= daily30.length - 3
+                ? "right-0"
+                : "left-1/2 -translate-x-1/2";
+
             return (
-              <div
+              <button
                 key={d.day}
-                className="flex-1 flex flex-col items-center justify-end h-full group relative"
-                title={`${d.day}: ${mins} min · ${d.chaptersCompleted} cap. · ${d.cardsReviewed} revisões`}
+                type="button"
+                onMouseEnter={() => setHoveredDay(d.day)}
+                onFocus={() => setHoveredDay(d.day)}
+                onBlur={() => setHoveredDay((prev) => (prev === d.day ? null : prev))}
+                onClick={() => setSelectedDay((prev) => (prev === d.day ? null : d.day))}
+                aria-label={`${formatDayPt(d.day)}: ${readLabel} lidos, ${d.chaptersCompleted} capítulos, ${d.cardsReviewed} revisões`}
+                aria-pressed={isSelected}
+                className="flex-1 flex flex-col items-center justify-end h-full group relative cursor-pointer focus:outline-none"
               >
+                {isActive && (
+                  <div
+                    role="tooltip"
+                    className={`pointer-events-none absolute -top-2 -translate-y-full ${tooltipAlign} z-20 whitespace-nowrap rounded-md border border-border bg-canvas px-2.5 py-1.5 text-left shadow-md`}
+                  >
+                    <div className="text-[11px] font-semibold text-ink capitalize">
+                      {formatDayPt(d.day)}
+                    </div>
+                    <div className="text-xs font-mono font-bold text-jade">
+                      {readLabel} {d.activeSeconds > 0 ? "lidos" : ""}
+                    </div>
+                    {(d.chaptersCompleted > 0 || d.cardsReviewed > 0) && (
+                      <div className="text-[10px] text-muted">
+                        {d.chaptersCompleted} cap. · {d.cardsReviewed} rev.
+                      </div>
+                    )}
+                  </div>
+                )}
                 <div
                   className={`w-full rounded-t transition-all ${
                     d.activeSeconds === 0
@@ -341,15 +403,33 @@ export default function ProgressPage() {
                       : metGoal
                       ? "bg-jade"
                       : "bg-cinnabar/80"
+                  } ${
+                    isHovered || isSelected
+                      ? "ring-2 ring-ink/50 brightness-110"
+                      : "group-hover:brightness-110"
                   }`}
                   style={{ height: `${heightPct}%` }}
                 />
-              </div>
+              </button>
             );
           })}
         </div>
-        <div className="flex justify-between text-[10px] font-mono text-muted">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-muted">
           <span>{daily30[0]?.day || ""}</span>
+          <span className="font-sans text-[11px] text-muted">
+            {activeDayStat ? (
+              <>
+                <strong className="text-ink capitalize">{formatDayPt(activeDayStat.day)}:</strong>{" "}
+                <span className="font-mono font-semibold text-jade">
+                  {formatReadMinutes(activeDayStat.activeSeconds)}
+                </span>{" "}
+                lidos · {activeDayStat.chaptersCompleted} cap. · {activeDayStat.cardsReviewed} revisões
+                {selectedDay === activeDayStat.day && " (clique novamente para limpar)"}
+              </>
+            ) : (
+              "Passe o mouse ou clique em uma barra para ver os minutos lidos"
+            )}
+          </span>
           <span>Hoje</span>
         </div>
       </section>
