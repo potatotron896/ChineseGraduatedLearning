@@ -95,6 +95,11 @@
   --font-zh-active: var(--font-zh-book);
 }
 
+html {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
 body {
   background-color: var(--color-canvas);
   color: var(--color-ink);

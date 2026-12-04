@@ -260,7 +260,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
     };
   }, [refreshSrsDueCount, refreshTelemetry]);
 
-  // Apply Dark Mode and Chinese Font attribute on documentElement
+  // Apply Dark Mode, Chinese Font attribute, and iOS/Safari theme-color meta tag
   useEffect(() => {
     if (!isHydrated) return;
     const root = document.documentElement;
@@ -270,6 +270,24 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
       root.classList.remove("dark");
     }
     root.setAttribute("data-zh-font", profile.preferences.zhFont);
+
+    const themeColor = profile.preferences.darkMode ? "#040404" : "#ffffff";
+    const existingMetas = document.querySelectorAll('meta[name="theme-color"]');
+    if (existingMetas.length > 0) {
+      existingMetas.forEach((meta, idx) => {
+        if (idx === 0) {
+          meta.removeAttribute("media");
+          meta.setAttribute("content", themeColor);
+        } else {
+          meta.remove();
+        }
+      });
+    } else {
+      const meta = document.createElement("meta");
+      meta.name = "theme-color";
+      meta.content = themeColor;
+      document.head.appendChild(meta);
+    }
   }, [isHydrated, profile.preferences.darkMode, profile.preferences.zhFont]);
 
   const scheduleCloudSync = useCallback(
