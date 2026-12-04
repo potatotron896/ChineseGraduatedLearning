@@ -3507,6 +3507,95 @@ export const CHARACTER_DICTIONARY: Record<string, CharacterEtymology> = {
     components: [
       { symbol: "水", pinyin: "shuǐ", meaningPt: "água corrente", role: "pictográfico" }
     ]
+  },
+  "王": {
+    char: "王", pinyin: "wáng", hskLevel: 1,
+    isolatedMeaningPt: "rei / sobrenome muito comum (Wang)",
+    formationExplanationPt: "Ideograma tradicional: três linhas horizontais (céu, humanidade e terra) ligadas por um traço vertical central — aquele que conecta os três reinos.",
+    components: [
+      { symbol: "三", pinyin: "sān", meaningPt: "céu, humanidade e terra", role: "semântico" },
+      { symbol: "丨", pinyin: "gǔn", meaningPt: "eixo vertical conector", role: "estrutural" }
+    ]
+  },
+  "半": {
+    char: "半", pinyin: "bàn", hskLevel: 1,
+    isolatedMeaningPt: "meio / metade",
+    formationExplanationPt: "Ideograma composto: 八 (dividir em dois) sobre 牛 (boi) — originalmente significava dividir ao meio.",
+    components: [
+      { symbol: "八", pinyin: "bā", meaningPt: "dividir / separar", role: "semântico" },
+      { symbol: "牛", pinyin: "niú", meaningPt: "boi (objeto dividido)", role: "semântico" }
+    ]
+  },
+  "楼": {
+    char: "楼", pinyin: "lóu", hskLevel: 1,
+    isolatedMeaningPt: "prédio / edifício / andar",
+    formationExplanationPt: "Composto fono-semântico: radical 木 (madeira, material das construções tradicionais) à esquerda e componente fonético 娄 à direita.",
+    components: [
+      { symbol: "木", pinyin: "mù", meaningPt: "madeira / construção", role: "semântico" },
+      { symbol: "娄", pinyin: "lóu", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "纸": {
+    char: "纸", pinyin: "zhǐ", hskLevel: 1,
+    isolatedMeaningPt: "papel / folha de papel",
+    formationExplanationPt: "Composto fono-semântico: radical 纟 (fio/seda, lembrando as fibras usadas na fabricação do papel) à esquerda e 氏 como pista fonética à direita.",
+    components: [
+      { symbol: "纟", pinyin: "sī", meaningPt: "seda / fibras", role: "semântico" },
+      { symbol: "氏", pinyin: "shì", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "窗": {
+    char: "窗", pinyin: "chuāng", hskLevel: 2,
+    isolatedMeaningPt: "janela",
+    formationExplanationPt: "Composto fono-semântico: radical 穴 (caverna/abertura na parede) em cima e 囱 (chaminé/abertura de luz) embaixo.",
+    components: [
+      { symbol: "穴", pinyin: "xué", meaningPt: "abertura / cavidade", role: "semântico" },
+      { symbol: "囱", pinyin: "cōng", meaningPt: "abertura para ar e luz", role: "fonético" }
+    ]
+  },
+  "警": {
+    char: "警", pinyin: "jǐng", hskLevel: 2,
+    isolatedMeaningPt: "alertar / vigiar / polícia",
+    formationExplanationPt: "Composto fono-semântico: 敬 (respeito/atenção vigilante, também pista fonética) em cima e 言 (palavra/aviso) embaixo → avisar com firmeza e vigiar.",
+    components: [
+      { symbol: "敬", pinyin: "jìng", meaningPt: "atenção / vigilância", role: "fonético" },
+      { symbol: "言", pinyin: "yán", meaningPt: "palavra / aviso", role: "semântico" }
+    ]
+  },
+  "察": {
+    char: "察", pinyin: "chá", hskLevel: 2,
+    isolatedMeaningPt: "observar / investigar / examinar",
+    formationExplanationPt: "Composto: 宀 (teto/casa) sobre 祭 (exame cuidadoso/rito) → inspecionar e investigar com atenção.",
+    components: [
+      { symbol: "宀", pinyin: "mián", meaningPt: "teto / recinto", role: "semântico" },
+      { symbol: "祭", pinyin: "jì", meaningPt: "rito / exame cuidadoso", role: "fonético" }
+    ]
+  },
+  "抓": {
+    char: "抓", pinyin: "zhuā", hskLevel: 2,
+    isolatedMeaningPt: "agarrar / segurar / prender",
+    formationExplanationPt: "Composto fono-semântico: radical 扌 (mão) à esquerda e 爪 (garra/mão que segura, também fonético) à direita.",
+    components: [
+      { symbol: "扌", pinyin: "shǒu", meaningPt: "mão", role: "semântico" },
+      { symbol: "爪", pinyin: "zhǎo", meaningPt: "garra / agarrar", role: "fonético" }
+    ]
+  },
+  "暖": {
+    char: "暖", pinyin: "nuǎn", hskLevel: 2,
+    isolatedMeaningPt: "quente / aconchegante / morno",
+    formationExplanationPt: "Composto fono-semântico: radical 日 (sol/calor) à esquerda e 爰 como componente fonético à direita.",
+    components: [
+      { symbol: "日", pinyin: "rì", meaningPt: "sol / calor", role: "semântico" },
+      { symbol: "爰", pinyin: "yuán", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "永": {
+    char: "永", pinyin: "yǒng", hskLevel: 2,
+    isolatedMeaningPt: "eterno / sempre / para sempre",
+    formationExplanationPt: "Pictograma antigo de um rio longo e contínuo que nunca para de fluir → simboliza eternidade e permanência.",
+    components: [
+      { symbol: "永", pinyin: "yǒng", meaningPt: "fluxo contínuo de água", role: "pictográfico" }
+    ]
   }
 };
 

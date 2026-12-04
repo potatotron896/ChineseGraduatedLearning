@@ -4959,6 +4959,19 @@ Object.assign(WORD_LEXICON, {
   "这儿": e("zhèr", 1, "aqui", "pronome de lugar", "Forma coloquial de 这里 ('aqui')."),
   "翻": e("fān", 2, "virar", "verbo", "Virar um objeto para o outro lado."),
   "行": e("háng", 2, "linha (de texto)", "classificador", "Classificador para linhas escritas (一行字)."),
+  "王明": e("Wáng Míng", 1, "Wang Ming (amigo de Chen An)", "nome próprio", "Sobrenome 王 (Wáng) + nome 明 (Míng, 'brilhante/claro')."),
+  "小安": e("Xiǎo Ān", 1, "Xiao An (apelido carinhoso de Chen An)", "nome próprio", "小 (pequeno/carinhoso) + 安 (paz, do nome 陈安) → forma afetuosa usada pela família."),
+  "哥哥": e("gēge", 1, "irmão mais velho", "substantivo", "Reduplicação de 哥 (irmão mais velho) → termo familiar afetuoso."),
+  "警察": e("jǐngchá", 2, "policial / polícia", "substantivo", "警 (alertar/vigiar) + 察 (investigar/observar) → agente que vigia e protege."),
+  "两点半": e("liǎng diǎn bàn", 1, "duas e meia (2h30)", "expressão de tempo", "两 (dois) + 点 (hora) + 半 (meia) → 2h30."),
+  "三点": e("sān diǎn", 1, "três horas (3h00)", "expressão de tempo", "三 (três) + 点 (hora no relógio) → 3h00."),
+  "上楼": e("shànglóu", 1, "subir as escadas / subir de andar", "verbo separável", "上 (subir) + 楼 (prédio/andar) → ir para um andar superior."),
+  "下楼": e("xiàlóu", 1, "descer as escadas / descer de andar", "verbo separável", "下 (descer) + 楼 (prédio/andar) → ir para um andar inferior."),
+  "抓住": e("zhuāzhù", 2, "agarrar / prender / segurar firme", "verbo + complemento", "抓 (agarrar/capturar) + 住 (firme/estável) → deter ou segurar sem soltar."),
+  "放下": e("fàngxià", 1, "pousar / colocar para baixo", "verbo + complemento", "放 (colocar/soltar) + 下 (para baixo) → deixar um objeto sobre algo."),
+  "一口": e("yì kǒu", 1, "um gole / uma bocada", "numeral + classificador", "一 (um) + 口 (boca/gole) → uma pequena porção bebida ou comida."),
+  "半": e("bàn", 1, "meio / metade", "numeral", "Indica metade de uma hora ou quantidade (两点半 = duas e meia)."),
+  "钟": e("zhōng", 1, "relógio / hora em ponto", "substantivo", "Radical 钅 (metal) + 中 (meio/fonético) → sino de metal, depois relógio (两点钟 = duas horas em ponto)."),
 });
 
 export function tokenize(sentenceId: string, specs: TokenSpec[]): StoryToken[] {

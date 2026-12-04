@@ -124,12 +124,23 @@ function bufferDurationMs(buf) {
   return Math.round((buf.length / MP3_FRAME_BYTES) * MP3_FRAME_MS);
 }
 
-async function createTtsClient(voiceName) {
-  const tts = new MsEdgeTTS();
-  const meta = new MetadataOptions();
-  meta.wordBoundaryEnabled = true;
-  await tts.setMetadata(voiceName, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3, meta);
-  return tts;
+async function createTtsClient(voiceName, maxAttempts = 12) {
+  let lastErr;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const tts = new MsEdgeTTS();
+      const meta = new MetadataOptions();
+      meta.wordBoundaryEnabled = true;
+      await tts.setMetadata(voiceName, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3, meta);
+      return tts;
+    } catch (err) {
+      lastErr = err;
+      if (attempt < maxAttempts) {
+        await new Promise((r) => setTimeout(r, 1500));
+      }
+    }
+  }
+  throw lastErr;
 }
 
 async function synthesizeChunk(tts, text, rate) {
