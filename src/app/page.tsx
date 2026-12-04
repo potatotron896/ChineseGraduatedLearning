@@ -19,7 +19,7 @@ import {
 import { STORIES } from "@/data/stories";
 import { useUser } from "@/context/UserContext";
 import { HskDistributionBar, getHskStyle } from "@/components/HskDistributionBar";
-import type { HskLevel, Story, StoryCategory } from "@/types/story";
+import type { HskLevel, StoryCategory, StoryIndexItem } from "@/types/story";
 
 const CATEGORIES: ("Todas" | StoryCategory)[] = [
   "Todas",
@@ -36,7 +36,7 @@ export default function CatalogPage() {
   const [selectedCategory, setSelectedCategory] = useState<"Todas" | StoryCategory>("Todas");
   const [selectedHsk, setSelectedHsk] = useState<"Todos" | HskLevel>("Todos");
   const [selectedStatus, setSelectedStatus] = useState<"todos" | "em_andamento" | "concluidos">("todos");
-  const [activeStoryModal, setActiveStoryModal] = useState<Story | null>(null);
+  const [activeStoryModal, setActiveStoryModal] = useState<StoryIndexItem | null>(null);
 
   const continueReading = useMemo(() => {
     const entries = Object.values(profile.chapterProgress);
@@ -63,7 +63,7 @@ export default function CatalogPage() {
     return story && chapter ? { story, chapter, progress: latest } : null;
   }, [profile.chapterProgress]);
 
-  const getStoryProgressStats = (story: Story) => {
+  const getStoryProgressStats = (story: StoryIndexItem) => {
     let completedChapters = 0;
     let startedChapters = 0;
     let firstUnfinishedChapterId = story.chapters[0]?.id || "ch-1";

@@ -32,7 +32,37 @@ import { HskDistributionBar, getHskStyle } from "@/components/HskDistributionBar
 import { EtymologyInspector } from "@/components/EtymologyInspector";
 import { ColoredPinyin } from "@/components/ColoredPinyin";
 import { getLocalDayString } from "@/lib/client-day";
-import type { ChineseFontMode, PinyinDisplayMode, StorySentence, StoryToken } from "@/types/story";
+import type {
+  ChapterDataPayload,
+  CharacterEtymology,
+  ChineseFontMode,
+  PinyinDisplayMode,
+  StoryChapter,
+  StorySentence,
+  StoryToken,
+} from "@/types/story";
+
+const chapterMemoryCache = new Map<string, StoryChapter>();
+
+function hydrateChapterTokens(payload: ChapterDataPayload): StoryChapter {
+  const { chapter, charactersMap } = payload;
+  if (!charactersMap) return chapter;
+  return {
+    ...chapter,
+    sentences: chapter.sentences.map((s) => ({
+      ...s,
+      tokens: s.tokens.map((t) => {
+        if (t.isPunctuation || t.characters) return t;
+        const chars: CharacterEtymology[] = [];
+        for (const ch of Array.from(t.hanzi)) {
+          const info = charactersMap[ch];
+          if (info) chars.push(info);
+        }
+        return chars.length > 0 ? { ...t, characters: chars } : t;
+      }),
+    })),
+  };
+}
 
 const FONT_MODES: { id: ChineseFontMode; label: string; desc: string }[] = [
   { id: "app", label: "Fonte App", desc: "Noto Sans SC (Moderna)" },
@@ -61,7 +91,52 @@ const FONT_SIZE_MIN_PX = 12; // apenas um piso de legibilidade; não há limite 
 export default function StoryReaderPage() {
   const params = useParams<{ slug: string; chapterId: string }>();
   const story = getStoryBySlug(params.slug);
-  const chapter = story?.chapters.find((c) => c.id === params.chapterId) || story?.chapters[0];
+  const chapterSummary =
+    story?.chapters.find((c) => c.id === params.chapterId) || story?.chapters[0];
+  const cacheKey = story && chapterSummary ? `${story.slug}:${chapterSummary.id}` : "";
+  const [chapter, setChapter] = useState<StoryChapter | null>(() =>
+    cacheKey ? chapterMemoryCache.get(cacheKey) ?? null : null
+  );
+  const [isLoadingChapter, setIsLoadingChapter] = useState<boolean>(() =>
+    Boolean(cacheKey && !chapterMemoryCache.has(cacheKey))
+  );
+
+  useEffect(() => {
+    if (!story || !chapterSummary) {
+      setChapter(null);
+      setIsLoadingChapter(false);
+      return;
+    }
+    const key = `${story.slug}:${chapterSummary.id}`;
+    const cached = chapterMemoryCache.get(key);
+    if (cached) {
+      setChapter(cached);
+      setIsLoadingChapter(false);
+      return;
+    }
+    let cancelled = false;
+    setIsLoadingChapter(true);
+    fetch(`/data/stories/${encodeURIComponent(story.slug)}/${encodeURIComponent(chapterSummary.id)}.json`)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<ChapterDataPayload>;
+      })
+      .then((payload) => {
+        if (cancelled) return;
+        const hydrated = hydrateChapterTokens(payload);
+        chapterMemoryCache.set(key, hydrated);
+        setChapter(hydrated);
+        setIsLoadingChapter(false);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setChapter(null);
+        setIsLoadingChapter(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [story, chapterSummary]);
 
   const {
     profile,
@@ -238,7 +313,7 @@ export default function StoryReaderPage() {
     return () => cancelAnimationFrame(rafId);
   }, [isPlaying]);
 
-  if (!story || !chapter) {
+  if (!story || !chapterSummary) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-16 text-center">
         <h1 className="text-xl font-semibold text-ink">História ou capítulo não encontrado</h1>
@@ -249,6 +324,15 @@ export default function StoryReaderPage() {
           <ArrowLeft className="w-4 h-4" />
           Voltar ao Catálogo
         </Link>
+      </div>
+    );
+  }
+
+  if (isLoadingChapter || !chapter) {
+    return (
+      <div className="max-w-3xl mx-auto px-4 py-16 text-center space-y-3">
+        <div className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-jade border-t-transparent" />
+        <p className="text-sm text-ink-muted">Carregando capítulo...</p>
       </div>
     );
   }

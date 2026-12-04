@@ -109,6 +109,34 @@ export interface StoryChapter {
   sentences: StorySentence[];
 }
 
+export interface StoryChapterSummary {
+  id: string;
+  chapterNumber: number;
+  titleZh: string;
+  titlePinyin: string;
+  titlePt: string;
+  summaryPt: string;
+  estimatedMinutes: number;
+  audioUrl: string;
+  audioDurationMs: number;
+  voiceName: string;
+  hskDistribution: HskDistributionItem[];
+  targetWords?: string[];
+  reviewWords?: string[];
+  keyVocabulary: {
+    hanzi: string;
+    pinyin: string;
+    meaningPt: string;
+    hskLevel: HskLevel;
+  }[];
+  uniqueWordsByHsk?: Record<string, string[]>;
+}
+
+export interface ChapterDataPayload {
+  chapter: StoryChapter;
+  charactersMap: Record<string, CharacterEtymology>;
+}
+
 export interface Story {
   id: string;
   slug: string;
@@ -126,6 +154,10 @@ export interface Story {
   estimatedMinutes: number;
   tags: string[];
   chapters: StoryChapter[];
+}
+
+export interface StoryIndexItem extends Omit<Story, "chapters"> {
+  chapters: StoryChapterSummary[];
 }
 
 /**

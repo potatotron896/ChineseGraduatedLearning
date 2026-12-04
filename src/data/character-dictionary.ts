@@ -3819,15 +3819,6 @@ export const CHARACTER_DICTIONARY: Record<string, CharacterEtymology> = {
       { symbol: "兀", pinyin: "wù", meaningPt: "pessoa iluminada", role: "pictográfico" }
     ]
   },
-  "蓝": {
-    char: "蓝", pinyin: "lán", hskLevel: 2,
-    isolatedMeaningPt: "azul / anil",
-    formationExplanationPt: "Radical de planta (艹) no topo + 监 (jiān, fonético) embaixo → originalmente a planta do índigo usada para tingir de azul.",
-    components: [
-      { symbol: "艹", pinyin: "cǎo", meaningPt: "planta tintorial", role: "semântico" },
-      { symbol: "监", pinyin: "jiān", meaningPt: "componente fonético", role: "fonético" }
-    ]
-  },
   "屏": {
     char: "屏", pinyin: "píng", hskLevel: 2,
     isolatedMeaningPt: "tela / biombo / painel",

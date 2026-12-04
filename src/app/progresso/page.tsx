@@ -82,12 +82,13 @@ export default function ProgressPage() {
       for (const ch of story.chapters) {
         const key = `${story.slug}:${ch.id}`;
         if (!profile.chapterProgress[key]?.completed) continue;
-        for (const s of ch.sentences) {
-          for (const t of s.tokens) {
-            if (t.isPunctuation || !t.hanzi) continue;
-            const lvl = t.hskLevel || story.targetHsk;
+        if (ch.uniqueWordsByHsk) {
+          for (const [lvlStr, words] of Object.entries(ch.uniqueWordsByHsk)) {
+            const lvl = Number(lvlStr);
             if (!sets[lvl]) sets[lvl] = new Set();
-            sets[lvl].add(t.hanzi);
+            for (const w of words) {
+              sets[lvl].add(w);
+            }
           }
         }
       }

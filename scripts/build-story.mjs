@@ -517,22 +517,39 @@ async function main() {
     "file://" + path.join(tempDir, "stories-raw.mjs").replace(/\\/g, "/")
   );
 
-  const builtStories = [];
+  const storiesIndex = [];
+  const dataOutRoot = path.join(ROOT, "public/data/stories");
 
   for (const story of RAW_STORIES) {
     const shouldForceAudio = FORCE_AUDIO && (!ONLY_SLUG || ONLY_SLUG === story.slug);
     console.log(`\n📖 Story: ${story.titleZh} (${story.titlePt}) — Target HSK ${story.targetHsk}`);
     const allStoryTokens = [];
     const uniqueWords = new Set();
+    const chapterSummaries = [];
+    const storyDataDir = path.join(dataOutRoot, story.slug);
+    fs.mkdirSync(storyDataDir, { recursive: true });
 
     for (const chapter of story.chapters) {
       const chapterTokens = [];
+      const uniqueWordsByHskSets = {};
+      const charactersMap = {};
+
       for (const sentence of chapter.sentences) {
         for (const token of sentence.tokens) {
           chapterTokens.push(token);
           allStoryTokens.push(token);
-          if (!token.isPunctuation) {
+          if (!token.isPunctuation && token.hanzi) {
             uniqueWords.add(token.hanzi);
+            const lvl = String(token.hskLevel || story.targetHsk);
+            if (!uniqueWordsByHskSets[lvl]) uniqueWordsByHskSets[lvl] = new Set();
+            uniqueWordsByHskSets[lvl].add(token.hanzi);
+          }
+          if (Array.isArray(token.characters)) {
+            for (const chInfo of token.characters) {
+              if (chInfo && chInfo.char && !charactersMap[chInfo.char]) {
+                charactersMap[chInfo.char] = chInfo;
+              }
+            }
           }
         }
       }
@@ -557,6 +574,33 @@ async function main() {
           ? applyWordBoundaryTimestamps(chapter.sentences, audioRes.sentenceTimings)
           : assignTimestamps(chapter.sentences, audioRes.durationMs);
       chapter.audioDurationMs = finalDurationMs;
+
+      // Strip duplicated token.characters from chapter JSON (stored once in charactersMap)
+      const leanChapter = {
+        ...chapter,
+        sentences: chapter.sentences.map((s) => ({
+          ...s,
+          tokens: s.tokens.map(({ characters: _chars, ...rest }) => rest),
+        })),
+      };
+
+      const chapterOutPath = path.join(storyDataDir, `${chapter.id}.json`);
+      fs.writeFileSync(
+        chapterOutPath,
+        JSON.stringify({ chapter: leanChapter, charactersMap }),
+        "utf8"
+      );
+
+      const uniqueWordsByHsk = {};
+      for (const [lvl, set] of Object.entries(uniqueWordsByHskSets)) {
+        uniqueWordsByHsk[lvl] = Array.from(set);
+      }
+
+      const { sentences: _sentences, ...chapterSummary } = chapter;
+      chapterSummaries.push({
+        ...chapterSummary,
+        uniqueWordsByHsk,
+      });
 
       const distStr = distribution
         .map((d) => `HSK ${d.level}: ${d.percentage}% (${d.count})`)
@@ -586,17 +630,19 @@ async function main() {
       `  └─ ✅ Total Words: ${totalWords} (${uniqueWords.size} unique) | Target HSK <=${story.targetHsk} coverage: ${baseAndBelowPct.toFixed(1)}%`
     );
 
-    builtStories.push({
-      ...story,
+    const { chapters: _chapters, ...storyMeta } = story;
+    storiesIndex.push({
+      ...storyMeta,
       hskDistribution: storyDist,
       totalWords,
       totalUniqueWords: uniqueWords.size,
+      chapters: chapterSummaries,
     });
   }
 
-  const outJsonPath = path.join(ROOT, "src/data/stories-built.json");
-  fs.writeFileSync(outJsonPath, JSON.stringify(builtStories, null, 2), "utf8");
-  console.log(`\n✨ Saved validated stories + HSK distributions + timestamps to src/data/stories-built.json`);
+  const outIndexPath = path.join(ROOT, "src/data/stories-index.json");
+  fs.writeFileSync(outIndexPath, JSON.stringify(storiesIndex), "utf8");
+  console.log(`\n✨ Saved lightweight index to src/data/stories-index.json and chapter payloads to public/data/stories/`);
   process.exit(0);
 }
 
