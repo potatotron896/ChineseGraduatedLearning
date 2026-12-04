@@ -153,6 +153,8 @@ export interface Story {
   totalUniqueWords: number;
   estimatedMinutes: number;
   tags: string[];
+  /** Optional ID of a soundtrack in BGM_TRACKS suggested for this story */
+  bgmTrackId?: string;
   chapters: StoryChapter[];
 }
 
@@ -196,6 +198,9 @@ export interface ReaderPreferences {
   darkMode: boolean;
   bgmVolume?: number;               // 0.0 - 1.0 (default 0.22)
   bgmAutoDuck?: boolean;            // Abaixar trilha automaticamente durante a narração
+  bgmTrackId?: string;              // Última trilha sonora selecionada
+  bgmPlayMode?: "repeat-one" | "playlist" | "shuffle"; // Modo de reprodução da trilha
+  bgmAutoPlayStoryTrack?: boolean;  // Trocar automaticamente para a trilha sugerida da história
   dailyGoalMinutes?: number;        // Meta diária de leitura em minutos (padrão 10)
   srsNewPerDay?: number;            // Limite de cards novos por dia (padrão 10)
   srsReviewsPerDay?: number;        // Limite de revisões por dia (padrão 100)

@@ -14,6 +14,7 @@ import {
   GraduationCap,
   Languages,
   Minus,
+  Music,
   Pause,
   Play,
   Plus,
@@ -147,7 +148,16 @@ export default function StoryReaderPage() {
     recordEvent,
     recordReadingSession,
   } = useUser();
-  const { setNarrationPlaying } = useBackgroundMusic();
+  const {
+    currentTrack: currentBgmTrack,
+    isPlaying: isBgmPlaying,
+    storySuggestion,
+    isSuggestionDismissed,
+    selectTrack: selectBgmTrack,
+    setNarrationPlaying,
+    setStorySuggestedBgm,
+    dismissStorySuggestion,
+  } = useBackgroundMusic();
   const { zhFont, fontSizeStep, fontSizePx, pinyinMode, highlightAboveLevel, audioSpeed } =
     profile.preferences;
   const zhSizePx = fontSizePx ?? LEGACY_FONT_SIZE_PX[fontSizeStep] ?? 28;
@@ -296,6 +306,16 @@ export default function StoryReaderPage() {
     setNarrationPlaying(isPlaying);
     return () => setNarrationPlaying(false);
   }, [isPlaying, setNarrationPlaying]);
+
+  // Register story's optional suggested soundtrack with BackgroundMusicContext
+  useEffect(() => {
+    if (story?.bgmTrackId) {
+      setStorySuggestedBgm(story.bgmTrackId, story.slug, story.titlePt);
+    } else {
+      setStorySuggestedBgm(null);
+    }
+    return () => setStorySuggestedBgm(null);
+  }, [story?.bgmTrackId, story?.slug, story?.titlePt, setStorySuggestedBgm]);
 
   // Smooth requestAnimationFrame loop for exact millisecond karaoke highlighting
   useEffect(() => {
@@ -685,6 +705,44 @@ export default function StoryReaderPage() {
               <span className="tone-5">Neutro</span>
             </div>
           </div>
+
+          {/* Discrete suggestion banner when another track is playing */}
+          {storySuggestion &&
+            storySuggestion.storySlug === story.slug &&
+            !isSuggestionDismissed &&
+            isBgmPlaying &&
+            currentBgmTrack.id !== storySuggestion.track.id && (
+              <div className="mb-5 sm:mb-6 flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg border border-jade-border bg-jade-soft/60 text-xs">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Music className="w-3.5 h-3.5 text-jade shrink-0" />
+                  <span className="text-ink truncate">
+                    Esta história tem trilha própria:{" "}
+                    <strong className="font-semibold">
+                      {storySuggestion.track.titlePt}
+                    </strong>
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      selectBgmTrack(storySuggestion.track.id, { autoplay: true })
+                    }
+                    className="px-2.5 py-1 rounded-md bg-jade text-canvas hover:bg-jade-deep font-semibold transition-colors"
+                  >
+                    Ouvir
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => dismissStorySuggestion(story.slug)}
+                    aria-label="Dispensar sugestão de trilha sonora"
+                    className="p-1 rounded-md text-muted hover:text-ink hover:bg-canvas/60 transition-colors"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            )}
 
           {/* Interactive Sentences List */}
           <div className="space-y-7">

@@ -5,28 +5,20 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
 import { useUser } from "@/context/UserContext";
+import {
+  BGM_TRACKS,
+  getBgmTrackById,
+  type BgmPlayMode,
+  type BgmTrack,
+} from "@/data/bgm-tracks";
 
-export interface BgmTrack {
-  id: string;
-  titlePt: string;
-  titleZh: string;
-  subtitlePt: string;
-  src: string;
-}
-
-export const BGM_TRACKS: BgmTrack[] = [
-  {
-    id: "trilha-classica",
-    titlePt: "Brisa Clássica",
-    titleZh: "古风雅韵",
-    subtitlePt: "Instrumental chinês suave",
-    src: "/audio/bgm/trilha-classica.mp3",
-  },
-];
+export type { BgmTrack, BgmPlayMode };
+export { BGM_TRACKS };
 
 const DEFAULT_BGM_VOLUME = 0.22;
 const DUCK_MULTIPLIER = 0.25;
@@ -43,18 +35,38 @@ type WebkitWindow = Window & {
   webkitAudioContext?: typeof AudioContext;
 };
 
+export interface StoryBgmSuggestion {
+  track: BgmTrack;
+  storySlug: string;
+  storyTitlePt?: string;
+}
+
 interface BackgroundMusicContextValue {
   tracks: BgmTrack[];
   currentTrack: BgmTrack;
   isPlaying: boolean;
   volume: number;
   autoDuck: boolean;
+  playMode: BgmPlayMode;
+  autoPlayStoryTrack: boolean;
   isNarrationPlaying: boolean;
+  storySuggestion: StoryBgmSuggestion | null;
+  isSuggestionDismissed: boolean;
   togglePlay: () => void;
-  selectTrack: (trackId: string) => void;
+  selectTrack: (trackId: string, options?: { autoplay?: boolean }) => void;
+  nextTrack: () => void;
+  prevTrack: () => void;
   setVolume: (volume: number) => void;
   setAutoDuck: (enabled: boolean) => void;
+  setPlayMode: (mode: BgmPlayMode) => void;
+  setAutoPlayStoryTrack: (enabled: boolean) => void;
   setNarrationPlaying: (playing: boolean) => void;
+  setStorySuggestedBgm: (
+    trackId: string | null,
+    storySlug?: string,
+    storyTitlePt?: string
+  ) => void;
+  dismissStorySuggestion: (storySlug: string) => void;
 }
 
 const BackgroundMusicContext = createContext<BackgroundMusicContextValue | null>(null);
@@ -67,17 +79,23 @@ export function BackgroundMusicProvider({ children }: { children: React.ReactNod
   const gainNodeRef = useRef<GainNode | null>(null);
   const webAudioFailedRef = useRef(false);
   const prevDuckedRef = useRef(false);
+  const lastAutoAppliedSlugRef = useRef<string | null>(null);
 
-  const [currentTrackId, setCurrentTrackId] = useState<string>(BGM_TRACKS[0].id);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isNarrationPlaying, setIsNarrationPlaying] = useState(false);
+  const [storySuggestion, setStorySuggestion] = useState<StoryBgmSuggestion | null>(null);
+  const [dismissedSlugs, setDismissedSlugs] = useState<Record<string, boolean>>({});
 
   const volume = profile.preferences.bgmVolume ?? DEFAULT_BGM_VOLUME;
   const autoDuck = profile.preferences.bgmAutoDuck ?? true;
+  const playMode: BgmPlayMode = profile.preferences.bgmPlayMode ?? "repeat-one";
+  const autoPlayStoryTrack = profile.preferences.bgmAutoPlayStoryTrack ?? false;
   const isDucked = autoDuck && isNarrationPlaying;
 
-  const currentTrack =
-    BGM_TRACKS.find((t) => t.id === currentTrackId) ?? BGM_TRACKS[0];
+  const currentTrack = useMemo(() => {
+    const preferred = getBgmTrackById(profile.preferences.bgmTrackId);
+    return preferred ?? BGM_TRACKS[0];
+  }, [profile.preferences.bgmTrackId]);
 
   const targetGain = toPerceptualGain(volume, isDucked);
 
@@ -180,37 +198,118 @@ export function BackgroundMusicProvider({ children }: { children: React.ReactNod
     };
   }, []);
 
+  const playAudioElement = useCallback(
+    (audio: HTMLAudioElement) => {
+      ensureAudioGraph(targetGain);
+      applyGain(targetGain, false);
+      audio.play().catch(() => {});
+    },
+    [ensureAudioGraph, applyGain, targetGain]
+  );
+
   const togglePlay = useCallback(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
     if (audio.paused) {
-      ensureAudioGraph(targetGain);
-      applyGain(targetGain, false);
-      audio.play().catch(() => {});
+      playAudioElement(audio);
     } else {
       audio.pause();
     }
-  }, [ensureAudioGraph, applyGain, targetGain]);
+  }, [playAudioElement]);
 
   const selectTrack = useCallback(
-    (trackId: string) => {
-      if (trackId === currentTrackId) return;
-      const wasPlaying = isPlaying;
-      setCurrentTrackId(trackId);
-      requestAnimationFrame(() => {
-        const audio = audioRef.current;
-        if (!audio) return;
+    (trackId: string, options?: { autoplay?: boolean }) => {
+      const target = getBgmTrackById(trackId);
+      if (!target) return;
+
+      const shouldPlay = options?.autoplay ?? isPlaying;
+      const isSameTrack = target.id === currentTrack.id;
+
+      if (!isSameTrack) {
+        updatePreferences({ bgmTrackId: target.id });
+      }
+
+      const audio = audioRef.current;
+      if (!audio) return;
+
+      if (!isSameTrack) {
+        // Set src imperatively so load() and play() never race React's render cycle
+        audio.src = target.src;
         audio.load();
-        if (wasPlaying) {
-          ensureAudioGraph(targetGain);
-          applyGain(targetGain, false);
-          audio.play().catch(() => {});
-        }
-      });
+      }
+
+      if (shouldPlay) {
+        playAudioElement(audio);
+      }
     },
-    [currentTrackId, isPlaying, ensureAudioGraph, applyGain, targetGain]
+    [currentTrack.id, isPlaying, updatePreferences, playAudioElement]
   );
+
+  const pickAdjacentTrack = useCallback(
+    (direction: 1 | -1): BgmTrack => {
+      if (BGM_TRACKS.length <= 1) return currentTrack;
+      const currentIndex = BGM_TRACKS.findIndex((t) => t.id === currentTrack.id);
+      const safeIndex = currentIndex >= 0 ? currentIndex : 0;
+
+      if (playMode === "shuffle") {
+        let randomIndex = Math.floor(Math.random() * BGM_TRACKS.length);
+        if (randomIndex === safeIndex) {
+          randomIndex = (safeIndex + 1) % BGM_TRACKS.length;
+        }
+        return BGM_TRACKS[randomIndex];
+      }
+
+      const nextIndex =
+        (safeIndex + direction + BGM_TRACKS.length) % BGM_TRACKS.length;
+      return BGM_TRACKS[nextIndex];
+    },
+    [currentTrack, playMode]
+  );
+
+  const nextTrack = useCallback(() => {
+    if (BGM_TRACKS.length <= 1) {
+      const audio = audioRef.current;
+      if (audio) {
+        audio.currentTime = 0;
+        if (isPlaying) playAudioElement(audio);
+      }
+      return;
+    }
+    const target = pickAdjacentTrack(1);
+    selectTrack(target.id, { autoplay: isPlaying });
+  }, [isPlaying, pickAdjacentTrack, playAudioElement, selectTrack]);
+
+  const prevTrack = useCallback(() => {
+    const audio = audioRef.current;
+    // If more than 3 seconds into current track, restart it instead of jumping back
+    if (audio && audio.currentTime > 3) {
+      audio.currentTime = 0;
+      return;
+    }
+    if (BGM_TRACKS.length <= 1) {
+      if (audio) {
+        audio.currentTime = 0;
+        if (isPlaying) playAudioElement(audio);
+      }
+      return;
+    }
+    const target = pickAdjacentTrack(-1);
+    selectTrack(target.id, { autoplay: isPlaying });
+  }, [isPlaying, pickAdjacentTrack, playAudioElement, selectTrack]);
+
+  const handleEnded = useCallback(() => {
+    if (playMode === "repeat-one" || BGM_TRACKS.length <= 1) {
+      const audio = audioRef.current;
+      if (audio) {
+        audio.currentTime = 0;
+        playAudioElement(audio);
+      }
+      return;
+    }
+    const target = pickAdjacentTrack(1);
+    selectTrack(target.id, { autoplay: true });
+  }, [playMode, pickAdjacentTrack, playAudioElement, selectTrack]);
 
   const setVolume = useCallback(
     (next: number) => {
@@ -232,6 +331,85 @@ export function BackgroundMusicProvider({ children }: { children: React.ReactNod
     [updatePreferences]
   );
 
+  const setPlayMode = useCallback(
+    (mode: BgmPlayMode) => {
+      updatePreferences({ bgmPlayMode: mode });
+    },
+    [updatePreferences]
+  );
+
+  const setAutoPlayStoryTrack = useCallback(
+    (enabled: boolean) => {
+      updatePreferences({ bgmAutoPlayStoryTrack: enabled });
+    },
+    [updatePreferences]
+  );
+
+  const setStorySuggestedBgm = useCallback(
+    (trackId: string | null, storySlug?: string, storyTitlePt?: string) => {
+      if (!trackId || !storySlug) {
+        setStorySuggestion(null);
+        lastAutoAppliedSlugRef.current = null;
+        return;
+      }
+
+      const track = getBgmTrackById(trackId);
+      if (!track) {
+        setStorySuggestion(null);
+        return;
+      }
+
+      setStorySuggestion({ track, storySlug, storyTitlePt });
+
+      if (
+        autoPlayStoryTrack &&
+        lastAutoAppliedSlugRef.current !== storySlug &&
+        track.id !== currentTrack.id
+      ) {
+        lastAutoAppliedSlugRef.current = storySlug;
+        selectTrack(track.id, { autoplay: true });
+      }
+    },
+    [autoPlayStoryTrack, currentTrack.id, selectTrack]
+  );
+
+  const dismissStorySuggestion = useCallback((storySlug: string) => {
+    setDismissedSlugs((prev) => ({ ...prev, [storySlug]: true }));
+  }, []);
+
+  const isSuggestionDismissed = storySuggestion
+    ? Boolean(dismissedSlugs[storySuggestion.storySlug])
+    : false;
+
+  // Media Session API integration (lock-screen / media keys support)
+  useEffect(() => {
+    if (typeof navigator === "undefined" || !("mediaSession" in navigator)) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: `${currentTrack.titlePt} (${currentTrack.titleZh})`,
+        artist: currentTrack.credit?.author ?? "WenDu (文读)",
+        album: "Trilha Sonora — WenDu",
+      });
+
+      navigator.mediaSession.setActionHandler("play", () => {
+        const audio = audioRef.current;
+        if (audio && audio.paused) playAudioElement(audio);
+      });
+      navigator.mediaSession.setActionHandler("pause", () => {
+        const audio = audioRef.current;
+        if (audio && !audio.paused) audio.pause();
+      });
+      navigator.mediaSession.setActionHandler("nexttrack", () => {
+        nextTrack();
+      });
+      navigator.mediaSession.setActionHandler("previoustrack", () => {
+        prevTrack();
+      });
+    } catch {
+      // Ignore on browsers that don't support all MediaSession actions
+    }
+  }, [currentTrack, playAudioElement, nextTrack, prevTrack]);
+
   return (
     <BackgroundMusicContext.Provider
       value={{
@@ -240,22 +418,32 @@ export function BackgroundMusicProvider({ children }: { children: React.ReactNod
         isPlaying,
         volume,
         autoDuck,
+        playMode,
+        autoPlayStoryTrack,
         isNarrationPlaying,
+        storySuggestion,
+        isSuggestionDismissed,
         togglePlay,
         selectTrack,
+        nextTrack,
+        prevTrack,
         setVolume,
         setAutoDuck,
+        setPlayMode,
+        setAutoPlayStoryTrack,
         setNarrationPlaying: setIsNarrationPlaying,
+        setStorySuggestedBgm,
+        dismissStorySuggestion,
       }}
     >
       <audio
         ref={audioRef}
         src={currentTrack.src}
-        loop
+        loop={playMode === "repeat-one"}
         preload="none"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
-        onEnded={() => setIsPlaying(false)}
+        onEnded={handleEnded}
       />
       {children}
     </BackgroundMusicContext.Provider>
@@ -269,4 +457,3 @@ export function useBackgroundMusic() {
   }
   return ctx;
 }
-
