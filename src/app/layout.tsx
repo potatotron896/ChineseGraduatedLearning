@@ -5,6 +5,7 @@ import { UserProvider } from "@/context/UserContext";
 import { BackgroundMusicProvider } from "@/context/BackgroundMusicContext";
 import { Header } from "@/components/Header";
 import { BadgeToastContainer } from "@/components/BadgeToast";
+import { Analytics } from "@vercel/analytics/next";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -70,6 +71,7 @@ export default function RootLayout({
             <BadgeToastContainer />
           </BackgroundMusicProvider>
         </UserProvider>
+        <Analytics />
       </body>
     </html>
   );

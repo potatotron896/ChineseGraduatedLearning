@@ -3720,6 +3720,239 @@ export const CHARACTER_DICTIONARY: Record<string, CharacterEtymology> = {
       { symbol: "兑", pinyin: "duì", meaningPt: "conjunto / componente estrutural", role: "estrutural" },
       { symbol: "心", pinyin: "xīn", meaningPt: "coração / mente", role: "semântico" }
     ]
+  },
+  "零": {
+    char: "零", pinyin: "líng", hskLevel: 1,
+    isolatedMeaningPt: "zero / gotas finas de chuva",
+    formationExplanationPt: "Composto fono-semântico: radical de chuva (雨) no topo + 令 (lìng, dando o som líng) embaixo → originalmente gotas dispersas de chuva, passou a designar o número zero.",
+    components: [
+      { symbol: "雨", pinyin: "yǔ", meaningPt: "chuva / gotas", role: "semântico" },
+      { symbol: "令", pinyin: "lìng", meaningPt: "componente fonético (líng)", role: "fonético" }
+    ]
+  },
+  "器": {
+    char: "器", pinyin: "qì", hskLevel: 3,
+    isolatedMeaningPt: "aparelho / instrumento / recipiente",
+    formationExplanationPt: "Quatro recipientes/bocas (口) guardados por um cão (犬) no centro → utensílios valiosos e, hoje, aparelhos e máquinas (机器人 = robô).",
+    components: [
+      { symbol: "口", pinyin: "kǒu", meaningPt: "recipientes / aberturas", role: "pictográfico" },
+      { symbol: "犬", pinyin: "quǎn", meaningPt: "cão de guarda", role: "semântico" }
+    ]
+  },
+  "未": {
+    char: "未", pinyin: "wèi", hskLevel: 3,
+    isolatedMeaningPt: "ainda não / futuro",
+    formationExplanationPt: "Árvore (木) com um ramo novo brotando no topo → algo que ainda vai crescer e acontecer; em 未来 (futuro = o que ainda está por vir).",
+    components: [
+      { symbol: "木", pinyin: "mù", meaningPt: "árvore com broto novo", role: "pictográfico" }
+    ]
+  },
+  "危": {
+    char: "危", pinyin: "wēi", hskLevel: 3,
+    isolatedMeaningPt: "perigo / alto e arriscado",
+    formationExplanationPt: "Uma pessoa (⺈) no alto de um penhasco (厂) com outra encolhida abaixo (厄) → posição precária e perigosa (危险).",
+    components: [
+      { symbol: "⺈", pinyin: "rén", meaningPt: "pessoa no topo", role: "pictográfico" },
+      { symbol: "厂", pinyin: "hǎn", meaningPt: "penhasco", role: "semântico" }
+    ]
+  },
+  "险": {
+    char: "险", pinyin: "xiǎn", hskLevel: 3,
+    isolatedMeaningPt: "perigoso / íngreme / risco",
+    formationExplanationPt: "Radical de colina/terreno acidentado (阝) à esquerda + 佥 (fonético) à direita → passagem estreita e arriscada nas montanhas.",
+    components: [
+      { symbol: "阝", pinyin: "fù", meaningPt: "colina / desfiladeiro", role: "semântico" },
+      { symbol: "佥", pinyin: "qiān", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "铁": {
+    char: "铁", pinyin: "tiě", hskLevel: 2,
+    isolatedMeaningPt: "ferro / metal duro",
+    formationExplanationPt: "Radical de metal (钅) à esquerda + 失 à direita → metal resistente usado em trilhos (地铁 = metrô) e portas blindadas (铁门).",
+    components: [
+      { symbol: "钅", pinyin: "jīn", meaningPt: "metal", role: "semântico" },
+      { symbol: "失", pinyin: "shī", meaningPt: "componente estrutural", role: "estrutural" }
+    ]
+  },
+  "金": {
+    char: "金", pinyin: "jīn", hskLevel: 2,
+    isolatedMeaningPt: "metal / ouro",
+    formationExplanationPt: "Pictograma de pepitas de metal enterradas sob a terra (土) com um teto/cobertura acima → metal e ouro (金属 = metal).",
+    components: [
+      { symbol: "人", pinyin: "rén", meaningPt: "cobertura / mina", role: "pictográfico" },
+      { symbol: "土", pinyin: "tǔ", meaningPt: "terra com pepitas", role: "semântico" }
+    ]
+  },
+  "冰": {
+    char: "冰", pinyin: "bīng", hskLevel: 2,
+    isolatedMeaningPt: "gelo / gelado",
+    formationExplanationPt: "Radical de cristal de gelo (冫) + 水 (água) → água congelada, gelo (冰冷 = frio como gelo).",
+    components: [
+      { symbol: "冫", pinyin: "bīng", meaningPt: "cristal de gelo", role: "semântico" },
+      { symbol: "水", pinyin: "shuǐ", meaningPt: "água", role: "semântico" }
+    ]
+  },
+  "灭": {
+    char: "灭", pinyin: "miè", hskLevel: 2,
+    isolatedMeaningPt: "apagar / extinguir",
+    formationExplanationPt: "Ideograma direto: uma tampa/barra (一) colocada sobre o fogo (火) para sufocá-lo → apagar luz ou fogo.",
+    components: [
+      { symbol: "一", pinyin: "yī", meaningPt: "tampa que abafa", role: "semântico" },
+      { symbol: "火", pinyin: "huǒ", meaningPt: "fogo / luz", role: "semântico" }
+    ]
+  },
+  "闪": {
+    char: "闪", pinyin: "shǎn", hskLevel: 2,
+    isolatedMeaningPt: "piscar / lampejar / esquivar-se rápido",
+    formationExplanationPt: "Uma pessoa (人) passando rapidamente por uma porta (门) → brilho ou movimento instantâneo, como um piscar de luz.",
+    components: [
+      { symbol: "门", pinyin: "mén", meaningPt: "porta", role: "semântico" },
+      { symbol: "人", pinyin: "rén", meaningPt: "pessoa passando rápido", role: "semântico" }
+    ]
+  },
+  "光": {
+    char: "光", pinyin: "guāng", hskLevel: 2,
+    isolatedMeaningPt: "luz / brilho / raio",
+    formationExplanationPt: "Fogo/chama (火 simplificado) no topo de uma pessoa ajoelhada (儿) → luz que ilumina o ambiente (红光 = luz vermelha, 蓝光 = luz azul).",
+    components: [
+      { symbol: "小", pinyin: "huǒ", meaningPt: "chama / raios de luz", role: "semântico" },
+      { symbol: "兀", pinyin: "wù", meaningPt: "pessoa iluminada", role: "pictográfico" }
+    ]
+  },
+  "蓝": {
+    char: "蓝", pinyin: "lán", hskLevel: 2,
+    isolatedMeaningPt: "azul / anil",
+    formationExplanationPt: "Radical de planta (艹) no topo + 监 (jiān, fonético) embaixo → originalmente a planta do índigo usada para tingir de azul.",
+    components: [
+      { symbol: "艹", pinyin: "cǎo", meaningPt: "planta tintorial", role: "semântico" },
+      { symbol: "监", pinyin: "jiān", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "屏": {
+    char: "屏", pinyin: "píng", hskLevel: 2,
+    isolatedMeaningPt: "tela / biombo / painel",
+    formationExplanationPt: "Radical de abrigo/estrutura (尸) + 并 (bìng, fonético) → painel divisor e, hoje, tela eletrônica (屏幕).",
+    components: [
+      { symbol: "尸", pinyin: "shī", meaningPt: "estrutura / abrigo", role: "semântico" },
+      { symbol: "并", pinyin: "bìng", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "幕": {
+    char: "幕", pinyin: "mù", hskLevel: 2,
+    isolatedMeaningPt: "cortina / tela de projeção",
+    formationExplanationPt: "莫 (mò, fonético) sobre 巾 (tecido/pano) → cortina de palco e tela de exibição (屏幕).",
+    components: [
+      { symbol: "莫", pinyin: "mò", meaningPt: "componente fonético", role: "fonético" },
+      { symbol: "巾", pinyin: "jīn", meaningPt: "tecido / pano", role: "semântico" }
+    ]
+  },
+  "码": {
+    char: "码", pinyin: "mǎ", hskLevel: 2,
+    isolatedMeaningPt: "código / número / dígito",
+    formationExplanationPt: "Radical de pedra (石, fichas antigas de contagem) + 马 (mǎ, fonético) → número ou código (密码 = senha).",
+    components: [
+      { symbol: "石", pinyin: "shí", meaningPt: "pedra / ficha de contagem", role: "semântico" },
+      { symbol: "马", pinyin: "mǎ", meaningPt: "componente fonético (mǎ)", role: "fonético" }
+    ]
+  },
+  "司": {
+    char: "司", pinyin: "sī", hskLevel: 2,
+    isolatedMeaningPt: "administrar / departamento / companhia",
+    formationExplanationPt: "Uma boca (口) emitindo ordens dentro de um recinto → gerenciar ou administrar (公司 = empresa).",
+    components: [
+      { symbol: "𠃌", pinyin: "sī", meaningPt: "recinto / autoridade", role: "estrutural" },
+      { symbol: "口", pinyin: "kǒu", meaningPt: "boca / comando", role: "semântico" }
+    ]
+  },
+  "公": {
+    char: "公", pinyin: "gōng", hskLevel: 2,
+    isolatedMeaningPt: "público / comum / justo",
+    formationExplanationPt: "八 (dividir igualmente) sobre 厶 (privado) → dividir o privado para todos, tornando-o público (公司 = empresa).",
+    components: [
+      { symbol: "八", pinyin: "bā", meaningPt: "dividir igualmente", role: "semântico" },
+      { symbol: "厶", pinyin: "sī", meaningPt: "privado", role: "semântico" }
+    ]
+  },
+  "修": {
+    char: "修", pinyin: "xiū", hskLevel: 2,
+    isolatedMeaningPt: "consertar / reparar / aperfeiçoar",
+    formationExplanationPt: "攸 (yōu, fonético) + 彡 (três traços de acabamento/polimento) → restaurar e consertar (修电脑 = consertar computador).",
+    components: [
+      { symbol: "攸", pinyin: "yōu", meaningPt: "componente fonético", role: "fonético" },
+      { symbol: "彡", pinyin: "shān", meaningPt: "polimento / acabamento", role: "semântico" }
+    ]
+  },
+  "键": {
+    char: "键", pinyin: "jiàn", hskLevel: 2,
+    isolatedMeaningPt: "tecla / pino / chave mecânica",
+    formationExplanationPt: "Radical de metal (钅) + 建 (jiàn, fonético) → originalmente pino metálico de trava; hoje tecla de computador.",
+    components: [
+      { symbol: "钅", pinyin: "jīn", meaningPt: "metal", role: "semântico" },
+      { symbol: "建", pinyin: "jiàn", meaningPt: "componente fonético (jiàn)", role: "fonético" }
+    ]
+  },
+  "梯": {
+    char: "梯", pinyin: "tī", hskLevel: 2,
+    isolatedMeaningPt: "escada / degrau",
+    formationExplanationPt: "Radical de madeira (木) + 弟 (dì, fonético) → escada de degraus (楼梯 = escada, 电梯 = elevador).",
+    components: [
+      { symbol: "木", pinyin: "mù", meaningPt: "madeira", role: "semântico" },
+      { symbol: "弟", pinyin: "dì", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "盯": {
+    char: "盯", pinyin: "dīng", hskLevel: 2,
+    isolatedMeaningPt: "fitar / encarar fixamente",
+    formationExplanationPt: "Radical de olho (目) + 丁 (dīng, fonético) → cravar o olhar em um ponto sem piscar.",
+    components: [
+      { symbol: "目", pinyin: "mù", meaningPt: "olho", role: "semântico" },
+      { symbol: "丁", pinyin: "dīng", meaningPt: "componente fonético (dīng)", role: "fonético" }
+    ]
+  },
+  "撞": {
+    char: "撞", pinyin: "zhuàng", hskLevel: 2,
+    isolatedMeaningPt: "colidir / bater com força",
+    formationExplanationPt: "Radical de mão/ação física (扌) + 童 (tóng, fonético) → empurrar ou chocar-se bruscamente contra algo.",
+    components: [
+      { symbol: "扌", pinyin: "shǒu", meaningPt: "mão / impacto", role: "semântico" },
+      { symbol: "童", pinyin: "tóng", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "躲": {
+    char: "躲", pinyin: "duǒ", hskLevel: 2,
+    isolatedMeaningPt: "esconder-se / desviar-se",
+    formationExplanationPt: "Radical de corpo (身) + 朵 (duǒ, fonético) → recolher o corpo para se esconder ou esquivar.",
+    components: [
+      { symbol: "身", pinyin: "shēn", meaningPt: "corpo", role: "semântico" },
+      { symbol: "朵", pinyin: "duǒ", meaningPt: "componente fonético (duǒ)", role: "fonético" }
+    ]
+  },
+  "醒": {
+    char: "醒", pinyin: "xǐng", hskLevel: 2,
+    isolatedMeaningPt: "acordar / despertar",
+    formationExplanationPt: "Radical 酉 (vaso de vinho, originalmente despertar da embriaguez) + 星 (xīng, fonético) → recobrar a consciência, acordar.",
+    components: [
+      { symbol: "酉", pinyin: "yǒu", meaningPt: "despertar / clareza", role: "semântico" },
+      { symbol: "星", pinyin: "xīng", meaningPt: "componente fonético (xǐng)", role: "fonético" }
+    ]
+  },
+  "帮": {
+    char: "帮", pinyin: "bāng", hskLevel: 2,
+    isolatedMeaningPt: "ajudar / auxiliar",
+    formationExplanationPt: "邦 (bāng, fonético) sobre 巾 (pano/faixa) → originalmente reforçar a borda de um sapato; hoje significa ajudar e apoiar.",
+    components: [
+      { symbol: "邦", pinyin: "bāng", meaningPt: "componente fonético (bāng)", role: "fonético" },
+      { symbol: "巾", pinyin: "jīn", meaningPt: "faixa / apoio", role: "semântico" }
+    ]
+  },
+  "秒": {
+    char: "秒", pinyin: "miǎo", hskLevel: 2,
+    isolatedMeaningPt: "segundo (de tempo)",
+    formationExplanationPt: "Radical de grão/cereal (禾) + 少 (pequeno/pouco) → originalmente a ponta minúscula de uma espiga; passou a designar a menor fração usual de tempo, o segundo.",
+    components: [
+      { symbol: "禾", pinyin: "hé", meaningPt: "espiga de cereal", role: "semântico" },
+      { symbol: "少", pinyin: "shǎo", meaningPt: "pequeno / mínimo", role: "semântico" }
+    ]
   }
 };
 
