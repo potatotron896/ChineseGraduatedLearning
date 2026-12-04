@@ -3596,6 +3596,130 @@ export const CHARACTER_DICTIONARY: Record<string, CharacterEtymology> = {
     components: [
       { symbol: "永", pinyin: "yǒng", meaningPt: "fluxo contínuo de água", role: "pictográfico" }
     ]
+  },
+  "西": {
+    char: "西", pinyin: "xī", hskLevel: 1,
+    isolatedMeaningPt: "oeste",
+    formationExplanationPt: "Pictograma original de um pássaro retornando ao ninho ao pôr do sol → associado ao ponto cardeal onde o sol se põe (oeste).",
+    components: [
+      { symbol: "西", pinyin: "xī", meaningPt: "ninho ao entardecer / oeste", role: "pictográfico" }
+    ]
+  },
+  "五": {
+    char: "五", pinyin: "wǔ", hskLevel: 1,
+    isolatedMeaningPt: "cinco",
+    formationExplanationPt: "Originalmente representado por duas linhas cruzadas em X entre o céu e a terra, simbolizando o número cinco.",
+    components: [
+      { symbol: "五", pinyin: "wǔ", meaningPt: "numeral cinco", role: "estrutural" }
+    ]
+  },
+  "妈": {
+    char: "妈", pinyin: "mā", hskLevel: 1,
+    isolatedMeaningPt: "mãe / mamãe",
+    formationExplanationPt: "Composto fono-semântico: radical 女 (mulher) à esquerda indicando o sentido e 马 (mǎ, cavalo) à direita fornecendo o som aproximado.",
+    components: [
+      { symbol: "女", pinyin: "nǚ", meaningPt: "mulher", role: "semântico" },
+      { symbol: "马", pinyin: "mǎ", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "姐": {
+    char: "姐", pinyin: "jiě", hskLevel: 1,
+    isolatedMeaningPt: "irmã mais velha / senhorita",
+    formationExplanationPt: "Composto fono-semântico: radical 女 (mulher) à esquerda e 且 (qiě) à direita como componente fonético.",
+    components: [
+      { symbol: "女", pinyin: "nǚ", meaningPt: "mulher", role: "semântico" },
+      { symbol: "且", pinyin: "qiě", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "分": {
+    char: "分", pinyin: "fēn", hskLevel: 1,
+    isolatedMeaningPt: "dividir / minuto / fração",
+    formationExplanationPt: "Ideograma composto: 八 (separar em duas partes) sobre 刀 (faca) → cortar e dividir em partes, daí 'minuto' (fração da hora).",
+    components: [
+      { symbol: "八", pinyin: "bā", meaningPt: "separar / dividir", role: "semântico" },
+      { symbol: "刀", pinyin: "dāo", meaningPt: "faca", role: "semântico" }
+    ]
+  },
+  "穿": {
+    char: "穿", pinyin: "chuān", hskLevel: 1,
+    isolatedMeaningPt: "vestir / atravessar",
+    formationExplanationPt: "Composto por 穴 (cavidade/buraco) sobre 牙 (dente) → atravessar uma abertura, evoluindo para 'enfiar o corpo na roupa' (vestir).",
+    components: [
+      { symbol: "穴", pinyin: "xué", meaningPt: "abertura / cavidade", role: "semântico" },
+      { symbol: "牙", pinyin: "yá", meaningPt: "dente / perfurar", role: "semântico" }
+    ]
+  },
+  "放": {
+    char: "放", pinyin: "fàng", hskLevel: 1,
+    isolatedMeaningPt: "colocar / soltar / pousar",
+    formationExplanationPt: "Composto fono-semântico: 方 (fāng) à esquerda como componente fonético e 攵 (mão segurando vara/ação) à direita indicando movimento.",
+    components: [
+      { symbol: "方", pinyin: "fāng", meaningPt: "componente fonético", role: "fonético" },
+      { symbol: "攵", pinyin: "pū", meaningPt: "ação manual", role: "semântico" }
+    ]
+  },
+  "停": {
+    char: "停", pinyin: "tíng", hskLevel: 2,
+    isolatedMeaningPt: "parar / estacionar / pausar",
+    formationExplanationPt: "Composto fono-semântico: radical 亻 (pessoa) à esquerda e 亭 (tíng, pavilhão de descanso na estrada) à direita → parar para descansar.",
+    components: [
+      { symbol: "亻", pinyin: "rén", meaningPt: "pessoa", role: "semântico" },
+      { symbol: "亭", pinyin: "tíng", meaningPt: "pavilhão / componente fonético", role: "fonético" }
+    ]
+  },
+  "客": {
+    char: "客", pinyin: "kè", hskLevel: 1,
+    isolatedMeaningPt: "hóspede / visitante / passageiro / cliente",
+    formationExplanationPt: "Composto: 宀 (teto/casa) sobre 各 (cada um / chegar à porta) → pessoa de fora que chega sob o teto, um visitante ou passageiro.",
+    components: [
+      { symbol: "宀", pinyin: "mián", meaningPt: "teto / casa", role: "semântico" },
+      { symbol: "各", pinyin: "gè", meaningPt: "chegar / componente fonético", role: "fonético" }
+    ]
+  },
+  "敲": {
+    char: "敲", pinyin: "qiāo", hskLevel: 2,
+    isolatedMeaningPt: "bater (na porta / na janela)",
+    formationExplanationPt: "Composto fono-semântico: 高 (gāo, alto) à esquerda como base fonética e 攴 (ação de bater com a mão) à direita.",
+    components: [
+      { symbol: "高", pinyin: "gāo", meaningPt: "componente fonético", role: "fonético" },
+      { symbol: "攴", pinyin: "pū", meaningPt: "bater com a mão", role: "semântico" }
+    ]
+  },
+  "脸": {
+    char: "脸", pinyin: "liǎn", hskLevel: 2,
+    isolatedMeaningPt: "rosto / face",
+    formationExplanationPt: "Composto fono-semântico: radical 月 (肉, carne/parte do corpo) à esquerda e 佥 à direita como componente fonético.",
+    components: [
+      { symbol: "月", pinyin: "ròu", meaningPt: "corpo / carne", role: "semântico" },
+      { symbol: "佥", pinyin: "qiān", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "落": {
+    char: "落", pinyin: "luò", hskLevel: 2,
+    isolatedMeaningPt: "cair / pousar (chuva, folhas)",
+    formationExplanationPt: "Composto fono-semântico: radical 艹 (plantas/folhas) no topo e 洛 (luò) abaixo indicando som e movimento de queda.",
+    components: [
+      { symbol: "艹", pinyin: "cǎo", meaningPt: "plantas / folhas", role: "semântico" },
+      { symbol: "洛", pinyin: "luò", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "哭": {
+    char: "哭", pinyin: "kū", hskLevel: 2,
+    isolatedMeaningPt: "chorar",
+    formationExplanationPt: "Ideograma expressivo: dois 口 (bocas/gritos) sobre 犬 (cão) → som alto de choro e lamento.",
+    components: [
+      { symbol: "口", pinyin: "kǒu", meaningPt: "boca / voz", role: "semântico" },
+      { symbol: "犬", pinyin: "quǎn", meaningPt: "cão (uivo/lamento)", role: "semântico" }
+    ]
+  },
+  "总": {
+    char: "总", pinyin: "zǒng", hskLevel: 2,
+    isolatedMeaningPt: "sempre / no total / invariavelmente",
+    formationExplanationPt: "Composto: parte superior indicando reunião/conjunto sobre 心 (coração/mente) → algo sempre presente na mente ou no conjunto.",
+    components: [
+      { symbol: "兑", pinyin: "duì", meaningPt: "conjunto / componente estrutural", role: "estrutural" },
+      { symbol: "心", pinyin: "xīn", meaningPt: "coração / mente", role: "semântico" }
+    ]
   }
 };
 
