@@ -5115,6 +5115,43 @@ Object.assign(WORD_LEXICON, {
 
   // Palavras-chave HSK 3 do gênero thriller distópico (mantidas <= 5% do total)
   "机器人": e("jīqìrén", 3, "robô", "substantivo", "机器 (máquina) + 人 (pessoa) → literalmente 'pessoa-máquina', robô."),
+
+  // Vocabulário da história "Noite de Chuva em Raccoon City" (Resident Evil)
+  "浣熊市": e("Huànxióng Shì", 1, "Raccoon City", "nome próprio (cidade)", "浣熊 (guaxinim) + 市 (cidade) → nome oficial de Raccoon City em Mandarim."),
+  "里昂": e("Lǐ'áng", 1, "Leon (policial novato)", "nome próprio", "Transcrição fonética oficial do nome Leon em Mandarim."),
+  "克莱尔": e("Kèlái'ěr", 1, "Claire", "nome próprio", "Transcrição fonética oficial do nome Claire em Mandarim."),
+  "马文": e("Mǎwén", 1, "Marvin (policial veterano)", "nome próprio", "Transcrição fonética do nome Marvin em Mandarim."),
+  "九月": e("jiǔyuè", 1, "setembro", "substantivo de tempo", "九 (nove) + 月 (mês) → o nono mês do ano, setembro."),
+  "九": e("jiǔ", 1, "nove", "numeral", "Algarismo 9 em chinês."),
+  "没人": e("méi rén", 1, "ninguém / não há ninguém", "expressão verbal", "没 (não haver) + 人 (pessoa) → ausência total de pessoas."),
+  "医院": e("yīyuàn", 1, "hospital", "substantivo", "医 (medicina/curar) + 院 (instituição) → local de atendimento médico."),
+  "医生": e("yīshēng", 1, "médico(a)", "substantivo", "医 (medicina) + 生 (profissional/estudioso) → médico."),
+  "生病": e("shēngbìng", 1, "ficar doente / adoecer", "verbo separável", "生 (surgir/gerar) + 病 (doença) → contrair uma doença."),
+  "病": e("bìng", 1, "doença / ficar doente", "substantivo / verbo", "Enfermidade física ou estado de estar doente."),
+  "药": e("yào", 1, "remédio / medicamento", "substantivo", "Substância ou erva medicinal usada para curar ferimentos e doenças."),
+  "火车": e("huǒchē", 1, "trem", "substantivo", "火 (fogo) + 车 (veículo) → originalmente 'carro movido a fogo/vapor', trem."),
+  "警察局": e("jǐngchájú", 2, "delegacia de polícia", "substantivo", "警察 (polícia) + 局 (repartição/departamento) → sede da polícia da cidade."),
+  "警车": e("jǐngchē", 2, "viatura policial", "substantivo", "警 (polícia) + 车 (carro) → veículo de patrulha policial."),
+  "钥匙": e("yàoshi", 2, "chave", "substantivo", "钥 (tranca/chave metálica) + 匙 (peça/colher) → objeto para abrir portas."),
+  "锁": e("suǒ", 2, "trancar / fechadura", "verbo / substantivo", "Fechar com chave ou cadeado."),
+  "锁着": e("suǒzhe", 2, "trancado(a)", "verbo + aspecto", "锁 (trancar) + 着 (estado contínuo) → que permanece trancado."),
+  "死": e("sǐ", 2, "morrer / morto", "verbo / adjetivo", "Perder a vida ou estar sem vida."),
+  "痛": e("tòng", 2, "dor / doer", "adjetivo / verbo", "Sentir dor física intensa."),
+  "保护伞": e("Bǎohùsǎn", 3, "Umbrella (Corporação Guarda-Chuva)", "nome próprio", "保护 (proteger) + 伞 (guarda-chuva) → nome oficial da Umbrella em Mandarim."),
+  "怪物": e("guàiwu", 3, "monstro / criatura", "substantivo", "怪 (estranho/assustador) + 物 (ser/coisa) → criatura monstruosa."),
+  "病毒": e("bìngdú", 3, "vírus", "substantivo", "病 (doença) + 毒 (veneno/toxina) → agente infeccioso letal."),
+  "枪": e("qiāng", 3, "arma de fogo", "substantivo", "Pistola ou rifle usado para defesa ou combate."),
+  "开枪": e("kāiqiāng", 3, "atirar / disparar", "verbo separável", "开 (acionar/disparar) + 枪 (arma) → puxar o gatilho e disparar."),
+  "实验室": e("shíyànshì", 3, "laboratório", "substantivo", "实验 (experimento/teste) + 室 (sala) → sala de pesquisas científicas."),
+  "打不开": e("dǎ bu kāi", 2, "não conseguir abrir", "verbo com complemento potencial", "打 (bater/abrir) + 不 (não) + 开 (abrir) → tentar abrir e não conseguir."),
+  "伤": e("shāng", 2, "ferimento / machucar", "substantivo / verbo", "Ferida física ou ato de ferir-se."),
+  "狗": e("gǒu", 1, "cachorro / cão", "substantivo", "Animal canino; radical 犭 (animal) + 句."),
+  "多少": e("duōshao", 1, "quanto(s) / quanta(s)", "pronome interrogativo", "多 (muito) + 少 (pouco) → 'muito ou pouco?', usado para perguntar quantidade."),
+  "车站": e("chēzhàn", 1, "estação (de trem / ônibus)", "substantivo", "车 (veículo/trem) + 站 (parada/estação) → estação de embarque."),
+  "这边": e("zhèbiān", 1, "este lado / para cá", "pronome de lugar", "这 (este) + 边 (lado) → direção próxima a quem fala."),
+  "天气": e("tiānqì", 1, "clima / tempo", "substantivo", "天 (céu) + 气 (ar/atmosfera) → o tempo/clima atmosférico."),
+  "管": e("guǎn", 2, "cuidar de / importar-se com", "verbo", "Dar atenção ou cuidar de alguém (别管我 = não se preocupe comigo)."),
+  "烧": e("shāo", 2, "queimar / incendiar", "verbo", "Arder em fogo ou incendiar algo."),
 });
 
 export function tokenize(sentenceId: string, specs: TokenSpec[]): StoryToken[] {

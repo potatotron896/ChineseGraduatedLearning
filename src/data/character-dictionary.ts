@@ -3944,6 +3944,301 @@ export const CHARACTER_DICTIONARY: Record<string, CharacterEtymology> = {
       { symbol: "禾", pinyin: "hé", meaningPt: "espiga de cereal", role: "semântico" },
       { symbol: "少", pinyin: "shǎo", meaningPt: "pequeno / mínimo", role: "semântico" }
     ]
+  },
+  "浣": {
+    char: "浣", pinyin: "huàn", hskLevel: 1,
+    isolatedMeaningPt: "lavar (usado em 浣熊 'guaxinim')",
+    formationExplanationPt: "Composto fono-semântico: radical de água (氵) à esquerda + 完 (wán, fonético) → originalmente lavar roupas na água; junto com 熊 forma 浣熊 ('urso que lava a comida', o guaxinim).",
+    components: [
+      { symbol: "氵", pinyin: "shuǐ", meaningPt: "água", role: "semântico" },
+      { symbol: "完", pinyin: "wán", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "熊": {
+    char: "熊", pinyin: "xióng", hskLevel: 1,
+    isolatedMeaningPt: "urso (usado em 浣熊市 'Raccoon City')",
+    formationExplanationPt: "Parte superior 能 (forma antiga de urso forte) + quatro gotas abaixo (灬, fogo/força vital) → originalmente um urso forte e ágil; com 浣 significa guaxinim (Raccoon).",
+    components: [
+      { symbol: "能", pinyin: "néng", meaningPt: "corpo forte do urso", role: "pictográfico" },
+      { symbol: "灬", pinyin: "huǒ", meaningPt: "patas / energia vital", role: "semântico" }
+    ]
+  },
+  "市": {
+    char: "市", pinyin: "shì", hskLevel: 1,
+    isolatedMeaningPt: "cidade / mercado",
+    formationExplanationPt: "Pictograma estilizado de uma praça comercial ou tenda de mercado (亠 + 巾 'pano/tenda') → local onde pessoas se reúnem para comprar e viver, cidade.",
+    components: [
+      { symbol: "亠", pinyin: "tóu", meaningPt: "telhado / cobertura", role: "estrutural" },
+      { symbol: "巾", pinyin: "jīn", meaningPt: "tenda de mercado", role: "semântico" }
+    ]
+  },
+  "昂": {
+    char: "昂", pinyin: "áng", hskLevel: 1,
+    isolatedMeaningPt: "erguido / elevado / usado no nome Leon (里昂)",
+    formationExplanationPt: "Sol (日) no alto sobre 卬 (pessoa olhando para cima) → erguer a cabeça com coragem; usado foneticamente no nome 里昂 (Leon).",
+    components: [
+      { symbol: "日", pinyin: "rì", meaningPt: "sol / altura", role: "semântico" },
+      { symbol: "卬", pinyin: "áng", meaningPt: "olhar para cima (fonético)", role: "fonético" }
+    ]
+  },
+  "克": {
+    char: "克", pinyin: "kè", hskLevel: 1,
+    isolatedMeaningPt: "superar / grama / usado no nome Claire (克莱尔)",
+    formationExplanationPt: "Pictograma antigo de um guerreiro usando elmo pesado sobre os ombros → suportar ou vencer desafios; também usado na transcrição de 克莱尔 (Claire).",
+    components: [
+      { symbol: "十", pinyin: "shí", meaningPt: "elmo / peso superior", role: "pictográfico" },
+      { symbol: "兄", pinyin: "xiōng", meaningPt: "pessoa embaixo sustentando", role: "pictográfico" }
+    ]
+  },
+  "莱": {
+    char: "莱", pinyin: "lái", hskLevel: 1,
+    isolatedMeaningPt: "erva silvestre / usado em nomes estrangeiros",
+    formationExplanationPt: "Radical de planta/erva (艹) acima + 来 (lái, fonético) → originalmente um tipo de planta silvestre; muito comum em transliterações como 克莱尔 (Claire).",
+    components: [
+      { symbol: "艹", pinyin: "cǎo", meaningPt: "planta / erva", role: "semântico" },
+      { symbol: "来", pinyin: "lái", meaningPt: "componente fonético (lái)", role: "fonético" }
+    ]
+  },
+  "尔": {
+    char: "尔", pinyin: "ěr", hskLevel: 1,
+    isolatedMeaningPt: "tu / assim / usado em nomes (克莱尔)",
+    formationExplanationPt: "Forma simplificada de um antigo tear ou adorno simétrico; usado como som 'er' em nomes ocidentais como 克莱尔 (Claire).",
+    components: [
+      { symbol: "⺈", pinyin: "dāo", meaningPt: "topo inclinado", role: "estrutural" },
+      { symbol: "小", pinyin: "xiǎo", meaningPt: "simetria inferior", role: "estrutural" }
+    ]
+  },
+  "马": {
+    char: "马", pinyin: "mǎ", hskLevel: 1,
+    isolatedMeaningPt: "cavalo / usado no nome Marvin (马文)",
+    formationExplanationPt: "Pictograma clássico de um cavalo visto de perfil, com crina, costas e patas em movimento; também usado como sobrenome e no nome 马文 (Marvin).",
+    components: [
+      { symbol: "马", pinyin: "mǎ", meaningPt: "silhueta do cavalo", role: "pictográfico" }
+    ]
+  },
+  "文": {
+    char: "文", pinyin: "wén", hskLevel: 1,
+    isolatedMeaningPt: "escrita / cultura / texto",
+    formationExplanationPt: "Pictograma antigo de uma pessoa com marcas ou tatuagens no peito → evoluiu para significar padrão, escrita, cultura e parte do nome 马文 (Marvin).",
+    components: [
+      { symbol: "文", pinyin: "wén", meaningPt: "padrão traçado / escrita", role: "pictográfico" }
+    ]
+  },
+  "伞": {
+    char: "伞", pinyin: "sǎn", hskLevel: 2,
+    isolatedMeaningPt: "guarda-chuva / sombrinha",
+    formationExplanationPt: "Pictograma perfeitamente visual de um guarda-chuva aberto: o topo em 人 forma a cúpula, os traços internos são as hastes e o traço vertical central é o cabo.",
+    components: [
+      { symbol: "人", pinyin: "rén", meaningPt: "cúpula do guarda-chuva", role: "pictográfico" },
+      { symbol: "十", pinyin: "shí", meaningPt: "cabo e armação", role: "pictográfico" }
+    ]
+  },
+  "医": {
+    char: "医", pinyin: "yī", hskLevel: 1,
+    isolatedMeaningPt: "medicina / curar / médico",
+    formationExplanationPt: "Mostra uma flecha (矢) guardada dentro de uma caixa/aljava (匚) → originalmente o estojo de instrumentos do curandeiro para tratar ferimentos.",
+    components: [
+      { symbol: "匚", pinyin: "fāng", meaningPt: "caixa / estojo médico", role: "semântico" },
+      { symbol: "矢", pinyin: "shǐ", meaningPt: "flecha / instrumento", role: "semântico" }
+    ]
+  },
+  "院": {
+    char: "院", pinyin: "yuàn", hskLevel: 1,
+    isolatedMeaningPt: "pátio / instituição / hospital (医院)",
+    formationExplanationPt: "Radical de muro/colina (阝) + 完 (wán, completo/cercado) → edifício murado com pátio interno, usado em 医院 (hospital).",
+    components: [
+      { symbol: "阝", pinyin: "fù", meaningPt: "muro / construção", role: "semântico" },
+      { symbol: "完", pinyin: "wán", meaningPt: "completo / som (yuàn)", role: "fonético" }
+    ]
+  },
+  "病": {
+    char: "病", pinyin: "bìng", hskLevel: 1,
+    isolatedMeaningPt: "doença / ficar doente",
+    formationExplanationPt: "Radical de doença/cama (疒, pessoa deitada em uma maca) envolvendo 丙 (bǐng, fonético) → estar acamado ou doente.",
+    components: [
+      { symbol: "疒", pinyin: "nè", meaningPt: "cama de enfermo / doença", role: "semântico" },
+      { symbol: "丙", pinyin: "bǐng", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "药": {
+    char: "药", pinyin: "yào", hskLevel: 1,
+    isolatedMeaningPt: "remédio / erva medicinal",
+    formationExplanationPt: "Radical de planta/erva (艹) acima + 约 (yuē, fonético) → originalmente ervas usadas para curar doenças; hoje significa qualquer remédio.",
+    components: [
+      { symbol: "艹", pinyin: "cǎo", meaningPt: "erva / planta medicinal", role: "semântico" },
+      { symbol: "约", pinyin: "yuē", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "局": {
+    char: "局", pinyin: "jú", hskLevel: 2,
+    isolatedMeaningPt: "departamento / delegacia (警察局)",
+    formationExplanationPt: "Representa um espaço restrito ou repartição oficial com normas e decisões; usado em 警察局 (delegacia de polícia).",
+    components: [
+      { symbol: "尸", pinyin: "shī", meaningPt: "abrigo / repartição", role: "estrutural" },
+      { symbol: "句", pinyin: "jù", meaningPt: "comando / palavra oficial", role: "semântico" }
+    ]
+  },
+  "钥": {
+    char: "钥", pinyin: "yào", hskLevel: 2,
+    isolatedMeaningPt: "chave (primeira sílaba de 钥匙)",
+    formationExplanationPt: "Radical de metal (钅) à esquerda + 月 (yuè, fonético) → instrumento metálico usado para abrir trancas.",
+    components: [
+      { symbol: "钅", pinyin: "jīn", meaningPt: "metal", role: "semântico" },
+      { symbol: "月", pinyin: "yuè", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "匙": {
+    char: "匙", pinyin: "shi", hskLevel: 2,
+    isolatedMeaningPt: "colher / chave (钥匙)",
+    formationExplanationPt: "Combina 是 (shì, fonético) e 匕 (colher/lâmina pequena) → originalmente colher de metal; junto com 钥 forma 钥匙 (chave).",
+    components: [
+      { symbol: "是", pinyin: "shì", meaningPt: "componente fonético", role: "fonético" },
+      { symbol: "匕", pinyin: "bǐ", meaningPt: "colher / peça metálica", role: "semântico" }
+    ]
+  },
+  "怪": {
+    char: "怪", pinyin: "guài", hskLevel: 3,
+    isolatedMeaningPt: "estranho / monstruoso (怪物)",
+    formationExplanationPt: "Radical de coração/sentimento (忄) + 圣 (shèng) → aquilo que causa espanto ou estranheza na mente, como um monstro.",
+    components: [
+      { symbol: "忄", pinyin: "xīn", meaningPt: "coração / espanto", role: "semântico" },
+      { symbol: "圣", pinyin: "shèng", meaningPt: "força / componente estrutural", role: "estrutural" }
+    ]
+  },
+  "物": {
+    char: "物", pinyin: "wù", hskLevel: 3,
+    isolatedMeaningPt: "coisa / ser / criatura (怪物)",
+    formationExplanationPt: "Radical de boi/animal (牜) + 勿 (wù, fonético) → originalmente gado de várias cores; passou a significar qualquer objeto ou criatura.",
+    components: [
+      { symbol: "牜", pinyin: "niú", meaningPt: "animal / ser vivo", role: "semântico" },
+      { symbol: "勿", pinyin: "wù", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "毒": {
+    char: "毒", pinyin: "dú", hskLevel: 3,
+    isolatedMeaningPt: "veneno / tóxico / vírus (病毒)",
+    formationExplanationPt: "Parte superior 生/主 (erva que cresce densa) + 母 (mãe/origem) → originalmente erva venenosa; unido a 病 forma 病毒 (vírus).",
+    components: [
+      { symbol: "龶", pinyin: "shēng", meaningPt: "planta crescendo", role: "semântico" },
+      { symbol: "母", pinyin: "mǔ", meaningPt: "origem / fonte", role: "estrutural" }
+    ]
+  },
+  "枪": {
+    char: "枪", pinyin: "qiāng", hskLevel: 3,
+    isolatedMeaningPt: "arma de fogo / lança",
+    formationExplanationPt: "Radical de madeira (木) + 仓 (cāng, fonético) → originalmente lança de madeira; hoje designa arma de fogo (como pistola ou rifle).",
+    components: [
+      { symbol: "木", pinyin: "mù", meaningPt: "madeira / coronha", role: "semântico" },
+      { symbol: "仓", pinyin: "cāng", meaningPt: "componente fonético (cāng/qiāng)", role: "fonético" }
+    ]
+  },
+  "实": {
+    char: "实", pinyin: "shí", hskLevel: 3,
+    isolatedMeaningPt: "real / concreto / experimento (实验室)",
+    formationExplanationPt: "Teto de casa (宀) cobrindo 头 (cabeça/conteúdo pleno) → casa cheia de bens reais; indica realidade e prática.",
+    components: [
+      { symbol: "宀", pinyin: "mián", meaningPt: "teto / recinto", role: "semântico" },
+      { symbol: "头", pinyin: "tóu", meaningPt: "conteúdo concreto", role: "estrutural" }
+    ]
+  },
+  "验": {
+    char: "验", pinyin: "yàn", hskLevel: 3,
+    isolatedMeaningPt: "testar / examinar / verificar",
+    formationExplanationPt: "Radical de cavalo (马) + 佥 (qiān, fonético) → originalmente testar a força de um cavalo; hoje significa testar em laboratório.",
+    components: [
+      { symbol: "马", pinyin: "mǎ", meaningPt: "cavalo / prova prática", role: "semântico" },
+      { symbol: "佥", pinyin: "qiān", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "室": {
+    char: "室", pinyin: "shì", hskLevel: 3,
+    isolatedMeaningPt: "sala / câmara (实验室)",
+    formationExplanationPt: "Teto (宀) sobre 至 (chegar/parar) → local coberto onde se chega e trabalha, uma sala específica.",
+    components: [
+      { symbol: "宀", pinyin: "mián", meaningPt: "teto / sala", role: "semântico" },
+      { symbol: "至", pinyin: "zhì", meaningPt: "chegar / abrigo", role: "semântico" }
+    ]
+  },
+  "锁": {
+    char: "锁", pinyin: "suǒ", hskLevel: 2,
+    isolatedMeaningPt: "trancar / fechadura / cadeado",
+    formationExplanationPt: "Radical de metal (钅) + 贝/小 (pequeno fecho metálico) → corrente ou fechadura de metal que tranca uma porta.",
+    components: [
+      { symbol: "钅", pinyin: "jīn", meaningPt: "metal", role: "semântico" },
+      { symbol: "贝", pinyin: "bèi", meaningPt: "peça de fecho", role: "estrutural" }
+    ]
+  },
+  "死": {
+    char: "死", pinyin: "sǐ", hskLevel: 2,
+    isolatedMeaningPt: "morrer / morto",
+    formationExplanationPt: "Radical de osso quebrado (歹) + 匕 (pessoa caída) → uma pessoa diante dos restos mortais; significa morte.",
+    components: [
+      { symbol: "歹", pinyin: "dǎi", meaningPt: "osso / morte", role: "semântico" },
+      { symbol: "匕", pinyin: "bǐ", meaningPt: "pessoa inclinada", role: "pictográfico" }
+    ]
+  },
+  "痛": {
+    char: "痛", pinyin: "tòng", hskLevel: 2,
+    isolatedMeaningPt: "dor / doer",
+    formationExplanationPt: "Radical de doença (疒) envolvendo 甬 (yǒng, fonético) → sensação aguda de dor física ou emocional.",
+    components: [
+      { symbol: "疒", pinyin: "nè", meaningPt: "doença / mal-estar", role: "semântico" },
+      { symbol: "甬", pinyin: "yǒng", meaningPt: "componente fonético (yǒng/tòng)", role: "fonético" }
+    ]
+  },
+  "跳": {
+    char: "跳", pinyin: "tiào", hskLevel: 2,
+    isolatedMeaningPt: "pular / saltar",
+    formationExplanationPt: "Radical de pé (⻊) à esquerda + 兆 (zhào, fonético) → usar os pés para saltar ou pular.",
+    components: [
+      { symbol: "⻊", pinyin: "zú", meaningPt: "pé / movimento das pernas", role: "semântico" },
+      { symbol: "兆", pinyin: "zhào", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "咬": {
+    char: "咬", pinyin: "yǎo", hskLevel: 2,
+    isolatedMeaningPt: "morder",
+    formationExplanationPt: "Radical de boca (口) à esquerda + 交 (jiāo, cruzar os dentes / fonético) → fechar os dentes com força sobre algo, morder.",
+    components: [
+      { symbol: "口", pinyin: "kǒu", meaningPt: "boca / dentes", role: "semântico" },
+      { symbol: "交", pinyin: "jiāo", meaningPt: "cruzar / componente fonético", role: "fonético" }
+    ]
+  },
+  "逃": {
+    char: "逃", pinyin: "táo", hskLevel: 2,
+    isolatedMeaningPt: "fugir / escapar",
+    formationExplanationPt: "Radical de caminhar/correr (辶) + 兆 (zhào, fonético) → afastar-se correndo depressa para escapar de um perigo.",
+    components: [
+      { symbol: "辶", pinyin: "chuò", meaningPt: "movimento / fuga", role: "semântico" },
+      { symbol: "兆", pinyin: "zhào", meaningPt: "componente fonético (táo)", role: "fonético" }
+    ]
+  },
+  "管": {
+    char: "管", pinyin: "guǎn", hskLevel: 2,
+    isolatedMeaningPt: "cuidar / importar-se / gerenciar",
+    formationExplanationPt: "Radical de bambu (竹) acima + 官 (guān, oficial/fonético) → originalmente flauta de bambu; evoluiu para significar administrar ou importar-se com algo.",
+    components: [
+      { symbol: "竹", pinyin: "zhú", meaningPt: "bambu", role: "semântico" },
+      { symbol: "官", pinyin: "guān", meaningPt: "componente fonético (guǎn)", role: "fonético" }
+    ]
+  },
+  "狗": {
+    char: "狗", pinyin: "gǒu", hskLevel: 1,
+    isolatedMeaningPt: "cachorro / cão",
+    formationExplanationPt: "Radical de animal/cão (犭) à esquerda + 句 (jù, fonético) → animal doméstico de quatro patas, cachorro.",
+    components: [
+      { symbol: "犭", pinyin: "quǎn", meaningPt: "animal / quadrúpede", role: "semântico" },
+      { symbol: "句", pinyin: "jù", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "烧": {
+    char: "烧", pinyin: "shāo", hskLevel: 2,
+    isolatedMeaningPt: "queimar / incendiar",
+    formationExplanationPt: "Radical de fogo (火) à esquerda + 尧 (yáo, fonético) → colocar fogo ou arder em chamas.",
+    components: [
+      { symbol: "火", pinyin: "huǒ", meaningPt: "fogo / chama", role: "semântico" },
+      { symbol: "尧", pinyin: "yáo", meaningPt: "componente fonético", role: "fonético" }
+    ]
   }
 };
 
