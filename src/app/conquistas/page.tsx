@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { BADGE_DEFINITIONS } from "@/data/badges";
 import { useUser } from "@/context/UserContext";
+import { GoldBadge } from "@/components/GoldBadge";
 import type { BadgeDefinition } from "@/types/learning";
 import {
   AchievementBadgeCard,
@@ -19,7 +20,7 @@ import {
 } from "@/components/AchievementBadge";
 
 export default function AchievementsPage() {
-  const { telemetrySummary } = useUser();
+  const { profile, telemetrySummary, wallet } = useUser();
   const [selectedBadge, setSelectedBadge] = useState<BadgeDefinition | null>(
     null
   );
@@ -112,8 +113,11 @@ export default function AchievementsPage() {
           </p>
         </div>
 
-        <div className="px-4 py-2.5 rounded-xl border border-jade-border bg-jade-soft text-jade text-xs font-bold shrink-0 self-start sm:self-auto">
-          {unlocked.length} / {totalTiers} níveis desbloqueados
+        <div className="flex items-center gap-2.5 self-start sm:self-auto">
+          {profile.username && <GoldBadge balance={wallet?.goldBalance ?? 0} />}
+          <div className="px-4 py-2.5 rounded-xl border border-jade-border bg-jade-soft text-jade text-xs font-bold shrink-0">
+            {unlocked.length} / {totalTiers} níveis desbloqueados
+          </div>
         </div>
       </div>
 

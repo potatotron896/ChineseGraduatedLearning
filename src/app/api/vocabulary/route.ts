@@ -56,7 +56,7 @@ export async function POST(request: NextRequest) {
 
     const card = await ensureCardForVocabulary(auth.username, item);
 
-    const { newlyUnlocked } = await recordUserEvent(auth.username, {
+    const { newlyUnlocked, rewards } = await recordUserEvent(auth.username, {
       clientEventId: body.clientEventId || crypto.randomUUID(),
       type: "word_saved",
       payload: { hanzi: item.hanzi, hskLevel: item.hskLevel, storySlug: item.storySlug },
@@ -64,7 +64,7 @@ export async function POST(request: NextRequest) {
       clientDay: body.clientDay || getLocalDayString(),
     });
 
-    return NextResponse.json({ ok: true, card, newlyUnlocked });
+    return NextResponse.json({ ok: true, card, newlyUnlocked, rewards });
   } catch (err) {
     return handleApiError(err, "Erro ao salvar palavra.");
   }

@@ -2,7 +2,8 @@
 
 import React from "react";
 import { CheckCircle2, Lock, Sparkles } from "lucide-react";
-import type { BadgeDefinition, UnlockedBadge } from "@/types/learning";
+import { badgeGold } from "@/lib/rewards/rules";
+import type { BadgeDefinition } from "@/types/learning";
 
 export interface BadgeVisualTheme {
   accentHex: string;
@@ -190,7 +191,9 @@ export function AchievementBadgeCard({
 
       {/* Next goal hint */}
       <p className="mt-2 text-[11px] text-muted line-clamp-1">
-        {nextTier ? `Próximo: ${nextTier.descriptionPt}` : "Nível máximo alcançado!"}
+        {nextTier
+          ? `Próximo (+${badgeGold(nextTier.tier)} 金): ${nextTier.descriptionPt}`
+          : "Nível máximo alcançado!"}
       </p>
     </button>
   );
@@ -264,9 +267,14 @@ export function BadgeDetailModal({
                   ) : (
                     <Lock className="w-4 h-4 text-muted/60 shrink-0" />
                   )}
-                  <div>
+                  <div className="min-w-0">
                     <span className="font-bold">{tierDef.label}:</span>{" "}
                     <span>{tierDef.descriptionPt}</span>
+                    {badgeGold(tierDef.tier) > 0 && (
+                      <span className="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded bg-ginkgo-soft text-ginkgo font-mono font-semibold text-[10px]">
+                        +{badgeGold(tierDef.tier)} 金
+                      </span>
+                    )}
                   </div>
                 </div>
                 {tierUnlocked && unlockedAt && (

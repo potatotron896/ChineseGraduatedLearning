@@ -3,7 +3,9 @@ import { getDb, handleApiError, requireAuthOr401 } from "@/lib/db/client";
 import { ensureDefaultDeck, submitReviewsBatch } from "@/lib/db/srs";
 import { recordUserEvent, upsertReadingSession } from "@/lib/db/telemetry";
 import { evaluateAndUnlockBadges } from "@/lib/db/badges";
+import { grantRewardsAfterActivity } from "@/lib/db/rewards";
 import { getLocalDayString } from "@/lib/client-day";
+import { sanitizeClientDay } from "@/lib/rewards/rules";
 import type {
   ReadingSessionInput,
   SrsCard,
@@ -11,6 +13,7 @@ import type {
   UnlockedBadge,
   UserEventInput,
 } from "@/types/learning";
+import type { RewardGrant } from "@/types/rewards";
 
 export async function POST(request: NextRequest) {
   try {
@@ -25,9 +28,10 @@ export async function POST(request: NextRequest) {
       today?: string;
     };
 
-    const today = body.today || getLocalDayString();
+    const today = sanitizeClientDay(body.today || getLocalDayString());
     const sql = getDb();
     const newlyUnlockedMap = new Map<string, UnlockedBadge>();
+    const rewardsList: RewardGrant[] = [];
 
     const collectBadges = (list: UnlockedBadge[]) => {
       for (const b of list) {
@@ -35,10 +39,18 @@ export async function POST(request: NextRequest) {
       }
     };
 
+    const collectRewards = (list: RewardGrant[] | undefined) => {
+      if (!list) return;
+      for (const r of list) {
+        rewardsList.push(r);
+      }
+    };
+
     if (Array.isArray(body.sessions)) {
       for (const s of body.sessions) {
         const res = await upsertReadingSession(auth.username, s);
         collectBadges(res.newlyUnlocked);
+        collectRewards(res.rewards);
       }
     }
 
@@ -46,6 +58,7 @@ export async function POST(request: NextRequest) {
       for (const ev of body.events) {
         const res = await recordUserEvent(auth.username, ev);
         collectBadges(res.newlyUnlocked);
+        collectRewards(res.rewards);
       }
     }
 
@@ -89,14 +102,24 @@ export async function POST(request: NextRequest) {
     if (Array.isArray(body.pendingReviews) && body.pendingReviews.length > 0) {
       const res = await submitReviewsBatch(auth.username, body.pendingReviews, today);
       collectBadges(res.newlyUnlocked);
+      collectRewards(res.rewards);
     }
 
     const finalEval = await evaluateAndUnlockBadges(auth.username, today);
     collectBadges(finalEval.newlyUnlocked);
+    if (finalEval.newlyUnlocked.length > 0) {
+      const finalRewards = await grantRewardsAfterActivity(auth.username, {
+        day: today,
+        newlyUnlockedBadges: finalEval.newlyUnlocked,
+        streakDays: finalEval.streak.currentStreak,
+      });
+      collectRewards(finalRewards);
+    }
 
     return NextResponse.json({
       ok: true,
       newlyUnlocked: Array.from(newlyUnlockedMap.values()),
+      rewards: rewardsList,
     });
   } catch (err) {
     return handleApiError(err, "Erro ao mesclar dados locais.");

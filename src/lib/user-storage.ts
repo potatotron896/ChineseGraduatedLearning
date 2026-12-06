@@ -75,6 +75,11 @@ function getNeonClient(): NeonQueryFunction<false, false> {
 }
 
 async function ensureSchema(sql: NeonQueryFunction<false, false>): Promise<void> {
+  // Em produção, o schema é gerenciado pelas migrations (`npm run db:migrate`);
+  // evita 5 comandos DDL e locks a cada cold start serverless.
+  if (process.env.NODE_ENV === "production") {
+    return;
+  }
   if (!schemaReadyPromise) {
     schemaReadyPromise = (async () => {
       await sql`

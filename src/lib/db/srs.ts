@@ -1,8 +1,10 @@
 import crypto from "node:crypto";
 import { getDb } from "@/lib/db/client";
 import { evaluateAndUnlockBadges } from "@/lib/db/badges";
+import { grantRewardsAfterActivity } from "@/lib/db/rewards";
 import { applyFsrsReview, createInitialFsrsFields } from "@/lib/fsrs-engine";
 import { getLocalDayString } from "@/lib/client-day";
+import { sanitizeClientDay } from "@/lib/rewards/rules";
 import type {
   FSRSStateNum,
   SrsCard,
@@ -11,6 +13,7 @@ import type {
   SrsStats,
   UnlockedBadge,
 } from "@/types/learning";
+import type { RewardGrant } from "@/types/rewards";
 import type { SavedVocabularyItem } from "@/types/story";
 
 function mapCardRow(r: Record<string, unknown>): SrsCard {
@@ -228,17 +231,19 @@ export async function submitReviewsBatch(
   username: string,
   reviews: SrsReviewQueueItem[],
   todayStr = getLocalDayString()
-): Promise<{ appliedCount: number; newlyUnlocked: UnlockedBadge[] }> {
+): Promise<{ appliedCount: number; newlyUnlocked: UnlockedBadge[]; rewards: RewardGrant[] }> {
   if (reviews.length === 0) {
-    return { appliedCount: 0, newlyUnlocked: [] };
+    return { appliedCount: 0, newlyUnlocked: [], rewards: [] };
   }
 
   const sql = getDb();
+  const safeToday = sanitizeClientDay(todayStr);
   const sorted = [...reviews].sort(
     (a, b) => new Date(a.reviewedAt).getTime() - new Date(b.reviewedAt).getTime()
   );
 
   let appliedCount = 0;
+  const touchedDays = new Set<string>();
 
   for (const rev of sorted) {
     // Find card by id or hanzi
@@ -256,6 +261,7 @@ export async function submitReviewsBatch(
     `;
     if (logCheck.length > 0) continue;
 
+    const safeReviewDay = sanitizeClientDay(rev.clientDay);
     const reviewDate = new Date(rev.reviewedAt);
     const { updatedFields, stateBefore, elapsedDays, scheduledDays } = applyFsrsReview(
       card,
@@ -278,7 +284,7 @@ export async function submitReviewsBatch(
         ${scheduledDays},
         ${Math.max(0, Math.round(rev.durationMs || 0))},
         ${rev.reviewedAt}::timestamptz,
-        ${rev.clientDay}::date
+        ${safeReviewDay}::date
       )
       ON CONFLICT (client_event_id) DO NOTHING
     `;
@@ -299,16 +305,30 @@ export async function submitReviewsBatch(
 
     await sql`
       INSERT INTO user_daily_stats (username, day, cards_reviewed)
-      VALUES (${username}, ${rev.clientDay}::date, 1)
+      VALUES (${username}, ${safeReviewDay}::date, 1)
       ON CONFLICT (username, day) DO UPDATE SET
         cards_reviewed = user_daily_stats.cards_reviewed + 1
     `;
 
+    touchedDays.add(safeReviewDay);
     appliedCount++;
   }
 
-  const { newlyUnlocked } = await evaluateAndUnlockBadges(username, todayStr);
-  return { appliedCount, newlyUnlocked };
+  const { newlyUnlocked, streak } = await evaluateAndUnlockBadges(username, safeToday);
+  const daysToReward = touchedDays.size > 0 ? Array.from(touchedDays) : [safeToday];
+  const rewards: RewardGrant[] = [];
+  for (let i = 0; i < daysToReward.length; i++) {
+    const day = daysToReward[i];
+    const dayRewards = await grantRewardsAfterActivity(username, {
+      day,
+      newlyUnlockedBadges: i === 0 ? newlyUnlocked : undefined,
+      streakDays: streak.currentStreak,
+      checkReviews: true,
+    });
+    rewards.push(...dayRewards);
+  }
+
+  return { appliedCount, newlyUnlocked, rewards };
 }
 
 export async function updateCardAction(

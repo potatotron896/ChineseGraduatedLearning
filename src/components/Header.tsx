@@ -20,12 +20,18 @@ import {
   Menu,
   Moon,
   ShieldAlert,
+  ShoppingBag,
   Sun,
+  Swords,
+  Trophy,
+  User,
   X,
 } from "lucide-react";
 import { useUser } from "@/context/UserContext";
 import { AuthModal, ChangePasswordModal } from "@/components/AuthModal";
 import { BackgroundMusicPlayer } from "@/components/BackgroundMusicPlayer";
+import { GoldBadge } from "@/components/GoldBadge";
+import { LeagueEmblem } from "@/components/LeagueEmblem";
 import type { ChineseFontMode } from "@/types/story";
 
 const FONT_OPTIONS: { id: ChineseFontMode; labelPt: string; sampleZh: string; descPt: string }[] = [
@@ -50,10 +56,14 @@ export function Header() {
     syncStatus,
     needsPasswordUpgrade,
     telemetrySummary,
+    wallet,
+    socialProfile,
+    leagueSnapshot,
     srsDueCount,
     updatePreferences,
     logout,
   } = useUser();
+  const isCalmMode = Boolean(socialProfile?.calmMode);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [fontMenuOpen, setFontMenuOpen] = useState(false);
   const fontMenuRef = useRef<HTMLDivElement | null>(null);
@@ -106,6 +116,34 @@ export function Header() {
       label: "Conquistas",
       drawerSubtitle: "Medalhas desbloqueadas",
       icon: Award,
+    },
+    ...(!isCalmMode
+      ? [
+          {
+            href: "/ligas",
+            label: "Ligas",
+            drawerSubtitle: "Divisão semanal",
+            icon: Swords,
+          },
+          {
+            href: "/ranking",
+            label: "Ranking",
+            drawerSubtitle: "Global, país e Copa",
+            icon: Trophy,
+          },
+        ]
+      : []),
+    {
+      href: "/loja",
+      label: "Loja",
+      drawerSubtitle: "Itens cosméticos",
+      icon: ShoppingBag,
+    },
+    {
+      href: "/perfil",
+      label: "Perfil",
+      drawerSubtitle: "Cartão, XP e histórico",
+      icon: User,
     },
   ];
 
@@ -167,14 +205,14 @@ export function Header() {
         <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* Left: Mobile Drawer Trigger + Brand Logo + Desktop Nav */}
           <div className="flex items-center gap-2 sm:gap-3 lg:gap-4 shrink-0">
-            {/* Hamburger Button (Mobile & Tablet < lg) */}
+            {/* Hamburger Button (Mobile & Tablet < xl) */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Abrir menu de navegação"
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-drawer"
-              className="lg:hidden relative w-10 h-10 -ml-1.5 rounded-md text-ink hover:bg-surface active:bg-surface-elevated transition-colors flex items-center justify-center shrink-0"
+              className="xl:hidden relative w-10 h-10 -ml-1.5 rounded-md text-ink hover:bg-surface active:bg-surface-elevated transition-colors flex items-center justify-center shrink-0"
             >
               <Menu className="w-5 h-5" />
               {srsDueCount > 0 && (
@@ -202,10 +240,10 @@ export function Header() {
               </div>
             </Link>
 
-            {/* Desktop Navigation (lg+) */}
+            {/* Desktop Navigation (xl+) */}
             <nav
               aria-label="Navegação principal"
-              className="hidden lg:flex items-center gap-0.5 xl:gap-1"
+              className="hidden xl:flex items-center gap-0.5"
             >
               {navItems.map((item) => {
                 const active = isNavActive(item.href);
@@ -214,7 +252,7 @@ export function Header() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`px-2.5 py-1.5 rounded-md text-[13px] xl:text-sm font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+                    className={`px-2 py-1.5 rounded-md text-[13px] font-medium transition-colors flex items-center gap-1 whitespace-nowrap shrink-0 ${
                       active
                         ? "bg-jade-soft text-jade font-semibold"
                         : "text-muted hover:text-ink hover:bg-surface"
@@ -239,6 +277,21 @@ export function Header() {
 
           {/* Right: Global Controls */}
           <div className="flex items-center gap-1.5 shrink-0">
+            {profile.username && !isCalmMode && leagueSnapshot && (
+              <Link href="/ligas" className="hidden md:inline-flex">
+                <LeagueEmblem
+                  tier={leagueSnapshot.tier}
+                  rank={leagueSnapshot.myRank}
+                  size="xs"
+                />
+              </Link>
+            )}
+            {profile.username && (
+              <div className="hidden md:inline-flex">
+                <GoldBadge balance={wallet?.goldBalance ?? 0} compact />
+              </div>
+            )}
+
             {/* Daily Goal Progress Ring & Streak (Desktop xl+) */}
             <Link
               href="/progresso"
@@ -465,10 +518,10 @@ export function Header() {
         )}
       </header>
 
-      {/* Mobile & Tablet Side Drawer (< lg) */}
+      {/* Mobile & Tablet Side Drawer (< xl) */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-50 lg:hidden flex"
+          className="fixed inset-0 z-50 xl:hidden flex"
           role="dialog"
           aria-modal="true"
           aria-label="Menu lateral de navegação"
@@ -515,6 +568,24 @@ export function Header() {
 
             {/* Scrollable Drawer Content */}
             <div className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+              {profile.username && (
+                <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-ginkgo/35 bg-ginkgo-soft/50">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-semibold text-ink">Seu Ouro</span>
+                    {!isCalmMode && leagueSnapshot && (
+                      <Link href="/ligas" onClick={() => setMobileMenuOpen(false)}>
+                        <LeagueEmblem
+                          tier={leagueSnapshot.tier}
+                          rank={leagueSnapshot.myRank}
+                          size="xs"
+                        />
+                      </Link>
+                    )}
+                  </div>
+                  <GoldBadge balance={wallet?.goldBalance ?? 0} compact />
+                </div>
+              )}
+
               {/* Daily Goal & Streak Summary Card */}
               <Link
                 href="/progresso"

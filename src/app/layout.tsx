@@ -5,6 +5,8 @@ import { UserProvider } from "@/context/UserContext";
 import { BackgroundMusicProvider } from "@/context/BackgroundMusicContext";
 import { Header } from "@/components/Header";
 import { BadgeToastContainer } from "@/components/BadgeToast";
+import { RewardToastContainer } from "@/components/RewardToast";
+import { LeagueResultModal } from "@/components/LeagueResultModal";
 import { Analytics } from "@vercel/analytics/next";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -73,6 +75,8 @@ export default function RootLayout({
             <Header />
             <main className="flex-1">{children}</main>
             <BadgeToastContainer />
+            <RewardToastContainer />
+            <LeagueResultModal />
           </BackgroundMusicProvider>
         </UserProvider>
         <Analytics />

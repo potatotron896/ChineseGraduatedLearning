@@ -18,6 +18,12 @@ import type {
   UserEventType,
 } from "@/types/learning";
 import type {
+  LeagueSnapshot,
+  RewardGrant,
+  SocialProfile,
+  WalletSummary,
+} from "@/types/rewards";
+import type {
   ChapterProgress,
   ReaderPreferences,
   SavedVocabularyItem,
@@ -60,17 +66,38 @@ export interface AuthActionResult {
   needsPasswordUpgrade?: boolean;
 }
 
+export interface RewardToastItem {
+  id: string;
+  totalGold: number;
+  totalXp: number;
+  summaryPt: string;
+}
+
 interface UserContextValue {
   profile: UserProfileData;
   isHydrated: boolean;
   syncStatus: "idle" | "syncing" | "synced" | "error";
   needsPasswordUpgrade: boolean;
   telemetrySummary: TelemetrySummary | null;
+  wallet: WalletSummary | null;
+  socialProfile: SocialProfile | null;
+  leagueSnapshot: LeagueSnapshot | null;
+  ownedItems: string[];
   srsDueCount: number;
   badgeToasts: UnlockedBadge[];
+  rewardToasts: RewardToastItem[];
   dismissBadgeToast: (key: string) => void;
+  dismissRewardToast: (id: string) => void;
+  pushUnlockedBadges: (list: UnlockedBadge[] | undefined) => void;
+  pushRewards: (list: RewardGrant[] | undefined, opts?: { isMerge?: boolean }) => void;
   refreshTelemetry: () => Promise<void>;
+  refreshWallet: () => Promise<void>;
+  refreshSocialProfile: () => Promise<void>;
+  refreshLeagueSnapshot: () => Promise<void>;
+  ackLeagueResult: (weekStart: string) => Promise<void>;
   refreshSrsDueCount: () => Promise<void>;
+  applyShopPurchase: (goldBalance: number, itemId: string) => void;
+  applySocialProfile: (next: SocialProfile) => void;
   recordEvent: (type: UserEventType, payload?: Record<string, unknown>) => Promise<void>;
   recordReadingSession: (session: ReadingSessionInput, useBeacon?: boolean) => Promise<void>;
   updatePreferences: (patch: Partial<ReaderPreferences>) => void;
@@ -99,10 +126,18 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
   const [isHydrated, setIsHydrated] = useState(false);
   const [syncStatus, setSyncStatus] = useState<"idle" | "syncing" | "synced" | "error">("idle");
   const [telemetrySummary, setTelemetrySummary] = useState<TelemetrySummary | null>(null);
+  const [wallet, setWallet] = useState<WalletSummary | null>(null);
+  const [socialProfile, setSocialProfile] = useState<SocialProfile | null>(null);
+  const [leagueSnapshot, setLeagueSnapshot] = useState<LeagueSnapshot | null>(null);
+  const [ownedItems, setOwnedItems] = useState<string[]>([]);
   const [srsDueCount, setSrsDueCount] = useState(0);
   const [badgeToasts, setBadgeToasts] = useState<UnlockedBadge[]>([]);
+  const [rewardToasts, setRewardToasts] = useState<RewardToastItem[]>([]);
 
-  const syncTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const prefsSyncTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const progressSyncTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const pendingProgressRef = useRef<ChapterProgress | null>(null);
+  const lastSessionSecondsRef = useRef<Map<string, number>>(new Map());
   const profileRef = useRef(profile);
   profileRef.current = profile;
   const sessionRef = useRef(session);
@@ -119,6 +154,138 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
 
   const dismissBadgeToast = useCallback((key: string) => {
     setBadgeToasts((prev) => prev.filter((b) => `${b.badgeId}:${b.tier}` !== key));
+  }, []);
+
+  const dismissRewardToast = useCallback((id: string) => {
+    setRewardToasts((prev) => prev.filter((t) => t.id !== id));
+  }, []);
+
+  const refreshWallet = useCallback(async () => {
+    const curSession = sessionRef.current;
+    if (!curSession?.username) {
+      setWallet(null);
+      return;
+    }
+    try {
+      const today = getLocalDayString();
+      const res = await fetch(`/api/wallet?today=${encodeURIComponent(today)}`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data.wallet) {
+          setWallet(data.wallet);
+        }
+      }
+    } catch {
+      // ignore offline
+    }
+  }, []);
+
+  const refreshSocialProfile = useCallback(async () => {
+    const curSession = sessionRef.current;
+    if (!curSession?.username) {
+      setSocialProfile(null);
+      setOwnedItems([]);
+      return;
+    }
+    try {
+      const res = await fetch("/api/profile");
+      if (res.ok) {
+        const data = await res.json();
+        if (data.profile) setSocialProfile(data.profile);
+        if (Array.isArray(data.owned)) setOwnedItems(data.owned);
+      }
+    } catch {
+      // ignore offline
+    }
+  }, []);
+
+  const refreshLeagueSnapshot = useCallback(async () => {
+    const curSession = sessionRef.current;
+    if (!curSession?.username) {
+      setLeagueSnapshot(null);
+      return;
+    }
+    try {
+      const res = await fetch("/api/leagues");
+      if (res.ok) {
+        const data = await res.json();
+        if (data.league) {
+          setLeagueSnapshot(data.league);
+        }
+      }
+    } catch {
+      // ignore offline
+    }
+  }, []);
+
+  const ackLeagueResult = useCallback(async (weekStart: string) => {
+    setLeagueSnapshot((prev) => (prev ? { ...prev, pendingResult: null } : prev));
+    try {
+      await fetch("/api/leagues", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "ack_result", weekStart }),
+      });
+    } catch {
+      // ignore offline
+    }
+  }, []);
+
+  const pushRewards = useCallback(
+    (list: RewardGrant[] | undefined, opts?: { isMerge?: boolean }) => {
+      if (!list || list.length === 0) return;
+      if (list.some((r) => (r.gold || 0) > 0)) {
+        refreshWallet();
+      }
+      if (list.some((r) => (r.xp || 0) > 0)) {
+        refreshLeagueSnapshot();
+      }
+
+      const toastable = list.filter(
+        (r) =>
+          r.gold > 0 ||
+          r.source === "chapter" ||
+          r.source === "chapter_reread" ||
+          r.source === "story" ||
+          r.source === "daily_goal"
+      );
+      if (toastable.length === 0) return;
+
+      const totalGold = toastable.reduce((acc, r) => acc + (r.gold || 0), 0);
+      const totalXp = list.reduce((acc, r) => acc + (r.xp || 0), 0);
+      if (totalGold <= 0 && totalXp <= 0) return;
+
+      const summaryPt = opts?.isMerge
+        ? "Recompensas pelo seu progresso sincronizado"
+        : toastable.map((r) => r.labelPt).slice(0, 3).join(" · ");
+
+      setRewardToasts((prev) => [
+        ...prev,
+        {
+          id: crypto.randomUUID(),
+          totalGold,
+          totalXp,
+          summaryPt,
+        },
+      ]);
+    },
+    [refreshLeagueSnapshot, refreshWallet]
+  );
+
+  const applyShopPurchase = useCallback((goldBalance: number, itemId: string) => {
+    setWallet((prev) =>
+      prev
+        ? {
+            ...prev,
+            goldBalance,
+          }
+        : prev
+    );
+    setOwnedItems((prev) => (prev.includes(itemId) ? prev : [...prev, itemId]));
+  }, []);
+
+  const applySocialProfile = useCallback((next: SocialProfile) => {
+    setSocialProfile(next);
   }, []);
 
   const refreshTelemetry = useCallback(async () => {
@@ -252,13 +419,16 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
         if (active) {
           refreshTelemetry();
           refreshSrsDueCount();
+          refreshWallet();
+          refreshSocialProfile();
+          refreshLeagueSnapshot();
         }
       });
 
     return () => {
       active = false;
     };
-  }, [refreshSrsDueCount, refreshTelemetry]);
+  }, [refreshLeagueSnapshot, refreshSocialProfile, refreshSrsDueCount, refreshTelemetry, refreshWallet]);
 
   // Apply Dark Mode, Chinese Font attribute, and iOS/Safari theme-color meta tag
   useEffect(() => {
@@ -290,42 +460,74 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
     }
   }, [isHydrated, profile.preferences.darkMode, profile.preferences.zhFont]);
 
-  const scheduleCloudSync = useCallback(
-    (nextProfile: UserProfileData, activeSession: AuthSession | null) => {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(nextProfile));
-      } catch {
-        // ignore storage quota error
-      }
+  const persistLocalProfile = useCallback((nextProfile: UserProfileData) => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(nextProfile));
+    } catch {
+      // ignore storage quota error
+    }
+  }, []);
 
+  const schedulePreferencesSync = useCallback(
+    (nextProfile: UserProfileData, activeSession: AuthSession | null) => {
+      persistLocalProfile(nextProfile);
       if (!activeSession?.username) return;
 
-      if (syncTimeoutRef.current) {
-        clearTimeout(syncTimeoutRef.current);
+      if (prefsSyncTimeoutRef.current) {
+        clearTimeout(prefsSyncTimeoutRef.current);
       }
       setSyncStatus("syncing");
-      syncTimeoutRef.current = setTimeout(async () => {
+      prefsSyncTimeoutRef.current = setTimeout(async () => {
         try {
-          const res = await fetch("/api/auth", {
-            method: "POST",
+          const res = await fetch("/api/preferences", {
+            method: "PATCH",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              action: "sync",
-              username: activeSession.username,
-              profile: nextProfile,
-            }),
+            body: JSON.stringify({ preferences: nextProfile.preferences }),
           });
-          if (res.ok) {
-            setSyncStatus("synced");
-          } else {
-            setSyncStatus("error");
-          }
+          setSyncStatus(res.ok ? "synced" : "error");
         } catch {
           setSyncStatus("error");
         }
-      }, 650);
+      }, 800);
     },
-    []
+    [persistLocalProfile]
+  );
+
+  const scheduleProgressSync = useCallback(
+    (
+      nextProfile: UserProfileData,
+      progressItem: ChapterProgress,
+      activeSession: AuthSession | null,
+      immediate = false
+    ) => {
+      persistLocalProfile(nextProfile);
+      if (!activeSession?.username) return;
+
+      pendingProgressRef.current = progressItem;
+      if (progressSyncTimeoutRef.current) {
+        clearTimeout(progressSyncTimeoutRef.current);
+      }
+      setSyncStatus("syncing");
+      progressSyncTimeoutRef.current = setTimeout(
+        async () => {
+          const payload = pendingProgressRef.current;
+          pendingProgressRef.current = null;
+          if (!payload) return;
+          try {
+            const res = await fetch("/api/progress", {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ progress: payload }),
+            });
+            setSyncStatus(res.ok ? "synced" : "error");
+          } catch {
+            setSyncStatus("error");
+          }
+        },
+        immediate ? 300 : 4000
+      );
+    },
+    [persistLocalProfile]
   );
 
   const recordEvent = useCallback(
@@ -351,7 +553,15 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
           if (res.ok) {
             const data = await res.json();
             pushUnlockedBadges(data.newlyUnlocked);
-            refreshTelemetry();
+            pushRewards(data.rewards);
+            // Eventos leves (clique em palavra / troca de fonte) não alteram contadores
+            // do resumo no Header — evita disparar GET /api/telemetry (17 queries) a cada clique.
+            if (
+              type !== "etymology_inspected" &&
+              type !== "font_changed"
+            ) {
+              refreshTelemetry();
+            }
             return;
           }
         } catch {
@@ -365,9 +575,11 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
         Object.keys(curProfile.savedVocabulary).length
       );
       pushUnlockedBadges(unlocked);
-      refreshTelemetry();
+      if (type !== "etymology_inspected" && type !== "font_changed") {
+        refreshTelemetry();
+      }
     },
-    [pushUnlockedBadges, refreshTelemetry]
+    [pushRewards, pushUnlockedBadges, refreshTelemetry]
   );
 
   const recordReadingSession = useCallback(
@@ -391,7 +603,30 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
           if (res.ok) {
             const data = await res.json();
             pushUnlockedBadges(data.newlyUnlocked);
-            refreshTelemetry();
+            pushRewards(data.rewards);
+            // Só refaz GET /api/telemetry (17 queries) quando houve conquista/recompensa;
+            // no heartbeat rotineiro de 60s, atualiza o anel diário otimisticamente pelo delta exato.
+            const prevSent = lastSessionSecondsRef.current.get(readingSession.id) || 0;
+            const deltaSec = Math.max(0, Math.round(readingSession.activeSeconds || 0) - prevSent);
+            lastSessionSecondsRef.current.set(readingSession.id, Math.max(prevSent, Math.round(readingSession.activeSeconds || 0)));
+
+            if (
+              (data.newlyUnlocked && data.newlyUnlocked.length > 0) ||
+              (data.rewards && data.rewards.length > 0)
+            ) {
+              refreshTelemetry();
+            } else if (deltaSec > 0) {
+              setTelemetrySummary((prev) =>
+                prev
+                  ? {
+                      ...prev,
+                      todaySeconds: prev.todaySeconds + deltaSec,
+                      weekSeconds: prev.weekSeconds + deltaSec,
+                      totalSeconds: prev.totalSeconds + deltaSec,
+                    }
+                  : prev
+              );
+            }
             return;
           }
         } catch {
@@ -407,7 +642,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
       pushUnlockedBadges(unlocked);
       refreshTelemetry();
     },
-    [pushUnlockedBadges, refreshTelemetry]
+    [pushRewards, pushUnlockedBadges, refreshTelemetry]
   );
 
   const updatePreferences = useCallback(
@@ -418,41 +653,43 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
           preferences: { ...prev.preferences, ...patch },
           updatedAt: new Date().toISOString(),
         };
-        scheduleCloudSync(next, session);
+        schedulePreferencesSync(next, session);
         return next;
       });
       if (patch.zhFont) {
         recordEvent("font_changed", { font: patch.zhFont });
       }
     },
-    [recordEvent, scheduleCloudSync, session]
+    [recordEvent, schedulePreferencesSync, session]
   );
 
   const updateChapterProgress = useCallback(
     (progress: Omit<ChapterProgress, "updatedAt">) => {
-      let becameCompleted = false;
+      const key = `${progress.storySlug}:${progress.chapterId}`;
+      const wasCompletedBefore = Boolean(profileRef.current.chapterProgress[key]?.completed);
+      const becameCompleted = !wasCompletedBefore && Boolean(progress.completed);
+
       setProfile((prev) => {
-        const key = `${progress.storySlug}:${progress.chapterId}`;
         const existing = prev.chapterProgress[key];
         const wasCompleted = Boolean(existing?.completed);
         const nowCompleted = progress.completed || wasCompleted;
-        if (!wasCompleted && nowCompleted) {
-          becameCompleted = true;
-        }
+        const nowIso = new Date().toISOString();
+        const updatedItem: ChapterProgress = {
+          ...existing,
+          ...progress,
+          completed: nowCompleted,
+          updatedAt: nowIso,
+        };
         const next: UserProfileData = {
           ...prev,
           chapterProgress: {
             ...prev.chapterProgress,
-            [key]: {
-              ...existing,
-              ...progress,
-              completed: nowCompleted,
-              updatedAt: new Date().toISOString(),
-            },
+            [key]: updatedItem,
           },
-          updatedAt: new Date().toISOString(),
+          updatedAt: nowIso,
         };
-        scheduleCloudSync(next, session);
+        profileRef.current = next;
+        scheduleProgressSync(next, updatedItem, session, becameCompleted);
         return next;
       });
 
@@ -463,7 +700,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
         });
       }
     },
-    [recordEvent, scheduleCloudSync, session]
+    [recordEvent, scheduleProgressSync, session]
   );
 
   const toggleVocabularyItem = useCallback(
@@ -519,6 +756,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
             .then((r) => (r.ok ? r.json() : null))
             .then((data) => {
               if (data?.newlyUnlocked) pushUnlockedBadges(data.newlyUnlocked);
+              if (data?.rewards) pushRewards(data.rewards);
               refreshTelemetry();
               refreshSrsDueCount();
             })
@@ -537,7 +775,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
         refreshSrsDueCount();
       }
     },
-    [pushUnlockedBadges, refreshSrsDueCount, refreshTelemetry, recordEvent]
+    [pushRewards, pushUnlockedBadges, refreshSrsDueCount, refreshTelemetry, recordEvent]
   );
 
   const isWordSaved = useCallback(
@@ -613,6 +851,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
             if (mergeRes.ok) {
               const mergeData = await mergeRes.json();
               pushUnlockedBadges(mergeData.newlyUnlocked);
+              pushRewards(mergeData.rewards, { isMerge: true });
               clearGuestLearningQueues();
             }
           } catch {
@@ -623,6 +862,9 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
         setSyncStatus("synced");
         refreshTelemetry();
         refreshSrsDueCount();
+        refreshWallet();
+        refreshSocialProfile();
+        refreshLeagueSnapshot();
         return {
           ok: true,
           needsPasswordUpgrade: Boolean(data.needsPasswordUpgrade),
@@ -632,7 +874,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
         return { ok: false, error: "Erro de conexão ao autenticar." };
       }
     },
-    [profile, pushUnlockedBadges, refreshSrsDueCount, refreshTelemetry]
+    [profile, pushRewards, pushUnlockedBadges, refreshLeagueSnapshot, refreshSocialProfile, refreshSrsDueCount, refreshTelemetry, refreshWallet]
   );
 
   const changePassword = useCallback(
@@ -687,6 +929,11 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
     setSession(null);
     sessionRef.current = null;
     localStorage.removeItem(SESSION_KEY);
+    setWallet(null);
+    setSocialProfile(null);
+    setLeagueSnapshot(null);
+    setOwnedItems([]);
+    setRewardToasts([]);
     setProfile((prev) => {
       const next = { ...prev, username: undefined };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
@@ -715,11 +962,25 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
         syncStatus,
         needsPasswordUpgrade: Boolean(session?.needsPasswordUpgrade),
         telemetrySummary,
+        wallet,
+        socialProfile,
+        leagueSnapshot,
+        ownedItems,
         srsDueCount,
         badgeToasts,
+        rewardToasts,
         dismissBadgeToast,
+        dismissRewardToast,
+        pushUnlockedBadges,
+        pushRewards,
         refreshTelemetry,
+        refreshWallet,
+        refreshSocialProfile,
+        refreshLeagueSnapshot,
+        ackLeagueResult,
         refreshSrsDueCount,
+        applyShopPurchase,
+        applySocialProfile,
         recordEvent,
         recordReadingSession,
         updatePreferences,

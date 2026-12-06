@@ -1,0 +1,9 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/leagues",
+      "schedule": "5 3 * * 1"
+    }
+  ]
+}
+

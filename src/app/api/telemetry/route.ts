@@ -33,13 +33,13 @@ export async function POST(request: NextRequest) {
       | { kind: "event"; event: UserEventInput };
 
     if (body.kind === "session" && body.session) {
-      const { newlyUnlocked } = await upsertReadingSession(auth.username, body.session);
-      return NextResponse.json({ ok: true, newlyUnlocked });
+      const { newlyUnlocked, rewards } = await upsertReadingSession(auth.username, body.session);
+      return NextResponse.json({ ok: true, newlyUnlocked, rewards });
     }
 
     if (body.kind === "event" && body.event) {
-      const { inserted, newlyUnlocked } = await recordUserEvent(auth.username, body.event);
-      return NextResponse.json({ ok: true, inserted, newlyUnlocked });
+      const { inserted, newlyUnlocked, rewards } = await recordUserEvent(auth.username, body.event);
+      return NextResponse.json({ ok: true, inserted, newlyUnlocked, rewards });
     }
 
     return NextResponse.json({ error: "Payload de telemetria inválido." }, { status: 400 });

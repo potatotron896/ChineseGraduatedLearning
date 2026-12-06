@@ -39,6 +39,8 @@ export default function ReviewPage() {
     updatePreferences,
     refreshTelemetry,
     refreshSrsDueCount,
+    pushUnlockedBadges,
+    pushRewards,
   } = useUser();
 
   const newPerDay = profile.preferences.srsNewPerDay ?? 10;
@@ -109,16 +111,19 @@ export default function ReviewPage() {
         }),
       });
       if (res.ok) {
+        const data = await res.json();
         store.pendingReviews = [];
         saveGuestStore(store);
         setPendingSyncCount(0);
+        pushUnlockedBadges(data.newlyUnlocked);
+        pushRewards(data.rewards);
         refreshTelemetry();
         refreshSrsDueCount();
       }
     } catch {
       // still offline
     }
-  }, [profile.username, refreshSrsDueCount, refreshTelemetry]);
+  }, [profile.username, pushRewards, pushUnlockedBadges, refreshSrsDueCount, refreshTelemetry]);
 
   useEffect(() => {
     flushPendingReviews();
@@ -216,6 +221,9 @@ export default function ReviewPage() {
             body: JSON.stringify({ reviews: [item], today: clientDay }),
           });
           if (!res.ok) throw new Error("offline");
+          const data = await res.json();
+          pushUnlockedBadges(data.newlyUnlocked);
+          pushRewards(data.rewards);
           refreshTelemetry();
           refreshSrsDueCount();
         } catch {
@@ -242,6 +250,8 @@ export default function ReviewPage() {
       profile.chapterProgress,
       profile.savedVocabulary,
       profile.username,
+      pushRewards,
+      pushUnlockedBadges,
       refreshSrsDueCount,
       refreshTelemetry,
     ]

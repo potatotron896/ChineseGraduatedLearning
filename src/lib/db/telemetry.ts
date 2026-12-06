@@ -1,6 +1,11 @@
 import { getDb } from "@/lib/db/client";
 import { evaluateAndUnlockBadges } from "@/lib/db/badges";
+import {
+  getPendingChapterRewards,
+  grantRewardsAfterActivity,
+} from "@/lib/db/rewards";
 import { addDaysToDayString, getLocalDayString } from "@/lib/client-day";
+import { sanitizeClientDay } from "@/lib/rewards/rules";
 import { STORIES } from "@/data/stories";
 import type {
   DailyStat,
@@ -9,6 +14,7 @@ import type {
   UnlockedBadge,
   UserEventInput,
 } from "@/types/learning";
+import type { RewardGrant } from "@/types/rewards";
 import type { HskLevel } from "@/types/story";
 
 function formatPgDate(val: unknown): string {
@@ -21,8 +27,9 @@ function formatPgDate(val: unknown): string {
 export async function upsertReadingSession(
   username: string,
   session: ReadingSessionInput
-): Promise<{ newlyUnlocked: UnlockedBadge[] }> {
+): Promise<{ newlyUnlocked: UnlockedBadge[]; rewards: RewardGrant[] }> {
   const sql = getDb();
+  const safeDay = sanitizeClientDay(session.clientDay);
 
   const existing = await sql`
     SELECT active_seconds
@@ -50,7 +57,7 @@ export async function upsertReadingSession(
       ${clampedSeconds},
       ${Math.round(session.sentencesRead || 0)},
       ${Math.round(session.audioMsPlayed || 0)},
-      ${session.clientDay}::date
+      ${safeDay}::date
     )
     ON CONFLICT (id) DO UPDATE SET
       ended_at = GREATEST(reading_sessions.ended_at, EXCLUDED.ended_at),
@@ -59,24 +66,35 @@ export async function upsertReadingSession(
       audio_ms_played = GREATEST(reading_sessions.audio_ms_played, EXCLUDED.audio_ms_played)
   `;
 
-  if (deltaSeconds > 0) {
-    await sql`
-      INSERT INTO user_daily_stats (username, day, active_seconds)
-      VALUES (${username}, ${session.clientDay}::date, ${deltaSeconds})
-      ON CONFLICT (username, day) DO UPDATE SET
-        active_seconds = user_daily_stats.active_seconds + EXCLUDED.active_seconds
-    `;
+  if (deltaSeconds <= 0) {
+    return { newlyUnlocked: [], rewards: [] };
   }
 
-  const { newlyUnlocked } = await evaluateAndUnlockBadges(username, session.clientDay);
-  return { newlyUnlocked };
+  await sql`
+    INSERT INTO user_daily_stats (username, day, active_seconds)
+    VALUES (${username}, ${safeDay}::date, ${deltaSeconds})
+    ON CONFLICT (username, day) DO UPDATE SET
+      active_seconds = user_daily_stats.active_seconds + EXCLUDED.active_seconds
+  `;
+
+  const { newlyUnlocked, streak } = await evaluateAndUnlockBadges(username, safeDay);
+  const rewards = await grantRewardsAfterActivity(username, {
+    day: safeDay,
+    chapter: { storySlug: session.storySlug, chapterId: session.chapterId },
+    newlyUnlockedBadges: newlyUnlocked,
+    streakDays: streak.currentStreak,
+    checkReadingTime: true,
+  });
+
+  return { newlyUnlocked, rewards };
 }
 
 export async function recordUserEvent(
   username: string,
   event: UserEventInput
-): Promise<{ inserted: boolean; newlyUnlocked: UnlockedBadge[] }> {
+): Promise<{ inserted: boolean; newlyUnlocked: UnlockedBadge[]; rewards: RewardGrant[] }> {
   const sql = getDb();
+  const safeDay = sanitizeClientDay(event.clientDay);
   const payloadJson = JSON.stringify(event.payload || {});
 
   const rows = await sql`
@@ -87,14 +105,14 @@ export async function recordUserEvent(
       ${event.type},
       ${payloadJson}::jsonb,
       ${event.occurredAt}::timestamptz,
-      ${event.clientDay}::date
+      ${safeDay}::date
     )
     ON CONFLICT (client_event_id) DO NOTHING
     RETURNING id
   `;
 
   if (rows.length === 0) {
-    return { inserted: false, newlyUnlocked: [] };
+    return { inserted: false, newlyUnlocked: [], rewards: [] };
   }
 
   const chInc = event.type === "chapter_completed" ? 1 : 0;
@@ -104,7 +122,7 @@ export async function recordUserEvent(
   if (chInc > 0 || wordInc > 0 || revInc > 0) {
     await sql`
       INSERT INTO user_daily_stats (username, day, chapters_completed, words_saved, cards_reviewed)
-      VALUES (${username}, ${event.clientDay}::date, ${chInc}, ${wordInc}, ${revInc})
+      VALUES (${username}, ${safeDay}::date, ${chInc}, ${wordInc}, ${revInc})
       ON CONFLICT (username, day) DO UPDATE SET
         chapters_completed = user_daily_stats.chapters_completed + EXCLUDED.chapters_completed,
         words_saved = user_daily_stats.words_saved + EXCLUDED.words_saved,
@@ -112,8 +130,54 @@ export async function recordUserEvent(
     `;
   }
 
-  const { newlyUnlocked } = await evaluateAndUnlockBadges(username, event.clientDay);
-  return { inserted: true, newlyUnlocked };
+  const chapterSlug =
+    event.type === "chapter_completed" && event.payload?.storySlug
+      ? String(event.payload.storySlug)
+      : null;
+  const chapterId =
+    event.type === "chapter_completed" && event.payload?.chapterId
+      ? String(event.payload.chapterId)
+      : null;
+
+  if (chapterSlug && chapterId) {
+    const progressKey = `${chapterSlug}:${chapterId}`;
+    await sql`
+      INSERT INTO user_chapter_progress (
+        username, progress_key, story_slug, chapter_id, completed, updated_at
+      )
+      VALUES (
+        ${username},
+        ${progressKey},
+        ${chapterSlug},
+        ${chapterId},
+        TRUE,
+        ${event.occurredAt}::timestamptz
+      )
+      ON CONFLICT (username, progress_key) DO UPDATE SET
+        completed = TRUE,
+        updated_at = GREATEST(user_chapter_progress.updated_at, EXCLUDED.updated_at)
+    `;
+  }
+
+  // Eventos leves de interação (inspeção de etimologia e troca de fonte) não concedem
+  // ouro/XP diretamente; suas conquistas são avaliadas no próximo heartbeat de 60s ou ao
+  // abrir Progresso/Conquistas, evitando ~20 queries SQL a cada clique em palavra.
+  if (event.type === "etymology_inspected" || event.type === "font_changed") {
+    return { inserted: true, newlyUnlocked: [], rewards: [] };
+  }
+
+  const { newlyUnlocked, streak } = await evaluateAndUnlockBadges(username, safeDay);
+  const rewards = await grantRewardsAfterActivity(username, {
+    day: safeDay,
+    ...(chapterSlug && chapterId
+      ? { chapter: { storySlug: chapterSlug, chapterId } }
+      : {}),
+    newlyUnlockedBadges: newlyUnlocked,
+    streakDays: streak.currentStreak,
+    checkReviews: event.type === "card_reviewed",
+  });
+
+  return { inserted: true, newlyUnlocked, rewards };
 }
 
 export async function getTelemetrySummary(
@@ -121,9 +185,10 @@ export async function getTelemetrySummary(
   todayStr = getLocalDayString()
 ): Promise<TelemetrySummary> {
   const sql = getDb();
-  const weekStartStr = addDaysToDayString(todayStr, -6);
+  const safeToday = sanitizeClientDay(todayStr);
+  const weekStartStr = addDaysToDayString(safeToday, -6);
 
-  const [dailyRows, completedRows, vocabCountRows, sessionRows, listenRows, badgeEval] =
+  const [dailyRows, completedRows, vocabCountRows, sessionRows, listenRows, badgeEval, pendingChapterRewards] =
     await Promise.all([
       sql`
         SELECT day, active_seconds, chapters_completed, words_saved, cards_reviewed
@@ -153,7 +218,8 @@ export async function getTelemetrySummary(
         WHERE username = ${username}
         GROUP BY client_day
       `,
-      evaluateAndUnlockBadges(username, todayStr),
+      evaluateAndUnlockBadges(username, safeToday),
+      getPendingChapterRewards(username),
     ]);
 
   let todayListenSeconds = 0;
@@ -163,8 +229,8 @@ export async function getTelemetrySummary(
     const day = formatPgDate(r.day);
     const secs = Math.round(Number(r.ms || 0) / 1000);
     totalListenSeconds += secs;
-    if (day === todayStr) todayListenSeconds = secs;
-    if (day >= weekStartStr && day <= todayStr) weekListenSeconds += secs;
+    if (day === safeToday) todayListenSeconds = secs;
+    if (day >= weekStartStr && day <= safeToday) weekListenSeconds += secs;
   }
 
   const statsMap = new Map<string, DailyStat>();
@@ -185,13 +251,13 @@ export async function getTelemetrySummary(
     statsMap.set(day, stat);
     totalSeconds += stat.activeSeconds;
     totalCardsReviewed += stat.cardsReviewed;
-    if (day === todayStr) todaySeconds = stat.activeSeconds;
-    if (day >= weekStartStr && day <= todayStr) weekSeconds += stat.activeSeconds;
+    if (day === safeToday) todaySeconds = stat.activeSeconds;
+    if (day >= weekStartStr && day <= safeToday) weekSeconds += stat.activeSeconds;
   }
 
   const daily30: DailyStat[] = [];
   for (let i = 29; i >= 0; i--) {
-    const day = addDaysToDayString(todayStr, -i);
+    const day = addDaysToDayString(safeToday, -i);
     daily30.push(
       statsMap.get(day) || {
         day,
@@ -243,6 +309,7 @@ export async function getTelemetrySummary(
     daily30,
     hskReadDistribution,
     unlockedBadges: badgeEval.unlockedBadges,
+    pendingChapterRewards,
   };
 }
 

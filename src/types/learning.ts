@@ -1,4 +1,5 @@
 import type { CharacterEtymology, HskLevel } from "./story";
+import type { PendingChapterReward } from "./rewards";
 
 export type UserEventType =
   | "chapter_completed"
@@ -90,6 +91,7 @@ export interface TelemetrySummary {
   daily30: DailyStat[];
   hskReadDistribution: { level: HskLevel; chaptersCount: number; minutes: number }[];
   unlockedBadges: UnlockedBadge[];
+  pendingChapterRewards?: PendingChapterReward[];
 }
 
 // ==========================================

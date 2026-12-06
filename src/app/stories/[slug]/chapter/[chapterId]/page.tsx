@@ -27,12 +27,18 @@ import {
   X,
 } from "lucide-react";
 import { getStoryBySlug } from "@/data/stories";
+import { SHOP_ITEM_MAP } from "@/data/shop-items";
 import { useUser } from "@/context/UserContext";
 import { useBackgroundMusic } from "@/context/BackgroundMusicContext";
 import { HskDistributionBar, getHskStyle } from "@/components/HskDistributionBar";
 import { EtymologyInspector } from "@/components/EtymologyInspector";
 import { ColoredPinyin } from "@/components/ColoredPinyin";
 import { getLocalDayString } from "@/lib/client-day";
+import {
+  chapterGold,
+  chapterXp,
+  requiredChapterSeconds,
+} from "@/lib/rewards/rules";
 import type {
   ChapterDataPayload,
   CharacterEtymology,
@@ -141,6 +147,8 @@ export default function StoryReaderPage() {
 
   const {
     profile,
+    telemetrySummary,
+    socialProfile,
     updatePreferences,
     updateChapterProgress,
     toggleVocabularyItem,
@@ -180,6 +188,7 @@ export default function StoryReaderPage() {
   const activeSecondsRef = useRef<number>(0);
   const lastActivityAtRef = useRef<number>(Date.now());
   const audioMsPlayedRef = useRef<number>(0);
+  const flushSessionRef = useRef<((useBeacon: boolean) => void) | null>(null);
   const isPlayingRef = useRef<boolean>(false);
   isPlayingRef.current = isPlaying;
 
@@ -216,6 +225,7 @@ export default function StoryReaderPage() {
         useBeacon
       );
     };
+    flushSessionRef.current = flushSession;
 
     let lastTickAt = Date.now();
     let hiddenTicks = 0;
@@ -229,14 +239,14 @@ export default function StoryReaderPage() {
         audioMsPlayedRef.current += elapsed;
       }
       if (document.visibilityState !== "visible") {
-        if (isPlayingRef.current && ++hiddenTicks % 15 === 0) flushSession(false);
+        if (isPlayingRef.current && ++hiddenTicks % 60 === 0) flushSession(false);
         return;
       }
       const idleMs = now - lastActivityAtRef.current;
       if (isPlayingRef.current || idleMs < 60000) {
         activeSecondsRef.current += 1;
         setSessionActiveSeconds(activeSecondsRef.current);
-        if (activeSecondsRef.current % 15 === 0) {
+        if (activeSecondsRef.current % 60 === 0) {
           flushSession(false);
         }
       }
@@ -452,9 +462,33 @@ export default function StoryReaderPage() {
     return `${min}:${sec < 10 ? "0" : ""}${sec}`;
   }
 
+  const readerThemeId = socialProfile?.equipped?.readerTheme;
+  const readerThemeItem = readerThemeId ? SHOP_ITEM_MAP.get(readerThemeId) : undefined;
+  const readerThemeStyle: React.CSSProperties | undefined =
+    readerThemeItem && readerThemeItem.slot === "readerTheme"
+      ? ({
+          "--color-canvas": profile.preferences.darkMode
+            ? readerThemeItem.style.darkBg
+            : readerThemeItem.style.lightBg,
+          "--color-surface": profile.preferences.darkMode
+            ? readerThemeItem.style.darkSurface
+            : readerThemeItem.style.lightSurface,
+          "--color-ink": profile.preferences.darkMode
+            ? readerThemeItem.style.darkInk
+            : readerThemeItem.style.lightInk,
+          "--color-muted": profile.preferences.darkMode
+            ? readerThemeItem.style.darkMuted
+            : readerThemeItem.style.lightMuted,
+          "--color-border": profile.preferences.darkMode
+            ? readerThemeItem.style.darkBorder
+            : readerThemeItem.style.lightBorder,
+        } as React.CSSProperties)
+      : undefined;
+
   return (
     <div
-      className="pb-36 sm:pb-28"
+      className="pb-36 sm:pb-28 bg-canvas text-ink min-h-[calc(100dvh-4rem)] transition-colors"
+      style={readerThemeStyle}
       data-pinyin-mode={pinyinMode}
       data-highlight-above={String(highlightAboveLevel)}
       data-zh-font={zhFont}
@@ -475,6 +509,7 @@ export default function StoryReaderPage() {
         }}
         onEnded={() => {
           setIsPlaying(false);
+          flushSessionRef.current?.(false);
           updateChapterProgress({
             storySlug: story.slug,
             chapterId: chapter.id,
@@ -911,26 +946,80 @@ export default function StoryReaderPage() {
           </div>
 
           {/* Post-Chapter Summary (when completed) */}
-          {isChapterCompleted && (
-            <section className="mt-8 rounded-lg border border-jade-border bg-jade-soft/40 p-5 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-jade">
-                    Resumo Pós-Capítulo
-                  </div>
-                  <h2 className="text-base font-bold text-ink mt-0.5">
-                    Você concluiu {chapter.titlePt}!
-                  </h2>
-                </div>
-                <Link
-                  href="/revisar"
-                  className="px-3.5 py-2 rounded-md bg-cinnabar text-canvas text-xs font-semibold inline-flex items-center gap-1.5 self-start sm:self-auto"
-                >
-                  <span>Revisar Flashcards</span>
-                </Link>
-              </div>
+          {isChapterCompleted && (() => {
+            const chGold = chapterGold(story.targetHsk);
+            const chXp = chapterXp(story.targetHsk);
+            const reqSec = requiredChapterSeconds(chapter.audioDurationMs);
+            const pendingItem = telemetrySummary?.pendingChapterRewards?.find(
+              (p) => p.storySlug === story.slug && p.chapterId === chapter.id
+            );
+            const currentSec = pendingItem
+              ? Math.max(pendingItem.secondsRead, sessionActiveSeconds)
+              : sessionActiveSeconds;
+            const remainingSec = Math.max(0, reqSec - currentSec);
+            const pct = Math.min(100, Math.round((currentSec / Math.max(1, reqSec)) * 100));
 
-              <div className="grid grid-cols-3 gap-3 text-center">
+            return (
+              <section className="mt-8 rounded-lg border border-jade-border bg-jade-soft/40 p-5 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-jade">
+                      Resumo Pós-Capítulo
+                    </div>
+                    <h2 className="text-base font-bold text-ink mt-0.5">
+                      Você concluiu {chapter.titlePt}!
+                    </h2>
+                  </div>
+                  <Link
+                    href="/revisar"
+                    className="px-3.5 py-2 rounded-md bg-cinnabar text-canvas text-xs font-semibold inline-flex items-center gap-1.5 self-start sm:self-auto"
+                  >
+                    <span>Revisar Flashcards</span>
+                  </Link>
+                </div>
+
+                {/* Reward Status Box */}
+                {profile.username ? (
+                  pendingItem ? (
+                    <div className="rounded-md border border-ginkgo/40 bg-ginkgo-soft/60 p-3.5 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-semibold text-ink">
+                          Leia ou ouça mais{" "}
+                          {remainingSec >= 60
+                            ? `~${Math.ceil(remainingSec / 60)} min`
+                            : `${remainingSec}s`}{" "}
+                          neste capítulo para receber{" "}
+                          <strong className="font-mono text-ginkgo">+{chGold} 金</strong>{" "}
+                          · <strong className="font-mono text-jade">+{chXp} XP</strong>
+                        </span>
+                        <span className="font-mono text-[11px] text-muted">
+                          {pct}% ({Math.min(currentSec, reqSec)}s / {reqSec}s)
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full rounded-full bg-border overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-ginkgo transition-all duration-300"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="rounded-md border border-ginkgo/40 bg-ginkgo-soft/50 px-3.5 py-2.5 flex items-center justify-between text-xs">
+                      <span className="font-semibold text-ink">Recompensa do capítulo</span>
+                      <span className="font-mono font-bold text-ginkgo">
+                        +{chGold} 金 · +{chXp} XP
+                      </span>
+                    </div>
+                  )
+                ) : (
+                  <div className="rounded-md border border-border bg-canvas px-3.5 py-2.5 text-xs text-muted">
+                    Entre ou crie uma conta gratuita para ganhar{" "}
+                    <strong className="font-mono text-ginkgo">+{chGold} 金</strong> e{" "}
+                    <strong className="font-mono text-jade">+{chXp} XP</strong> por este capítulo.
+                  </div>
+                )}
+
+                <div className="grid grid-cols-3 gap-3 text-center">
                 <div className="rounded-md border border-border bg-canvas p-3">
                   <div className="text-lg font-bold font-mono text-ink">
                     {Math.max(1, Math.round(sessionActiveSeconds / 60))} min
@@ -978,20 +1067,24 @@ export default function StoryReaderPage() {
                   Adicionar todas as palavras-chave ao baralho SRS
                 </button>
               )}
-            </section>
-          )}
+              </section>
+            );
+          })()}
 
           {/* Chapter Completion & Chapter Navigation Footer */}
           <footer className="mt-8 sm:mt-10 p-4 sm:p-6 rounded-lg border border-border bg-surface flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
             <button
               type="button"
-              onClick={() =>
+              onClick={() => {
+                if (!isChapterCompleted) {
+                  flushSessionRef.current?.(false);
+                }
                 updateChapterProgress({
                   storySlug: story.slug,
                   chapterId: chapter.id,
                   completed: !isChapterCompleted,
-                })
-              }
+                });
+              }}
               className={`w-full sm:w-auto justify-center px-4 py-2.5 min-h-[42px] rounded-md text-xs font-semibold transition-colors inline-flex items-center gap-2 ${
                 isChapterCompleted
                   ? "bg-jade-soft text-jade border border-jade-border"
