@@ -559,7 +559,7 @@ export default function StoryReaderPage() {
           </div>
 
           {/* Second Row on Mobile (Horizontally Scrollable Strip) / Right on Desktop: Typography, Pinyin Mode, Underline HSK, Translations */}
-          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0 -mx-3 px-3 sm:mx-0 sm:px-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0 -mx-3 px-3 sm:mx-0 sm:px-0 min-w-0">
             {/* 3 Chinese Fonts Switcher (visible on all screen sizes in Reader) */}
             <div
               className="inline-flex items-center bg-canvas border border-border rounded-md p-0.5 shrink-0"
@@ -1241,13 +1241,13 @@ export default function StoryReaderPage() {
           </div>
 
           {/* Controls Row on Mobile: Play/Pause/Skip on Left + Speed Selector on Right */}
-          <div className="flex items-center justify-between sm:contents">
+          <div className="flex flex-wrap items-center justify-between gap-2 sm:contents">
             {/* Play/Pause & Sentence Skip Controls */}
-            <div className="flex items-center gap-1.5 sm:gap-2 sm:order-1">
+            <div className="flex items-center gap-1 sm:gap-2 sm:order-1 shrink-0">
               <button
                 type="button"
                 onClick={() => jumpSentence(-1)}
-                className="w-9 h-9 sm:w-auto sm:h-auto sm:p-2 rounded-md border border-border bg-surface text-muted hover:text-ink transition-colors flex items-center justify-center"
+                className="w-8 h-8 sm:w-auto sm:h-auto sm:p-2 rounded-md border border-border bg-surface text-muted hover:text-ink transition-colors flex items-center justify-center"
                 title="Frase anterior"
                 aria-label="Frase anterior"
               >
@@ -1257,7 +1257,7 @@ export default function StoryReaderPage() {
               <button
                 type="button"
                 onClick={togglePlayPause}
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-cinnabar text-canvas hover:opacity-95 flex items-center justify-center shadow-sm transition-transform active:scale-95"
+                className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-cinnabar text-canvas hover:opacity-95 flex items-center justify-center shadow-sm transition-transform active:scale-95"
                 aria-label={isPlaying ? "Pausar narração" : "Ouvir história em Mandarim"}
               >
                 {isPlaying ? (
@@ -1270,7 +1270,7 @@ export default function StoryReaderPage() {
               <button
                 type="button"
                 onClick={() => jumpSentence(1)}
-                className="w-9 h-9 sm:w-auto sm:h-auto sm:p-2 rounded-md border border-border bg-surface text-muted hover:text-ink transition-colors flex items-center justify-center"
+                className="w-8 h-8 sm:w-auto sm:h-auto sm:p-2 rounded-md border border-border bg-surface text-muted hover:text-ink transition-colors flex items-center justify-center"
                 title="Próxima frase"
                 aria-label="Próxima frase"
               >
@@ -1280,7 +1280,7 @@ export default function StoryReaderPage() {
               <button
                 type="button"
                 onClick={() => seekToMs(0, true)}
-                className="w-9 h-9 sm:w-auto sm:h-auto sm:p-2 rounded-md border border-border bg-surface text-muted hover:text-ink transition-colors flex items-center justify-center"
+                className="w-8 h-8 sm:w-auto sm:h-auto sm:p-2 rounded-md border border-border bg-surface text-muted hover:text-ink transition-colors flex items-center justify-center"
                 title="Reiniciar áudio do capítulo"
                 aria-label="Reiniciar áudio"
               >
@@ -1288,11 +1288,11 @@ export default function StoryReaderPage() {
               </button>
             </div>
 
-            {/* Playback Speed Selector (0.6x to 1.25x) */}
-            <div className="flex items-center gap-1.5 sm:order-3">
+            {/* Playback Speed Selector (0.8x to 1.25x) */}
+            <div className="flex items-center gap-1.5 sm:order-3 min-w-0 max-w-full">
               <span className="text-xs text-muted hidden xl:inline">Velocidade:</span>
               <div
-                className="inline-flex items-center bg-surface border border-border rounded-md p-0.5"
+                className="inline-flex items-center bg-surface border border-border rounded-md p-0.5 max-w-full overflow-x-auto no-scrollbar"
                 role="group"
                 aria-label="Velocidade da fala em chinês"
               >

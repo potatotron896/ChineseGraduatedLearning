@@ -98,12 +98,14 @@
 html {
   background-color: var(--color-canvas);
   color: var(--color-ink);
+  overflow-x: clip;
 }
 
 body {
   background-color: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-ui);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;

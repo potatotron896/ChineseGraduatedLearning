@@ -49,6 +49,11 @@ type NavItem = {
   badgeClass?: string;
 };
 
+type NavGroup = {
+  heading: string;
+  items: NavItem[];
+};
+
 export function Header() {
   const pathname = usePathname();
   const {
@@ -64,7 +69,7 @@ export function Header() {
     logout,
   } = useUser();
   const isCalmMode = Boolean(socialProfile?.calmMode);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [fontMenuOpen, setFontMenuOpen] = useState(false);
   const fontMenuRef = useRef<HTMLDivElement | null>(null);
   const [authOpen, setAuthOpen] = useState(false);
@@ -82,70 +87,87 @@ export function Header() {
   const ringCirc = 2 * Math.PI * ringRadius;
   const ringOffset = ringCirc - (goalPct / 100) * ringCirc;
 
-  const navItems: NavItem[] = [
+  const navGroups: NavGroup[] = [
     {
-      href: "/",
-      label: "Histórias",
-      drawerSubtitle: "Leituras graduadas HSK",
-      icon: BookOpen,
+      heading: "Estudo",
+      items: [
+        {
+          href: "/",
+          label: "Histórias",
+          drawerSubtitle: "Leituras graduadas HSK",
+          icon: BookOpen,
+        },
+        {
+          href: "/vocabulario",
+          label: "Vocabulário",
+          drawerSubtitle: "Palavras salvas",
+          icon: BookMarked,
+          badge: vocabCount,
+          badgeClass: "bg-jade text-canvas",
+        },
+        {
+          href: "/revisar",
+          label: "Revisar",
+          drawerSubtitle: "Cartões SRS",
+          icon: Layers,
+          badge: srsDueCount,
+          badgeClass: "bg-cinnabar text-canvas",
+        },
+      ],
     },
     {
-      href: "/vocabulario",
-      label: "Vocabulário",
-      drawerSubtitle: "Palavras salvas",
-      icon: BookMarked,
-      badge: vocabCount,
-      badgeClass: "bg-jade text-canvas",
+      heading: "Evolução",
+      items: [
+        {
+          href: "/progresso",
+          label: "Progresso",
+          drawerSubtitle: "Estatísticas e metas",
+          icon: BarChart2,
+        },
+        {
+          href: "/conquistas",
+          label: "Conquistas",
+          drawerSubtitle: "Medalhas desbloqueadas",
+          icon: Award,
+        },
+      ],
     },
     {
-      href: "/revisar",
-      label: "Revisar",
-      drawerSubtitle: "Cartões SRS",
-      icon: Layers,
-      badge: srsDueCount,
-      badgeClass: "bg-cinnabar text-canvas",
-    },
-    {
-      href: "/progresso",
-      label: "Progresso",
-      drawerSubtitle: "Estatísticas e metas",
-      icon: BarChart2,
-    },
-    {
-      href: "/conquistas",
-      label: "Conquistas",
-      drawerSubtitle: "Medalhas desbloqueadas",
-      icon: Award,
-    },
-    ...(!isCalmMode
-      ? [
-          {
-            href: "/ligas",
-            label: "Ligas",
-            drawerSubtitle: "Divisão semanal",
-            icon: Swords,
-          },
-          {
-            href: "/ranking",
-            label: "Ranking",
-            drawerSubtitle: "Global, país e Copa",
-            icon: Trophy,
-          },
-        ]
-      : []),
-    {
-      href: "/loja",
-      label: "Loja",
-      drawerSubtitle: "Itens cosméticos",
-      icon: ShoppingBag,
-    },
-    {
-      href: "/perfil",
-      label: "Perfil",
-      drawerSubtitle: "Cartão, XP e histórico",
-      icon: User,
+      heading: isCalmMode ? "Conta & Loja" : "Comunidade & Conta",
+      items: [
+        ...(!isCalmMode
+          ? [
+              {
+                href: "/ligas",
+                label: "Ligas",
+                drawerSubtitle: "Divisão semanal",
+                icon: Swords,
+              },
+              {
+                href: "/ranking",
+                label: "Ranking",
+                drawerSubtitle: "Global, país e Copa",
+                icon: Trophy,
+              },
+            ]
+          : []),
+        {
+          href: "/loja",
+          label: "Loja",
+          drawerSubtitle: "Itens cosméticos",
+          icon: ShoppingBag,
+        },
+        {
+          href: "/perfil",
+          label: "Perfil",
+          drawerSubtitle: "Cartão, XP e histórico",
+          icon: User,
+        },
+      ],
     },
   ];
+
+  const allNavItems = navGroups.flatMap((g) => g.items);
 
   function isNavActive(href: string) {
     if (href === "/") {
@@ -153,6 +175,8 @@ export function Header() {
     }
     return pathname === href || pathname.startsWith(href + "/");
   }
+
+  const activeNavItem = allNavItems.find((item) => isNavActive(item.href));
 
   // Close font dropdown on outside click or Escape
   useEffect(() => {
@@ -175,21 +199,21 @@ export function Header() {
     };
   }, [fontMenuOpen]);
 
-  // Close mobile drawer on route change
+  // Close dashboard sidebar on route change
   useEffect(() => {
-    setMobileMenuOpen(false);
+    setSidebarOpen(false);
     setFontMenuOpen(false);
   }, [pathname]);
 
-  // Lock body scroll & close on Escape when mobile drawer is open
+  // Lock body scroll & close on Escape when dashboard sidebar is open
   useEffect(() => {
-    if (!mobileMenuOpen) return;
+    if (!sidebarOpen) return;
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileMenuOpen(false);
+      if (e.key === "Escape") setSidebarOpen(false);
     };
     window.addEventListener("keydown", handleKeyDown);
 
@@ -197,37 +221,37 @@ export function Header() {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [mobileMenuOpen]);
+  }, [sidebarOpen]);
 
   return (
     <>
       <header className="sticky top-0 z-30 border-b border-border bg-canvas/95 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
-          {/* Left: Mobile Drawer Trigger + Brand Logo + Desktop Nav */}
-          <div className="flex items-center gap-2 sm:gap-3 lg:gap-4 shrink-0">
-            {/* Hamburger Button (Mobile & Tablet < xl) */}
+          {/* Left: Dashboard Sidebar Trigger + Brand Logo + Current Section */}
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label="Abrir menu de navegação"
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-nav-drawer"
-              className="xl:hidden relative w-10 h-10 -ml-1.5 rounded-md text-ink hover:bg-surface active:bg-surface-elevated transition-colors flex items-center justify-center shrink-0"
+              onClick={() => setSidebarOpen((prev) => !prev)}
+              aria-label="Abrir painel lateral de navegação"
+              aria-expanded={sidebarOpen}
+              aria-controls="dashboard-sidebar"
+              className="relative h-9 px-2 sm:px-2.5 rounded-md border border-border bg-surface hover:border-jade-border hover:bg-surface-elevated active:bg-surface-elevated text-ink transition-colors flex items-center justify-center gap-1.5 shrink-0"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+              <span className="hidden sm:inline text-xs font-semibold">Menu</span>
               {srsDueCount > 0 && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-2 right-2 w-2 h-2 rounded-full bg-cinnabar ring-2 ring-canvas"
+                  className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-cinnabar ring-2 ring-canvas"
                 />
               )}
             </button>
 
             <Link
               href="/"
-              className="flex items-center gap-2 group focus:outline-none shrink-0"
+              className="flex items-center gap-2 group focus:outline-none min-w-0 shrink-0"
             >
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-md bg-jade text-canvas flex items-center justify-center font-zh-book text-base sm:text-lg font-semibold tracking-tight">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-md bg-jade text-canvas flex items-center justify-center font-zh-book text-base sm:text-lg font-semibold tracking-tight shrink-0">
                 文
               </div>
               <div className="flex items-baseline gap-1.5">
@@ -240,39 +264,22 @@ export function Header() {
               </div>
             </Link>
 
-            {/* Desktop Navigation (xl+) */}
-            <nav
-              aria-label="Navegação principal"
-              className="hidden xl:flex items-center gap-0.5"
-            >
-              {navItems.map((item) => {
-                const active = isNavActive(item.href);
-                const Icon = item.icon;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`px-2 py-1.5 rounded-md text-[13px] font-medium transition-colors flex items-center gap-1 whitespace-nowrap shrink-0 ${
-                      active
-                        ? "bg-jade-soft text-jade font-semibold"
-                        : "text-muted hover:text-ink hover:bg-surface"
+            {activeNavItem && (
+              <div className="hidden md:flex items-center gap-2 text-xs text-muted min-w-0 pl-1 border-l border-border">
+                <span className="font-medium text-ink truncate">
+                  {activeNavItem.label}
+                </span>
+                {typeof activeNavItem.badge === "number" && activeNavItem.badge > 0 && (
+                  <span
+                    className={`px-1.5 py-0.5 text-[10px] font-mono rounded-full leading-none shrink-0 ${
+                      activeNavItem.badgeClass || "bg-jade text-canvas"
                     }`}
                   >
-                    <Icon className="w-4 h-4 shrink-0" />
-                    <span>{item.label}</span>
-                    {typeof item.badge === "number" && item.badge > 0 && (
-                      <span
-                        className={`ml-0.5 px-1.5 py-0.5 text-[10px] font-mono rounded-full leading-none ${
-                          item.badgeClass || "bg-jade text-canvas"
-                        }`}
-                      >
-                        {item.badge}
-                      </span>
-                    )}
-                  </Link>
-                );
-              })}
-            </nav>
+                    {activeNavItem.badge}
+                  </span>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Right: Global Controls */}
@@ -292,13 +299,13 @@ export function Header() {
               </div>
             )}
 
-            {/* Daily Goal Progress Ring & Streak (Desktop xl+) */}
+            {/* Daily Goal Progress Ring & Streak (Desktop lg+) */}
             <Link
               href="/progresso"
               title={`Meta diária: ${todayMinutes}/${dailyGoalMinutes} min (${goalPct}%)${
                 currentStreak > 0 ? ` · Sequência: ${currentStreak} dia(s)` : ""
               }`}
-              className="hidden xl:flex items-center gap-1.5 px-2 py-1 rounded-md border border-border bg-surface hover:border-jade transition-colors"
+              className="hidden lg:flex items-center gap-1.5 px-2 py-1 rounded-md border border-border bg-surface hover:border-jade transition-colors"
             >
               <svg width="24" height="24" viewBox="0 0 28 28" className="-rotate-90 shrink-0">
                 <circle
@@ -460,18 +467,25 @@ export function Header() {
                     ? "Sincronizando na nuvem..."
                     : "Progresso sincronizado na nuvem"
                 }
-                className="flex items-center gap-1 sm:gap-1.5 pl-2 pr-1 h-9 sm:h-8 rounded-md border border-jade-border bg-jade-soft text-jade text-xs font-medium"
+                className="flex items-center gap-1 sm:gap-1.5 pl-2 pr-2 sm:pr-1 h-9 sm:h-8 rounded-md border border-jade-border bg-jade-soft text-jade text-xs font-medium"
               >
-                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                <span className="max-w-[72px] sm:max-w-[96px] truncate font-semibold">
-                  @{profile.username}
-                </span>
+                <button
+                  type="button"
+                  onClick={() => setSidebarOpen(true)}
+                  className="flex items-center gap-1 sm:pointer-events-none"
+                  aria-label={`Conta @${profile.username} — abrir painel lateral`}
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  <span className="max-w-[64px] sm:max-w-[108px] truncate font-semibold">
+                    @{profile.username}
+                  </span>
+                </button>
                 <button
                   type="button"
                   onClick={() => setChangePasswordOpen(true)}
                   title="Alterar senha"
                   aria-label="Alterar senha"
-                  className="p-1 rounded hover:bg-canvas/60 text-muted hover:text-ink transition-colors"
+                  className="hidden sm:inline-flex p-1 rounded hover:bg-canvas/60 text-muted hover:text-ink transition-colors"
                 >
                   <KeyRound className="w-3.5 h-3.5" />
                 </button>
@@ -480,7 +494,7 @@ export function Header() {
                   onClick={logout}
                   title="Sair da conta"
                   aria-label="Sair da conta"
-                  className="p-1 rounded hover:bg-canvas/60 text-muted hover:text-ink transition-colors"
+                  className="hidden sm:inline-flex p-1 rounded hover:bg-canvas/60 text-muted hover:text-ink transition-colors"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                 </button>
@@ -518,29 +532,29 @@ export function Header() {
         )}
       </header>
 
-      {/* Mobile & Tablet Side Drawer (< xl) */}
-      {mobileMenuOpen && (
+      {/* Collapsible Dashboard Side Drawer (Desktop & Mobile) */}
+      {sidebarOpen && (
         <div
-          className="fixed inset-0 z-50 xl:hidden flex"
+          className="fixed inset-0 z-50 flex"
           role="dialog"
           aria-modal="true"
-          aria-label="Menu lateral de navegação"
-          id="mobile-nav-drawer"
+          aria-label="Painel lateral de navegação"
+          id="dashboard-sidebar"
         >
           {/* Backdrop */}
           <div
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={() => setSidebarOpen(false)}
             className="fixed inset-0 bg-ink/45 backdrop-blur-[2px] modal-backdrop-anim"
             aria-hidden="true"
           />
 
           {/* Drawer Panel */}
-          <aside className="relative z-10 w-[min(85vw,320px)] h-full bg-canvas border-r border-border shadow-2xl flex flex-col drawer-slide-in">
+          <aside className="relative z-10 w-[min(86vw,320px)] h-full bg-canvas border-r border-border shadow-2xl flex flex-col drawer-slide-in">
             {/* Drawer Header */}
-            <div className="px-4 h-14 border-b border-border flex items-center justify-between gap-2 shrink-0">
+            <div className="px-4 h-14 sm:h-16 border-b border-border flex items-center justify-between gap-2 shrink-0">
               <Link
                 href="/"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={() => setSidebarOpen(false)}
                 className="flex items-center gap-2.5"
               >
                 <div className="w-8 h-8 rounded-md bg-jade text-canvas flex items-center justify-center font-zh-book text-base font-semibold">
@@ -552,14 +566,14 @@ export function Header() {
                     <span className="text-xs font-zh text-muted">文读</span>
                   </div>
                   <p className="text-[11px] text-muted leading-none mt-0.5">
-                    Leitura Graduada HSK 3.0
+                    Painel do Estudante
                   </p>
                 </div>
               </Link>
               <button
                 type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                aria-label="Fechar menu"
+                onClick={() => setSidebarOpen(false)}
+                aria-label="Fechar painel lateral"
                 className="w-9 h-9 rounded-md text-muted hover:text-ink hover:bg-surface flex items-center justify-center"
               >
                 <X className="w-5 h-5" />
@@ -573,7 +587,7 @@ export function Header() {
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-semibold text-ink">Seu Ouro</span>
                     {!isCalmMode && leagueSnapshot && (
-                      <Link href="/ligas" onClick={() => setMobileMenuOpen(false)}>
+                      <Link href="/ligas" onClick={() => setSidebarOpen(false)}>
                         <LeagueEmblem
                           tier={leagueSnapshot.tier}
                           rank={leagueSnapshot.myRank}
@@ -589,7 +603,7 @@ export function Header() {
               {/* Daily Goal & Streak Summary Card */}
               <Link
                 href="/progresso"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={() => setSidebarOpen(false)}
                 className="block p-3 rounded-lg border border-border bg-surface hover:border-jade transition-colors"
               >
                 <div className="flex items-center justify-between gap-3">
@@ -635,70 +649,74 @@ export function Header() {
                 </div>
               </Link>
 
-              {/* Main Navigation Links */}
-              <nav aria-label="Links do menu lateral" className="space-y-1">
-                <p className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-subtle">
-                  Navegação
-                </p>
-                {navItems.map((item) => {
-                  const active = isNavActive(item.href);
-                  const Icon = item.icon;
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg transition-colors min-h-[48px] ${
-                        active
-                          ? "bg-jade-soft text-jade border border-jade-border/60"
-                          : "text-ink hover:bg-surface border border-transparent"
-                      }`}
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <Icon
-                          className={`w-5 h-5 shrink-0 ${
-                            active ? "text-jade" : "text-muted"
+              {/* Grouped Dashboard Navigation */}
+              <nav aria-label="Links do painel lateral" className="space-y-4">
+                {navGroups.map((group) => (
+                  <div key={group.heading} className="space-y-1">
+                    <p className="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-subtle">
+                      {group.heading}
+                    </p>
+                    {group.items.map((item) => {
+                      const active = isNavActive(item.href);
+                      const Icon = item.icon;
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setSidebarOpen(false)}
+                          className={`flex items-center justify-between gap-3 px-3 py-2 rounded-lg transition-colors min-h-[44px] ${
+                            active
+                              ? "bg-jade-soft text-jade border border-jade-border/60"
+                              : "text-ink hover:bg-surface border border-transparent"
                           }`}
-                        />
-                        <div className="min-w-0">
-                          <div
-                            className={`text-sm leading-tight ${
-                              active ? "font-semibold" : "font-medium"
-                            }`}
-                          >
-                            {item.label}
-                          </div>
-                          {item.drawerSubtitle && (
-                            <div className="text-[11px] text-muted truncate mt-0.5">
-                              {item.drawerSubtitle}
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <Icon
+                              className={`w-[18px] h-[18px] shrink-0 ${
+                                active ? "text-jade" : "text-muted"
+                              }`}
+                            />
+                            <div className="min-w-0">
+                              <div
+                                className={`text-sm leading-tight ${
+                                  active ? "font-semibold" : "font-medium"
+                                }`}
+                              >
+                                {item.label}
+                              </div>
+                              {item.drawerSubtitle && (
+                                <div className="text-[11px] text-muted truncate mt-0.5">
+                                  {item.drawerSubtitle}
+                                </div>
+                              )}
                             </div>
-                          )}
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        {typeof item.badge === "number" && item.badge > 0 && (
-                          <span
-                            className={`px-2 py-0.5 text-[11px] font-mono font-semibold rounded-full leading-none ${
-                              item.badgeClass || "bg-jade text-canvas"
-                            }`}
-                          >
-                            {item.badge}
-                          </span>
-                        )}
-                        <ChevronRight
-                          className={`w-4 h-4 ${
-                            active ? "text-jade" : "text-subtle"
-                          }`}
-                        />
-                      </div>
-                    </Link>
-                  );
-                })}
+                          </div>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            {typeof item.badge === "number" && item.badge > 0 && (
+                              <span
+                                className={`px-2 py-0.5 text-[11px] font-mono font-semibold rounded-full leading-none ${
+                                  item.badgeClass || "bg-jade text-canvas"
+                                }`}
+                              >
+                                {item.badge}
+                              </span>
+                            )}
+                            <ChevronRight
+                              className={`w-4 h-4 ${
+                                active ? "text-jade" : "text-subtle"
+                              }`}
+                            />
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                ))}
               </nav>
 
               {/* Chinese Typography Selector */}
-              <div className="pt-2 border-t border-border">
-                <p className="px-2.5 pb-2 text-[11px] font-semibold uppercase tracking-wider text-subtle">
+              <div className="pt-3 border-t border-border">
+                <p className="px-2.5 pb-2 text-[10px] font-semibold uppercase tracking-wider text-subtle">
                   Tipografia Chinesa
                 </p>
                 <div className="grid grid-cols-3 gap-1.5">
@@ -758,7 +776,7 @@ export function Header() {
                       type="button"
                       onClick={() => {
                         logout();
-                        setMobileMenuOpen(false);
+                        setSidebarOpen(false);
                       }}
                       className="px-2.5 py-1.5 rounded-md border border-jade-border/60 bg-canvas text-xs font-medium text-muted hover:text-ink flex items-center gap-1 shrink-0"
                     >
@@ -769,7 +787,7 @@ export function Header() {
                   <button
                     type="button"
                     onClick={() => {
-                      setMobileMenuOpen(false);
+                      setSidebarOpen(false);
                       setChangePasswordOpen(true);
                     }}
                     className="w-full py-2 px-3 rounded-lg border border-border bg-canvas text-xs font-medium text-ink hover:bg-surface transition-colors flex items-center justify-center gap-1.5"
@@ -782,7 +800,7 @@ export function Header() {
                 <button
                   type="button"
                   onClick={() => {
-                    setMobileMenuOpen(false);
+                    setSidebarOpen(false);
                     setAuthOpen(true);
                   }}
                   className="w-full py-2.5 px-4 rounded-lg bg-jade text-canvas hover:bg-jade-deep text-xs font-semibold transition-colors flex items-center justify-center gap-2"

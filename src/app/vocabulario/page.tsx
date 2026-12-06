@@ -191,11 +191,11 @@ export default function SavedVocabularyPage() {
                   )}
                 </div>
 
-                <div className="pt-3 border-t border-border flex items-center justify-between text-xs text-muted">
-                  <span>Salvo em: {item.storyTitlePt}</span>
+                <div className="pt-3 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+                  <span className="min-w-0 truncate">Salvo em: {item.storyTitlePt}</span>
                   <Link
                     href={`/stories/${item.storySlug}/chapter/ch-1`}
-                    className="text-jade font-semibold hover:underline"
+                    className="text-jade font-semibold hover:underline shrink-0"
                   >
                     Ir para a história →
                   </Link>

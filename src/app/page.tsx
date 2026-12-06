@@ -219,11 +219,11 @@ export default function CatalogPage() {
           </div>
 
           {/* Filter Pills */}
-          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
-            <div className="flex items-center justify-between sm:justify-start gap-2">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 min-w-0">
+            <div className="flex flex-wrap items-center justify-between sm:justify-start gap-2 min-w-0">
               {/* HSK Level Filter */}
               <div
-                className="inline-flex items-center bg-surface border border-border rounded-md p-0.5 overflow-x-auto no-scrollbar"
+                className="inline-flex items-center bg-surface border border-border rounded-md p-0.5 max-w-full overflow-x-auto no-scrollbar"
                 role="group"
                 aria-label="Filtrar por nível HSK"
               >
@@ -265,7 +265,7 @@ export default function CatalogPage() {
 
             {/* Category Filter */}
             <div
-              className="inline-flex items-center bg-surface border border-border rounded-md p-0.5 overflow-x-auto no-scrollbar"
+              className="inline-flex items-center bg-surface border border-border rounded-md p-0.5 max-w-full overflow-x-auto no-scrollbar"
               role="group"
               aria-label="Filtrar por categoria"
             >
@@ -393,7 +393,7 @@ export default function CatalogPage() {
                   </div>
 
                   {/* Card Footer: Progress & Actions */}
-                  <div className="px-4 sm:px-5 py-3.5 border-t border-border bg-canvas/50 rounded-b-lg flex items-center justify-between gap-2">
+                  <div className="px-4 sm:px-5 py-3.5 border-t border-border bg-canvas/50 rounded-b-lg flex flex-wrap items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => setActiveStoryModal(story)}

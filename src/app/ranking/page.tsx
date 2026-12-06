@@ -136,7 +136,7 @@ export default function RankingPage() {
 
       {/* Tabs + Scope Filter */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="inline-flex items-center bg-surface border border-border rounded-lg p-1 self-start">
+        <div className="inline-flex items-center bg-surface border border-border rounded-lg p-1 self-start max-w-full overflow-x-auto no-scrollbar">
           {[
             { id: "week" as const, label: "Esta semana" },
             { id: "all" as const, label: "Todos os tempos" },
@@ -146,7 +146,7 @@ export default function RankingPage() {
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
-              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+              className={`px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap transition-colors ${
                 tab === t.id
                   ? "bg-jade text-canvas"
                   : "text-muted hover:text-ink"

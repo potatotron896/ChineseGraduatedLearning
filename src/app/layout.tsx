@@ -65,11 +65,11 @@ export default function RootLayout({
           href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css"
         />
       </head>
-      <body className="min-h-[100dvh] flex flex-col bg-canvas text-ink selection:bg-jade-soft selection:text-jade overflow-x-hidden">
+      <body className="min-h-[100dvh] flex flex-col bg-canvas text-ink selection:bg-jade-soft selection:text-jade overflow-x-clip">
         <UserProvider>
           <BackgroundMusicProvider>
             <Header />
-            <main className="flex-1">{children}</main>
+            <main className="flex-1 min-w-0 w-full">{children}</main>
             <BadgeToastContainer />
             <RewardToastContainer />
             <LeagueResultModal />
