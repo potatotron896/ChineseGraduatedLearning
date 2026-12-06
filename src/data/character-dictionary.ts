@@ -4239,6 +4239,290 @@ export const CHARACTER_DICTIONARY: Record<string, CharacterEtymology> = {
       { symbol: "火", pinyin: "huǒ", meaningPt: "fogo / chama", role: "semântico" },
       { symbol: "尧", pinyin: "yáo", meaningPt: "componente fonético", role: "fonético" }
     ]
+  },
+  "罗": {
+    char: "罗", pinyin: "luó", hskLevel: 2,
+    isolatedMeaningPt: "rede / sobrenome Luo (usado em nomes estrangeiros)",
+    formationExplanationPt: "Radical 罒 (rede) acima de 夕 (crepúsculo) → originalmente uma rede para capturar pássaros; muito usado na transcrição fonética de nomes como 保罗 (Paul).",
+    components: [
+      { symbol: "罒", pinyin: "wǎng", meaningPt: "rede", role: "semântico" },
+      { symbol: "夕", pinyin: "xī", meaningPt: "crepúsculo / noite", role: "estrutural" }
+    ]
+  },
+  "萨": {
+    char: "萨", pinyin: "sà", hskLevel: 3,
+    isolatedMeaningPt: "sílaba fonética 'Sa' (usada em nomes estrangeiros)",
+    formationExplanationPt: "Radical de planta (艹) + 产 → caractere tradicionalmente usado em transcrições fonéticas, como 萨拉 (Sarah).",
+    components: [
+      { symbol: "艹", pinyin: "cǎo", meaningPt: "planta / erva", role: "estrutural" },
+      { symbol: "产", pinyin: "chǎn", meaningPt: "produzir / parte estrutural", role: "estrutural" }
+    ]
+  },
+  "玛": {
+    char: "玛", pinyin: "mǎ", hskLevel: 3,
+    isolatedMeaningPt: "ágata / sílaba fonética 'Ma'",
+    formationExplanationPt: "Radical de jade (王) + fonético 马 (mǎ) → pedra ágata; muito usado para transcrever nomes femininos como 玛丽 (Mary).",
+    components: [
+      { symbol: "王", pinyin: "yù", meaningPt: "jade / pedra preciosa", role: "semântico" },
+      { symbol: "马", pinyin: "mǎ", meaningPt: "cavalo (som mǎ)", role: "fonético" }
+    ]
+  },
+  "丽": {
+    char: "丽", pinyin: "lì", hskLevel: 2,
+    isolatedMeaningPt: "belo / gracioso",
+    formationExplanationPt: "Forma simplificada de 麗 (originalmente dois chifres de cervo em par harmonioso) → beleza e elegância; usado em 玛丽 (Mary).",
+    components: [
+      { symbol: "一", pinyin: "yī", meaningPt: "linha superior", role: "estrutural" },
+      { symbol: "丽", pinyin: "lì", meaningPt: "par simétrico / beleza", role: "pictográfico" }
+    ]
+  },
+  "彼": {
+    char: "彼", pinyin: "bǐ", hskLevel: 3,
+    isolatedMeaningPt: "aquele / outro (também fonético em nomes)",
+    formationExplanationPt: "Radical de passo (彳) + fonético 皮 (pí) → ir para o outro lado; usado em 彼得 (Peter).",
+    components: [
+      { symbol: "彳", pinyin: "chì", meaningPt: "passo / caminhar", role: "semântico" },
+      { symbol: "皮", pinyin: "pí", meaningPt: "pele (base fonética)", role: "fonético" }
+    ]
+  },
+  "邻": {
+    char: "邻", pinyin: "lín", hskLevel: 2,
+    isolatedMeaningPt: "vizinho / próximo",
+    formationExplanationPt: "Fonético 令 (lìng) + radical de cidade/bairro (阝 à direita) → aquele que mora no mesmo quarteirão, vizinho.",
+    components: [
+      { symbol: "令", pinyin: "lìng", meaningPt: "componente fonético", role: "fonético" },
+      { symbol: "阝", pinyin: "yì", meaningPt: "vila / localidade", role: "semântico" }
+    ]
+  },
+  "居": {
+    char: "居", pinyin: "jū", hskLevel: 2,
+    isolatedMeaningPt: "morar / residir",
+    formationExplanationPt: "Radical 尸 (corpo/abrigo) + 古 (gǔ, fonético) → assentar-se e morar em um lugar.",
+    components: [
+      { symbol: "尸", pinyin: "shī", meaningPt: "corpo sentado / abrigo", role: "semântico" },
+      { symbol: "古", pinyin: "gǔ", meaningPt: "antigo (base fonética)", role: "fonético" }
+    ]
+  },
+  "奶": {
+    char: "奶", pinyin: "nǎi", hskLevel: 1,
+    isolatedMeaningPt: "leite / avó paterna / senhora idosa",
+    formationExplanationPt: "Radical de mulher (女) + fonético 乃 (nǎi) → figura feminina materna ou leite.",
+    components: [
+      { symbol: "女", pinyin: "nǚ", meaningPt: "mulher", role: "semântico" },
+      { symbol: "乃", pinyin: "nǎi", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "丈": {
+    char: "丈", pinyin: "zhàng", hskLevel: 2,
+    isolatedMeaningPt: "medida antiga / homem adulto (em 丈夫, marido)",
+    formationExplanationPt: "Representa uma mão segurando uma vara de medição → unidade de medida e, por extensão, homem crescido.",
+    components: [
+      { symbol: "丈", pinyin: "zhàng", meaningPt: "vara de medir / adulto", role: "pictográfico" }
+    ]
+  },
+  "夫": {
+    char: "夫", pinyin: "fū", hskLevel: 2,
+    isolatedMeaningPt: "homem / marido",
+    formationExplanationPt: "大 (homem de braços abertos) + traço no topo (grampo de cabelo usado por homens adultos na China antiga) → homem adulto, marido.",
+    components: [
+      { symbol: "大", pinyin: "dà", meaningPt: "pessoa grande", role: "pictográfico" },
+      { symbol: "一", pinyin: "yī", meaningPt: "grampo de adulto", role: "semântico" }
+    ]
+  },
+  "新": {
+    char: "新", pinyin: "xīn", hskLevel: 1,
+    isolatedMeaningPt: "novo / recente",
+    formationExplanationPt: "亲 (madeira/fonético) + 斤 (machado) → originalmente cortar madeira fresca; passou a significar 'novo'.",
+    components: [
+      { symbol: "亲", pinyin: "qīn", meaningPt: "base fonética", role: "fonético" },
+      { symbol: "斤", pinyin: "jīn", meaningPt: "machado", role: "semântico" }
+    ]
+  },
+  "视": {
+    char: "视", pinyin: "shì", hskLevel: 1,
+    isolatedMeaningPt: "olhar / visão / tela",
+    formationExplanationPt: "Radical 礻 (sinal/manifestação) + 见 (ver) → observar atentamente; usado em 电视 (televisão).",
+    components: [
+      { symbol: "礻", pinyin: "shì", meaningPt: "sinal / mostrar", role: "semântico" },
+      { symbol: "见", pinyin: "jiàn", meaningPt: "ver / enxergar", role: "semântico" }
+    ]
+  },
+  "味": {
+    char: "味", pinyin: "wèi", hskLevel: 2,
+    isolatedMeaningPt: "sabor / gosto / cheiro",
+    formationExplanationPt: "Radical de boca (口) + fonético 未 (wèi) → o gosto percebido pela boca ou um cheiro marcante.",
+    components: [
+      { symbol: "口", pinyin: "kǒu", meaningPt: "boca", role: "semântico" },
+      { symbol: "未", pinyin: "wèi", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "道": {
+    char: "道", pinyin: "dào", hskLevel: 1,
+    isolatedMeaningPt: "caminho / via / sentido",
+    formationExplanationPt: "Radical de caminhar (辶) + 首 (cabeça/início) → o caminho por onde se segue; também entra em 知道 (saber) e 味道 (gosto/cheiro).",
+    components: [
+      { symbol: "辶", pinyin: "chuò", meaningPt: "caminhar / estrada", role: "semântico" },
+      { symbol: "首", pinyin: "shǒu", meaningPt: "cabeça / direção", role: "semântico" }
+    ]
+  },
+  "吐": {
+    char: "吐", pinyin: "tǔ", hskLevel: 3,
+    isolatedMeaningPt: "cuspir / expelir pela boca",
+    formationExplanationPt: "Radical de boca (口) + fonético 土 (tǔ) → colocar para fora pela boca.",
+    components: [
+      { symbol: "口", pinyin: "kǒu", meaningPt: "boca", role: "semântico" },
+      { symbol: "土", pinyin: "tǔ", meaningPt: "terra (som tǔ)", role: "fonético" }
+    ]
+  },
+  "扔": {
+    char: "扔", pinyin: "rēng", hskLevel: 2,
+    isolatedMeaningPt: "jogar / arremessar",
+    formationExplanationPt: "Radical de mão (扌) + 乃 (componente estrutural/fonético) → lançar algo com a mão.",
+    components: [
+      { symbol: "扌", pinyin: "shǒu", meaningPt: "mão", role: "semântico" },
+      { symbol: "乃", pinyin: "nǎi", meaningPt: "componente estrutural", role: "estrutural" }
+    ]
+  },
+  "筒": {
+    char: "筒", pinyin: "tǒng", hskLevel: 3,
+    isolatedMeaningPt: "tubo / cilindro (como em 手电筒, lanterna)",
+    formationExplanationPt: "Radical de bambu (竹) + fonético 同 (tóng) → tubo oco de bambu ou metal.",
+    components: [
+      { symbol: "竹", pinyin: "zhú", meaningPt: "bambu / objeto tubular", role: "semântico" },
+      { symbol: "同", pinyin: "tóng", meaningPt: "mesmo (som tóng)", role: "fonético" }
+    ]
+  },
+  "指": {
+    char: "指", pinyin: "zhǐ", hskLevel: 2,
+    isolatedMeaningPt: "dedo / apontar",
+    formationExplanationPt: "Radical de mão (扌) + fonético 旨 (zhǐ) → o dedo da mão ou o ato de apontar.",
+    components: [
+      { symbol: "扌", pinyin: "shǒu", meaningPt: "mão", role: "semântico" },
+      { symbol: "旨", pinyin: "zhǐ", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "廊": {
+    char: "廊", pinyin: "láng", hskLevel: 3,
+    isolatedMeaningPt: "corredor / galeria coberta",
+    formationExplanationPt: "Radical de teto/construção (广) + fonético 郎 (láng) → passagem coberta dentro de um prédio.",
+    components: [
+      { symbol: "广", pinyin: "guǎng", meaningPt: "teto / edificação", role: "semântico" },
+      { symbol: "郎", pinyin: "láng", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "发": {
+    char: "发", pinyin: "fā", hskLevel: 2,
+    isolatedMeaningPt: "emitir / iniciar / enviar",
+    formationExplanationPt: "Forma simplificada de 發 (disparar uma flecha) → dar partida, emitir som ou desencadear uma ação.",
+    components: [
+      { symbol: "发", pinyin: "fā", meaningPt: "disparar / dar partida", role: "semântico" }
+    ]
+  },
+  "松": {
+    char: "松", pinyin: "sōng", hskLevel: 2,
+    isolatedMeaningPt: "solto / relaxar / pinheiro",
+    formationExplanationPt: "Radical de madeira (木) + 公 (gōng) → árvore de pinheiro e, em uso moderno, 'soltar / relaxar' (松开).",
+    components: [
+      { symbol: "木", pinyin: "mù", meaningPt: "madeira / árvore", role: "semântico" },
+      { symbol: "公", pinyin: "gōng", meaningPt: "base fonética", role: "fonético" }
+    ]
+  },
+  "办": {
+    char: "办", pinyin: "bàn", hskLevel: 2,
+    isolatedMeaningPt: "resolver / tratar de / fazer",
+    formationExplanationPt: "力 (força) com dois pontos laterais (suor/esforço) → empregar esforço para resolver um problema.",
+    components: [
+      { symbol: "力", pinyin: "lì", meaningPt: "força / esforço", role: "semântico" },
+      { symbol: "丶", pinyin: "diǎn", meaningPt: "gotas de esforço", role: "estrutural" }
+    ]
+  },
+  "法": {
+    char: "法", pinyin: "fǎ", hskLevel: 2,
+    isolatedMeaningPt: "método / lei / maneira",
+    formationExplanationPt: "Radical de água (氵) + 去 (ir/seguir) → aquilo que flui de forma nivelada e justa: lei ou método (办法).",
+    components: [
+      { symbol: "氵", pinyin: "shuǐ", meaningPt: "água (nível/equilíbrio)", role: "semântico" },
+      { symbol: "去", pinyin: "qù", meaningPt: "ir / remover", role: "semântico" }
+    ]
+  },
+  "湿": {
+    char: "湿", pinyin: "shī", hskLevel: 2,
+    isolatedMeaningPt: "molhado / úmido",
+    formationExplanationPt: "Radical de água (氵) + 显 (aparecer/visível) → superfície coberta de água, molhada pela chuva.",
+    components: [
+      { symbol: "氵", pinyin: "shuǐ", meaningPt: "água", role: "semântico" },
+      { symbol: "显", pinyin: "xiǎn", meaningPt: "visível / evidente", role: "estrutural" }
+    ]
+  },
+  "六": {
+    char: "六", pinyin: "liù", hskLevel: 1,
+    isolatedMeaningPt: "seis (6)",
+    formationExplanationPt: "Algarismo chinês para o número seis, derivado de um antigo pictograma de cabana/teto.",
+    components: [
+      { symbol: "六", pinyin: "liù", meaningPt: "número seis", role: "pictográfico" }
+    ]
+  },
+  "把": {
+    char: "把", pinyin: "bǎ", hskLevel: 2,
+    isolatedMeaningPt: "classificador para chaves/objetos com cabo; partícula de objeto",
+    formationExplanationPt: "Radical de mão (扌) + fonético 巴 (bā) → segurar com a mão; usado como classificador (一把钥匙) e marcador de objeto anteposto.",
+    components: [
+      { symbol: "扌", pinyin: "shǒu", meaningPt: "mão", role: "semântico" },
+      { symbol: "巴", pinyin: "bā", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "耳": {
+    char: "耳", pinyin: "ěr", hskLevel: 2,
+    isolatedMeaningPt: "orelha / ouvido",
+    formationExplanationPt: "Pictograma estilizado de uma orelha humana.",
+    components: [
+      { symbol: "耳", pinyin: "ěr", meaningPt: "orelha", role: "pictográfico" }
+    ]
+  },
+  "汗": {
+    char: "汗", pinyin: "hàn", hskLevel: 2,
+    isolatedMeaningPt: "suor",
+    formationExplanationPt: "Radical de água (氵) + fonético 干 (gān) → líquido que sai pela pele com calor ou medo.",
+    components: [
+      { symbol: "氵", pinyin: "shuǐ", meaningPt: "água / líquido", role: "semântico" },
+      { symbol: "干", pinyin: "gān", meaningPt: "base fonética", role: "fonético" }
+    ]
+  },
+  "爬": {
+    char: "爬", pinyin: "pá", hskLevel: 2,
+    isolatedMeaningPt: "subir / escalar / rastejar",
+    formationExplanationPt: "Radical de garra (爪) + fonético 巴 (bā) → subir usando mãos e pés, como subir escadas íngremes.",
+    components: [
+      { symbol: "爪", pinyin: "zhǎo", meaningPt: "garra / mão que agarra", role: "semântico" },
+      { symbol: "巴", pinyin: "bā", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "推": {
+    char: "推", pinyin: "tuī", hskLevel: 2,
+    isolatedMeaningPt: "empurrar",
+    formationExplanationPt: "Radical de mão (扌) + 隹 (pássaro/componente estrutural) → exercer força para frente com as mãos.",
+    components: [
+      { symbol: "扌", pinyin: "shǒu", meaningPt: "mão", role: "semântico" },
+      { symbol: "隹", pinyin: "zhuī", meaningPt: "componente estrutural", role: "estrutural" }
+    ]
+  },
+  "抖": {
+    char: "抖", pinyin: "dǒu", hskLevel: 3,
+    isolatedMeaningPt: "tremer / sacudir",
+    formationExplanationPt: "Radical de mão (扌) + fonético 斗 (dǒu) → vibrar ou tremer de frio ou medo (发抖).",
+    components: [
+      { symbol: "扌", pinyin: "shǒu", meaningPt: "mão", role: "semântico" },
+      { symbol: "斗", pinyin: "dǒu", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "奇": {
+    char: "奇", pinyin: "qí", hskLevel: 2,
+    isolatedMeaningPt: "estranho / incomum / maravilhoso",
+    formationExplanationPt: "大 (grande) + 可 (kě, fonético) → algo fora do comum, singular (奇怪).",
+    components: [
+      { symbol: "大", pinyin: "dà", meaningPt: "grande / notável", role: "semântico" },
+      { symbol: "可", pinyin: "kě", meaningPt: "componente fonético", role: "fonético" }
+    ]
   }
 };
 
