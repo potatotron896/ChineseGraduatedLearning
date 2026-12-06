@@ -442,21 +442,17 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
     root.setAttribute("data-zh-font", profile.preferences.zhFont);
 
     const themeColor = profile.preferences.darkMode ? "#040404" : "#ffffff";
-    const existingMetas = document.querySelectorAll('meta[name="theme-color"]');
-    if (existingMetas.length > 0) {
-      existingMetas.forEach((meta, idx) => {
-        if (idx === 0) {
-          meta.removeAttribute("media");
-          meta.setAttribute("content", themeColor);
-        } else {
-          meta.remove();
-        }
-      });
-    } else {
-      const meta = document.createElement("meta");
-      meta.name = "theme-color";
-      meta.content = themeColor;
-      document.head.appendChild(meta);
+    let themeMeta = document.querySelector<HTMLMetaElement>(
+      'meta[name="theme-color"][data-wendu-theme-color="true"]'
+    );
+    if (!themeMeta) {
+      themeMeta = document.createElement("meta");
+      themeMeta.name = "theme-color";
+      themeMeta.setAttribute("data-wendu-theme-color", "true");
+      document.head.appendChild(themeMeta);
+    }
+    if (themeMeta.getAttribute("content") !== themeColor) {
+      themeMeta.setAttribute("content", themeColor);
     }
   }, [isHydrated, profile.preferences.darkMode, profile.preferences.zhFont]);
 
