@@ -5242,6 +5242,10 @@ Object.assign(WORD_LEXICON, {
   "二零二九年": e("èr líng èr jiǔ nián", 1, "ano de 2029", "substantivo de tempo", "Em Mandarim, anos são lidos dígito por dígito seguidos de 年 (ano): 二 (2) 零 (0) 二 (2) 九 (9) 年."),
   "十点": e("shí diǎn", 1, "dez horas", "substantivo de tempo", "Formada por 十 (dez) + 点 (hora em ponto) → 10 horas."),
   "关灯": e("guāndēng", 1, "apagar a luz", "verbo separável", "Formada por 关 (fechar/desligar) + 灯 (lâmpada/luz) → apagar a luz."),
+  "汤姆": e("Tāngmǔ", 1, "Tom (amigo da família)", "nome próprio", "Transcrição fonética padrão de Tom em Mandarim: 汤 (tāng) + 姆 (mǔ)."),
+  "两天": e("liǎng tiān", 1, "dois dias", "expressão de tempo", "Formada por 两 (dois, antes de medida) + 天 (dia) → dois dias."),
+  "车里": e("chē lǐ", 1, "dentro do carro", "substantivo de lugar", "Formada por 车 (carro) + 里 (dentro) → interior do carro."),
+  "小门": e("xiǎomén", 1, "porta pequena / portinha", "substantivo", "Formada por 小 (pequena) + 门 (porta) → porta pequena ou saída lateral/dos fundos."),
 });
 
 export function tokenize(sentenceId: string, specs: TokenSpec[]): StoryToken[] {

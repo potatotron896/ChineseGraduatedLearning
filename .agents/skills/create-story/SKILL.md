@@ -52,22 +52,29 @@ Toda frase criada deve passar pelo checklist de **5 Regras Sintáticas do Mandar
 
 ---
 
-## 2. Regras de Distribuição Percentual de Vocabulário (HSK 3.0)
+## 2. Regras de Distribuição Percentual e Degraus Pedagógicos (HSK 3.0)
 
-Cada história tem um `targetHsk` (1 a 9 no padrão Novo HSK 3.0) e deve obedecer à distribuição de palavras (excluindo pontuação):
+Cada história tem um `targetHsk` inteiro (`1`, `2`, `3`... para o validador e filtros) e um **degrau pedagógico** (`1.0`, `1.5`, `2.0`, `2.5`, `3.0`).
 
-- **História Nível HSK 1 (Iniciante Total):**
-  - **≥ 85% de palavras HSK 1**
-  - **≤ 15% de palavras HSK 2**
-  - **0% de HSK 3+** (nomes próprios de personagens como `林明 Lín Míng` ou `小美 Xiǎoměi` contam como HSK 1 para fins de fluidez).
-- **História Nível HSK 2 (Básico):**
-  - **75% a 82% de palavras HSK 1**
-  - **15% a 22% de palavras HSK 2**
-  - **≤ 5% de palavras HSK 3**
-- **História Nível HSK 3 (Intermediário I):**
-  - **≥ 75% de palavras HSK 1 + HSK 2**
-  - **15% a 20% de palavras HSK 3**
-  - **≤ 5% de palavras HSK 4**
+> **Princípio de Progressão (uma variável por vez):** nunca aumente vocabulário novo e complexidade gramatical ao mesmo tempo. Primeiro sobe-se a **gramática** mantendo o vocabulário conhecido (`1.5`); depois mantém-se a gramática destravada para subir o **vocabulário** (`2.0`).
+
+Distribuição de palavras (excluindo pontuação; nomes próprios como `林明 Lín Míng` ou `小美 Xiǎoměi` contam como HSK 1):
+
+- **HSK 1.0 — Base / Conforto (`targetHsk: 1`):**
+  - **Vocabulário:** **≥ 95% HSK 1** · **≤ 5% HSK 2** · **0% HSK 3+**
+  - **Gramática:** frases curtas (6–12 caracteres), 1 oração por frase, ordem direta (STPVO). Foco em fluidez visual sem Pinyin.
+- **HSK 1.5 — Ponte Gramatical (`targetHsk: 1`):**
+  - **Vocabulário:** **≥ 88% HSK 1** · **≤ 12% HSK 2** (palavras novas muito repetidas) · **0% HSK 3+**
+  - **Gramática:** introduz estruturas do HSK 2 usando palavras conhecidas do HSK 1 — conectivos (`因为…所以…`, `虽然…但是…`), `觉得`, `得` de grau, modificadores maiores com `的`. Frases de 10–18 caracteres.
+- **HSK 2.0 — HSK 2 Suave (`targetHsk: 2`):**
+  - **Vocabulário:** **80% a 85% HSK 1** · **15% a 20% HSK 2** · **0% HSK 3+**
+  - **Gramática:** mantém as estruturas já destravadas no `1.5` (sem empilhar múltiplas orações complexas), agora expandindo o vocabulário HSK 2 em diálogos e cenas cotidianas.
+- **HSK 2.5 — HSK 2 Completo / Ponte HSK 3 (`targetHsk: 2`):**
+  - **Vocabulário:** **75% a 80% HSK 1** · **18% a 22% HSK 2** · **≤ 5% HSK 3**
+  - **Gramática:** frases compostas mais longas (até 22 caracteres), comparações (`比`), complementos de resultado/direção (`完`, `到`, `起来`, `出来`), partícula `过`/`着` e construções simples com `把`.
+- **HSK 3.0 — Intermediário I (`targetHsk: 3`):**
+  - **Vocabulário:** **≥ 75% HSK 1 + HSK 2** · **15% a 20% HSK 3** · **≤ 5% HSK 4**
+  - **Gramática:** narrativa mais livre, parágrafos densos, expressões idiomáticas simples e orações subordinadas naturais.
 
 > **Como validar a matemática:** Após criar ou editar o arquivo da história, sempre execute `npm run story:build`. O script `scripts/build-story.mjs` calculará a porcentagem matemática exata de cada capítulo e da história inteira, atualizará o campo `hskDistribution` automaticamente e avisará se a porcentagem estiver fora da meta.
 
@@ -114,15 +121,17 @@ O diferencial pedagógico do **WenDu** é que ao clicar em qualquer palavra da h
 
 Antes de escrever, defina (e mostre ao usuário) este briefing. Ele complementa a Passagem 1 (gramática) e a Seção 2 (porcentagens).
 
-**Entradas:** número e título do capítulo; resumo da história; resumo dos capítulos anteriores; evento do capítulo; nível HSK; personagens; palavras-alvo novas; palavras de revisão.
+**Entradas:** número e título do capítulo; resumo da história; resumo dos capítulos anteriores; evento do capítulo; nível HSK (`targetHsk`) e **degrau pedagógico** (`1.0`, `1.5`, `2.0`, `2.5` ou `3.0`); personagens; palavras-alvo novas; palavras de revisão.
 
 ### 5.1 Tamanho do capítulo (capítulos curtos demais não ensinam)
 
-| Nível | Frases | Caracteres (total) |
-|-------|--------|--------------------|
-| HSK 1 | 30 a 40 | 300 a 450 |
-| HSK 2 | 40 a 55 | 500 a 750 |
-| HSK 3 | 55 a 75 | 800 a 1200 |
+| Degrau | Frases | Caracteres (total) |
+|--------|--------|--------------------|
+| HSK 1.0 | 30 a 40 | 280 a 400 |
+| HSK 1.5 | 32 a 45 | 350 a 500 |
+| HSK 2.0 | 40 a 50 | 480 a 680 |
+| HSK 2.5 | 45 a 55 | 550 a 780 |
+| HSK 3.0 | 55 a 75 | 800 a 1200 |
 
 O capítulo deve ter começo, desenvolvimento (pelo menos 2 cenas ou momentos) e um gancho ou fecho emocional. Não repita frases só para encher: ganhe tamanho com cenas, diálogos e ações concretas.
 
@@ -133,8 +142,12 @@ O capítulo deve ter começo, desenvolvimento (pelo menos 2 cenas ou momentos) e
 - Vocabulário: use apenas palavras do nível-base e abaixo. A lista permitida é o teto; as porcentagens da Seção 2 continuam valendo.
 
 ### 5.3 Estrutura das frases
-- **Máximo de 18 caracteres por frase**, uma ideia por frase.
-- Gramática: apenas estruturas do nível (inclui 了, 的, 得, 地, 很, 没有 conforme a Passagem 1). Não use estruturas acima do nível.
+- **Limite de caracteres por frase (conforme o degrau):**
+  - `HSK 1.0`: **6 a 12 caracteres** (máx. 14), uma ideia simples por frase.
+  - `HSK 1.5` e `HSK 2.0`: **máximo de 18 caracteres** por frase (ex.: conectivos de duas cláusulas curtas).
+  - `HSK 2.5`: **máximo de 22 caracteres** por frase.
+  - `HSK 3.0`: **máximo de 26 caracteres** por frase.
+- Gramática: respeite estritamente o escopo do degrau na Seção 2 (inclui `了`, `的`, `得`, `地`, `很`, `没有` conforme a Passagem 1). No `HSK 1.5`, priorize gramática HSK 2 com vocabulário HSK 1; no `HSK 2.0`, mantenha a gramática acessível enquanto sobe o vocabulário.
 - Frases naturais, como um nativo escreveria. Evite chinês de livro didático.
 
 ### 5.4 Padrão repetido (obrigatório)
@@ -148,7 +161,7 @@ O texto deve **mostrar** o conflito e a emoção do personagem com ações e sin
 
 ### 5.6 Checklist de validação (antes de salvar)
 1. Contagem de frases e caracteres dentro da tabela 5.1.
-2. Nenhuma frase com mais de 18 caracteres.
+2. Tamanho e complexidade gramatical das frases dentro do limite do degrau escolhido (5.3 e Seção 2).
 3. Cada palavra-alvo com 5 ou mais ocorrências; cada palavra de revisão com 2 ou mais.
 4. Pelo menos um padrão repetido (5.4) identificado.
 5. Pelo menos 3 momentos de "mostrar, não dizer" (5.5).

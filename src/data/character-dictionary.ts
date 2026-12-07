@@ -4557,6 +4557,24 @@ export const CHARACTER_DICTIONARY: Record<string, CharacterEtymology> = {
       { symbol: "女", pinyin: "nǚ", meaningPt: "mulher / feminino", role: "semântico" },
       { symbol: "亚", pinyin: "yà", meaningPt: "componente fonético (yà)", role: "fonético" }
     ]
+  },
+  "汤": {
+    char: "汤", pinyin: "tāng", hskLevel: 1,
+    isolatedMeaningPt: "sopa / água quente (também usado em nomes estrangeiros)",
+    formationExplanationPt: "Composto fono-semântico: radical 氵 (água) à esquerda + 扬 simplificado (场/汤) à direita → originalmente água quente/sopa; usado na transcrição de 汤姆 (Tom).",
+    components: [
+      { symbol: "氵", pinyin: "shuǐ", meaningPt: "água / líquido", role: "semântico" },
+      { symbol: "𠃓", pinyin: "yáng", meaningPt: "componente estrutural/fonético", role: "fonético" }
+    ]
+  },
+  "姆": {
+    char: "姆", pinyin: "mǔ", hskLevel: 1,
+    isolatedMeaningPt: "ama / sílaba fonética 'Mu' (usada em nomes)",
+    formationExplanationPt: "Composto fono-semântico: radical 女 (mulher) à esquerda + 母 (mǔ, mãe) à direita indicando o som → usado na transcrição de nomes como 汤姆 (Tom).",
+    components: [
+      { symbol: "女", pinyin: "nǚ", meaningPt: "mulher", role: "semântico" },
+      { symbol: "母", pinyin: "mǔ", meaningPt: "mãe (som mǔ)", role: "fonético" }
+    ]
   }
 };
 
