@@ -37,6 +37,20 @@ function normalizeMeaning(m: string | undefined): string {
   return (m || "").trim().toLowerCase();
 }
 
+function maskPinyinToken(pinyinText: string, tokenPinyin: string | undefined): string | undefined {
+  if (!tokenPinyin) return undefined;
+  const parts = tokenPinyin.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return pinyinText;
+  const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = parts.map(escapeRe).join("\\s*");
+  const boundaryRe = new RegExp(`(?<![\\p{L}])${pattern}(?![\\p{L}])`, "iu");
+  if (boundaryRe.test(pinyinText)) {
+    return pinyinText.replace(boundaryRe, "____");
+  }
+  const fallbackRe = new RegExp(pattern, "i");
+  return pinyinText.replace(fallbackRe, "____");
+}
+
 function countHanzi(text: string): number {
   return (text.match(/[\u4e00-\u9fff]/g) || []).length;
 }
@@ -118,9 +132,10 @@ export function getChapterQuizQuestions(chapter: StoryChapter): ChapterQuizQuest
       usedHanzi.add(clozeEntry.token.hanzi);
 
       const blankZh = clozeEntry.sentence.zhText.replace(clozeEntry.token.hanzi, " ____ ");
-      const blankPinyin = clozeEntry.token.pinyin
-        ? clozeEntry.sentence.pinyinText.replace(clozeEntry.token.pinyin, "____")
-        : undefined;
+      const blankPinyin = maskPinyinToken(
+        clozeEntry.sentence.pinyinText,
+        clozeEntry.token.pinyin
+      );
 
       const rawOptions: ChapterQuizOption[] = [
         {
