@@ -5164,7 +5164,6 @@ Object.assign(WORD_LEXICON, {
   "新闻": e("xīnwén", 2, "notícia / noticiário", "substantivo", "新 (novo) + 闻 (ouvir/noticiar) → acontecimentos recentes divulgados na mídia."),
   "电视": e("diànshì", 1, "televisão", "substantivo", "电 (eletricidade) + 视 (visão/ver) → aparelho que transmite imagens à distância."),
   "停电": e("tíngdiàn", 2, "faltar energia / apagão", "verbo separável", "停 (parar) + 电 (eletricidade) → interrupção no fornecimento de energia."),
-  "味道": e("wèidào", 2, "gosto / cheiro / sabor", "substantivo", "味 (sabor) + 道 (caminho/qualidade) → gosto na boca ou cheiro no ar."),
   "吐": e("tǔ", 3, "cuspir / jogar para fora da boca", "verbo", "Radical 口 (boca) + 土 → expelir algo da boca."),
   "扔": e("rēng", 2, "jogar / arremessar", "verbo", "Radical 扌 (mão) + 乃 → lançar um objeto à distância."),
   "手电筒": e("shǒudiàntǒng", 3, "lanterna de mão", "substantivo", "手 (mão) + 电 (elétrico) + 筒 (tubo) → literalmente 'tubo elétrico de mão'."),
