@@ -33,6 +33,7 @@ import { useBackgroundMusic } from "@/context/BackgroundMusicContext";
 import { HskDistributionBar, getHskStyle } from "@/components/HskDistributionBar";
 import { EtymologyInspector } from "@/components/EtymologyInspector";
 import { ColoredPinyin } from "@/components/ColoredPinyin";
+import { ChapterComprehensionQuiz } from "@/components/ChapterComprehensionQuiz";
 import { getLocalDayString } from "@/lib/client-day";
 import {
   chapterGold,
@@ -944,6 +945,47 @@ export default function StoryReaderPage() {
               );
             })}
           </div>
+
+          {/* Mini-Desafio de Compreensão do Capítulo */}
+          <ChapterComprehensionQuiz
+            storySlug={story.slug}
+            storyTitlePt={story.titlePt}
+            chapter={chapter}
+            zhFontClass={
+              zhFont === "school"
+                ? "font-zh-school"
+                : zhFont === "book"
+                  ? "font-zh-book"
+                  : "font-zh"
+            }
+            pinyinMode={pinyinMode}
+            isLoggedIn={Boolean(profile.username)}
+            existingProgress={profile.chapterProgress[`${story.slug}:${chapter.id}`]}
+            isWordSaved={isWordSaved}
+            onToggleSaveWord={toggleVocabularyItem}
+            onQuizComplete={({ score, total, passed }) => {
+              const prevProg = profile.chapterProgress[`${story.slug}:${chapter.id}`];
+              const prevBest = prevProg?.quizBestScore ?? 0;
+              updateChapterProgress({
+                storySlug: story.slug,
+                chapterId: chapter.id,
+                completed: Boolean(prevProg?.completed),
+                lastSentenceId: prevProg?.lastSentenceId,
+                lastAudioMs: prevProg?.lastAudioMs,
+                quizBestScore: Math.max(prevBest, score),
+                quizTotal: total,
+                quizRewardClaimed: Boolean(prevProg?.quizRewardClaimed || passed),
+              });
+              if (passed) {
+                void recordEvent("chapter_quiz_completed", {
+                  storySlug: story.slug,
+                  chapterId: chapter.id,
+                  score,
+                  total,
+                });
+              }
+            }}
+          />
 
           {/* Post-Chapter Summary (when completed) */}
           {isChapterCompleted && (() => {
