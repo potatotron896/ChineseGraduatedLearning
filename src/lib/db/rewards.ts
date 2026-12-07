@@ -3,6 +3,9 @@ import { ensureInLeagueGroup } from "@/lib/db/leagues";
 import { BADGE_MAP } from "@/data/badges";
 import { STORIES } from "@/data/stories";
 import {
+  CHAPTER_QUIZ_BONUS_GOLD,
+  CHAPTER_QUIZ_BONUS_XP,
+  CHAPTER_QUIZ_MIN_RATIO,
   DAILY_GOAL_GOLD,
   DAILY_GOAL_XP,
   REWARDS_LAUNCH_AT,
@@ -41,6 +44,7 @@ const STORY_MAP = new Map(STORIES.map((s) => [s.slug, s]));
 export interface RewardActivityContext {
   day: string;
   chapter?: { storySlug: string; chapterId: string };
+  chapterQuiz?: { storySlug: string; chapterId: string; score: number; total: number };
   newlyUnlockedBadges?: UnlockedBadge[];
   streakDays?: number;
   checkReviews?: boolean;
@@ -420,6 +424,49 @@ export async function grantRewardsAfterActivity(
     grants.push(...chGrants);
   }
 
+  // 1b. Chapter comprehension quiz bonus (1x per chapter when >= 2/3 correct)
+  if (
+    ctx.chapterQuiz?.storySlug &&
+    ctx.chapterQuiz?.chapterId &&
+    ctx.chapterQuiz.total > 0 &&
+    ctx.chapterQuiz.score / ctx.chapterQuiz.total >= CHAPTER_QUIZ_MIN_RATIO
+  ) {
+    const refKey = `${ctx.chapterQuiz.storySlug}:${ctx.chapterQuiz.chapterId}`;
+    const storyObj = STORY_MAP.get(ctx.chapterQuiz.storySlug);
+    const chObj = storyObj?.chapters.find((c) => c.id === ctx.chapterQuiz!.chapterId);
+    const paidGold = await grantGold(
+      username,
+      "chapter_quiz",
+      refKey,
+      CHAPTER_QUIZ_BONUS_GOLD,
+      {
+        storySlug: ctx.chapterQuiz.storySlug,
+        chapterId: ctx.chapterQuiz.chapterId,
+        chapterTitlePt: chObj?.titlePt || ctx.chapterQuiz.chapterId,
+        score: ctx.chapterQuiz.score,
+        total: ctx.chapterQuiz.total,
+      }
+    );
+    const paidXp = await grantXp(
+      username,
+      "chapter_quiz",
+      refKey,
+      CHAPTER_QUIZ_BONUS_XP,
+      safeDay
+    );
+    if (paidGold || paidXp > 0) {
+      grants.push({
+        source: "chapter_quiz",
+        refKey,
+        gold: paidGold ? CHAPTER_QUIZ_BONUS_GOLD : 0,
+        xp: paidXp,
+        labelPt: chObj
+          ? `Mini-Desafio: ${chObj.titlePt}`
+          : "Mini-Desafio de Compreensão",
+      });
+    }
+  }
+
   // 2. Newly unlocked badges
   if (ctx.newlyUnlockedBadges && ctx.newlyUnlockedBadges.length > 0) {
     const sql = getDb();
@@ -787,6 +834,10 @@ function formatLedgerLabel(
       return metadata.chapterTitlePt
         ? `Capítulo: ${String(metadata.chapterTitlePt)}`
         : `Capítulo concluído (${refKey})`;
+    case "chapter_quiz":
+      return metadata.chapterTitlePt
+        ? `Mini-Desafio: ${String(metadata.chapterTitlePt)}`
+        : `Mini-Desafio concluído (${refKey})`;
     case "story":
       return metadata.storyTitlePt
         ? `História completa: ${String(metadata.storyTitlePt)}`

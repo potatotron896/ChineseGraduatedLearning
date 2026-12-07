@@ -86,6 +86,39 @@ export interface HskTargetRule {
   maxAbovePercentage: number;
 }
 
+export interface ChapterQuizOption {
+  id: string;
+  labelZh?: string;
+  labelPinyin?: string;
+  labelPt?: string;
+}
+
+export interface ChapterQuizQuestion {
+  id: string;
+  type: "comprehension" | "cloze" | "listening";
+  promptZh?: string;
+  promptPinyin?: string;
+  promptPt: string;
+  /** Optional hint (e.g. Portuguese translation of a cloze sentence) */
+  hintPt?: string;
+  options: ChapterQuizOption[];
+  correctOptionId: string;
+  explanationPt: string;
+  /** Optional audio clip from the chapter's own narration */
+  audioStartMs?: number;
+  audioEndMs?: number;
+  /** Optional target vocabulary word so the user can save it to SRS in 1 click */
+  targetVocab?: {
+    hanzi: string;
+    pinyin: string;
+    meaningPt: string;
+    compoundLogicPt?: string;
+    hskLevel: HskLevel;
+    exampleSentenceZh?: string;
+    exampleSentencePt?: string;
+  };
+}
+
 export interface StoryChapter {
   id: string;
   chapterNumber: number;
@@ -106,6 +139,8 @@ export interface StoryChapter {
     meaningPt: string;
     hskLevel: HskLevel;
   }[];
+  /** Optional authored comprehension questions; if omitted, auto-generated from chapter content */
+  comprehensionQuiz?: ChapterQuizQuestion[];
   sentences: StorySentence[];
 }
 
@@ -185,6 +220,9 @@ export interface ChapterProgress {
   completed: boolean;
   lastSentenceId?: string;
   lastAudioMs?: number;
+  quizBestScore?: number;
+  quizTotal?: number;
+  quizRewardClaimed?: boolean;
   updatedAt: string;
 }
 

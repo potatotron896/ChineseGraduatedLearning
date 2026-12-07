@@ -3,6 +3,7 @@ import type { PendingChapterReward } from "./rewards";
 
 export type UserEventType =
   | "chapter_completed"
+  | "chapter_quiz_completed"
   | "word_saved"
   | "card_reviewed"
   | "etymology_inspected"

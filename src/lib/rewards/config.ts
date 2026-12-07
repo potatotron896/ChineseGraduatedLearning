@@ -19,6 +19,10 @@ export const XP_HSK_MULTIPLIER: Record<number, number> = {
 export const CHAPTER_BASE_XP = 20;
 export const STORY_COMPLETE_XP = 50;
 
+export const CHAPTER_QUIZ_BONUS_GOLD = 10;
+export const CHAPTER_QUIZ_BONUS_XP = 15;
+export const CHAPTER_QUIZ_MIN_RATIO = 0.66;
+
 export const BADGE_GOLD_BY_TIER: Record<number, number> = {
   1: 25,
   2: 50,

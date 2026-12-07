@@ -4523,6 +4523,40 @@ export const CHARACTER_DICTIONARY: Record<string, CharacterEtymology> = {
       { symbol: "大", pinyin: "dà", meaningPt: "grande / notável", role: "semântico" },
       { symbol: "可", pinyin: "kě", meaningPt: "componente fonético", role: "fonético" }
     ]
+  },
+  "卫": {
+    char: "卫", pinyin: "wèi", hskLevel: 1,
+    isolatedMeaningPt: "guardar / proteger / defender",
+    formationExplanationPt: "Forma simplificada de 衛 (que originalmente mostrava passos patrulhando uma cidade) → sentido de guardar e proteger; usado no nome 大卫 (David).",
+    components: [
+      { symbol: "卫", pinyin: "wèi", meaningPt: "proteção / guarda", role: "pictográfico" }
+    ]
+  },
+  "娜": {
+    char: "娜", pinyin: "nà", hskLevel: 1,
+    isolatedMeaningPt: "graciosa / elegante (usado em nomes femininos)",
+    formationExplanationPt: "Composto fono-semântico: radical 女 (mulher) à esquerda + 那 (nà) à direita indicando a pronúncia → usado em nomes como 安娜 (Anna).",
+    components: [
+      { symbol: "女", pinyin: "nǚ", meaningPt: "mulher / feminino", role: "semântico" },
+      { symbol: "那", pinyin: "nà", meaningPt: "componente fonético (nà)", role: "fonético" }
+    ]
+  },
+  "米": {
+    char: "米", pinyin: "mǐ", hskLevel: 1,
+    isolatedMeaningPt: "arroz / grão / metro",
+    formationExplanationPt: "Pictograma antigo representando grãos de arroz separados por uma cruz central → significa arroz, metro e entra na transcrição de nomes como 米娅 (Mia).",
+    components: [
+      { symbol: "米", pinyin: "mǐ", meaningPt: "grãos de arroz", role: "pictográfico" }
+    ]
+  },
+  "娅": {
+    char: "娅", pinyin: "yà", hskLevel: 1,
+    isolatedMeaningPt: "elegante / sílaba fonética 'Ya' (usada em nomes femininos)",
+    formationExplanationPt: "Composto fono-semântico: radical 女 (mulher) à esquerda + 亚 (yà) à direita dando o som → muito usado em nomes femininos como 米娅 (Mia).",
+    components: [
+      { symbol: "女", pinyin: "nǚ", meaningPt: "mulher / feminino", role: "semântico" },
+      { symbol: "亚", pinyin: "yà", meaningPt: "componente fonético (yà)", role: "fonético" }
+    ]
   }
 };
 

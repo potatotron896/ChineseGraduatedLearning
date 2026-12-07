@@ -1,5 +1,6 @@
 export type GoldSource =
   | "chapter"
+  | "chapter_quiz"
   | "story"
   | "badge"
   | "daily_goal"
@@ -11,6 +12,7 @@ export type GoldSource =
 
 export type XpSource =
   | "chapter"
+  | "chapter_quiz"
   | "chapter_reread"
   | "story"
   | "reading_time"

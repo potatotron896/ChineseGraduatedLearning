@@ -5231,6 +5231,17 @@ Object.assign(WORD_LEXICON, {
   "凉": e("liáng", 2, "fresco / friozinho", "adjetivo", "Radical de gelo (冫) + 京 → temperatura fresca ou fria."),
   "梦": e("mèng", 2, "sonho", "substantivo", "Imagens e histórias que surgem durante o sono (坏梦 = pesadelo)."),
   "变成": e("biànchéng", 2, "transformar-se em / virar", "verbo com complemento", "变 (mudar) + 成 (tornar-se) → transformar-se completamente em outra coisa."),
+
+  // Vocabulário da história "Quem Está Lá Fora" (Universo O Exterminador do Futuro - HSK 1)
+  "大卫": e("Dàwèi", 1, "David (pai)", "nome próprio", "Transcrição fonética padrão de David em Mandarim: 大 (grande) + 卫 (proteger/guardar)."),
+  "安娜": e("Ānnà", 1, "Anna (mãe)", "nome próprio", "Transcrição fonética padrão de Anna em Mandarim: 安 (paz/segurança) + 娜 (graciosa)."),
+  "米娅": e("Mǐyà", 1, "Mia (filha)", "nome próprio", "Transcrição fonética padrão de Mia em Mandarim: 米 (mǐ) + 娅 (yà)."),
+  "小黑": e("Xiǎohēi", 1, "Xiaohei (cachorro da família)", "nome próprio", "Formada por 小 (pequeno/carinhoso) + 黑 (preto) → apelido muito comum para cães pretos na China."),
+  "家人": e("jiārén", 1, "família / familiares", "substantivo", "Formada por 家 (casa/lar) + 人 (pessoas) → as pessoas da família."),
+  "女儿": e("nǚ'ér", 1, "filha", "substantivo", "Formada por 女 (mulher/feminino) + 儿 (filho/criança) → filha."),
+  "二零二九年": e("èr líng èr jiǔ nián", 1, "ano de 2029", "substantivo de tempo", "Em Mandarim, anos são lidos dígito por dígito seguidos de 年 (ano): 二 (2) 零 (0) 二 (2) 九 (9) 年."),
+  "十点": e("shí diǎn", 1, "dez horas", "substantivo de tempo", "Formada por 十 (dez) + 点 (hora em ponto) → 10 horas."),
+  "关灯": e("guāndēng", 1, "apagar a luz", "verbo separável", "Formada por 关 (fechar/desligar) + 灯 (lâmpada/luz) → apagar a luz."),
 });
 
 export function tokenize(sentenceId: string, specs: TokenSpec[]): StoryToken[] {

@@ -19,6 +19,11 @@ import {
 import { STORIES } from "@/data/stories";
 import { useUser } from "@/context/UserContext";
 import { HskDistributionBar, getHskStyle } from "@/components/HskDistributionBar";
+import {
+  buildKnownVocabulary,
+  computeStoryComprehension,
+  getComprehensionBadgeClass,
+} from "@/lib/comprehension";
 import type { HskLevel, StoryCategory, StoryIndexItem } from "@/types/story";
 
 const CATEGORIES: ("Todas" | StoryCategory)[] = [
@@ -36,7 +41,21 @@ export default function CatalogPage() {
   const [selectedCategory, setSelectedCategory] = useState<"Todas" | StoryCategory>("Todas");
   const [selectedHsk, setSelectedHsk] = useState<"Todos" | HskLevel>("Todos");
   const [selectedStatus, setSelectedStatus] = useState<"todos" | "em_andamento" | "concluidos">("todos");
+  const [sortByRecommended, setSortByRecommended] = useState(false);
   const [activeStoryModal, setActiveStoryModal] = useState<StoryIndexItem | null>(null);
+
+  const knownVocab = useMemo(
+    () => buildKnownVocabulary(STORIES, profile),
+    [profile]
+  );
+
+  const storyComprehensionMap = useMemo(() => {
+    const map = new Map<string, ReturnType<typeof computeStoryComprehension>>();
+    for (const story of STORIES) {
+      map.set(story.id, computeStoryComprehension(story, knownVocab));
+    }
+    return map;
+  }, [knownVocab]);
 
   const continueReading = useMemo(() => {
     const entries = Object.values(profile.chapterProgress);
@@ -102,7 +121,7 @@ export default function CatalogPage() {
   };
 
   const filteredStories = useMemo(() => {
-    return STORIES.filter((story) => {
+    const list = STORIES.filter((story) => {
       if (selectedCategory !== "Todas" && story.category !== selectedCategory) {
         return false;
       }
@@ -129,7 +148,39 @@ export default function CatalogPage() {
       }
       return true;
     });
-  }, [searchQuery, selectedCategory, selectedHsk, selectedStatus, profile.chapterProgress]);
+
+    if (!sortByRecommended) return list;
+
+    return [...list].sort((a, b) => {
+      const statsA = getStoryProgressStats(a);
+      const statsB = getStoryProgressStats(b);
+      if (statsA.isCompleted !== statsB.isCompleted) {
+        return statsA.isCompleted ? 1 : -1;
+      }
+      const compA = storyComprehensionMap.get(a.id);
+      const compB = storyComprehensionMap.get(b.id);
+      if (!compA || !compB) return 0;
+
+      const scoreOf = (story: StoryIndexItem, comp: ReturnType<typeof computeStoryComprehension>) => {
+        if (comp.isStarterMode) {
+          return (story.targetHsk === 1 ? 100 : 20 - story.targetHsk * 10) - story.estimatedMinutes * 0.5;
+        }
+        const bandBonus =
+          comp.band === "ideal" ? 40 : comp.band === "challenging" ? 20 : comp.band === "fluent" ? 15 : 0;
+        return 100 - Math.abs(comp.coveragePct - 87) * 1.5 + bandBonus - story.targetHsk * 2;
+      };
+
+      return scoreOf(b, compB) - scoreOf(a, compA);
+    });
+  }, [
+    searchQuery,
+    selectedCategory,
+    selectedHsk,
+    selectedStatus,
+    sortByRecommended,
+    profile.chapterProgress,
+    storyComprehensionMap,
+  ]);
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-10">
@@ -261,6 +312,22 @@ export default function CatalogPage() {
                 <option value="em_andamento">Em andamento</option>
                 <option value="concluidos">Concluídos</option>
               </select>
+
+              {/* i+1 Recommendation Sort Toggle */}
+              <button
+                type="button"
+                onClick={() => setSortByRecommended((v) => !v)}
+                aria-pressed={sortByRecommended}
+                title="Ordenar histórias priorizando a zona ideal i+1 (82%–92% de vocabulário conhecido)"
+                className={`px-2.5 py-1.5 min-h-[36px] sm:min-h-0 rounded-md border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors shrink-0 ${
+                  sortByRecommended
+                    ? "bg-jade-soft border-jade-border text-jade"
+                    : "bg-surface border-border text-muted hover:text-ink"
+                }`}
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Ideal (i+1)</span>
+              </button>
             </div>
 
             {/* Category Filter */}
@@ -320,6 +387,7 @@ export default function CatalogPage() {
             {filteredStories.map((story) => {
               const stats = getStoryProgressStats(story);
               const hskBadge = getHskStyle(story.targetHsk);
+              const comp = storyComprehensionMap.get(story.id);
 
               return (
                 <article
@@ -328,7 +396,7 @@ export default function CatalogPage() {
                 >
                   <div className="p-4 sm:p-5">
                     {/* Top Row: HSK Badge, Category, Chapters Count */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                       <div className="flex items-center gap-2">
                         <span
                           className={`px-2.5 py-0.5 rounded-full text-xs font-semibold border ${hskBadge.badge}`}
@@ -352,6 +420,26 @@ export default function CatalogPage() {
                         </span>
                       </div>
                     </div>
+
+                    {/* Personal Comprehension i+1 Badge */}
+                    {comp && (
+                      <div className="mb-3 flex items-center justify-between gap-2">
+                        <span
+                          title={comp.descriptionPt}
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border ${getComprehensionBadgeClass(
+                            comp.tone
+                          )}`}
+                        >
+                          <Sparkles className="w-3 h-3 shrink-0" />
+                          <span>{comp.shortBadgePt}</span>
+                        </span>
+                        {!comp.isStarterMode && (
+                          <span className="text-[11px] text-muted font-mono">
+                            +{comp.unknownCount} novas
+                          </span>
+                        )}
+                      </div>
+                    )}
 
                     {/* Chinese Title + Pinyin + PT Title */}
                     <div className="mb-3">
@@ -495,6 +583,34 @@ export default function CatalogPage() {
                   {activeStoryModal.synopsisPt}
                 </p>
               </div>
+
+              {/* Personal i+1 Comprehension Estimate */}
+              {(() => {
+                const modalComp = storyComprehensionMap.get(activeStoryModal.id);
+                if (!modalComp) return null;
+                return (
+                  <div className="p-3.5 rounded-lg bg-surface border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getComprehensionBadgeClass(
+                            modalComp.tone
+                          )}`}
+                        >
+                          <Sparkles className="w-3.5 h-3.5" />
+                          <span>{modalComp.shortBadgePt}</span>
+                        </span>
+                        <span className="text-xs font-semibold text-ink">
+                          {modalComp.labelPt}
+                        </span>
+                      </div>
+                      <p className="text-xs text-muted leading-relaxed">
+                        {modalComp.descriptionPt}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })()}
 
               {/* HSK Percentage Breakdown Box */}
               <div className="p-4 rounded-lg bg-surface border border-border">

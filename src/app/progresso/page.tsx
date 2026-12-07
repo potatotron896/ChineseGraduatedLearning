@@ -8,6 +8,7 @@ import {
   BookMarked,
   BookOpen,
   CheckCircle2,
+  ChevronRight,
   Clock,
   Download,
   Flame,
@@ -15,13 +16,17 @@ import {
   Layers,
   ShieldCheck,
   Snowflake,
+  Sparkles,
   Target,
   Headphones,
 } from "lucide-react";
 import { useUser } from "@/context/UserContext";
 import { STORIES } from "@/data/stories";
 import { getHskStyle } from "@/components/HskDistributionBar";
-import type { HskLevel } from "@/types/story";
+import {
+  computeHskReadiness,
+  getComprehensionBadgeClass,
+} from "@/lib/comprehension";
 
 const GOAL_OPTIONS = [5, 10, 15, 20, 30];
 
@@ -75,34 +80,11 @@ export default function ProgressPage() {
     return `${mins} min`;
   }
 
-  // Estimativa de nível: palavras únicas vistas por nível HSK em capítulos concluídos + vocabulário salvo
-  const seenHskWords = useMemo(() => {
-    const sets: Record<number, Set<string>> = { 1: new Set(), 2: new Set(), 3: new Set() };
-    for (const story of STORIES) {
-      for (const ch of story.chapters) {
-        const key = `${story.slug}:${ch.id}`;
-        if (!profile.chapterProgress[key]?.completed) continue;
-        if (ch.uniqueWordsByHsk) {
-          for (const [lvlStr, words] of Object.entries(ch.uniqueWordsByHsk)) {
-            const lvl = Number(lvlStr);
-            if (!sets[lvl]) sets[lvl] = new Set();
-            for (const w of words) {
-              sets[lvl].add(w);
-            }
-          }
-        }
-      }
-    }
-    for (const item of Object.values(profile.savedVocabulary)) {
-      const lvl = item.hskLevel || 1;
-      if (!sets[lvl]) sets[lvl] = new Set();
-      sets[lvl].add(item.hanzi);
-    }
-    return Object.entries(sets)
-      .map(([lvl, set]) => ({ level: Number(lvl) as HskLevel, count: set.size }))
-      .filter((x) => x.level <= 3 || x.count > 0)
-      .sort((a, b) => a.level - b.level);
-  }, [profile.chapterProgress, profile.savedVocabulary]);
+  // Radar de Prontidão HSK 3.0 + Recomendação de próxima leitura (i+1)
+  const hskReadiness = useMemo(
+    () => computeHskReadiness(STORIES, profile),
+    [profile]
+  );
 
   function downloadFile(content: string, filename: string, mimeType: string) {
     const blob = new Blob([content], { type: mimeType });
@@ -311,35 +293,97 @@ export default function ProgressPage() {
           </div>
         </section>
 
-        <section className="rounded-lg border border-border bg-surface p-5 space-y-3">
-          <h2 className="text-sm font-bold text-ink flex items-center gap-2">
-            <GraduationCap className="w-4 h-4 text-jade" />
-            <span>Estimativa de Vocabulário Visto (HSK 3.0)</span>
-          </h2>
+        <section className="rounded-lg border border-border bg-surface p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-bold text-ink flex items-center gap-2">
+              <GraduationCap className="w-4 h-4 text-jade" />
+              <span>Radar de Prontidão HSK 3.0</span>
+            </h2>
+            <span className="text-[11px] font-mono text-muted">
+              {hskReadiness.totalKnownWords} conhecidas · {hskReadiness.totalSavedWords} no SRS
+            </span>
+          </div>
           <p className="text-xs text-muted">
-            Palavras únicas encontradas nos capítulos que você concluiu e no seu vocabulário salvo:
+            Cobertura do seu vocabulário (capítulos concluídos + flashcards salvos) frente às metas oficiais do HSK 3.0:
           </p>
-          <div className="grid grid-cols-3 gap-2.5">
-            {seenHskWords.map((item) => {
+          <div className="space-y-3">
+            {hskReadiness.levels.map((item) => {
               const style = getHskStyle(item.level);
               return (
                 <div
                   key={item.level}
-                  className="rounded-md border border-border bg-canvas p-3 text-center"
+                  className="rounded-md border border-border bg-canvas p-3 space-y-1.5"
                 >
-                  <span
-                    className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold border ${style.badge}`}
-                  >
-                    HSK {item.level}
-                  </span>
-                  <div className="text-xl font-bold font-mono text-ink mt-1.5">
-                    {item.count}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold border ${style.badge}`}
+                      >
+                        HSK {item.level}
+                      </span>
+                      <span className="text-xs font-mono font-bold text-ink">
+                        {item.seenCount} / {item.targetWords}
+                      </span>
+                      <span className="text-[11px] text-muted">
+                        ({item.seenPct}%)
+                      </span>
+                    </div>
+                    <span className="text-[11px] text-muted">
+                      {item.savedCount} no SRS
+                    </span>
                   </div>
-                  <div className="text-[11px] text-muted">palavras únicas</div>
+                  <div className="h-2 rounded-full bg-surface border border-border overflow-hidden relative">
+                    <div
+                      className="h-full bg-jade/35 transition-all duration-300"
+                      style={{ width: `${item.seenPct}%` }}
+                    />
+                    {item.savedPct > 0 && (
+                      <div
+                        className="h-full bg-jade absolute top-0 left-0 transition-all duration-300"
+                        style={{ width: `${item.savedPct}%` }}
+                      />
+                    )}
+                  </div>
                 </div>
               );
             })}
           </div>
+
+          {hskReadiness.recommended && (
+            <Link
+              href={`/stories/${hskReadiness.recommended.story.slug}/chapter/${hskReadiness.recommended.nextChapterId}`}
+              className="group block rounded-md border border-jade-border bg-jade-soft/45 hover:bg-jade-soft p-3.5 transition-colors"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0 space-y-1">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-jade inline-flex items-center gap-1">
+                      <Sparkles className="w-3 h-3" />
+                      <span>Próxima Leitura Recomendada</span>
+                    </span>
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${getComprehensionBadgeClass(
+                        hskReadiness.recommended.comprehension.tone
+                      )}`}
+                    >
+                      {hskReadiness.recommended.comprehension.shortBadgePt}
+                    </span>
+                  </div>
+                  <div className="text-sm font-semibold text-ink truncate">
+                    <span className="font-zh mr-1.5">
+                      {hskReadiness.recommended.story.titleZh}
+                    </span>
+                    {hskReadiness.recommended.story.titlePt}
+                  </div>
+                  <p className="text-[11px] text-muted leading-snug">
+                    Cap. {hskReadiness.recommended.nextChapterNumber}: {hskReadiness.recommended.nextChapterTitlePt} —{" "}
+                    {hskReadiness.recommended.reasonPt}
+                  </p>
+                </div>
+                <ChevronRight className="w-4 h-4 text-jade shrink-0 mt-1 group-hover:translate-x-0.5 transition-transform" />
+              </div>
+            </Link>
+          )}
         </section>
       </div>
 

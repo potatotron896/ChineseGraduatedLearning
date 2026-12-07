@@ -166,12 +166,25 @@ export async function recordUserEvent(
     return { inserted: true, newlyUnlocked: [], rewards: [] };
   }
 
+  const quizPayload =
+    event.type === "chapter_quiz_completed" &&
+    event.payload?.storySlug &&
+    event.payload?.chapterId
+      ? {
+          storySlug: String(event.payload.storySlug),
+          chapterId: String(event.payload.chapterId),
+          score: Number(event.payload.score) || 0,
+          total: Number(event.payload.total) || 0,
+        }
+      : undefined;
+
   const { newlyUnlocked, streak } = await evaluateAndUnlockBadges(username, safeDay);
   const rewards = await grantRewardsAfterActivity(username, {
     day: safeDay,
     ...(chapterSlug && chapterId
       ? { chapter: { storySlug: chapterSlug, chapterId } }
       : {}),
+    ...(quizPayload ? { chapterQuiz: quizPayload } : {}),
     newlyUnlockedBadges: newlyUnlocked,
     streakDays: streak.currentStreak,
     checkReviews: event.type === "card_reviewed",

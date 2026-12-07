@@ -10,6 +10,7 @@ import { STORY_PASSAGEIRO_NAO_EXISTE } from "./stories/o-passageiro-que-nao-exis
 import { STORY_HOMEM_DO_AMANHA } from "./stories/o-homem-que-veio-do-amanha";
 import { STORY_RACCOON_CITY } from "./stories/noite-de-chuva-em-raccoon-city";
 import { STORY_SEXTO_ANDAR_RACCOON } from "./stories/a-ultima-chave-do-sexto-andar";
+import { STORY_QUEM_ESTA_LA_FORA } from "./stories/quem-esta-la-fora";
 
 function chars(word: string, pinyins: string[], hsks: (1|2|3|4)[], meanings: string[]) {
   return Array.from(word).map((ch, idx) =>
@@ -391,4 +392,5 @@ export const RAW_STORIES: Omit<Story, "hskDistribution" | "totalWords" | "totalU
   STORY_HOMEM_DO_AMANHA,
   STORY_RACCOON_CITY,
   STORY_SEXTO_ANDAR_RACCOON,
+  STORY_QUEM_ESTA_LA_FORA,
 ];
