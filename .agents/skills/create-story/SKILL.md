@@ -156,4 +156,9 @@ O texto deve **mostrar** o conflito e a emoção do personagem com ações e sin
 7. Auditoria gramatical da Passagem 1 concluída.
 8. Rodar `npm run story:build` e corrigir qualquer aviso de porcentagem.
 
+### 5.7 Mini-Desafio de Compreensão (`comprehensionQuiz` — recomendado)
+Cada capítulo pode incluir o array opcional `comprehensionQuiz` com **3 perguntas autorais** (se omitido, o app gera automaticamente 3 desafios de Cloze, Escuta e Contexto). Quando escrever perguntas autorais:
+- Inclua **2 perguntas de interpretação** (`type: "comprehension"`) sobre eventos/motivações do capítulo — com `promptZh` e `promptPinyin` no nível HSK da história, `promptPt`, 3–4 `options` plausíveis e `explanationPt` clara.
+- Inclua **1 pergunta de lacuna** (`type: "cloze"`) usando uma frase real do capítulo com uma das `targetWords` substituída por `____` e `targetVocab` preenchido para permitir salvar no SRS em 1 clique.
+
 Na resposta final, informe a contagem de frases, caracteres e ocorrências de cada palavra-alvo.
