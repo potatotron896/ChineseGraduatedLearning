@@ -35,12 +35,14 @@ const CATEGORIES: ("Todas" | StoryCategory)[] = [
 
 const HSK_FILTERS: ("Todos" | HskLevel)[] = ["Todos", 1, 2, 3];
 
+type ReadingStatusFilter = "todos" | "em_andamento" | "nao_lidas" | "concluidos";
+
 export default function CatalogPage() {
   const { profile, srsDueCount } = useUser();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<"Todas" | StoryCategory>("Todas");
   const [selectedHsk, setSelectedHsk] = useState<"Todos" | HskLevel>("Todos");
-  const [selectedStatus, setSelectedStatus] = useState<"todos" | "em_andamento" | "concluidos">("todos");
+  const [selectedStatus, setSelectedStatus] = useState<ReadingStatusFilter>("todos");
   const [sortByRecommended, setSortByRecommended] = useState(false);
   const [activeStoryModal, setActiveStoryModal] = useState<StoryIndexItem | null>(null);
 
@@ -82,43 +84,94 @@ export default function CatalogPage() {
     return story && chapter ? { story, chapter, progress: latest } : null;
   }, [profile.chapterProgress]);
 
-  const getStoryProgressStats = (story: StoryIndexItem) => {
-    let completedChapters = 0;
-    let startedChapters = 0;
-    let firstUnfinishedChapterId = story.chapters[0]?.id || "ch-1";
-    let foundUnfinished = false;
-
-    for (const ch of story.chapters) {
-      const key = `${story.slug}:${ch.id}`;
-      const prog = profile.chapterProgress[key];
-      if (prog) {
-        startedChapters++;
-        if (prog.completed) {
-          completedChapters++;
-        } else if (!foundUnfinished) {
-          firstUnfinishedChapterId = ch.id;
-          foundUnfinished = true;
-        }
-      } else if (!foundUnfinished) {
-        firstUnfinishedChapterId = ch.id;
-        foundUnfinished = true;
+  const storyStatsMap = useMemo(() => {
+    const map = new Map<
+      string,
+      {
+        completedChapters: number;
+        totalChapters: number;
+        isCompleted: boolean;
+        isInProgress: boolean;
+        isUnread: boolean;
+        pct: number;
+        resumeChapterId: string;
+        resumeChapterNumber: number;
+        chapterStates: ("completed" | "in_progress" | "unread")[];
       }
+    >();
+
+    for (const story of STORIES) {
+      let completedChapters = 0;
+      let startedChapters = 0;
+      let firstUnfinishedChapterId = story.chapters[0]?.id || "ch-1";
+      let firstUnfinishedChapterNumber = story.chapters[0]?.chapterNumber || 1;
+      let foundUnfinished = false;
+      const chapterStates: ("completed" | "in_progress" | "unread")[] = [];
+
+      for (const ch of story.chapters) {
+        const key = `${story.slug}:${ch.id}`;
+        const prog = profile.chapterProgress[key];
+        if (prog) {
+          startedChapters++;
+          if (prog.completed) {
+            completedChapters++;
+            chapterStates.push("completed");
+          } else {
+            chapterStates.push("in_progress");
+            if (!foundUnfinished) {
+              firstUnfinishedChapterId = ch.id;
+              firstUnfinishedChapterNumber = ch.chapterNumber;
+              foundUnfinished = true;
+            }
+          }
+        } else {
+          chapterStates.push("unread");
+          if (!foundUnfinished) {
+            firstUnfinishedChapterId = ch.id;
+            firstUnfinishedChapterNumber = ch.chapterNumber;
+            foundUnfinished = true;
+          }
+        }
+      }
+
+      const total = story.chapters.length;
+      const isCompleted = completedChapters === total && total > 0;
+      const isInProgress = startedChapters > 0 && !isCompleted;
+      const isUnread = !isInProgress && !isCompleted;
+      const pct = total > 0 ? Math.round((completedChapters / total) * 100) : 0;
+
+      map.set(story.id, {
+        completedChapters,
+        totalChapters: total,
+        isCompleted,
+        isInProgress,
+        isUnread,
+        pct,
+        resumeChapterId: firstUnfinishedChapterId,
+        resumeChapterNumber: firstUnfinishedChapterNumber,
+        chapterStates,
+      });
     }
 
-    const total = story.chapters.length;
-    const isCompleted = completedChapters === total && total > 0;
-    const isInProgress = startedChapters > 0 && !isCompleted;
-    const pct = total > 0 ? Math.round((completedChapters / total) * 100) : 0;
+    return map;
+  }, [profile.chapterProgress]);
 
+  const statusCounts = useMemo(() => {
+    let emAndamento = 0;
+    let naoLidas = 0;
+    let concluidos = 0;
+    for (const stats of storyStatsMap.values()) {
+      if (stats.isInProgress) emAndamento++;
+      else if (stats.isCompleted) concluidos++;
+      else naoLidas++;
+    }
     return {
-      completedChapters,
-      totalChapters: total,
-      isCompleted,
-      isInProgress,
-      pct,
-      resumeChapterId: firstUnfinishedChapterId,
+      todos: STORIES.length,
+      em_andamento: emAndamento,
+      nao_lidas: naoLidas,
+      concluidos,
     };
-  };
+  }, [storyStatsMap]);
 
   const filteredStories = useMemo(() => {
     const list = STORIES.filter((story) => {
@@ -128,12 +181,17 @@ export default function CatalogPage() {
       if (selectedHsk !== "Todos" && story.targetHsk !== selectedHsk) {
         return false;
       }
-      const stats = getStoryProgressStats(story);
-      if (selectedStatus === "em_andamento" && !stats.isInProgress) {
-        return false;
-      }
-      if (selectedStatus === "concluidos" && !stats.isCompleted) {
-        return false;
+      const stats = storyStatsMap.get(story.id);
+      if (stats) {
+        if (selectedStatus === "em_andamento" && !stats.isInProgress) {
+          return false;
+        }
+        if (selectedStatus === "nao_lidas" && !stats.isUnread) {
+          return false;
+        }
+        if (selectedStatus === "concluidos" && !stats.isCompleted) {
+          return false;
+        }
       }
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
@@ -149,13 +207,22 @@ export default function CatalogPage() {
       return true;
     });
 
-    if (!sortByRecommended) return list;
+    if (!sortByRecommended) {
+      const rankOf = (storyId: string) => {
+        const stats = storyStatsMap.get(storyId);
+        if (!stats) return 1;
+        if (stats.isInProgress) return 0;
+        if (stats.isUnread) return 1;
+        return 2;
+      };
+      return [...list].sort((a, b) => rankOf(a.id) - rankOf(b.id));
+    }
 
     return [...list].sort((a, b) => {
-      const statsA = getStoryProgressStats(a);
-      const statsB = getStoryProgressStats(b);
-      if (statsA.isCompleted !== statsB.isCompleted) {
-        return statsA.isCompleted ? 1 : -1;
+      const statsA = storyStatsMap.get(a.id);
+      const statsB = storyStatsMap.get(b.id);
+      if (Boolean(statsA?.isCompleted) !== Boolean(statsB?.isCompleted)) {
+        return statsA?.isCompleted ? 1 : -1;
       }
       const compA = storyComprehensionMap.get(a.id);
       const compB = storyComprehensionMap.get(b.id);
@@ -178,7 +245,7 @@ export default function CatalogPage() {
     selectedHsk,
     selectedStatus,
     sortByRecommended,
-    profile.chapterProgress,
+    storyStatsMap,
     storyComprehensionMap,
   ]);
 
@@ -297,21 +364,45 @@ export default function CatalogPage() {
                 })}
               </div>
 
-              {/* Reading Status Filter */}
-              <select
-                aria-label="Filtrar por progresso de leitura"
-                value={selectedStatus}
-                onChange={(e) =>
-                  setSelectedStatus(
-                    e.target.value as "todos" | "em_andamento" | "concluidos"
-                  )
-                }
-                className="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 rounded-md border border-border bg-surface text-xs font-medium text-ink focus:outline-none focus:border-jade shrink-0"
+              {/* Reading Status Filter Tabs */}
+              <div
+                className="inline-flex items-center bg-surface border border-border rounded-md p-0.5 max-w-full overflow-x-auto no-scrollbar"
+                role="group"
+                aria-label="Filtrar por status de leitura"
               >
-                <option value="todos">Status: Todos</option>
-                <option value="em_andamento">Em andamento</option>
-                <option value="concluidos">Concluídos</option>
-              </select>
+                {(
+                  [
+                    { key: "todos", label: "Todas", count: statusCounts.todos },
+                    { key: "em_andamento", label: "Em leitura", count: statusCounts.em_andamento },
+                    { key: "nao_lidas", label: "Não lidas", count: statusCounts.nao_lidas },
+                    { key: "concluidos", label: "Concluídas", count: statusCounts.concluidos },
+                  ] as const
+                ).map((item) => {
+                  const active = selectedStatus === item.key;
+                  return (
+                    <button
+                      key={item.key}
+                      type="button"
+                      onClick={() => setSelectedStatus(item.key)}
+                      aria-pressed={active}
+                      className={`px-2.5 py-1.5 sm:py-1 min-h-[34px] sm:min-h-0 rounded-[5px] text-xs font-medium whitespace-nowrap transition-colors inline-flex items-center gap-1.5 ${
+                        active
+                          ? "bg-ink text-canvas font-semibold"
+                          : "text-muted hover:text-ink"
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <span
+                        className={`text-[11px] font-mono tabular-nums ${
+                          active ? "text-canvas/80" : "text-subtle"
+                        }`}
+                      >
+                        {item.count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
 
               {/* i+1 Recommendation Sort Toggle */}
               <button
@@ -385,14 +476,30 @@ export default function CatalogPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredStories.map((story) => {
-              const stats = getStoryProgressStats(story);
+              const stats = storyStatsMap.get(story.id) ?? {
+                completedChapters: 0,
+                totalChapters: story.chapters.length,
+                isCompleted: false,
+                isInProgress: false,
+                isUnread: true,
+                pct: 0,
+                resumeChapterId: story.chapters[0]?.id || "ch-1",
+                resumeChapterNumber: story.chapters[0]?.chapterNumber || 1,
+                chapterStates: story.chapters.map(() => "unread" as const),
+              };
               const hskBadge = getHskStyle(story.targetHsk);
               const comp = storyComprehensionMap.get(story.id);
+
+              const cardSurfaceClass = stats.isInProgress
+                ? "border-jade-border bg-surface hover:border-jade"
+                : stats.isCompleted
+                  ? "border-border bg-canvas hover:border-jade-border"
+                  : "border-border bg-surface hover:border-jade-border";
 
               return (
                 <article
                   key={story.id}
-                  className="rounded-lg border border-border bg-surface flex flex-col justify-between transition-colors hover:border-jade-border"
+                  className={`rounded-lg border flex flex-col justify-between transition-colors ${cardSurfaceClass}`}
                 >
                   <div className="p-4 sm:p-5">
                     {/* Top Row: HSK Badge, Category, Chapters Count */}
@@ -421,23 +528,42 @@ export default function CatalogPage() {
                       </div>
                     </div>
 
-                    {/* Personal Comprehension i+1 Badge */}
-                    {comp && (
-                      <div className="mb-3 flex items-center justify-between gap-2">
-                        <span
-                          title={comp.descriptionPt}
-                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border ${getComprehensionBadgeClass(
-                            comp.tone
-                          )}`}
-                        >
-                          <Sparkles className="w-3 h-3 shrink-0" />
-                          <span>{comp.shortBadgePt}</span>
-                        </span>
-                        {!comp.isStarterMode && (
-                          <span className="text-[11px] text-muted font-mono">
-                            +{comp.unknownCount} novas
+                    {/* Personal Comprehension i+1 Badge + Reading Status Badge */}
+                    {(comp || stats.isInProgress || stats.isCompleted) && (
+                      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                        {comp ? (
+                          <span
+                            title={comp.descriptionPt}
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border ${getComprehensionBadgeClass(
+                              comp.tone
+                            )}`}
+                          >
+                            <Sparkles className="w-3 h-3 shrink-0" />
+                            <span>{comp.shortBadgePt}</span>
                           </span>
+                        ) : (
+                          <span />
                         )}
+
+                        <div className="flex items-center gap-2">
+                          {comp && !comp.isStarterMode && !stats.isCompleted && (
+                            <span className="text-[11px] text-muted font-mono">
+                              +{comp.unknownCount} novas
+                            </span>
+                          )}
+                          {stats.isInProgress && (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-jade-soft text-jade border border-jade-border">
+                              <BookOpen className="w-3 h-3 shrink-0" />
+                              <span>Em leitura</span>
+                            </span>
+                          )}
+                          {stats.isCompleted && (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-jade-soft/70 text-jade border border-jade-border">
+                              <CheckCircle2 className="w-3 h-3 shrink-0" />
+                              <span>Concluída</span>
+                            </span>
+                          )}
+                        </div>
                       </div>
                     )}
 
@@ -459,7 +585,11 @@ export default function CatalogPage() {
                     </p>
 
                     {/* HSK Percentage Distribution Mini Panel */}
-                    <div className="p-3 rounded-md bg-canvas border border-border">
+                    <div
+                      className={`p-3 rounded-md border border-border ${
+                        stats.isCompleted ? "bg-surface" : "bg-canvas"
+                      }`}
+                    >
                       <div className="flex items-center justify-between text-[11px] font-semibold text-muted mb-1.5">
                         <span className="inline-flex items-center gap-1 text-ink">
                           <BarChart3 className="w-3.5 h-3.5 text-jade shrink-0" />
@@ -478,10 +608,50 @@ export default function CatalogPage() {
                         compact
                       />
                     </div>
+
+                    {/* Segmented Chapter Progress Bar (Active Reading Only) */}
+                    {stats.isInProgress && (
+                      <div className="mt-3 pt-3 border-t border-border/70">
+                        <div className="flex items-center justify-between text-[11px] mb-1.5">
+                          <span className="font-semibold text-jade">
+                            Progresso da leitura
+                          </span>
+                          <span className="font-mono text-muted tabular-nums">
+                            {stats.completedChapters}/{stats.totalChapters}{" "}
+                            {stats.totalChapters === 1 ? "capítulo" : "capítulos"}
+                          </span>
+                        </div>
+                        <div
+                          className="flex gap-1 h-1.5"
+                          role="progressbar"
+                          aria-valuenow={stats.completedChapters}
+                          aria-valuemin={0}
+                          aria-valuemax={stats.totalChapters}
+                          aria-label={`${stats.completedChapters} de ${stats.totalChapters} capítulos concluídos`}
+                        >
+                          {stats.chapterStates.map((chState, idx) => (
+                            <span
+                              key={story.chapters[idx]?.id ?? idx}
+                              className={`flex-1 rounded-full transition-colors ${
+                                chState === "completed"
+                                  ? "bg-jade"
+                                  : chState === "in_progress"
+                                    ? "bg-jade/45"
+                                    : "bg-border"
+                              }`}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   {/* Card Footer: Progress & Actions */}
-                  <div className="px-4 sm:px-5 py-3.5 border-t border-border bg-canvas/50 rounded-b-lg flex flex-wrap items-center justify-between gap-2">
+                  <div
+                    className={`px-4 sm:px-5 py-3.5 border-t border-border rounded-b-lg flex flex-wrap items-center justify-between gap-2 ${
+                      stats.isCompleted ? "bg-surface/60" : "bg-canvas/50"
+                    }`}
+                  >
                     <button
                       type="button"
                       onClick={() => setActiveStoryModal(story)}
@@ -492,19 +662,21 @@ export default function CatalogPage() {
 
                     <Link
                       href={`/stories/${story.slug}/chapter/${stats.resumeChapterId}`}
-                      className="px-3.5 py-2 min-h-[38px] rounded-md bg-jade text-canvas hover:bg-jade-deep text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
+                      className={
+                        stats.isCompleted
+                          ? "px-3.5 py-2 min-h-[38px] rounded-md border border-border bg-surface hover:bg-surface-elevated text-ink text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
+                          : "px-3.5 py-2 min-h-[38px] rounded-md bg-jade text-canvas hover:bg-jade-deep text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
+                      }
                     >
                       {stats.isCompleted ? (
                         <>
-                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                          <span>Reler História</span>
+                          <CheckCircle2 className="w-3.5 h-3.5 text-jade shrink-0" />
+                          <span>Reler</span>
                         </>
                       ) : stats.isInProgress ? (
                         <>
                           <Play className="w-3.5 h-3.5 fill-current shrink-0" />
-                          <span>
-                            Continuar ({stats.completedChapters}/{stats.totalChapters})
-                          </span>
+                          <span>Continuar · Cap. {stats.resumeChapterNumber}</span>
                         </>
                       ) : (
                         <>
@@ -656,12 +828,17 @@ export default function CatalogPage() {
                               <span className="text-xs font-mono text-muted">
                                 {ch.titlePinyin}
                               </span>
-                              {prog?.completed && (
+                              {prog?.completed ? (
                                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-jade-soft text-jade text-[11px] font-semibold">
                                   <CheckCircle2 className="w-3 h-3" />
                                   Lido
                                 </span>
-                              )}
+                              ) : prog ? (
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-jade-soft/60 text-jade border border-jade-border text-[11px] font-semibold">
+                                  <BookOpen className="w-3 h-3" />
+                                  Em andamento
+                                </span>
+                              ) : null}
                             </div>
                             <h4 className="text-lg font-zh font-semibold text-ink mt-0.5">
                               {ch.titleZh}
