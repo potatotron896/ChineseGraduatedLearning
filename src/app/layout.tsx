@@ -4,6 +4,7 @@ import "./globals.css";
 import { UserProvider } from "@/context/UserContext";
 import { BackgroundMusicProvider } from "@/context/BackgroundMusicContext";
 import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 import { BadgeToastContainer } from "@/components/BadgeToast";
 import { RewardToastContainer } from "@/components/RewardToast";
 import { LeagueResultModal } from "@/components/LeagueResultModal";
@@ -70,6 +71,7 @@ export default function RootLayout({
           <BackgroundMusicProvider>
             <Header />
             <main className="flex-1 min-w-0 w-full">{children}</main>
+            <Footer />
             <BadgeToastContainer />
             <RewardToastContainer />
             <LeagueResultModal />
