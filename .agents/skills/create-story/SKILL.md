@@ -168,10 +168,16 @@ O texto deve **mostrar** o conflito e a emoção do personagem com ações e sin
 6. Nenhuma palavra fora do vocabulário permitido.
 7. Auditoria gramatical da Passagem 1 concluída.
 8. Rodar `npm run story:build` e corrigir qualquer aviso de porcentagem.
+9. Garantir que o quiz ao final de cada capítulo envolva perguntas com áudio (incluindo `type: "listening"` e `audioStartMs`/`audioEndMs` preenchidos a partir dos timestamps gerados em `src/data/stories-built.json`).
 
-### 5.7 Mini-Desafio de Compreensão (`comprehensionQuiz` — recomendado)
-Cada capítulo pode incluir o array opcional `comprehensionQuiz` com **3 perguntas autorais** (se omitido, o app gera automaticamente 3 desafios de Cloze, Escuta e Contexto). Quando escrever perguntas autorais:
-- Inclua **2 perguntas de interpretação** (`type: "comprehension"`) sobre eventos/motivações do capítulo — com `promptZh` e `promptPinyin` no nível HSK da história, `promptPt`, 3–4 `options` plausíveis e `explanationPt` clara.
-- Inclua **1 pergunta de lacuna** (`type: "cloze"`) usando uma frase real do capítulo com uma das `targetWords` substituída por `____` e `targetVocab` preenchido para permitir salvar no SRS em 1 clique.
+### 5.7 Mini-Desafio de Compreensão (`comprehensionQuiz` — obrigatório com áudio)
+Todo quiz ao final dos capítulos **sempre deve envolver perguntas com áudio** da narração do próprio capítulo (`audioStartMs` e `audioEndMs` com `audioEndMs > audioStartMs`). Se `comprehensionQuiz` for omitido, o app gera automaticamente 3 desafios (Cloze com áudio, Compreensão Auditiva e Vocabulário em Contexto).
+
+Quando escrever `comprehensionQuiz` autoral (3 perguntas):
+- **Obrigatório — 1 pergunta de Compreensão Auditiva (`type: "listening"`):** escolha uma frase real do capítulo, preencha `audioStartMs` e `audioEndMs`, peça em `promptPt` para ouvir o trecho e responder sobre o significado/contexto, coloque o Hanzi em `hintPt` (exibido como *"Ver Hanzi (dica)"*) e **não** preencha `promptZh` para não entregar a resposta antes da escuta.
+- **1 pergunta de interpretação (`type: "comprehension"`):** sobre eventos/motivações do capítulo — com `promptZh` e `promptPinyin` no nível HSK da história, `promptPt`, 3–4 `options` plausíveis, `explanationPt` clara e, sempre que aplicável, `audioStartMs`/`audioEndMs` da frase-chave.
+- **1 pergunta de lacuna (`type: "cloze"`):** usando uma frase real do capítulo com uma das `targetWords` substituída por `____`, `targetVocab` preenchido para permitir salvar no SRS em 1 clique, e `audioStartMs`/`audioEndMs` da frase para permitir ouvir o trecho.
+
+> **Sincronização dos timestamps de áudio:** Os campos `startMs` e `endMs` de cada frase são gerados pelo `msedge-tts` ao rodar `npm run story:build` (salvos em `src/data/stories-built.json`). Após o primeiro `npm run story:build`, copie os valores `startMs` e `endMs` das frases escolhidas para `audioStartMs` e `audioEndMs` no `comprehensionQuiz` e execute `npm run story:build` novamente.
 
 Na resposta final, informe a contagem de frases, caracteres e ocorrências de cada palavra-alvo.
