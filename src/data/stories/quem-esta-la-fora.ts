@@ -72,10 +72,10 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
       sentences: [
         makeSentence(
           "q1-s1",
-          ["二零二九年", "，", "外面", "很", "黑", "，", "也", "很", "冷", "。"],
-          "Èr líng èr jiǔ nián, wàimiàn hěn hēi, yě hěn lěng.",
-          "Em 2029, lá fora era muito escuro e muito frio.",
-          "2029 ano, lado-de-fora muito escuro, também muito frio.",
+          ["二零二九年", "的", "晚上", "，", "外面", "很", "黑", "，", "也", "很", "冷", "。"],
+          "Èr líng èr jiǔ nián de wǎnshang, wàimiàn hěn hēi, yě hěn lěng.",
+          "Nas noites de 2029, lá fora era muito escuro e muito frio.",
+          "2029 ano de noite, lado-de-fora muito escuro, também muito frio.",
           [
             {
               pattern: "Leitura de anos + Adjetivo com 很 (hěn)",
@@ -123,16 +123,16 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q1-s6",
-          ["外面", "的", "人", "不能", "开门", "，", "里面", "的", "人", "能", "开", "。"],
-          "Wàimiàn de rén bù néng kāimén, lǐmiàn de rén néng kāi.",
-          "Quem está fora não consegue abrir a porta — só quem está dentro pode abrir.",
-          "Lado-de-fora de pessoas não podem abrir-porta, lado-de-dentro de pessoas podem abrir.",
+          ["外面", "开", "不了", "门", "，", "里面", "才", "能", "开", "。"],
+          "Wàimiàn kāi buliǎo mén, lǐmiàn cái néng kāi.",
+          "Por fora não dá para abrir a porta — só por dentro se consegue abrir.",
+          "Lado-de-fora abrir não-consegue porta, lado-de-dentro só-então pode abrir.",
           [
             {
-              pattern: "Contraste entre 不能 (não poder) e 能 (poder)",
+              pattern: "Complemento potencial 开不了 (kāi buliǎo) + 才 (cái)",
               explanationPt:
-                "能 (néng) indica capacidade ou possibilidade física; 不能 (bù néng) indica impossibilidade: 外面的人不能开门 (ninguém de fora consegue abrir).",
-              hskLevel: 1,
+                "Verbo + 不了 indica incapacidade física ('não conseguir abrir'); 才能 indica condição exclusiva ('só então consegue').",
+              hskLevel: 2,
             },
           ]
         ),
@@ -153,10 +153,10 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q1-s8",
-          ["机器人", "在", "门外", "不能", "开", "这个", "门", "。"],
-          "Jīqìrén zài ménwài bù néng kāi zhège mén.",
-          "Do lado de fora, um robô não conseguia arrombar aquela porta.",
-          "Robô em porta-fora não pode abrir esta porta."
+          ["机器人", "在", "门外", "开", "不了", "门", "。"],
+          "Jīqìrén zài ménwài kāi buliǎo mén.",
+          "Do lado de fora, o robô não conseguia abrir a porta.",
+          "Robô em porta-fora abrir não-consegue porta."
         ),
         makeSentence(
           "q1-s9",
@@ -234,10 +234,10 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q1-s15",
-          ["安娜", "问", "：", "“", "是", "谁", "在", "找", "我们", "？", "”"],
-          "Ānnà wèn: 'Shì shéi zài zhǎo wǒmen?'",
-          "Anna perguntou: 'Quem está nos procurando?'",
-          "Anna perguntou: 'É quem está procurando nós?'"
+          ["安娜", "问", "：", "“", "外面", "是", "谁", "？", "找", "谁", "啊", "？", "”"],
+          "Ānnà wèn: 'Wàimiàn shì shéi? Zhǎo shéi a?'",
+          "Anna perguntou: 'Quem está aí fora? Quem procura?'",
+          "Anna perguntou: 'Lado-de-fora é quem? Procura quem [partícula]?'"
         ),
         makeSentence(
           "q1-s16",
@@ -255,10 +255,10 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q1-s18",
-          ["“", "它", "在", "找", "我", "！", "我", "是", "你", "的", "朋友", "，", "帮", "我", "！", "”"],
-          "'Tā zài zhǎo wǒ! Wǒ shì nǐ de péngyou, bāng wǒ!'",
+          ["“", "它", "在", "找", "我", "！", "我", "是", "你", "的", "朋友", "，", "帮", "帮", "我", "！", "”"],
+          "'Tā zài zhǎo wǒ! Wǒ shì nǐ de péngyou, bāngbang wǒ!'",
           "'Ele está me caçando! Sou seu amigo, me ajuda!'",
-          "'Ele está procurando eu! Eu sou você de amigo, ajude eu!'"
+          "'Ele está procurando eu! Eu sou você de amigo, ajude-ajude eu!'"
         ),
         makeSentence(
           "q1-s19",
@@ -276,17 +276,17 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q1-s21",
-          ["安娜", "走", "到", "门", "前面", "，", "想", "开门", "。"],
-          "Ānnà zǒu dào mén qiánmiàn, xiǎng kāimén.",
-          "Anna caminhou até a frente da porta, querendo abrir.",
-          "Anna andou até porta frente, quer abrir-porta."
+          ["安娜", "走", "到", "门口", "，", "想", "开门", "。"],
+          "Ānnà zǒu dào ménkǒu, xiǎng kāimén.",
+          "Anna caminhou até a porta, querendo abrir.",
+          "Anna andou até entrada-da-porta, quer abrir-porta."
         ),
         makeSentence(
           "q1-s22",
-          ["米娅", "坐在", "桌子", "后面", "，", "手", "很", "冷", "。"],
-          "Mǐyà zuò zài zhuōzi hòumiàn, shǒu hěn lěng.",
-          "Mia ficou sentada atrás da mesa, com as mãos geladas.",
-          "Mia sentada em mesa atrás, mão muito fria."
+          ["米娅", "坐在", "桌子", "旁边", "，", "手", "很", "冷", "。"],
+          "Mǐyà zuò zài zhuōzi pángbiān, shǒu hěn lěng.",
+          "Mia ficou sentada ao lado da mesa, com as mãos geladas.",
+          "Mia sentada em mesa ao-lado, mão muito fria."
         ),
         makeSentence(
           "q1-s23",
@@ -297,10 +297,10 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q1-s24",
-          ["小黑", "不", "睡", "了", "，", "走", "到", "门", "前面", "。"],
-          "Xiǎohēi bú shuì le, zǒu dào mén qiánmiàn.",
-          "Xiaohei parou de dormir e caminhou até a frente da porta.",
-          "Xiaohei não dorme mais, andou até porta frente."
+          ["小黑", "不", "睡", "了", "，", "走", "到", "门口", "。"],
+          "Xiǎohēi bú shuì le, zǒu dào ménkǒu.",
+          "Xiaohei parou de dormir e caminhou até a porta.",
+          "Xiaohei não dorme mais, andou até entrada-da-porta."
         ),
         makeSentence(
           "q1-s25",
@@ -340,10 +340,10 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q1-s29",
-          ["一", "分钟", "以后", "，", "他们", "又", "听见", "门外", "说话", "。"],
-          "Yì fēnzhōng yǐhòu, tāmen yòu tīngjiàn ménwài shuōhuà.",
-          "Um minuto depois, eles ouviram de novo a voz lá fora falar.",
-          "Um minuto depois, eles de-novo ouviram porta-fora falar."
+          ["一", "分钟", "以后", "，", "他们", "又", "听见", "门外", "有人", "说话", "。"],
+          "Yì fēnzhōng yǐhòu, tāmen yòu tīngjiàn ménwài yǒurén shuōhuà.",
+          "Um minuto depois, eles ouviram de novo alguém falando lá fora.",
+          "Um minuto depois, eles de-novo ouviram porta-fora há-pessoa falar."
         ),
         makeSentence(
           "q1-s30",
@@ -354,17 +354,17 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q1-s31",
-          ["他们", "听见", "那个", "声音", "很", "冷", "，", "不", "像", "人", "。"],
-          "Tāmen tīngjiàn nàge shēngyīn hěn lěng, bú xiàng rén.",
-          "Eles ouviram que aquela voz era fria, não parecia humana.",
-          "Eles ouviram aquele som/voz muito frio, não parece pessoa."
+          ["他们", "听见", "那个", "声音", "，", "觉得", "很", "冷", "，", "不", "像", "人", "。"],
+          "Tāmen tīngjiàn nàge shēngyīn, juéde hěn lěng, bú xiàng rén.",
+          "Eles ouviram aquela voz e acharam muito fria, não parecia humana.",
+          "Eles ouviram aquele som/voz, acharam muito frio, não parece pessoa."
         ),
         makeSentence(
           "q1-s32",
-          ["大卫", "在", "门外", "看见", "两", "只", "红", "眼睛", "。"],
-          "Dàwèi zài ménwài kànjiàn liǎng zhī hóng yǎnjing.",
-          "Pela fresta da porta, David viu dois olhos vermelhos lá fora.",
-          "David em porta-fora viu dois [cl.] vermelhos olhos.",
+          ["大卫", "看见", "门外", "有", "两", "只", "红", "眼睛", "。"],
+          "Dàwèi kànjiàn ménwài yǒu liǎng zhī hóng yǎnjing.",
+          "David viu que havia dois olhos vermelhos do lado de fora da porta.",
+          "David viu porta-fora há dois [cl.] vermelhos olhos.",
           [
             {
               pattern: "Regra do dois: 两 (liǎng) antes de classificador",
@@ -404,10 +404,10 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q1-s37",
-          ["大卫", "和", "家人", "坐在", "黑黑", "的", "家里", "，", "听着", "门外", "。"],
-          "Dàwèi hé jiārén zuò zài hēihēi de jiā lǐ, tīngzhe ménwài.",
-          "David e a família ficaram sentados no escuro, escutando o lado de fora.",
-          "David e família sentados em bem-escuro de casa-dentro, escutando porta-fora."
+          ["他们", "坐在", "家里", "，", "听着", "门外", "的", "声音", "。"],
+          "Tāmen zuò zài jiā lǐ, tīngzhe ménwài de shēngyīn.",
+          "Eles ficaram sentados em casa, escutando o som lá fora.",
+          "Eles sentados em casa-dentro, escutando porta-fora de som."
         ),
         makeSentence(
           "q1-s38",
@@ -471,10 +471,10 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q2-s4",
-          ["米娅", "坐在", "桌子", "后面", "，", "很", "想", "喝", "水", "。"],
-          "Mǐyà zuò zài zhuōzi hòumiàn, hěn xiǎng hē shuǐ.",
-          "Mia estava sentada atrás da mesa, com muita vontade de beber água.",
-          "Mia sentada em mesa atrás, muito quer beber água."
+          ["米娅", "坐在", "桌子", "旁边", "，", "很", "想", "喝", "水", "。"],
+          "Mǐyà zuò zài zhuōzi pángbiān, hěn xiǎng hē shuǐ.",
+          "Mia estava sentada ao lado da mesa, com muita vontade de beber água.",
+          "Mia sentada em mesa ao-lado, muito quer beber água."
         ),
         makeSentence(
           "q2-s5",
@@ -492,10 +492,10 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q2-s7",
-          ["安娜", "把", "最后", "一", "点", "水", "给", "米娅", "喝", "。"],
-          "Ānnà bǎ zuìhòu yìdiǎn shuǐ gěi Mǐyà hē.",
-          "Anna deu o último gole de água para Mia beber.",
-          "Anna [objeto] último um pouco água deu Mia beber."
+          ["安娜", "拿", "出", "最后", "一", "点", "水", "，", "给", "了", "米娅", "喝", "。"],
+          "Ānnà ná chū zuìhòu yìdiǎn shuǐ, gěi le Mǐyà hē.",
+          "Anna pegou o último gole de água e deu para Mia beber.",
+          "Anna pegou-para-fora último um pouco água, deu [aspecto] Mia beber."
         ),
         makeSentence(
           "q2-s8",
@@ -520,8 +520,8 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q2-s11",
-          ["机器人", "不", "吃", "东西", "，", "不", "喝", "水", "，", "也", "不", "睡", "。"],
-          "Jīqìrén bù chī dōngxi, bù hē shuǐ, yě bú shuì.",
+          ["机器人", "不", "吃", "东西", "，", "不", "喝", "水", "，", "也", "不", "睡觉", "。"],
+          "Jīqìrén bù chī dōngxi, bù hē shuǐ, yě bú shuìjiào.",
           "Robôs não comem, não bebem água e não dormem.",
           "Robô não come coisas, não bebe água, também não dorme.",
           [
@@ -605,10 +605,10 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q2-s22",
-          ["安娜", "说", "：", "“", "我们", "不能", "一直", "在", "这里", "。", "”"],
-          "Ānnà shuō: 'Wǒmen bù néng yìzhí zài zhèlǐ.'",
-          "Anna disse: 'Nós não podemos ficar aqui para sempre.'",
-          "Anna disse: 'Nós não podemos continuamente estar aqui.'"
+          ["安娜", "说", "：", "“", "我们", "不能", "一直", "住", "在", "这里", "。", "”"],
+          "Ānnà shuō: 'Wǒmen bù néng yìzhí zhù zài zhèlǐ.'",
+          "Anna disse: 'Nós não podemos ficar morando aqui para sempre.'",
+          "Anna disse: 'Nós não podemos continuamente morar em aqui.'"
         ),
         makeSentence(
           "q2-s23",
@@ -654,10 +654,10 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q2-s29",
-          ["就在", "这时", "，", "门外", "听见", "很", "大", "的", "声音", "！"],
-          "Jiù zài zhèshí, ménwài tīngjiàn hěn dà de shēngyīn!",
-          "Bem naquele momento, ouviram um estrondo enorme do lado de fora!",
-          "Bem em este-momento, porta-fora ouviu muito grande de som!"
+          ["就在", "这时", "，", "他们", "听见", "门外", "有", "很", "大", "的", "声音", "！"],
+          "Jiù zài zhèshí, tāmen tīngjiàn ménwài yǒu hěn dà de shēngyīn!",
+          "Bem naquele momento, eles ouviram um barulho enorme do lado de fora!",
+          "Bem em este-momento, eles ouviram porta-fora há muito grande de som!"
         ),
         makeSentence(
           "q2-s30",
@@ -813,10 +813,10 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q3-s11",
-          ["“", "大卫", "！", "安娜", "！", "这里", "！", "”"],
-          "'Dàwèi! Ānnà! Zhèlǐ!'",
+          ["“", "大卫", "！", "安娜", "！", "在", "这里", "！", "”"],
+          "'Dàwèi! Ānnà! Zài zhèlǐ!'",
           "'David! Anna! Aqui!'",
-          "'David! Anna! Aqui!'"
+          "'David! Anna! Em aqui!'"
         ),
         makeSentence(
           "q3-s12",
@@ -848,10 +848,10 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q3-s16",
-          ["汤姆", "说", "：", "“", "我们", "是", "朋友", "，", "我", "来", "找", "你们", "，", "帮", "你们", "走", "。", "”"],
-          "Tāngmǔ shuō: 'Wǒmen shì péngyou, wǒ lái zhǎo nǐmen, bāng nǐmen zǒu.'",
-          "Tom disse: 'Nós somos amigos, vim procurar vocês para ajudá-los a fugir.'",
-          "Tom disse: 'Nós somos amigos, eu vim procurar vocês, ajudar vocês irem-embora.'"
+          ["汤姆", "说", "：", "“", "我们", "是", "朋友", "，", "来", "找", "你们", "，", "帮", "你们", "一起", "走", "。", "”"],
+          "Tāngmǔ shuō: 'Wǒmen shì péngyou, lái zhǎo nǐmen, bāng nǐmen yìqǐ zǒu.'",
+          "Tom disse: 'Nós somos amigos, vim procurar vocês para ajudá-los a sair juntos.'",
+          "Tom disse: 'Nós somos amigos, eu vim procurar vocês, ajudar vocês juntos ir-embora.'"
         ),
         makeSentence(
           "q3-s17",
@@ -898,10 +898,10 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q3-s22",
-          ["“", "快", "上车", "，", "我", "帮", "你们", "去", "车站", "！", "”"],
-          "'Kuài shàngchē, wǒ bāng nǐmen qù chēzhàn!'",
-          "'Entrem rápido no carro, eu ajudo vocês a chegarem à estação!'",
-          "'Rápido subam-carro, eu ajudo vocês ir estação!'"
+          ["“", "快", "上车", "，", "我", "来", "帮", "你们", "，", "送", "你们", "去", "车站", "！", "”"],
+          "'Kuài shàngchē, wǒ lái bāng nǐmen, sòng nǐmen qù chēzhàn!'",
+          "'Entrem rápido no carro, eu ajudo vocês e os levo para a estação!'",
+          "'Rápido subam-carro, eu venho ajudar vocês, levar vocês ir estação!'"
         ),
         makeSentence(
           "q3-s23",
@@ -912,10 +912,10 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q3-s24",
-          ["安娜", "说", "：", "“", "谢谢", "你", "帮", "我们", "，", "好", "朋友", "！", "”"],
-          "Ānnà shuō: 'Xièxie nǐ bāng wǒmen, hǎo péngyou!'",
-          "Anna disse: 'Obrigada por nos ajudar, meu bom amigo!'",
-          "Anna disse: 'Obrigada você ajudar nós, bom amigo!'"
+          ["安娜", "说", "：", "“", "谢谢", "你", "帮", "我们", "！", "你", "真", "是", "我们", "的", "好", "朋友", "。", "”"],
+          "Ānnà shuō: 'Xièxie nǐ bāng wǒmen! Nǐ zhēn shì wǒmen de hǎo péngyou.'",
+          "Anna disse: 'Obrigada por nos ajudar! Você realmente é um grande amigo nosso.'",
+          "Anna disse: 'Obrigada você ajudar nós! Você realmente é nós de bom amigo.'"
         ),
         makeSentence(
           "q3-s25",
@@ -1009,7 +1009,7 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
       audioDurationMs: 0,
       voiceName: "zh-CN-XiaoxiaoNeural",
       hskDistribution: [],
-      targetWords: ["叫", "眼睛", "明天", "回来", "以后"],
+      targetWords: ["叫", "眼睛", "会", "回来", "以后"],
       reviewWords: ["机器人", "车", "朋友", "帮", "找"],
       keyVocabulary: [
         { hanzi: "叫", pinyin: "jiào", meaningPt: "latir / chamar / mandar", hskLevel: 1 },
@@ -1119,10 +1119,10 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q4-s15",
-          ["汤姆", "说", "：", "“", "不要", "下车", "！", "我", "不是", "来", "找", "你们", "的", "。", "”"],
-          "Tāngmǔ shuō: 'Búyào xiàchē! Wǒ búshì lái zhǎo nǐmen de.'",
-          "Tom disse: 'Não saiam do carro! Eu não vim para caçar vocês.'",
-          "Tom disse: 'Não desçam-carro! Eu não-sou vir procurar vocês [ênfase].'"
+          ["汤姆", "说", "：", "“", "不要", "下车", "！", "我", "不是", "坏", "机器人", "。", "”"],
+          "Tāngmǔ shuō: 'Búyào xiàchē! Wǒ búshì huài jīqìrén.'",
+          "Tom disse: 'Não saiam do carro! Eu não sou um robô mau.'",
+          "Tom disse: 'Não desçam-carro! Eu não-sou mau robô.'"
         ),
         makeSentence(
           "q4-s16",
@@ -1148,17 +1148,17 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q4-s18",
-          ["汤姆", "的", "眼睛", "看着", "米娅", "。"],
-          "Tāngmǔ de yǎnjing kànzhe Mǐyà.",
-          "Os olhos de Tom se voltaram para Mia.",
-          "Tom de olhos olhando Mia."
+          ["汤姆", "看着", "米娅", "的", "眼睛", "。"],
+          "Tāngmǔ kànzhe Mǐyà de yǎnjing.",
+          "Tom olhou nos olhos de Mia.",
+          "Tom olhando Mia de olhos."
         ),
         makeSentence(
           "q4-s19",
-          ["他", "说", "：", "“", "我", "从", "明天", "回来", "。", "”"],
-          "Tā shuō: 'Wǒ cóng míngtiān huílái.'",
-          "Ele disse: 'Eu voltei do amanhã.'",
-          "Ele disse: 'Eu de amanhã voltei.'"
+          ["他", "说", "：", "“", "我", "从", "很多", "年", "以后", "回来", "。", "”"],
+          "Tā shuō: 'Wǒ cóng hěn duō nián yǐhòu huílái.'",
+          "Ele disse: 'Eu voltei de muitos anos no futuro.'",
+          "Ele disse: 'Eu de muitos anos depois voltei.'"
         ),
         makeSentence(
           "q4-s20",
@@ -1169,17 +1169,17 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q4-s21",
-          ["“", "是", "明天", "的", "米娅", "叫", "我", "回来", "的", "！", "”"],
-          "'Shì míngtiān de Mǐyà jiào wǒ huílái de!'",
-          "'Foi a Mia do futuro quem me mandou voltar!'",
-          "'É amanhã de Mia mandou eu voltar [ênfase]!'"
+          ["“", "是", "十", "年", "以后", "的", "米娅", "叫", "我", "回来", "的", "！", "”"],
+          "'Shì shí nián yǐhòu de Mǐyà jiào wǒ huílái de!'",
+          "'Foi a Mia de daqui a dez anos quem me mandou voltar!'",
+          "'É dez anos depois de Mia mandou eu voltar [ênfase]!'"
         ),
         makeSentence(
           "q4-s22",
-          ["“", "明天", "的", "她", "叫", "我", "帮", "你们", "活", "下去", "。", "”"],
-          "'Míngtiān de tā jiào wǒ bāng nǐmen huó xiàqù.'",
+          ["“", "以后", "的", "她", "叫", "我", "帮", "你们", "活", "下去", "。", "”"],
+          "'Yǐhòu de tā jiào wǒ bāng nǐmen huó xiàqù.'",
           "'Ela, no futuro, me mandou ajudar vocês a sobreviverem.'",
-          "'Amanhã de ela mandou eu ajudar vocês viver continuar.'"
+          "'Depois de ela mandou eu ajudar vocês viver continuar.'"
         ),
         makeSentence(
           "q4-s23",
@@ -1190,10 +1190,10 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q4-s24",
-          ["前面", "的", "机器人", "走", "过来", "了", "！"],
-          "Qiánmiàn de jīqìrén zǒu guòlái le!",
-          "O robô caçador lá na frente estava se aproximando!",
-          "Frente de robô andou para-cá!"
+          ["前面", "的", "机器人", "找", "过来", "了", "！"],
+          "Qiánmiàn de jīqìrén zhǎo guòlái le!",
+          "O robô caçador lá na frente tinha os encontrado aqui!",
+          "Frente de robô procurou até-aqui!"
         ),
         makeSentence(
           "q4-s25",
@@ -1240,10 +1240,10 @@ export const STORY_QUEM_ESTA_LA_FORA: Omit<Story, "hskDistribution" | "totalWord
         ),
         makeSentence(
           "q4-s30",
-          ["米娅", "看着", "后面", "，", "看见", "两", "个", "机器人", "在", "黑夜", "里", "。"],
-          "Mǐyà kànzhe hòumiàn, kànjiàn liǎng ge jīqìrén zài hēiyè lǐ.",
-          "Mia olhou para trás e viu os dois robôs no meio da noite escura.",
-          "Mia olhando atrás, viu dois [cl.] robôs em noite-escura dentro."
+          ["米娅", "看着", "后面", "，", "看见", "两", "个", "机器人", "站", "在", "黑夜", "里", "。"],
+          "Mǐyà kànzhe hòumiàn, kànjiàn liǎng ge jīqìrén zhàn zài hēiyè lǐ.",
+          "Mia olhou para trás e viu os dois robôs parados na noite escura.",
+          "Mia olhando atrás, viu dois [cl.] robôs parados em noite-escura dentro."
         ),
         makeSentence(
           "q4-s31",

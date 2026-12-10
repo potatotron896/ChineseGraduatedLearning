@@ -172,10 +172,10 @@ export const RAW_STORIES: Omit<Story, "hskDistribution" | "totalWords" | "totalU
           },
           {
             id: "s302",
-            zhText: "门外有红色的灯笼，非常好看。",
-            pinyinText: "Mén wài yǒu hóngsè de dēnglóng, fēicháng hǎokàn.",
-            translationPt: "Do lado de fora das portas havia lanternas vermelhas, extremamente bonitas.",
-            literalPt: "Porta fora havia cor-vermelha de lanternas, extraordinariamente bonitas.",
+            zhText: "街上有红色的灯笼，非常好看。",
+            pinyinText: "Jiē shàng yǒu hóngsè de dēnglóng, fēicháng hǎokàn.",
+            translationPt: "Na rua havia lanternas vermelhas, extremamente bonitas.",
+            literalPt: "Rua sobre havia cor-vermelha de lanternas, extraordinariamente bonitas.",
             grammarNotes: [
               {
                 pattern: "Advérbio 非常 (fēicháng) = 'extremamente / muito'",
@@ -188,13 +188,13 @@ export const RAW_STORIES: Omit<Story, "hskDistribution" | "totalWords" | "totalU
             tokens: [
               {
                 id: "s302-t1",
-                hanzi: "门外",
-                pinyin: "mén wài",
+                hanzi: "街上",
+                pinyin: "jiē shàng",
                 hskLevel: 1,
-                meaningPt: "fora das portas",
+                meaningPt: "na rua",
                 partOfSpeech: "locução espacial",
-                compoundLogicPt: "门 (porta) + 外 (fora).",
-                characters: chars("门外", ["mén", "wài"], [1, 1], ["porta", "fora"]),
+                compoundLogicPt: "街 (rua) + 上 (sobre/em).",
+                characters: chars("街上", ["jiē", "shàng"], [1, 1], ["rua", "sobre"]),
               },
               {
                 id: "s302-t2",
@@ -262,10 +262,10 @@ export const RAW_STORIES: Omit<Story, "hskDistribution" | "totalWords" | "totalU
           },
           {
             id: "s303",
-            zhText: "他们已经买了两张火车票，明天早上八点去车站。",
-            pinyinText: "Tāmen yǐjīng mǎi le liǎng zhāng huǒchēpiào, míngtiān zǎoshang bā diǎn qù chēzhàn.",
+            zhText: "他们已经买了两张火车票，明天早上八点要去车站。",
+            pinyinText: "Tāmen yǐjīng mǎi le liǎng zhāng huǒchēpiào, míngtiān zǎoshang bā diǎn yào qù chēzhàn.",
             translationPt: "Eles já compraram duas passagens de trem e amanhã de manhã às oito horas vão para a estação.",
-            literalPt: "Eles já compraram duas [classificador plano] trem-passagens, amanhã manhã oito horas vão estação.",
+            literalPt: "Eles já compraram duas [classificador plano] trem-passagens, amanhã manhã oito horas vão-ir estação.",
             grammarNotes: [
               {
                 pattern: "Classificador 张 (zhāng) para superfícies planas",
@@ -359,13 +359,13 @@ export const RAW_STORIES: Omit<Story, "hskDistribution" | "totalWords" | "totalU
               },
               {
                 id: "s303-t10",
-                hanzi: "去",
-                pinyin: "qù",
+                hanzi: "要去",
+                pinyin: "yào qù",
                 hskLevel: 1,
                 meaningPt: "vão para",
-                partOfSpeech: "verbo",
-                compoundLogicPt: "Ir em direção a um destino.",
-                characters: chars("去", ["qù"], [1], ["ir"]),
+                partOfSpeech: "verbo auxiliar + verbo",
+                compoundLogicPt: "要 (ir/planejar no futuro) + 去 (ir a um destino).",
+                characters: chars("要去", ["yào", "qù"], [1, 1], ["ir/planejar", "ir"]),
               },
               {
                 id: "s303-t11",
