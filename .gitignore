@@ -10,3 +10,6 @@ next-env.d.ts
 
 .vercel
 .env*
+
+evals/results/judge-input.json
+evals/results/judge-output.json

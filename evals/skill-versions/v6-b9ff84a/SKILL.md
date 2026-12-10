@@ -1,0 +1,122 @@
+﻿---
+name: create-story
+description: Protocolo oficial para criar, continuar, revisar ou editar histórias e capítulos de leitura graduada em Mandarim (HSK 3.0) no app WenDu (文读). Cobre briefing e bíblia do mundo, coerência narrativa (sem furos de enredo), naturalidade gramatical (anti-translationese), metas de vocabulário por degrau pedagógico (1.0–3.0), etimologia em PT-BR por palavra e caractere, áudio neural sincronizado e quiz com áudio. Use sempre que o usuário pedir uma história, capítulo, continuação, tradução ou ajuste de texto em chinês no WenDu.
+---
+
+# Skill: Criação de Histórias Graduadas (`create-story`)
+
+Use esta skill sempre que o usuário pedir para **criar, continuar, traduzir, expandir ou editar** uma história ou capítulo em Mandarim no **WenDu (文读)**.
+
+## Princípios inegociáveis
+
+1. **A história tem que fazer sentido.** Nenhum personagem age contra a própria lógica, e nenhuma cena contradiz as regras do mundo ou os capítulos anteriores. Um furo de enredo é pior que um erro de gramática.
+2. **Gramática nativa primeiro, matemática HSK depois.** Escreva como um nativo e só depois ajuste o vocabulário. Nunca traduza do português palavra por palavra (*translationese*).
+3. **Uma variável por vez.** Ou sobe a gramática, ou sobe o vocabulário, nunca os dois juntos (ver degraus).
+4. **Se a justificativa não cabe no vocabulário do nível, mude o enredo.** Nunca corte o motivo de uma ação só porque as palavras são difíceis.
+5. **Ninguém revisa o próprio texto sozinho.** Coerência e naturalidade são revisadas por subagentes independentes.
+6. **Os números vêm do script.** Porcentagens, contagens e limites saem do `story:check` e do `story:build`, nunca de estimativa "de cabeça".
+
+## Mapa de arquivos
+
+| O quê | Onde |
+|---|---|
+| Bíblia da série + rascunhos | `content/stories/<slug>/bible.md`, `content/stories/<slug>/ch-<n>.draft.txt` |
+| Metadados da história | `src/data/stories/<slug>.ts` (histórias longas dividem os capítulos em `<nome>-part1.ts`, `-part2.ts`) |
+| Registro da história | import + item no array `RAW_STORIES` em `src/data/stories-raw.ts` |
+| Léxico de palavras (nível HSK, significado, `compoundLogicPt`) | `WORD_LEXICON` em `src/data/word-lexicon.ts` |
+| Etimologia de caracteres | `CHARACTER_DICTIONARY` em `src/data/character-dictionary.ts` |
+| Metas de cada degrau (fonte única) | `STEP_SPECS` em `scripts/lib/story-core.mjs` |
+| Saída do build | `src/data/stories-index.json`, `public/data/stories/<slug>/<chapterId>.json`, `public/audio/stories/<slug>/<chapterId>.mp3` (+ `.timings.json`) |
+
+> [!IMPORTANT]
+> No PowerShell, chame os scripts com `node` direto: `npm run x -- --flag` perde as flags.
+
+## Referências (leia na etapa indicada)
+
+- [references/hsk-steps.md](references/hsk-steps.md): degraus, metas de vocabulário, tamanho dos capítulos e das frases.
+- [references/coherence.md](references/coherence.md): regras de coerência narrativa e o teste "por que ele simplesmente não...?".
+- [references/narrative-craft.md](references/narrative-craft.md): palavras-alvo, padrão repetido, mostrar sem dizer.
+- [references/grammar-checklist.md](references/grammar-checklist.md): as 5 regras sintáticas e os polifônicos.
+- [references/tokens-and-etymology.md](references/tokens-and-etymology.md): como escrever o `.ts`, o léxico e a etimologia.
+- [references/quiz.md](references/quiz.md): quiz com áudio via `audioSentenceId`.
+- [references/reviewer-prompts.md](references/reviewer-prompts.md): prompts dos subagentes revisores.
+- [references/series-bible-template.md](references/series-bible-template.md): modelo da bíblia da série.
+
+---
+
+## Fluxo (siga na ordem; ⏸ = pare e espere a aprovação do usuário)
+
+### Etapa 0: Entrada
+Descubra se é **história nova** ou **continuação**, qual o **degrau** (`1`, `1.5`, `2`, `2.5`, `3`), o tema/gênero e o número de capítulos. Se for continuação, leia **antes de tudo** `content/stories/<slug>/bible.md` e o resumo dos capítulos anteriores. Se a história ainda não tem bíblia, crie uma a partir do `.ts` existente. Pergunte o que faltar.
+
+### Etapa 1: Briefing + bíblia do mundo ⏸
+Leia `hsk-steps.md`, `coherence.md` e `narrative-craft.md`. Crie ou atualize `content/stories/<slug>/bible.md` a partir de `series-bible-template.md` e mostre ao usuário:
+- **Regras do mundo**: o que é possível e o que não é.
+- **Ficha de cada personagem e antagonista**: o que quer, o que pode e o que não pode fazer (o "não pode" é sempre justificado).
+- **Briefing do capítulo**: número/título, evento, degrau, personagens, palavras-alvo novas, palavras de revisão, padrão repetido escolhido e gancho final.
+- **Teste prévio** "por que ele simplesmente não...?" aplicado ao enredo planejado (ver `coherence.md`).
+
+Só siga depois que o usuário aprovar.
+
+### Etapa 2: Rascunho em texto puro
+Escreva o capítulo **só em hanzi**, uma frase por linha, em `content/stories/<slug>/ch-<n>.draft.txt`, com o cabeçalho:
+
+```
+@story <slug>
+@chapter <n>
+@step 1.5
+@target 词一 词二 词三
+@review 词四 词五
+// opcional: palavra temática inevitável acima do nível
+@theme 机器人
+```
+Linhas iniciadas por `//` são comentários.
+
+Ainda não monte tokens, pinyin nem etimologia. Separar as palavras com espaços (`我 今天 在 茶馆 喝茶 。`) deixa a contagem mais precisa.
+
+### Etapa 3: Revisão de coerência (subagente "leitor cético")
+Use `invoke_subagent` com o prompt de `reviewer-prompts.md` §1, passando a bíblia, os resumos dos capítulos anteriores, o rascunho e uma tradução PT rápida. Corrija **todos** os furos apontados ou rebata cada um com uma justificativa que **já está no texto**. Repita até sobrar zero furo.
+
+### Etapa 4: Revisão gramatical (você + subagente "revisor nativo")
+1. Faça você mesmo a auditoria de `grammar-checklist.md`.
+2. Rode o subagente de `reviewer-prompts.md` §2 passando **só o chinês** (sem tradução), para ele não ser influenciado pela frase em português. Aplique as correções.
+
+### Etapa 5: Checagem de vocabulário e tamanho ⏸
+```
+node scripts/check-story.mjs --draft=content/stories/<slug>/ch-<n>.draft.txt
+```
+Ajuste o texto até sair `✅ Dentro das metas do degrau.`, usando as linhas `⬆️ Acima do nível` e `🆕 Fora do WORD_LEXICON` como guia. Use `📚 Já introduzidas antes` para escolher as palavras de revisão. Use `--verbose` para ver a segmentação.
+
+> [!WARNING]
+> Mudou o texto para bater a meta? Volte rapidamente às Etapas 3 e 4 nas frases alteradas. Trocar uma palavra pode criar um furo ou uma frase artificial.
+
+Mostre ao usuário o relatório e o texto final em chinês. Só tokenize depois da aprovação.
+
+### Etapa 6: Tokens, léxico e etimologia
+Siga `tokens-and-etymology.md`: adicione as palavras novas ao `WORD_LEXICON` e os caracteres novos ao `CHARACTER_DICTIONARY` (com etimologia rica), escreva os `makeSentence(...)` com pinyin, tradução, tradução literal e `grammarNotes`, defina `pedagogicalStep` (e `themeWords`, se houver) e registre a história em `stories-raw.ts`. Depois valide:
+```
+node scripts/check-story.mjs --slug=<slug>
+```
+
+### Etapa 7: Quiz com áudio
+Siga `quiz.md`: 3 perguntas por capítulo, sempre ligadas a frases via `audioSentenceId` (sem copiar milissegundos à mão).
+
+### Etapa 8: Build e relatório final
+```
+node scripts/build-story.mjs --slug=<slug>
+```
+O build gera o áudio, os timestamps e preenche o áudio do quiz. Corrija qualquer `⚠️`, atualize a bíblia (seção de continuidade) e responda com o **relatório final**:
+
+```
+## <título> — Capítulo <n> (degrau <x>)
+- Frases: N · Hanzi: N · Distribuição: HSK1 x% | HSK2 y% | ...
+- Palavras-alvo: 词:7, 词:5 ... · Revisão: 词:3 ...
+- Padrão repetido: <qual>
+- Mostrar sem dizer: <3 exemplos>
+- Coerência: <furos apontados pelo leitor cético e como foram resolvidos>
+- Gramática: <principais correções do revisor nativo>
+- Avisos restantes: nenhum / <lista justificada>
+```
+
+## Edição de histórias existentes
+Para mudanças pontuais, pule as Etapas 1–2. Ainda assim, **toda frase alterada** passa pelas Etapas 3–4 (coerência contra a bíblia + gramática) e a história é revalidada com `check-story.mjs --slug` e `build-story.mjs --slug`. Histórias antigas sem `pedagogicalStep` são validadas pelo `targetRule` (modo legado). Ao reescrever uma delas, adicione `pedagogicalStep`.

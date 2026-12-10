@@ -9,6 +9,8 @@
     "lint": "next lint",
     "story:build": "node scripts/build-story.mjs",
     "story:check": "node scripts/check-story.mjs",
+    "eval": "node evals/run.mjs",
+    "eval:report": "node evals/run.mjs --report",
     "db:migrate": "node scripts/db-migrate.mjs",
     "league:settle": "node scripts/league-settle.mjs"
   },
