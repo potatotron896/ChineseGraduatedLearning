@@ -80,6 +80,12 @@ export interface HskDistributionItem {
   percentage: number;               // e.g., 86.4
 }
 
+/**
+ * Degrau pedagógico (create-story skill, Seção "Degraus").
+ * Quando presente, o validador usa as metas do degrau em vez de targetRule.
+ */
+export type PedagogicalStep = 1 | 1.5 | 2 | 2.5 | 3;
+
 export interface HskTargetRule {
   descriptionPt: string;            // e.g., "Meta Iniciante HSK 1: ≥85% HSK 1 e ≤15% HSK 2"
   minBasePercentage: number;
@@ -107,6 +113,13 @@ export interface ChapterQuizQuestion {
   /** Optional audio clip from the chapter's own narration */
   audioStartMs?: number;
   audioEndMs?: number;
+  /**
+   * Preferred way to attach audio: id of a sentence of this chapter (e.g. "s12").
+   * `npm run story:build` fills audioStartMs/audioEndMs from that sentence's timestamps.
+   * Use audioSentenceEndId to span several consecutive sentences.
+   */
+  audioSentenceId?: string;
+  audioSentenceEndId?: string;
   /** Optional target vocabulary word so the user can save it to SRS in 1 click */
   targetVocab?: {
     hanzi: string;
@@ -182,6 +195,13 @@ export interface Story {
   synopsisPt: string;
   category: StoryCategory;
   targetHsk: HskLevel;              // Nível principal da história (HSK 3.0)
+  /** Degrau pedagógico (1, 1.5, 2, 2.5, 3). Obrigatório em histórias novas. */
+  pedagogicalStep?: PedagogicalStep;
+  /**
+   * Palavras temáticas inevitáveis acima do nível (ex.: 机器人 numa história de robôs).
+   * Toleradas fora da meta do degrau, mas juntas devem somar ≤ 3% das palavras.
+   */
+  themeWords?: string[];
   targetRule: HskTargetRule;
   hskDistribution: HskDistributionItem[]; // Porcentagem consolidada de todos os capítulos
   totalWords: number;

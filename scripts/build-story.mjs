@@ -2,99 +2,32 @@
  * scripts/build-story.mjs
  *
  * 1. Calculates exact HSK 3.0 percentage distributions per chapter and per story
- * 2. Validates against the story's targetRule (e.g. >= 85% HSK 1)
- * 3. Generates natural Neural Chinese MP3 audio via msedge-tts (or edge-tts python CLI if available)
+ * 2. Validates against the story's pedagogicalStep (or legacy targetRule) — see scripts/lib/story-core.mjs
+ * 3. Generates natural Neural Chinese MP3 audio via msedge-tts
  * 4. Computes accurate millisecond word-level & sentence-level timestamps for karaoke sync
+ * 5. Fills comprehensionQuiz audioStartMs/audioEndMs from audioSentenceId
+ *
+ * Flags: --slug=<slug> (log/validate only this story; others are still indexed using cached audio)
+ *        --force-audio (regenerate TTS; combined with --slug, only for that story)
  */
 import fs from "node:fs";
 import path from "node:path";
 import { MsEdgeTTS, OUTPUT_FORMAT, MetadataOptions } from "msedge-tts";
-
-const ROOT = process.cwd();
+import {
+  ROOT,
+  getStorySpec,
+  computeHskDistribution,
+  validateChapterMetrics,
+  validateQuiz,
+  resolveQuizAudio,
+  loadDataModules,
+  formatDistribution,
+} from "./lib/story-core.mjs";
 
 const args = process.argv.slice(2);
 const FORCE_AUDIO = args.includes("--force-audio");
 const SLUG_ARG = args.find((a) => a.startsWith("--slug="));
 const ONLY_SLUG = SLUG_ARG ? SLUG_ARG.slice("--slug=".length) : null;
-
-const CHAPTER_LIMITS = {
-  1: { minSentences: 30, maxSentences: 40, minChars: 300, maxChars: 450 },
-  2: { minSentences: 40, maxSentences: 55, minChars: 500, maxChars: 750 },
-  3: { minSentences: 55, maxSentences: 75, minChars: 800, maxChars: 1200 },
-};
-
-const MAX_HANZI_PER_SENTENCE = 18;
-
-function countHanzi(text) {
-  return (text.match(/[\u4e00-\u9fff]/g) || []).length;
-}
-
-function validateChapterMetrics(chapter, targetHsk) {
-  const warnings = [];
-  const limits = CHAPTER_LIMITS[targetHsk] || CHAPTER_LIMITS[3];
-  const sentenceCount = chapter.sentences.length;
-  const totalHanzi = chapter.sentences.reduce((sum, s) => sum + countHanzi(s.zhText), 0);
-
-  if (sentenceCount < limits.minSentences || sentenceCount > limits.maxSentences) {
-    warnings.push(
-      `Frases: ${sentenceCount} (meta HSK ${targetHsk}: ${limits.minSentences}-${limits.maxSentences})`
-    );
-  }
-  if (totalHanzi < limits.minChars || totalHanzi > limits.maxChars) {
-    warnings.push(
-      `Caracteres: ${totalHanzi} (meta HSK ${targetHsk}: ${limits.minChars}-${limits.maxChars})`
-    );
-  }
-
-  const longSentences = chapter.sentences
-    .map((s) => ({ id: s.id, len: countHanzi(s.zhText) }))
-    .filter((s) => s.len > MAX_HANZI_PER_SENTENCE);
-  if (longSentences.length > 0) {
-    warnings.push(
-      `Frases > ${MAX_HANZI_PER_SENTENCE} hanzi: ${longSentences.map((s) => `${s.id}(${s.len})`).join(", ")}`
-    );
-  }
-
-  const fullText = chapter.sentences.map((s) => s.zhText).join("\n");
-  const tokenCounts = new Map();
-  for (const s of chapter.sentences) {
-    for (const t of s.tokens) {
-      if (!t.isPunctuation) {
-        tokenCounts.set(t.hanzi, (tokenCounts.get(t.hanzi) || 0) + 1);
-      }
-    }
-  }
-
-  const countOccurrences = (word) => {
-    const byToken = tokenCounts.get(word) || 0;
-    const byText = fullText.split(word).length - 1;
-    return Math.max(byToken, byText);
-  };
-
-  const targetReport = [];
-  if (Array.isArray(chapter.targetWords) && chapter.targetWords.length > 0) {
-    for (const word of chapter.targetWords) {
-      const c = countOccurrences(word);
-      targetReport.push(`${word}:${c}`);
-      if (c < 5) {
-        warnings.push(`Palavra-alvo "${word}" apareceu ${c}x (mínimo 5)`);
-      }
-    }
-  }
-
-  const reviewReport = [];
-  if (Array.isArray(chapter.reviewWords) && chapter.reviewWords.length > 0) {
-    for (const word of chapter.reviewWords) {
-      const c = countOccurrences(word);
-      reviewReport.push(`${word}:${c}`);
-      if (c < 2) {
-        warnings.push(`Palavra de revisão "${word}" apareceu ${c}x (mínimo 2)`);
-      }
-    }
-  }
-
-  return { sentenceCount, totalHanzi, warnings, targetReport, reviewReport };
-}
 
 // MPEG-2 Layer 3, 48 kbps, 24 kHz, Mono -> 144 bytes = 24 ms per frame
 const MP3_FRAME_BYTES = 144;
@@ -312,27 +245,6 @@ async function generateChapterAudio(
   return { ok: true, durationMs: totalDurationMs, bytes: finalBuffer.length, sentenceTimings };
 }
 
-function computeHskDistribution(tokens) {
-  const wordTokens = tokens.filter((t) => !t.isPunctuation && t.hskLevel);
-  const total = wordTokens.length || 1;
-  const counts = new Map();
-
-  for (const t of wordTokens) {
-    const lvl = t.hskLevel || 1;
-    counts.set(lvl, (counts.get(lvl) || 0) + 1);
-  }
-
-  const distribution = Array.from(counts.entries())
-    .sort((a, b) => a[0] - b[0])
-    .map(([level, count]) => ({
-      level,
-      count,
-      percentage: Number(((count / total) * 100).toFixed(1)),
-    }));
-
-  return { distribution, totalWords: wordTokens.length };
-}
-
 function stripPunct(str) {
   return (str || "").replace(/[\s\p{P}\p{S}]/gu, "");
 }
@@ -473,56 +385,23 @@ function assignTimestamps(sentences, totalDurationMs) {
 
 async function main() {
   console.log("=== WenDu (文读) Story HSK 3.0 Validator & Neural Audio Builder ===");
-  // Dynamically import stories-raw using tsx or node register if needed, or compile via ts
-  const ts = await import("typescript");
-  const dictPath = path.join(ROOT, "src/data/character-dictionary.ts");
-  const lexiconPath = path.join(ROOT, "src/data/word-lexicon.ts");
-  const rawPath = path.join(ROOT, "src/data/stories-raw.ts");
-
-  const tempDir = path.join(ROOT, ".next/cache/story-build");
-  fs.mkdirSync(tempDir, { recursive: true });
-
-  const filesToTranspile = [dictPath, rawPath];
-  if (fs.existsSync(lexiconPath)) filesToTranspile.splice(1, 0, lexiconPath);
-
-  const storiesDir = path.join(ROOT, "src/data/stories");
-  if (fs.existsSync(storiesDir)) {
-    fs.mkdirSync(path.join(tempDir, "stories"), { recursive: true });
-    for (const entry of fs.readdirSync(storiesDir)) {
-      if (entry.endsWith(".ts")) {
-        filesToTranspile.splice(filesToTranspile.length - 1, 0, path.join(storiesDir, entry));
-      }
-    }
+  const { RAW_STORIES } = await loadDataModules();
+  if (ONLY_SLUG && !RAW_STORIES.some((s) => s.slug === ONLY_SLUG)) {
+    throw new Error(`--slug=${ONLY_SLUG} não encontrado em RAW_STORIES (registre a história em src/data/stories-raw.ts)`);
   }
-
-  for (const file of filesToTranspile) {
-    const source = fs.readFileSync(file, "utf8");
-    const transpiled = ts.default.transpileModule(source, {
-      compilerOptions: {
-        module: ts.default.ModuleKind.ESNext,
-        target: ts.default.ScriptTarget.ES2022,
-      },
-    });
-    let code = transpiled.outputText
-      .replace(/from "(\.\.?\/[^"]+)"/g, (m, p1) =>
-        p1.endsWith(".mjs") || p1.endsWith(".json") ? m : `from "${p1}.mjs"`
-      );
-    const rel = path.relative(path.join(ROOT, "src/data"), file);
-    const outPath = path.join(tempDir, rel.replace(/\.ts$/, ".mjs"));
-    fs.mkdirSync(path.dirname(outPath), { recursive: true });
-    fs.writeFileSync(outPath, code, "utf8");
-  }
-
-  const { RAW_STORIES } = await import(
-    "file://" + path.join(tempDir, "stories-raw.mjs").replace(/\\/g, "/")
-  );
 
   const storiesIndex = [];
   const dataOutRoot = path.join(ROOT, "public/data/stories");
 
   for (const story of RAW_STORIES) {
     const shouldForceAudio = FORCE_AUDIO && (!ONLY_SLUG || ONLY_SLUG === story.slug);
-    console.log(`\n📖 Story: ${story.titleZh} (${story.titlePt}) — Target HSK ${story.targetHsk}`);
+    const verbose = !ONLY_SLUG || ONLY_SLUG === story.slug;
+    const spec = getStorySpec(story);
+    if (verbose) {
+      console.log(
+        `\n📖 Story: ${story.titleZh} (${story.titlePt}) — Target HSK ${story.targetHsk} · metas: ${spec.label}`
+      );
+    }
     const allStoryTokens = [];
     const uniqueWords = new Set();
     const chapterSummaries = [];
@@ -557,7 +436,8 @@ async function main() {
       const { distribution } = computeHskDistribution(chapterTokens);
       chapter.hskDistribution = distribution;
 
-      const metrics = validateChapterMetrics(chapter, story.targetHsk);
+      const metrics = validateChapterMetrics(chapter, spec, story.themeWords);
+      metrics.warnings.push(...validateQuiz(chapter));
 
       const audioOutPath = path.join(ROOT, "public", chapter.audioUrl.replace(/^\//, ""));
 
@@ -574,6 +454,7 @@ async function main() {
           ? applyWordBoundaryTimestamps(chapter.sentences, audioRes.sentenceTimings)
           : assignTimestamps(chapter.sentences, audioRes.durationMs);
       chapter.audioDurationMs = finalDurationMs;
+      metrics.warnings.push(...resolveQuizAudio(chapter));
 
       // Strip duplicated token.characters from chapter JSON (stored once in charactersMap)
       const leanChapter = {
@@ -602,9 +483,8 @@ async function main() {
         uniqueWordsByHsk,
       });
 
-      const distStr = distribution
-        .map((d) => `HSK ${d.level}: ${d.percentage}% (${d.count})`)
-        .join(" | ");
+      if (!verbose) continue;
+      const distStr = formatDistribution(distribution);
       console.log(
         `  ├─ ${chapter.titleZh}: ${metrics.sentenceCount} frases, ${metrics.totalHanzi} hanzi | ${distStr} | Audio: ${
           audioRes.ok ? `${(audioRes.bytes / 1024).toFixed(1)} KB (${(finalDurationMs / 1000).toFixed(1)}s)` : "Timestamped fallback"
@@ -616,6 +496,9 @@ async function main() {
       if (metrics.reviewReport.length > 0) {
         console.log(`  │   🔁 Revisão: ${metrics.reviewReport.join(", ")}`);
       }
+      if (metrics.aboveLevel.length > 0) {
+        console.log(`  │   ⬆️  Acima do nível: ${metrics.aboveLevel.join(", ")}`);
+      }
       for (const w of metrics.warnings) {
         console.warn(`  │   ⚠️  ${w}`);
       }
@@ -626,7 +509,7 @@ async function main() {
       .filter((d) => d.level <= story.targetHsk)
       .reduce((acc, d) => acc + d.percentage, 0);
 
-    console.log(
+    if (verbose) console.log(
       `  └─ ✅ Total Words: ${totalWords} (${uniqueWords.size} unique) | Target HSK <=${story.targetHsk} coverage: ${baseAndBelowPct.toFixed(1)}%`
     );
 

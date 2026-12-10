@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "story:build": "node scripts/build-story.mjs",
+    "story:check": "node scripts/check-story.mjs",
     "db:migrate": "node scripts/db-migrate.mjs",
     "league:settle": "node scripts/league-settle.mjs"
   },

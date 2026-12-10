@@ -1,5 +1,6 @@
 import type { Story } from "../../types/story";
 import { tokenize } from "../word-lexicon";
+import { HOMEM_AMANHA_PART2 } from "./homem-amanha-part2";
 
 export const STORY_HOMEM_DO_AMANHA: Omit<Story, "hskDistribution" | "totalWords" | "totalUniqueWords"> = {
   id: "story-9",
@@ -17,8 +18,8 @@ export const STORY_HOMEM_DO_AMANHA: Omit<Story, "hskDistribution" | "totalWords"
     minBasePercentage: 75,
     maxAbovePercentage: 5,
   },
-  estimatedMinutes: 28,
-  tags: ["Sci-Fi", "Thriller", "Distopia", "HSK 1-2", "6 Capítulos"],
+  estimatedMinutes: 53,
+  tags: ["Sci-Fi", "Thriller", "Distopia", "HSK 1-2", "11 Capítulos"],
   chapters: [
     // =========================================================================
     // CAPÍTULO 1: 雨夜里的人 (O Estranho na Noite de Chuva)
@@ -3097,5 +3098,6 @@ export const STORY_HOMEM_DO_AMANHA: Omit<Story, "hskDistribution" | "totalWords"
         },
       ],
     },
+    ...HOMEM_AMANHA_PART2,
   ],
 };

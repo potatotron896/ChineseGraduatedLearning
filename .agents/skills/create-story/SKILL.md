@@ -1,183 +1,122 @@
 ---
 name: create-story
-description: Protocolo oficial para criar, revisar gramaticalmente e integrar histórias de leitura graduada em Mandarim (HSK 3.0) no aplicativo WenDu (文读), garantindo 100% de naturalidade gramatical, respeito estrito às porcentagens de nível HSK, decomposição etimológica de palavras e caracteres em Português (PT-BR) e geração de áudio neural sincronizado.
+description: Protocolo oficial para criar, continuar, revisar ou editar histórias e capítulos de leitura graduada em Mandarim (HSK 3.0) no app WenDu (文读). Cobre briefing e bíblia do mundo, coerência narrativa (sem furos de enredo), naturalidade gramatical (anti-translationese), metas de vocabulário por degrau pedagógico (1.0–3.0), etimologia em PT-BR por palavra e caractere, áudio neural sincronizado e quiz com áudio. Use sempre que o usuário pedir uma história, capítulo, continuação, tradução ou ajuste de texto em chinês no WenDu.
 ---
 
-# Skill: Criação de Histórias Graduadas de Mandarim (`create-story`)
+# Skill: Criação de Histórias Graduadas (`create-story`)
 
-Use esta skill sempre que o usuário pedir para criar, traduzir, expandir ou editar uma história ou capítulo em Mandarim no projeto **WenDu (文读)**.
+Use esta skill sempre que o usuário pedir para **criar, continuar, traduzir, expandir ou editar** uma história ou capítulo em Mandarim no **WenDu (文读)**.
 
----
+## Princípios inegociáveis
 
-## 1. Regra de Ouro: Protocolo Two-Pass (Gramática Nativa Primeiro, Matemática HSK Depois)
+1. **A história tem que fazer sentido.** Nenhum personagem age contra a própria lógica, e nenhuma cena contradiz as regras do mundo ou os capítulos anteriores. Um furo de enredo é pior que um erro de gramática.
+2. **Gramática nativa primeiro, matemática HSK depois.** Escreva como um nativo e só depois ajuste o vocabulário. Nunca traduza do português palavra por palavra (*translationese*).
+3. **Uma variável por vez.** Ou sobe a gramática, ou sobe o vocabulário, nunca os dois juntos (ver degraus).
+4. **Se a justificativa não cabe no vocabulário do nível, mude o enredo.** Nunca corte o motivo de uma ação só porque as palavras são difíceis.
+5. **Ninguém revisa o próprio texto sozinho.** Coerência e naturalidade são revisadas por subagentes independentes.
+6. **Os números vêm do script.** Porcentagens, contagens e limites saem do `story:check` e do `story:build`, nunca de estimativa "de cabeça".
 
-O maior erro ao gerar histórias de leitura graduada por IA é o **"Translationese"** (pensar na frase em português/inglês e trocar palavra por palavra por vocabulário do HSK 1). Isso destrói a sintaxe chinesa.
+## Mapa de arquivos
 
-Você **DEVE** seguir este protocolo em duas passagens antes de salvar qualquer história:
+| O quê | Onde |
+|---|---|
+| Bíblia da série + rascunhos | `content/stories/<slug>/bible.md`, `content/stories/<slug>/ch-<n>.draft.txt` |
+| Metadados da história | `src/data/stories/<slug>.ts` (histórias longas dividem os capítulos em `<nome>-part1.ts`, `-part2.ts`) |
+| Registro da história | import + item no array `RAW_STORIES` em `src/data/stories-raw.ts` |
+| Léxico de palavras (nível HSK, significado, `compoundLogicPt`) | `WORD_LEXICON` em `src/data/word-lexicon.ts` |
+| Etimologia de caracteres | `CHARACTER_DICTIONARY` em `src/data/character-dictionary.ts` |
+| Metas de cada degrau (fonte única) | `STEP_SPECS` em `scripts/lib/story-core.mjs` |
+| Saída do build | `src/data/stories-index.json`, `public/data/stories/<slug>/<chapterId>.json`, `public/audio/stories/<slug>/<chapterId>.mp3` (+ `.timings.json`) |
 
-### Passagem 1: Escrita & Auditoria Gramatical de Mandarim Padrão (*Putonghua*)
-Toda frase criada deve passar pelo checklist de **5 Regras Sintáticas do Mandarim**:
+> [!IMPORTANT]
+> No PowerShell, chame os scripts com `node` direto: `npm run x -- --flag` perde as flags.
 
-1. **Ordem Canônica da Frase (STPVO):**
-   - Estrutura obrigatória: `Sujeito + [Marcador de Tempo] + [Marcador de Lugar: 在 + Local] + [Advérbio/Negação] + Verbo + [Aspecto 了/过/着] + Objeto`.
-   - *Correto:* `我今天早上在咖啡店喝了一杯茶。` (Eu hoje de manhã na cafeteria bebi uma xícara de chá.)
-   - *Proibido (decalque do português):* `*我喝了一杯茶在咖啡店今天早上。`
-2. **Classificadores Obrigatórios e Específicos (量词 - Measure Words):**
-   - Nunca use `个 (gè)` para substantivos que exigem classificadores específicos do HSK 1–3:
-     - Livros / cadernos / revistas → `本 (běn)` (`一本书`)
-     - Xícaras / copos → `杯 (bēi)` (`一杯茶`, `一杯水`, `一杯咖啡`)
-     - Roupas (camisa, casaco) / assuntos → `件 (jiàn)` (`一件衣服`, `一件事`)
-     - Animais pequenos / gatos / pássaros / mãos → `只 (zhī)` (`一只猫`)
-     - Objetos longos / ruas / peixes / cães / rios → `条 (tiáo)` (`一条街`, `一条狗`)
-     - Mesas / papéis / ingressos / fotos / camas → `张 (zhāng)` (`一张桌子`, `一张票`)
-     - Veículos → `辆 (liàng)` (`一辆车`)
-     - Casas / lojas / empresas → `家 (jiā)` (`一家茶馆`, `一家医院`)
-   - **Regra do Dois (`两` vs `二`):** Antes de qualquer classificador, use sempre `两 (liǎng)` (`两个人`, `两本书`, `两点钟`) e **nunca** `二` (`*二个人`).
-3. **Negações (`不` vs `没 / 没有`) e Adjetivos Predicativos:**
-   - Para o verbo `有` (ter/haver), a negação é **sempre** `没有` (nunca `*不有`).
-   - Para ações que não aconteceram no passado, use `没` ou `没有` sem `了` no final (`昨天我没去`, nunca `*昨天我不去` nem `*昨天我没去了`).
-   - Para adjetivos predicativos simples sem comparação (ex: "O chá é aromático", "Ele é alto"), use um advérbio de grau como `很 (hěn)` (`茶很香`, `他很高`), pois em Mandarim `茶香` sem `很` implica contraste ("o chá é cheiroso, mas outra coisa não é").
-4. **As Três Partículas Estruturais (`的`, `得`, `地`) e Aspecto (`了`):**
-   - `的 (de)`: Modificador + `的` + Substantivo (`我的朋友`, `好喝的茶`).
-   - `得 (de)`: Verbo + `得` + Complemento de grau/resultado (`说得很好`, `走得很快`).
-   - `地 (de)`: Advérbio + `地` + Verbo (`高兴地说`, `慢慢地走`).
-5. **Verificação de Polifônicos (多音字 - Duōyīnzì):**
-   - Verifique o Pinyin contextual de caracteres com mais de uma leitura:
-     - `得`: partícula `de` (`觉得 juéde`, `说得很好 shuō de hěn hǎo`) vs verbo modal `děi` ("precisar": `我得走了 wǒ děi zǒu le`) vs obter `dé` (`得到 dédào`).
-     - `着`: partícula durativa `zhe` (`看着 kànzhe`) vs alcançar/dormir/ansioso `zháo` (`睡着 shuìzháo`, `着急 zháojí`).
-     - `长`: comprido `cháng` (`很长 hěn cháng`) vs crescer/chefe `zhǎng` (`长大 zhǎngdà`).
-     - `还`: ainda `hái` (`还有 háiyǒu`) vs devolver `huán` (`还书 huán shū`).
-     - `觉`: sentir/achar `jué` (`觉得 juéde`) vs sono `jiào` (`睡觉 shuìjiào`).
-   - Aplique também as regras de **Tone Sandhi** nas explicações quando relevante (`你好 nǐ hǎo`, `不` antes de 4º tom vira `bú` como em `不是 bú shì`, `不对 bú duì`).
+## Referências (leia na etapa indicada)
+
+- [references/hsk-steps.md](references/hsk-steps.md): degraus, metas de vocabulário, tamanho dos capítulos e das frases.
+- [references/coherence.md](references/coherence.md): regras de coerência narrativa e o teste "por que ele simplesmente não...?".
+- [references/narrative-craft.md](references/narrative-craft.md): palavras-alvo, padrão repetido, mostrar sem dizer.
+- [references/grammar-checklist.md](references/grammar-checklist.md): as 5 regras sintáticas e os polifônicos.
+- [references/tokens-and-etymology.md](references/tokens-and-etymology.md): como escrever o `.ts`, o léxico e a etimologia.
+- [references/quiz.md](references/quiz.md): quiz com áudio via `audioSentenceId`.
+- [references/reviewer-prompts.md](references/reviewer-prompts.md): prompts dos subagentes revisores.
+- [references/series-bible-template.md](references/series-bible-template.md): modelo da bíblia da série.
 
 ---
 
-## 2. Regras de Distribuição Percentual e Degraus Pedagógicos (HSK 3.0)
+## Fluxo (siga na ordem; ⏸ = pare e espere a aprovação do usuário)
 
-Cada história tem um `targetHsk` inteiro (`1`, `2`, `3`... para o validador e filtros) e um **degrau pedagógico** (`1.0`, `1.5`, `2.0`, `2.5`, `3.0`).
+### Etapa 0: Entrada
+Descubra se é **história nova** ou **continuação**, qual o **degrau** (`1`, `1.5`, `2`, `2.5`, `3`), o tema/gênero e o número de capítulos. Se for continuação, leia **antes de tudo** `content/stories/<slug>/bible.md` e o resumo dos capítulos anteriores. Se a história ainda não tem bíblia, crie uma a partir do `.ts` existente. Pergunte o que faltar.
 
-> **Princípio de Progressão (uma variável por vez):** nunca aumente vocabulário novo e complexidade gramatical ao mesmo tempo. Primeiro sobe-se a **gramática** mantendo o vocabulário conhecido (`1.5`); depois mantém-se a gramática destravada para subir o **vocabulário** (`2.0`).
+### Etapa 1: Briefing + bíblia do mundo ⏸
+Leia `hsk-steps.md`, `coherence.md` e `narrative-craft.md`. Crie ou atualize `content/stories/<slug>/bible.md` a partir de `series-bible-template.md` e mostre ao usuário:
+- **Regras do mundo**: o que é possível e o que não é.
+- **Ficha de cada personagem e antagonista**: o que quer, o que pode e o que não pode fazer (o "não pode" é sempre justificado).
+- **Briefing do capítulo**: número/título, evento, degrau, personagens, palavras-alvo novas, palavras de revisão, padrão repetido escolhido e gancho final.
+- **Teste prévio** "por que ele simplesmente não...?" aplicado ao enredo planejado (ver `coherence.md`).
 
-Distribuição de palavras (excluindo pontuação; nomes próprios como `林明 Lín Míng` ou `小美 Xiǎoměi` contam como HSK 1):
+Só siga depois que o usuário aprovar.
 
-- **HSK 1.0 — Base / Conforto (`targetHsk: 1`):**
-  - **Vocabulário:** **≥ 95% HSK 1** · **≤ 5% HSK 2** · **0% HSK 3+**
-  - **Gramática:** frases curtas (6–12 caracteres), 1 oração por frase, ordem direta (STPVO). Foco em fluidez visual sem Pinyin.
-- **HSK 1.5 — Ponte Gramatical (`targetHsk: 1`):**
-  - **Vocabulário:** **≥ 88% HSK 1** · **≤ 12% HSK 2** (palavras novas muito repetidas) · **0% HSK 3+**
-  - **Gramática:** introduz estruturas do HSK 2 usando palavras conhecidas do HSK 1 — conectivos (`因为…所以…`, `虽然…但是…`), `觉得`, `得` de grau, modificadores maiores com `的`. Frases de 10–18 caracteres.
-- **HSK 2.0 — HSK 2 Suave (`targetHsk: 2`):**
-  - **Vocabulário:** **80% a 85% HSK 1** · **15% a 20% HSK 2** · **0% HSK 3+**
-  - **Gramática:** mantém as estruturas já destravadas no `1.5` (sem empilhar múltiplas orações complexas), agora expandindo o vocabulário HSK 2 em diálogos e cenas cotidianas.
-- **HSK 2.5 — HSK 2 Completo / Ponte HSK 3 (`targetHsk: 2`):**
-  - **Vocabulário:** **75% a 80% HSK 1** · **18% a 22% HSK 2** · **≤ 5% HSK 3**
-  - **Gramática:** frases compostas mais longas (até 22 caracteres), comparações (`比`), complementos de resultado/direção (`完`, `到`, `起来`, `出来`), partícula `过`/`着` e construções simples com `把`.
-- **HSK 3.0 — Intermediário I (`targetHsk: 3`):**
-  - **Vocabulário:** **≥ 75% HSK 1 + HSK 2** · **15% a 20% HSK 3** · **≤ 5% HSK 4**
-  - **Gramática:** narrativa mais livre, parágrafos densos, expressões idiomáticas simples e orações subordinadas naturais.
+### Etapa 2: Rascunho em texto puro
+Escreva o capítulo **só em hanzi**, uma frase por linha, em `content/stories/<slug>/ch-<n>.draft.txt`, com o cabeçalho:
 
-> **Como validar a matemática:** Após criar ou editar o arquivo da história, sempre execute `npm run story:build`. O script `scripts/build-story.mjs` calculará a porcentagem matemática exata de cada capítulo e da história inteira, atualizará o campo `hskDistribution` automaticamente e avisará se a porcentagem estiver fora da meta.
+```
+@story <slug>
+@chapter <n>
+@step 1.5
+@target 词一 词二 词三
+@review 词四 词五
+// opcional: palavra temática inevitável acima do nível
+@theme 机器人
+```
+Linhas iniciadas por `//` são comentários.
 
----
+Ainda não monte tokens, pinyin nem etimologia. Separar as palavras com espaços (`我 今天 在 茶馆 喝茶 。`) deixa a contagem mais precisa.
 
-## 3. Estrutura Etimológica Obrigatória em Cada Palavra (`StoryToken`)
+### Etapa 3: Revisão de coerência (subagente "leitor cético")
+Use `invoke_subagent` com o prompt de `reviewer-prompts.md` §1, passando a bíblia, os resumos dos capítulos anteriores, o rascunho e uma tradução PT rápida. Corrija **todos** os furos apontados ou rebata cada um com uma justificativa que **já está no texto**. Repita até sobrar zero furo.
 
-O diferencial pedagógico do **WenDu** é que ao clicar em qualquer palavra da história, o usuário vê **duas camadas de explicação em Português (PT-BR)**:
+### Etapa 4: Revisão gramatical (você + subagente "revisor nativo")
+1. Faça você mesmo a auditoria de `grammar-checklist.md`.
+2. Rode o subagente de `reviewer-prompts.md` §2 passando **só o chinês** (sem tradução), para ele não ser influenciado pela frase em português. Aplique as correções.
 
-1. **Camada da Palavra (`meaningPt` + `compoundLogicPt`):**
-   - `meaningPt`: O que a palavra significa naquela frase (ex: `"computador"`, `"cafeteria"`, `"com certeza"`).
-   - `compoundLogicPt`: **A partir de quais palavras/caracteres ela é formada e por que juntas significam isso.**
-     - *Exemplo para `电脑 (diànnǎo)`:* `"Formada por 电 (eletricidade) + 脑 (cérebro) → literalmente 'cérebro elétrico', ou seja, computador."`
-     - *Exemplo para `茶馆 (cháguǎn)`:* `"Formada por 茶 (chá) + 馆 (estabelecimento/pavilhão) → casa de chá tradicional."`
-     - *Exemplo para palavras de 1 caractere como `喝 (hē)`:* `"Verbo simples de ação oral: radical 口 (boca) + fonético 曷 → ato de beber líquidos."`
-2. **Camada de Cada Caractere (`characters: CharacterEtymology[]`):**
-   - Para **cada** Hanzi que compõe a palavra (se a palavra tem 2 caracteres, o array `characters` tem 2 itens; se tem 1, tem 1 item):
-     - `char`: O caractere individual (ex: `"脑"`).
-     - `pinyin`: O pinyin individual (ex: `"nǎo"`).
-     - `hskLevel`: O nível HSK 3.0 do caractere.
-     - `isolatedMeaningPt`: O que o caractere significa isoladamente (ex: `"cérebro / mente / cabeça"`).
-     - `formationExplanationPt`: Como o símbolo é formado graficamente e etimologicamente (ex: `"Composto fono-semântico: traz o radical 月 (肉, carne/órgão do corpo) à esquerda e o componente 亠+凶 à direita representando a cabeça e a fontanela."`).
-     - `components`: Lista dos radicais e partes constituintes (`symbol`, `pinyin`, `meaningPt`, `role`: `"semântico" | "fonético" | "pictográfico" | "estrutural"`).
+### Etapa 5: Checagem de vocabulário e tamanho ⏸
+```
+node scripts/check-story.mjs --draft=content/stories/<slug>/ch-<n>.draft.txt
+```
+Ajuste o texto até sair `✅ Dentro das metas do degrau.`, usando as linhas `⬆️ Acima do nível` e `🆕 Fora do WORD_LEXICON` como guia. Use `📚 Já introduzidas antes` para escolher as palavras de revisão. Use `--verbose` para ver a segmentação.
 
----
+> [!WARNING]
+> Mudou o texto para bater a meta? Volte rapidamente às Etapas 3 e 4 nas frases alteradas. Trocar uma palavra pode criar um furo ou uma frase artificial.
 
-## 4. Passo a Passo para Adicionar uma Nova História
+Mostre ao usuário o relatório e o texto final em chinês. Só tokenize depois da aprovação.
 
-1. **Criar ou atualizar o dicionário de caracteres/palavras** em `src/data/character-dictionary.ts` para que todos os caracteres e palavras usados na história tenham decomposição rica e reutilizável.
-2. **Adicionar os capítulos e frases da história** em `src/data/stories-raw.ts` (incluindo `grammarNotes` em Português para explicar a estrutura das frases).
-3. **Executar o script de build de histórias e áudio neural:**
-   ```bash
-   npm run story:build
-   ```
-   Esse comando:
-   - Hidrata todos os tokens com o dicionário etimológico completo;
-   - Calcula as porcentagens reais de HSK 3.0 (`hskDistribution`) por capítulo e por história;
-   - Conecta ao `msedge-tts` (`zh-CN-XiaoxiaoNeural` ou `zh-CN-YunxiNeural`) para gerar os arquivos `.mp3` reais em `public/audio/stories/<slug>/chapter-<n>.mp3` e sincroniza os timestamps (`startMs` e `endMs`) de cada palavra e frase em `src/data/stories-built.json`.
+### Etapa 6: Tokens, léxico e etimologia
+Siga `tokens-and-etymology.md`: adicione as palavras novas ao `WORD_LEXICON` e os caracteres novos ao `CHARACTER_DICTIONARY` (com etimologia rica), escreva os `makeSentence(...)` com pinyin, tradução, tradução literal e `grammarNotes`, defina `pedagogicalStep` (e `themeWords`, se houver) e registre a história em `stories-raw.ts`. Depois valide:
+```
+node scripts/check-story.mjs --slug=<slug>
+```
 
+### Etapa 7: Quiz com áudio
+Siga `quiz.md`: 3 perguntas por capítulo, sempre ligadas a frases via `audioSentenceId` (sem copiar milissegundos à mão).
 
----
+### Etapa 8: Build e relatório final
+```
+node scripts/build-story.mjs --slug=<slug>
+```
+O build gera o áudio, os timestamps e preenche o áudio do quiz. Corrija qualquer `⚠️`, atualize a bíblia (seção de continuidade) e responda com o **relatório final**:
 
-## 5. Briefing Narrativo do Capítulo (Obrigatório antes de escrever)
+```
+## <título> — Capítulo <n> (degrau <x>)
+- Frases: N · Hanzi: N · Distribuição: HSK1 x% | HSK2 y% | ...
+- Palavras-alvo: 词:7, 词:5 ... · Revisão: 词:3 ...
+- Padrão repetido: <qual>
+- Mostrar sem dizer: <3 exemplos>
+- Coerência: <furos apontados pelo leitor cético e como foram resolvidos>
+- Gramática: <principais correções do revisor nativo>
+- Avisos restantes: nenhum / <lista justificada>
+```
 
-Antes de escrever, defina (e mostre ao usuário) este briefing. Ele complementa a Passagem 1 (gramática) e a Seção 2 (porcentagens).
-
-**Entradas:** número e título do capítulo; resumo da história; resumo dos capítulos anteriores; evento do capítulo; nível HSK (`targetHsk`) e **degrau pedagógico** (`1.0`, `1.5`, `2.0`, `2.5` ou `3.0`); personagens; palavras-alvo novas; palavras de revisão.
-
-### 5.1 Tamanho do capítulo (capítulos curtos demais não ensinam)
-
-| Degrau | Frases | Caracteres (total) |
-|--------|--------|--------------------|
-| HSK 1.0 | 30 a 40 | 280 a 400 |
-| HSK 1.5 | 32 a 45 | 350 a 500 |
-| HSK 2.0 | 40 a 50 | 480 a 680 |
-| HSK 2.5 | 45 a 55 | 550 a 780 |
-| HSK 3.0 | 55 a 75 | 800 a 1200 |
-
-O capítulo deve ter começo, desenvolvimento (pelo menos 2 cenas ou momentos) e um gancho ou fecho emocional. Não repita frases só para encher: ganhe tamanho com cenas, diálogos e ações concretas.
-
-### 5.2 Palavras-alvo e de revisão
-- **Palavras-alvo novas** (introduzidas no capítulo): cada uma aparece **no mínimo 5 vezes**, em frases e contextos diferentes (sujeito, objeto, diálogo, pensamento, negação ou pergunta quando natural).
-- **Palavras de revisão** (de capítulos anteriores): cada uma aparece **no mínimo 2 vezes**.
-- Nomes próprios dos personagens são sempre permitidos.
-- Vocabulário: use apenas palavras do nível-base e abaixo. A lista permitida é o teto; as porcentagens da Seção 2 continuam valendo.
-
-### 5.3 Estrutura das frases
-- **Limite de caracteres por frase (conforme o degrau):**
-  - `HSK 1.0`: **6 a 12 caracteres** (máx. 14), uma ideia simples por frase.
-  - `HSK 1.5` e `HSK 2.0`: **máximo de 18 caracteres** por frase (ex.: conectivos de duas cláusulas curtas).
-  - `HSK 2.5`: **máximo de 22 caracteres** por frase.
-  - `HSK 3.0`: **máximo de 26 caracteres** por frase.
-- Gramática: respeite estritamente o escopo do degrau na Seção 2 (inclui `了`, `的`, `得`, `地`, `很`, `没有` conforme a Passagem 1). No `HSK 1.5`, priorize gramática HSK 2 com vocabulário HSK 1; no `HSK 2.0`, mantenha a gramática acessível enquanto sobe o vocabulário.
-- Frases naturais, como um nativo escreveria. Evite chinês de livro didático.
-
-### 5.4 Padrão repetido (obrigatório)
-Use **pelo menos 1** padrão que se repita no capítulo, para repetir vocabulário naturalmente:
-- refrão do personagem (uma fala ou gesto de assinatura);
-- cena paralela (a mesma ação em dois lugares ou momentos, com pequena variação);
-- diálogo em espelho (duas falas com a mesma estrutura).
-
-### 5.5 Mostrar, não dizer
-O texto deve **mostrar** o conflito e a emoção do personagem com ações e sinais físicos concretos (mãos, olhar, respiração, objetos, ambiente), e não só nomear sentimentos. Ex.: prefira `他看着茶，没有喝。` a `他很不高兴。`.
-
-### 5.6 Checklist de validação (antes de salvar)
-1. Contagem de frases e caracteres dentro da tabela 5.1.
-2. Tamanho e complexidade gramatical das frases dentro do limite do degrau escolhido (5.3 e Seção 2).
-3. Cada palavra-alvo com 5 ou mais ocorrências; cada palavra de revisão com 2 ou mais.
-4. Pelo menos um padrão repetido (5.4) identificado.
-5. Pelo menos 3 momentos de "mostrar, não dizer" (5.5).
-6. Nenhuma palavra fora do vocabulário permitido.
-7. Auditoria gramatical da Passagem 1 concluída.
-8. Rodar `npm run story:build` e corrigir qualquer aviso de porcentagem.
-9. Garantir que o quiz ao final de cada capítulo envolva perguntas com áudio (incluindo `type: "listening"` e `audioStartMs`/`audioEndMs` preenchidos a partir dos timestamps gerados em `src/data/stories-built.json`).
-
-### 5.7 Mini-Desafio de Compreensão (`comprehensionQuiz` — obrigatório com áudio)
-Todo quiz ao final dos capítulos **sempre deve envolver perguntas com áudio** da narração do próprio capítulo (`audioStartMs` e `audioEndMs` com `audioEndMs > audioStartMs`). Se `comprehensionQuiz` for omitido, o app gera automaticamente 3 desafios (Cloze com áudio, Compreensão Auditiva e Vocabulário em Contexto).
-
-Quando escrever `comprehensionQuiz` autoral (3 perguntas):
-- **Obrigatório — 1 pergunta de Compreensão Auditiva (`type: "listening"`):** escolha uma frase real do capítulo, preencha `audioStartMs` e `audioEndMs`, peça em `promptPt` para ouvir o trecho e responder sobre o significado/contexto, coloque o Hanzi em `hintPt` (exibido como *"Ver Hanzi (dica)"*) e **não** preencha `promptZh` para não entregar a resposta antes da escuta.
-- **1 pergunta de interpretação (`type: "comprehension"`):** sobre eventos/motivações do capítulo — com `promptZh` e `promptPinyin` no nível HSK da história, `promptPt`, 3–4 `options` plausíveis, `explanationPt` clara e, sempre que aplicável, `audioStartMs`/`audioEndMs` da frase-chave.
-- **1 pergunta de lacuna (`type: "cloze"`):** usando uma frase real do capítulo com uma das `targetWords` substituída por `____`, `targetVocab` preenchido para permitir salvar no SRS em 1 clique, e `audioStartMs`/`audioEndMs` da frase para permitir ouvir o trecho.
-
-> **Sincronização dos timestamps de áudio:** Os campos `startMs` e `endMs` de cada frase são gerados pelo `msedge-tts` ao rodar `npm run story:build` (salvos em `src/data/stories-built.json`). Após o primeiro `npm run story:build`, copie os valores `startMs` e `endMs` das frases escolhidas para `audioStartMs` e `audioEndMs` no `comprehensionQuiz` e execute `npm run story:build` novamente.
-
-Na resposta final, informe a contagem de frases, caracteres e ocorrências de cada palavra-alvo.
+## Edição de histórias existentes
+Para mudanças pontuais, pule as Etapas 1–2. Ainda assim, **toda frase alterada** passa pelas Etapas 3–4 (coerência contra a bíblia + gramática) e a história é revalidada com `check-story.mjs --slug` e `build-story.mjs --slug`. Histórias antigas sem `pedagogicalStep` são validadas pelo `targetRule` (modo legado). Ao reescrever uma delas, adicione `pedagogicalStep`.

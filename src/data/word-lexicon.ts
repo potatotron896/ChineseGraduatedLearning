@@ -5246,6 +5246,12 @@ Object.assign(WORD_LEXICON, {
   "两天": e("liǎng tiān", 1, "dois dias", "expressão de tempo", "Formada por 两 (dois, antes de medida) + 天 (dia) → dois dias."),
   "车里": e("chē lǐ", 1, "dentro do carro", "substantivo de lugar", "Formada por 车 (carro) + 里 (dentro) → interior do carro."),
   "小门": e("xiǎomén", 1, "porta pequena / portinha", "substantivo", "Formada por 小 (pequena) + 门 (porta) → porta pequena ou saída lateral/dos fundos."),
+  "王": e("Wáng", 1, "Wang (sobrenome) / rei", "nome próprio", "Sobrenome chinês muito comum (Wang); originalmente o pictograma de um machado ritual ou os três níveis (céu, terra e humanidade) ligados pelo governante."),
+  "老王": e("Lǎo Wáng", 1, "Velho Wang / Sr. Wang (tratamento familiar)", "nome próprio", "Formada por 老 (velho/respeitoso) + 王 (sobrenome Wang) → forma cotidiana e afetuosa de chamar um colega ou conhecido mais velho de sobrenome Wang."),
+  "线": e("xiàn", 2, "fio / cabo / linha", "substantivo", "Radical 纟 (seda/fio) à esquerda + fonético 戋 (jiān) à direita → fio, cabo elétrico ou linha."),
+  // Vocabulário adicional da continuação de "A Última Chave do Sexto Andar" (HSK 1.5)
+  "杰克": e("Jiékè", 1, "Jack (sobrevivente da lojinha)", "nome próprio", "Transcrição fonética padrão de Jack em Mandarim: 杰 (jié, notável/herói) + 克 (kè, superar)."),
+  "火车站": e("huǒchēzhàn", 1, "estação de trem", "substantivo", "Formada por 火车 (trem, 'carro de fogo') + 站 (estação/parada) → estação de trem."),
 });
 
 export function tokenize(sentenceId: string, specs: TokenSpec[]): StoryToken[] {

@@ -4575,6 +4575,400 @@ export const CHARACTER_DICTIONARY: Record<string, CharacterEtymology> = {
       { symbol: "女", pinyin: "nǚ", meaningPt: "mulher", role: "semântico" },
       { symbol: "母", pinyin: "mǔ", meaningPt: "mãe (som mǔ)", role: "fonético" }
     ]
+  },
+  "线": {
+    char: "线", pinyin: "xiàn", hskLevel: 2,
+    isolatedMeaningPt: "fio / linha / cabo",
+    formationExplanationPt: "Composto fono-semântico: radical 纟 (seda/fio têxtil) à esquerda + 戋 (jiān, pequeno/fino) à direita indicando som e delicadeza → fio, linha ou cabo elétrico.",
+    components: [
+      { symbol: "纟", pinyin: "sī", meaningPt: "seda / fio", role: "semântico" },
+      { symbol: "戋", pinyin: "jiān", meaningPt: "pequeno / componente fonético", role: "fonético" }
+    ]
+  },
+  "杰": {
+    char: "杰", pinyin: "jié", hskLevel: 1,
+    isolatedMeaningPt: "notável / excelente / usado em nomes",
+    formationExplanationPt: "Forma simplificada de 傑: 木 (árvore) sobre 灬 (fogo, quatro pontos), evocando destaque e brilho.",
+    components: [
+      { symbol: "木", pinyin: "mù", meaningPt: "árvore / madeira", role: "semântico" },
+      { symbol: "灬", pinyin: "huǒ", meaningPt: "fogo / energia", role: "semântico" }
+    ]
+  },
+  "都": {
+    char: "都", pinyin: "dōu", hskLevel: 1,
+    isolatedMeaningPt: "todos / tudo / capital",
+    formationExplanationPt: "Composto fono-semântico: 者 (zhě, fonético) à esquerda + 阝 (邑, cidade) à direita → originalmente 'capital'; por extensão, 'reunir tudo / todos'.",
+    components: [
+      { symbol: "者", pinyin: "zhě", meaningPt: "aquele que / fonético", role: "fonético" },
+      { symbol: "阝 (邑)", pinyin: "yì", meaningPt: "cidade / território", role: "semântico" }
+    ]
+  },
+  "辆": {
+    char: "辆", pinyin: "liàng", hskLevel: 1,
+    isolatedMeaningPt: "classificador para veículos",
+    formationExplanationPt: "Composto fono-semântico: radical 车 (veículo/carro) à esquerda + 两 (liǎng, par de rodas / fonético) à direita → classificador de carros.",
+    components: [
+      { symbol: "车", pinyin: "chē", meaningPt: "carro / veículo", role: "semântico" },
+      { symbol: "两", pinyin: "liǎng", meaningPt: "dois / par", role: "fonético" }
+    ]
+  },
+  "怎": {
+    char: "怎", pinyin: "zěn", hskLevel: 1,
+    isolatedMeaningPt: "como / por quê",
+    formationExplanationPt: "Composto fono-semântico: 乍 (zhà, fonético) sobre 心 (coração/mente) → questionar na mente: 'como?'.",
+    components: [
+      { symbol: "乍", pinyin: "zhà", meaningPt: "repentino / fonético", role: "fonético" },
+      { symbol: "心", pinyin: "xīn", meaningPt: "coração / mente", role: "semântico" }
+    ]
+  },
+  "些": {
+    char: "些", pinyin: "xiē", hskLevel: 1,
+    isolatedMeaningPt: "alguns / um pouco",
+    formationExplanationPt: "Composto de 此 (cǐ, isto/aqui) sobre 二 (dois) → pequena quantidade indefinida ('alguns').",
+    components: [
+      { symbol: "此", pinyin: "cǐ", meaningPt: "este / isto", role: "fonético" },
+      { symbol: "二", pinyin: "èr", meaningPt: "dois / pluralidade", role: "semântico" }
+    ]
+  },
+  "钟": {
+    char: "钟", pinyin: "zhōng", hskLevel: 1,
+    isolatedMeaningPt: "relógio / sino / minuto (em 分钟)",
+    formationExplanationPt: "Composto fono-semântico: radical 钅 (metal) à esquerda + 中 (zhōng, centro / fonético) à direita → sino de metal; hoje também relógio.",
+    components: [
+      { symbol: "钅", pinyin: "jīn", meaningPt: "metal", role: "semântico" },
+      { symbol: "中", pinyin: "zhōng", meaningPt: "centro / fonético", role: "fonético" }
+    ]
+  },
+  "突": {
+    char: "突", pinyin: "tū", hskLevel: 2,
+    isolatedMeaningPt: "repentino / avançar de súbito",
+    formationExplanationPt: "Composto ideográfico: 穴 (caverna/toca) sobre 犬 (cão) → um cão saindo de repente da toca.",
+    components: [
+      { symbol: "穴", pinyin: "xué", meaningPt: "caverna / abertura", role: "semântico" },
+      { symbol: "犬", pinyin: "quǎn", meaningPt: "cão", role: "semântico" }
+    ]
+  },
+  "然": {
+    char: "然", pinyin: "rán", hskLevel: 2,
+    isolatedMeaningPt: "assim / certamente / sufixo adverbial",
+    formationExplanationPt: "Composto de 月 (carne) + 犬 (cão) sobre 灬 (fogo) → originalmente 'assar carne'; hoje usado como sufixo ('de repente', 'naturalmente').",
+    components: [
+      { symbol: "月+犬", pinyin: "", meaningPt: "carne", role: "semântico" },
+      { symbol: "灬", pinyin: "huǒ", meaningPt: "fogo", role: "semântico" }
+    ]
+  },
+  "从": {
+    char: "从", pinyin: "cóng", hskLevel: 2,
+    isolatedMeaningPt: "de / desde / seguir",
+    formationExplanationPt: "Pictograma duplicado: duas pessoas (人 + 人) caminhando uma atrás da outra → 'seguir' e 'a partir de'.",
+    components: [
+      { symbol: "人", pinyin: "rén", meaningPt: "pessoa (frente)", role: "pictográfico" },
+      { symbol: "人", pinyin: "rén", meaningPt: "pessoa (atrás)", role: "pictográfico" }
+    ]
+  },
+  "能": {
+    char: "能", pinyin: "néng", hskLevel: 1,
+    isolatedMeaningPt: "poder / ser capaz de",
+    formationExplanationPt: "Originalmente pictograma de um urso forte; por extensão de força e capacidade, passou a significar 'poder / ser capaz'.",
+    components: [
+      { symbol: "厶+月", pinyin: "", meaningPt: "cabeça e corpo", role: "pictográfico" },
+      { symbol: "匕+匕", pinyin: "", meaningPt: "patas / garras", role: "pictográfico" }
+    ]
+  },
+  "可": {
+    char: "可", pinyin: "kě", hskLevel: 1,
+    isolatedMeaningPt: "poder / permitir / mas",
+    formationExplanationPt: "Composto de 口 (boca) + 丁 (formato de suporte/som) → originalmente cantar/exalar aprovação; hoje 'permitir / poder'.",
+    components: [
+      { symbol: "口", pinyin: "kǒu", meaningPt: "boca / fala", role: "semântico" },
+      { symbol: "丁", pinyin: "dīng", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "坏": {
+    char: "坏", pinyin: "huài", hskLevel: 2,
+    isolatedMeaningPt: "quebrado / estragado / ruim",
+    formationExplanationPt: "Composto: radical 土 (terra) à esquerda + 不 (não) à direita → originalmente terra não cozida/frágil; hoje 'quebrado / ruim'.",
+    components: [
+      { symbol: "土", pinyin: "tǔ", meaningPt: "terra / barro", role: "semântico" },
+      { symbol: "不", pinyin: "bù", meaningPt: "não", role: "estrutural" }
+    ]
+  },
+  "听": {
+    char: "听", pinyin: "tīng", hskLevel: 1,
+    isolatedMeaningPt: "ouvir / escutar",
+    formationExplanationPt: "Composto moderno simplificado: 口 (boca) + 斤 (machado, usado foneticamente) → escutar atentamente o que alguém diz.",
+    components: [
+      { symbol: "口", pinyin: "kǒu", meaningPt: "boca / som", role: "semântico" },
+      { symbol: "斤", pinyin: "jīn", meaningPt: "machado (fonético)", role: "fonético" }
+    ]
+  },
+  "助": {
+    char: "助", pinyin: "zhù", hskLevel: 2,
+    isolatedMeaningPt: "ajudar / auxiliar",
+    formationExplanationPt: "Composto fono-semântico: 且 (qiě, fonético) à esquerda + 力 (força) à direita → emprestar força para ajudar.",
+    components: [
+      { symbol: "且", pinyin: "qiě", meaningPt: "componente fonético", role: "fonético" },
+      { symbol: "力", pinyin: "lì", meaningPt: "força", role: "semântico" }
+    ]
+  },
+  "谁": {
+    char: "谁", pinyin: "shéi", hskLevel: 1,
+    isolatedMeaningPt: "quem",
+    formationExplanationPt: "Composto fono-semântico: radical 讠 (fala/palavra) à esquerda + 隹 (zhuī, pássaro / fonético) à direita → perguntar 'quem?'.",
+    components: [
+      { symbol: "讠", pinyin: "yán", meaningPt: "fala / palavra", role: "semântico" },
+      { symbol: "隹", pinyin: "zhuī", meaningPt: "pássaro (fonético)", role: "fonético" }
+    ]
+  },
+  "别": {
+    char: "别", pinyin: "bié", hskLevel: 2,
+    isolatedMeaningPt: "não (imperativo) / outro / separar",
+    formationExplanationPt: "Composto de ossos (呙/另) + 刂 (faca) → separar com faca; por extensão, 'outro' e 'não faça!'.",
+    components: [
+      { symbol: "另", pinyin: "lìng", meaningPt: "separado / outro", role: "semântico" },
+      { symbol: "刂", pinyin: "dāo", meaningPt: "faca", role: "semântico" }
+    ]
+  },
+  "男": {
+    char: "男", pinyin: "nán", hskLevel: 1,
+    isolatedMeaningPt: "homem / masculino",
+    formationExplanationPt: "Composto ideográfico: 田 (campo agrícola) sobre 力 (força) → quem trabalha com força no campo: homem.",
+    components: [
+      { symbol: "田", pinyin: "tián", meaningPt: "campo de cultivo", role: "semântico" },
+      { symbol: "力", pinyin: "lì", meaningPt: "força", role: "semântico" }
+    ]
+  },
+  "像": {
+    char: "像", pinyin: "xiàng", hskLevel: 2,
+    isolatedMeaningPt: "parecer / imagem / estátua",
+    formationExplanationPt: "Composto fono-semântico: radical 亻 (pessoa) à esquerda + 象 (xiàng, elefante / imagem) à direita → imagem ou semelhança.",
+    components: [
+      { symbol: "亻", pinyin: "rén", meaningPt: "pessoa", role: "semântico" },
+      { symbol: "象", pinyin: "xiàng", meaningPt: "elefante / forma", role: "fonético" }
+    ]
+  },
+  "腿": {
+    char: "腿", pinyin: "tuǐ", hskLevel: 2,
+    isolatedMeaningPt: "perna",
+    formationExplanationPt: "Composto fono-semântico: radical 月 (肉, corpo/carne) à esquerda + 退 (tuì, recuar / fonético) à direita → parte do corpo que se move: perna.",
+    components: [
+      { symbol: "月 (肉)", pinyin: "ròu", meaningPt: "carne / parte do corpo", role: "semântico" },
+      { symbol: "退", pinyin: "tuì", meaningPt: "recuar (fonético)", role: "fonético" }
+    ]
+  },
+  "疼": {
+    char: "疼", pinyin: "téng", hskLevel: 2,
+    isolatedMeaningPt: "doer / sentir dor",
+    formationExplanationPt: "Composto fono-semântico: radical 疒 (doença/mal-estar) envolvendo 冬 (dōng, inverno / fonético) → dor física.",
+    components: [
+      { symbol: "疒", pinyin: "nì", meaningPt: "doença / sintoma", role: "semântico" },
+      { symbol: "冬", pinyin: "dōng", meaningPt: "inverno (fonético)", role: "fonético" }
+    ]
+  },
+  "做": {
+    char: "做", pinyin: "zuò", hskLevel: 1,
+    isolatedMeaningPt: "fazer / fabricar / trabalhar como",
+    formationExplanationPt: "Composto fono-semântico: radical 亻 (pessoa) à esquerda + 故 (gù, causa/antigo / fonético) à direita → pessoa agindo: fazer.",
+    components: [
+      { symbol: "亻", pinyin: "rén", meaningPt: "pessoa", role: "semântico" },
+      { symbol: "故", pinyin: "gù", meaningPt: "causa / antigo (fonético)", role: "fonético" }
+    ]
+  },
+  "让": {
+    char: "让", pinyin: "ràng", hskLevel: 2,
+    isolatedMeaningPt: "deixar / permitir / ceder",
+    formationExplanationPt: "Composto fono-semântico: radical 讠 (fala) à esquerda + 上 (shàng, cima / fonético) à direita → ceder ou permitir com palavras.",
+    components: [
+      { symbol: "讠", pinyin: "yán", meaningPt: "fala / palavra", role: "semântico" },
+      { symbol: "上", pinyin: "shàng", meaningPt: "acima (fonético)", role: "fonético" }
+    ]
+  },
+  "离": {
+    char: "离", pinyin: "lí", hskLevel: 2,
+    isolatedMeaningPt: "deixar / separar-se / distância",
+    formationExplanationPt: "Pictograma antigo de criatura/rede simplificado com 离 → afastar-se ou separar-se de um lugar.",
+    components: [
+      { symbol: "亠+凶", pinyin: "", meaningPt: "parte superior", role: "estrutural" },
+      { symbol: "禸", pinyin: "", meaningPt: "rastro / base", role: "estrutural" }
+    ]
+  },
+  "知": {
+    char: "知", pinyin: "zhī", hskLevel: 1,
+    isolatedMeaningPt: "saber / conhecer",
+    formationExplanationPt: "Composto ideográfico: 矢 (flecha, rápida e precisa) + 口 (boca) → falar com precisão, saber.",
+    components: [
+      { symbol: "矢", pinyin: "shǐ", meaningPt: "flecha", role: "semântico" },
+      { symbol: "口", pinyin: "kǒu", meaningPt: "boca / fala", role: "semântico" }
+    ]
+  },
+  "以": {
+    char: "以", pinyin: "yǐ", hskLevel: 1,
+    isolatedMeaningPt: "com / por meio de / usado em 可以, 以前",
+    formationExplanationPt: "Originalmente pessoa carregando algo; hoje usado como preposição/morfema em palavras como 可以 (poder) e 以前 (antes).",
+    components: [
+      { symbol: "以", pinyin: "yǐ", meaningPt: "usar / por meio de", role: "pictográfico" }
+    ]
+  },
+  "往": {
+    char: "往", pinyin: "wǎng", hskLevel: 2,
+    isolatedMeaningPt: "ir em direção a / passado",
+    formationExplanationPt: "Composto fono-semântico: radical 彳 (passo/caminho) à esquerda + 主 (zhǔ, fonético) à direita → caminhar em direção a.",
+    components: [
+      { symbol: "彳", pinyin: "chì", meaningPt: "passo / caminhar", role: "semântico" },
+      { symbol: "主", pinyin: "zhǔ", meaningPt: "principal (fonético)", role: "fonético" }
+    ]
+  },
+  "挡": {
+    char: "挡", pinyin: "dǎng", hskLevel: 2,
+    isolatedMeaningPt: "bloquear / barrar / segurar",
+    formationExplanationPt: "Composto fono-semântico: radical 扌 (mão) à esquerda + 当 (dāng, fonético) à direita → barrar ou bloquear com a mão/objeto.",
+    components: [
+      { symbol: "扌", pinyin: "shǒu", meaningPt: "mão / ação manual", role: "semântico" },
+      { symbol: "当", pinyin: "dāng", meaningPt: "encarar (fonético)", role: "fonético" }
+    ]
+  },
+  "系": {
+    char: "系", pinyin: "xì", hskLevel: 1,
+    isolatedMeaningPt: "relação / sistema / amarrar",
+    formationExplanationPt: "Composto de 丿 sobre 糸 (fio de seda) → fios ligados entre si; usado em 没关系 (não faz mal).",
+    components: [
+      { symbol: "丿", pinyin: "", meaningPt: "ligação superior", role: "estrutural" },
+      { symbol: "糸", pinyin: "mì", meaningPt: "fio de seda", role: "semântico" }
+    ]
+  },
+  "定": {
+    char: "定", pinyin: "dìng", hskLevel: 2,
+    isolatedMeaningPt: "decidir / fixar / certamente",
+    formationExplanationPt: "Composto ideográfico: 宀 (teto/casa) sobre 正 (correto/reto) → estabelecer-se firmemente em casa; daí 'certo / fixo'.",
+    components: [
+      { symbol: "宀", pinyin: "mián", meaningPt: "teto / casa", role: "semântico" },
+      { symbol: "正", pinyin: "zhèng", meaningPt: "correto / reto", role: "semântico" }
+    ]
+  },
+  "掉": {
+    char: "掉", pinyin: "diào", hskLevel: 2,
+    isolatedMeaningPt: "cair / deixar cair",
+    formationExplanationPt: "Composto fono-semântico: radical 扌 (mão) à esquerda + 卓 (zhuō, fonético) à direita → soltar da mão, cair.",
+    components: [
+      { symbol: "扌", pinyin: "shǒu", meaningPt: "mão", role: "semântico" },
+      { symbol: "卓", pinyin: "zhuō", meaningPt: "alto (fonético)", role: "fonético" }
+    ]
+  },
+  "如": {
+    char: "如", pinyin: "rú", hskLevel: 2,
+    isolatedMeaningPt: "se / como (em 如果)",
+    formationExplanationPt: "Composto de 女 (mulher) + 口 (boca) → originalmente seguir palavras/estar de acordo; hoje 'como' ou 'se' em 如果.",
+    components: [
+      { symbol: "女", pinyin: "nǚ", meaningPt: "mulher", role: "semântico" },
+      { symbol: "口", pinyin: "kǒu", meaningPt: "boca / palavra", role: "semântico" }
+    ]
+  },
+  "被": {
+    char: "被", pinyin: "bèi", hskLevel: 2,
+    isolatedMeaningPt: "por (voz passiva) / cobertor",
+    formationExplanationPt: "Composto fono-semântico: radical 衤 (roupa/tecido) à esquerda + 皮 (pí, pele / fonético) à direita → originalmente cobertor; hoje marcador de voz passiva.",
+    components: [
+      { symbol: "衤", pinyin: "yī", meaningPt: "roupa / tecido", role: "semântico" },
+      { symbol: "皮", pinyin: "pí", meaningPt: "pele / cobertura", role: "fonético" }
+    ]
+  },
+  "另": {
+    char: "另", pinyin: "lìng", hskLevel: 2,
+    isolatedMeaningPt: "outro / à parte",
+    formationExplanationPt: "Composto de 口 + 力 → separado ou distinto do primeiro ('outro').",
+    components: [
+      { symbol: "口", pinyin: "kǒu", meaningPt: "unidade", role: "estrutural" },
+      { symbol: "力", pinyin: "lì", meaningPt: "força / base", role: "estrutural" }
+    ]
+  },
+  "准": {
+    char: "准", pinyin: "zhǔn", hskLevel: 2,
+    isolatedMeaningPt: "permitir / preciso / preparar (em 准备)",
+    formationExplanationPt: "Composto fono-semântico: radical 冫 (gelo/água) à esquerda + 隹 (zhuī, fonético) à direita → nivelado como a água, exato; em 准备 significa 'preparar'.",
+    components: [
+      { symbol: "冫", pinyin: "bīng", meaningPt: "gelo / água", role: "semântico" },
+      { symbol: "隹", pinyin: "zhuī", meaningPt: "pássaro (fonético)", role: "fonético" }
+    ]
+  },
+  "备": {
+    char: "备", pinyin: "bèi", hskLevel: 2,
+    isolatedMeaningPt: "preparar / equipar",
+    formationExplanationPt: "Forma simplificada de 備: 夂 (mover) sobre 田 (campo) → preparar e organizar recursos.",
+    components: [
+      { symbol: "夂", pinyin: "", meaningPt: "ação", role: "estrutural" },
+      { symbol: "田", pinyin: "tián", meaningPt: "campo / provisão", role: "semântico" }
+    ]
+  },
+  "近": {
+    char: "近", pinyin: "jìn", hskLevel: 2,
+    isolatedMeaningPt: "perto / próximo",
+    formationExplanationPt: "Composto fono-semântico: radical 辶 (caminhar/distância) + 斤 (jīn, fonético) → curta distância, perto.",
+    components: [
+      { symbol: "辶", pinyin: "chuò", meaningPt: "caminho / movimento", role: "semântico" },
+      { symbol: "斤", pinyin: "jīn", meaningPt: "machado (fonético)", role: "fonético" }
+    ]
+  },
+  "咔": {
+    char: "咔", pinyin: "kā", hskLevel: 2,
+    isolatedMeaningPt: "onomatopeia de clique (em 咔哒)",
+    formationExplanationPt: "Composto fono-semântico: radical 口 (boca/som) à esquerda + 卡 (kǎ, fonético) à direita → representa som seco de metal/fechadura.",
+    components: [
+      { symbol: "口", pinyin: "kǒu", meaningPt: "boca / som", role: "semântico" },
+      { symbol: "卡", pinyin: "kǎ", meaningPt: "prender (fonético)", role: "fonético" }
+    ]
+  },
+  "哒": {
+    char: "哒", pinyin: "dā", hskLevel: 2,
+    isolatedMeaningPt: "onomatopeia de estalo (em 咔哒)",
+    formationExplanationPt: "Composto fono-semântico: radical 口 (boca/som) à esquerda + 达 (dá, fonético) à direita → segundo som do clique da fechadura.",
+    components: [
+      { symbol: "口", pinyin: "kǒu", meaningPt: "boca / som", role: "semântico" },
+      { symbol: "达", pinyin: "dá", meaningPt: "alcançar (fonético)", role: "fonético" }
+    ]
+  },
+  "难": {
+    char: "难", pinyin: "nán", hskLevel: 1,
+    isolatedMeaningPt: "difícil",
+    formationExplanationPt: "Composto de 又 (mão) + 隹 (pássaro) → originalmente pássaro difícil de capturar; hoje 'difícil'.",
+    components: [
+      { symbol: "又", pinyin: "yòu", meaningPt: "mão", role: "semântico" },
+      { symbol: "隹", pinyin: "zhuī", meaningPt: "pássaro", role: "semântico" }
+    ]
+  },
+  "已": {
+    char: "已", pinyin: "yǐ", hskLevel: 2,
+    isolatedMeaningPt: "já (em 已经)",
+    formationExplanationPt: "Caractere simples antigo indicando algo concluído ou interrompido; forma 已经 ('já').",
+    components: [
+      { symbol: "已", pinyin: "yǐ", meaningPt: "concluído / já", role: "pictográfico" }
+    ]
+  },
+  "经": {
+    char: "经", pinyin: "jīng", hskLevel: 2,
+    isolatedMeaningPt: "passar por / já (em 已经)",
+    formationExplanationPt: "Composto fono-semântico: radical 纟 (fio/tecelagem) à esquerda + 巠 (jīng, tear/fonético) à direita → fios longitudinais, passar pelo tempo.",
+    components: [
+      { symbol: "纟", pinyin: "sī", meaningPt: "fio / seda", role: "semântico" },
+      { symbol: "圣/巠", pinyin: "jīng", meaningPt: "tear (fonético)", role: "fonético" }
+    ]
+  },
+  "题": {
+    char: "题", pinyin: "tí", hskLevel: 1,
+    isolatedMeaningPt: "tema / questão (em 问题)",
+    formationExplanationPt: "Composto fono-semântico: 是 (shì, fonético) + 页 (cabeça/página) → originalmente testa; hoje título ou questão.",
+    components: [
+      { symbol: "是", pinyin: "shì", meaningPt: "ser (fonético)", role: "fonético" },
+      { symbol: "页", pinyin: "yè", meaningPt: "cabeça / página", role: "semântico" }
+    ]
+  },
+  "最": {
+    char: "最", pinyin: "zuì", hskLevel: 2,
+    isolatedMeaningPt: "o mais (superlativo)",
+    formationExplanationPt: "Composto de 曰/日 (cobertura) sobre 取 (pegar/reunir) → reunir ao máximo, indicando o grau superlativo.",
+    components: [
+      { symbol: "日", pinyin: "rì", meaningPt: "cobertura", role: "estrutural" },
+      { symbol: "取", pinyin: "qǔ", meaningPt: "pegar / reunir", role: "semântico" }
+    ]
   }
 };
 
