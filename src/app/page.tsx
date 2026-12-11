@@ -9,6 +9,7 @@ import {
   ChevronRight,
   Clock,
   Filter,
+  Gamepad2,
   Layers,
   Play,
   Search,
@@ -17,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { STORIES } from "@/data/stories";
+import { getMinigameByStorySlug } from "@/data/minigames";
 import { useUser } from "@/context/UserContext";
 import { HskDistributionBar, getHskStyle } from "@/components/HskDistributionBar";
 import {
@@ -659,6 +661,21 @@ export default function CatalogPage() {
                     >
                       Capítulos & % HSK
                     </button>
+
+                    {(() => {
+                      const mg = getMinigameByStorySlug(story.slug);
+                      if (!mg) return null;
+                      return (
+                        <Link
+                          href={`/jogos/${mg.slug}`}
+                          className="px-3 py-2 min-h-[38px] rounded-md border border-jade/40 bg-jade-soft hover:bg-jade hover:text-canvas text-jade text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
+                          title={`Episódio jogável PS1: ${mg.titlePt}`}
+                        >
+                          <Gamepad2 className="w-3.5 h-3.5 shrink-0" />
+                          <span>Jogar 3D</span>
+                        </Link>
+                      );
+                    })()}
 
                     <Link
                       href={`/stories/${story.slug}/chapter/${stats.resumeChapterId}`}
