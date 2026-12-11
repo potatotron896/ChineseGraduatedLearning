@@ -1,34 +1,29 @@
-# Rubrica do Eval Gate de Rascunho — WenDu (文读)
+# Rubrica de Validação de Rascunho — WenDu (文读)
 
-Use esta rubrica durante a criação de capítulos (Etapa 3 da skill `create-story`) para validar o rascunho em texto puro (`ch-<n>.draft.txt`) em um **ciclo de até 3 tentativas** antes da aprovação do usuário e da tokenização.
+Use esta rubrica durante a criação de capítulos (Etapas 3, 4 e 5 da skill `create-story`) para validar o rascunho em texto puro (`ch-<n>.draft.txt`) em **fases separadas**, antes da aprovação do usuário e da tokenização.
 
-Todos os resultados das tentativas são registrados em `evals/results/history.jsonl` (tipo `draft-gate`) via `evals/record-draft-eval.mjs` para acompanhar a evolução da qualidade e alimentar métricas públicas do WenDu.
-
----
-
-## Regra de isolamento (anti-viés)
-
-Em cada tentativa do Eval Gate, execute os 3 avaliadores **em paralelo**:
-
-1. **Grader Determinístico (Script):** `node scripts/check-story.mjs --draft=<arquivo> --json` — valida **% de cada HSK**, contagem de frases/hanzi, limite por frase, palavras-alvo (`@target`) e revisão (`@review`). Nunca estime % HSK de cabeça.
-2. **Juiz A — Coerência Narrativa (`coherence`):** subagente `research` lendo `bible.md`, resumos anteriores, rascunho em chinês e tradução PT rápida.
-3. **Juiz B — Mandarim & Ritmo (`naturalness` + `rhythm`):** subagente `research` lendo **apenas o texto em chinês** (sem tradução em português), para detectar *translationese* real e julgar a cadência nativa.
+Todos os resultados finais das rodadas são registrados em `evals/results/history.jsonl` (tipo `draft-gate`) via `evals/record-draft-eval.mjs` para acompanhar a evolução da qualidade e alimentar métricas públicas do WenDu.
 
 ---
 
-## Critérios de aprovação da tentativa (`pass`)
+## Regra de isolamento e ordem por fases
 
-Uma tentativa é **APROVADA** somente quando **todos** os critérios abaixo passam simultaneamente:
+Execute as validações **em fases sequenciais** (uma por vez, sem competir entre si):
 
-- **Determinístico (`hskCompliance`):** `0` avisos no `check-story.mjs --draft` (`pass: true`).
+1. **Etapa 3 — Juiz A (Coerência Narrativa, `coherence`):** subagente `research` lendo `bible.md`, resumos anteriores, rascunho em chinês e tradução PT rápida. Repita até zerar furos críticos (`criticalPlotHoles: 0` e `coherence ≥ 4.0`).
+2. **Etapa 4 — Juiz B (Qualidade do Mandarim, `naturalness`):** subagente `research` lendo **apenas o texto em chinês** (sem tradução em português), para detectar *translationese* real. Repita até `naturalness ≥ 4.0`.
+3. **Etapa 5 — Grader Determinístico (Script):** `node scripts/check-story.mjs --draft=<arquivo> --json` — valida **% de cada HSK**, contagem de frases/hanzi, limite por frase, palavras-alvo (`@target`) e revisão (`@review`) até **0 avisos** (`pass: true`).
+4. **Revalidação pós-HSK (se a Etapa 5 alterou frases):** rode uma checagem rápida com Juiz A e Juiz B nas frases modificadas para garantir que os ajustes de HSK não criaram furos nem *translationese*.
+
+---
+
+## Critérios de aprovação final (`pass`)
+
+O rascunho é **APROVADO** quando **todos** os critérios abaixo passam:
+
 - **Coerência (`coherence`):** nota **≥ 4.0/5.0** e **0 furos críticos** (`criticalPlotHoles: 0`).
 - **Qualidade do Mandarim (`naturalness`):** nota **≥ 4.0/5.0**.
-- **Ritmo do Capítulo (`rhythm`):** nota **≥ 4.0/5.0**.
-
-### Regras do loop (máximo 3 tentativas)
-- **Saída antecipada (*early exit*):** passou na tentativa 1 ou 2 → encerra o loop imediatamente e registra o resultado.
-- **Nova tentativa:** se qualquer critério falhar, corrija **todos** os pontos levantados (coerência + mandarim + ritmo + HSK) em bloco antes de rodar a próxima tentativa.
-- **Política de escape (após 3 tentativas):** se a 3ª tentativa ainda não passar, **registre o histórico das 3 tentativas** com `finalPass: false`, pare no ⏸ e apresente ao usuário a tabela de evolução + as pendências restantes para decisão.
+- **Determinístico (`hskCompliance`):** `0` avisos no `check-story.mjs --draft` (`pass: true`).
 
 ---
 
@@ -43,11 +38,6 @@ Uma tentativa é **APROVADA** somente quando **todos** os critérios abaixo pass
 - **5:** Mandarim idiomático, natural e adequado ao degrau HSK. Nenhuma frase soa traduzida literalmente do português; ordem STPVO correta, uso natural de `了`/`着`/`过`, classificadores, `不`/`没`, `的`/`得`/`地`, `在/去/来`, polifônicos sem ambiguidade e padrão repetido orgânico.
 - **3:** Gramaticalmente aceitável, mas com 2–4 frases rígidas, com cara de livro didático ou influenciadas pela sintaxe do português.
 - **1:** *Translationese* evidente ou erros gramaticais graves que confundem um leitor nativo.
-
-### 3. `rhythm` — Ritmo do Capítulo
-- **5:** Cadência envolvente do início ao gancho final. Alterna bem narração, ação e diálogo; varia a extensão e a estrutura das frases dentro do teto do degrau (sem "lista de compras" de frases idênticas); controla tensão e respiro; o clímax e o gancho final têm espaço para acontecer sem parecer apressados nem enrolados.
-- **3:** Leitura funcional, mas com trechos monótonos (muitas frases seguidas com a mesma estrutura/tamanho), excesso de narração expositiva sem diálogo ou final levemente apressado/estendido.
-- **1:** Ritmo quebrado: bloco repetitivo e cansativo, cena inteira sem progressão dramática ou corte abrupto sem gancho.
 
 ---
 
@@ -87,13 +77,12 @@ node evals/record-draft-eval.mjs --input=evals/results/draft-eval-output.json
       "qualitative": {
         "coherence": 4.0,
         "naturalness": 3.5,
-        "rhythm": 4.0,
         "criticalPlotHoles": 0,
         "issues": [
           { "dimension": "naturalness", "detail": "s12: ordem temporal após o verbo; mover 昨天 para antes do sujeito/verbo." }
         ]
       },
-      "changesSummary": "Substituídas 2 palavras HSK 3 por equivalentes HSK 1-2, adicionada 5ª ocorrência de 决定 e corrigida ordem STPVO em s12."
+      "changesSummary": "Corrigida ordem STPVO em s12 (Etapa 4), substituídas 2 palavras HSK 3 por equivalentes HSK 1-2 e adicionada 5ª ocorrência de 决定 (Etapa 5)."
     },
     {
       "attempt": 2,
@@ -111,7 +100,6 @@ node evals/record-draft-eval.mjs --input=evals/results/draft-eval-output.json
       "qualitative": {
         "coherence": 4.5,
         "naturalness": 4.5,
-        "rhythm": 4.5,
         "criticalPlotHoles": 0,
         "issues": []
       },

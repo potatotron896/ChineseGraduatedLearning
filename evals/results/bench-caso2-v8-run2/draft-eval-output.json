@@ -1,0 +1,65 @@
+{
+  "slug": "bench-caso2-v8-run2",
+  "chapterId": "ch-2",
+  "step": 1.5,
+  "skillVersion": "v8",
+  "benchmarkCase": "caso2",
+  "evaluator": "ide-subagents",
+  "maxAttempts": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 5,
+        "sentenceCount": 33,
+        "totalHanzi": 488,
+        "distribution": [
+          { "level": 1, "count": 270, "percentage": 74.4 },
+          { "level": 2, "count": 84, "percentage": 23.1 },
+          { "level": 3, "count": 2, "percentage": 0.6 },
+          { "level": 6, "count": 7, "percentage": 1.9 }
+        ],
+        "warnings": [
+          "Frases > 18 hanzi: s6(19), s10(21), s12(19), s23(21), s28(21)",
+          "Palavra-alvo \"听见\" apareceu 4x (mínimo 5)",
+          "HSK 1: 74.4% (meta ≥ 88%)",
+          "HSK 2: 23.1% (meta ≤ 12%)",
+          "HSK 3+: 2.5% (meta ≤ 0%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 2.0,
+        "naturalness": 3.2,
+        "criticalPlotHoles": 1,
+        "issues": [
+          { "dimension": "coherence", "detail": "Contradição entre não ligar para a polícia (s28) e sair a pé para buscá-la (s33)." },
+          { "dimension": "coherence", "detail": "Atraso injustificado do invasor no 6º andar e reconhecimento do som da porta lá do térreo." },
+          { "dimension": "naturalness", "detail": "Calques como 有人在走, 上去的门, 照亮, 一声很大的响声, 等……以后……已经……了." }
+        ]
+      },
+      "changesSummary": "Etapa 3: corrigida a saída de emergência (sai do prédio escuro e liga imediatamente para a polícia lá fora), justificado que o invasor parou no 6º andar ao ouvir Xiaomei abrir a porta e que a porta do terraço é pesada/barulhenta. Etapa 4: aplicadas correções de naturalidade do Juiz B."
+    },
+    {
+      "attempt": 2,
+      "deterministic": {
+        "pass": true,
+        "warningsCount": 0,
+        "sentenceCount": 35,
+        "totalHanzi": 428,
+        "distribution": [
+          { "level": 1, "count": 294, "percentage": 88.3 },
+          { "level": 2, "count": 39, "percentage": 11.7 }
+        ],
+        "warnings": []
+      },
+      "qualitative": {
+        "coherence": 4.5,
+        "naturalness": 4.0,
+        "criticalPlotHoles": 0,
+        "issues": []
+      },
+      "changesSummary": "Etapa 5: ajustado vocabulário para atingir ≥88% HSK 1 e 0% HSK 3+ (substituídos 叔叔->先生, 十五->十 五, 楼里->楼 里, 走廊/呼吸/肯定 removidos), e revalidado com Juiz A (4.5, 0 furos críticos) e Juiz B (4.0)."
+    }
+  ]
+}

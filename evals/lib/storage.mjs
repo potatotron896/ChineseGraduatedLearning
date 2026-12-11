@@ -229,7 +229,7 @@ export function generateMarkdownReport(history) {
     for (const d of latestDraftByChapter.values()) {
       const f = d.finalScores;
       lines.push(
-        `| \`${d.slug}\` | \`${d.chapterId}\` | ${d.step !== null && d.step !== undefined ? `HSK ${d.step}` : "—"} | ${d.attemptsUsed}/${d.maxAttempts} | ${f.deterministicPass ? "✅" : `⚠️ (${f.warningsCount}w)`} | ${f.coherence} | ${f.naturalness} | ${f.rhythm} | **${f.qualitativeAverage}/5** | ${d.finalPass ? "✅" : "⚠️"} | ${d.timestamp.slice(0, 10)} |`
+        `| \`${d.slug}\` | \`${d.chapterId}\` | ${d.step !== null && d.step !== undefined ? `HSK ${d.step}` : "—"} | ${d.attemptsUsed}/${d.maxAttempts} | ${f.deterministicPass ? "✅" : `⚠️ (${f.warningsCount}w)`} | ${f.coherence} | ${f.naturalness} | ${f.rhythm ?? "—"} | **${f.qualitativeAverage}/5** | ${d.finalPass ? "✅" : "⚠️"} | ${d.timestamp.slice(0, 10)} |`
       );
     }
     lines.push("");

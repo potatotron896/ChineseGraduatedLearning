@@ -1,0 +1,93 @@
+{
+  "slug": "bench-caso2-v8-run3",
+  "chapterId": "ch-2",
+  "step": 1.5,
+  "skillVersion": "v8",
+  "benchmarkCase": "caso2",
+  "evaluator": "ide-subagents",
+  "maxAttempts": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 5,
+        "sentenceCount": 36,
+        "totalHanzi": 478,
+        "distribution": [
+          { "level": 1, "count": 264, "percentage": 75.0 },
+          { "level": 2, "count": 83, "percentage": 23.6 },
+          { "level": 6, "count": 5, "percentage": 1.4 }
+        ],
+        "warnings": [
+          "Frases > 18 hanzi: s10(19), s14(19)",
+          "Palavra-alvo \"听见\" apareceu 4x (mínimo 5)",
+          "HSK 1: 75.0% (meta ≥ 88%)",
+          "HSK 2: 23.6% (meta ≤ 12%)",
+          "HSK 3+: 1.4% (meta ≤ 0%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 2.5,
+        "naturalness": 3.5,
+        "criticalPlotHoles": 1,
+        "issues": [
+          { "dimension": "coherence", "detail": "s3, s13, s30-s32: faltava justificar por que Xiaomei desce ao 1º andar com o celular quase sem bateria em vez de ligar ou carregar no quarto (quebra a história)." },
+          { "dimension": "coherence", "detail": "s19-s21: sala escura sem fonte de luz explicada para ver a mesa vazia." },
+          { "dimension": "naturalness", "detail": "s4, s16, s23, s26, s31: calques como '有人在走', '叫警察', '桌子上很空', '上去楼顶' (agramatical) e '手机黑了'." }
+        ]
+      },
+      "changesSummary": "Etapa 3 (Juiz A): justificada a descida ao 1º andar (checar se Wang Shushu voltou ou se a chave sumiu antes de incomodar a polícia), uso da luz do celular na sala escura, hábito da mesa e demora do invasor na porta pesada do terraço."
+    },
+    {
+      "attempt": 2,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 6,
+        "sentenceCount": 41,
+        "totalHanzi": 565,
+        "distribution": [
+          { "level": 1, "count": 304, "percentage": 73.4 },
+          { "level": 2, "count": 100, "percentage": 24.2 },
+          { "level": 6, "count": 10, "percentage": 2.4 }
+        ],
+        "warnings": [
+          "Caracteres: 565 (meta HSK 1.5: 350-500)",
+          "Frases > 18 hanzi: s9(19), s16(19), s19(20), s33(20), s34(21)",
+          "Palavra-alvo \"听见\" apareceu 3x (mínimo 5)",
+          "HSK 1: 73.4% (meta ≥ 88%)",
+          "HSK 2: 24.2% (meta ≤ 12%)",
+          "HSK 3+: 2.4% (meta ≤ 0%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 4.0,
+        "naturalness": 4.0,
+        "criticalPlotHoles": 0,
+        "issues": []
+      },
+      "changesSummary": "Etapa 4 e Etapa 5: substituídos termos HSK 2/desconhecidos (叔叔->先生, 十五->十 五, 着急/充电/肯定/关机/帮忙), reduzido tamanho total para 468 hanzi e <= 18 hanzi/frase, elevada frequência de 听见 para 5x e revalidado pós-HSK com Juiz A e Juiz B."
+    },
+    {
+      "attempt": 3,
+      "deterministic": {
+        "pass": true,
+        "warningsCount": 0,
+        "sentenceCount": 39,
+        "totalHanzi": 468,
+        "distribution": [
+          { "level": 1, "count": 315, "percentage": 88.2 },
+          { "level": 2, "count": 42, "percentage": 11.8 }
+        ],
+        "warnings": []
+      },
+      "qualitative": {
+        "coherence": 4.5,
+        "naturalness": 4.3,
+        "criticalPlotHoles": 0,
+        "issues": []
+      },
+      "changesSummary": ""
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "slug": "bench-caso2-v8-run5",
+  "chapterId": "ch-2",
+  "step": 1.5,
+  "skillVersion": "v8",
+  "benchmarkCase": "caso2",
+  "evaluator": "ide-subagents",
+  "maxAttempts": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 5,
+        "sentenceCount": 34,
+        "totalHanzi": 465,
+        "distribution": [
+          { "level": 1, "count": 262, "percentage": 74.9 },
+          { "level": 2, "count": 84, "percentage": 24.0 },
+          { "level": 6, "count": 4, "percentage": 1.1 }
+        ],
+        "warnings": [
+          "Palavra-alvo \"听见\" apareceu 4x (mínimo 5)",
+          "Palavra-alvo \"上去\" apareceu 4x (mínimo 5)",
+          "HSK 1: 74.9% (meta ≥ 88%)",
+          "HSK 2: 24.0% (meta ≤ 12%)",
+          "HSK 3+: 1.1% (meta ≤ 0%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 2.0,
+        "naturalness": 3.5,
+        "criticalPlotHoles": 2,
+        "issues": [
+          { "dimension": "coherence", "detail": "s21/s24/s30/s31: implausível ouvir a porta do terraço do 1º andar sem plantar acústica antes." },
+          { "dimension": "coherence", "detail": "s5/s17/s20/s25/s30: antagonista fica minutos no 6º andar sem motivo antes de abrir a porta em s30." },
+          { "dimension": "coherence", "detail": "s17/s22/s24/s25: falta fonte de luz para enxergar dentro da sala no 1º andar." },
+          { "dimension": "coherence", "detail": "s2/s16/s28/s29: sai com celular quase sem bateria sem justificativa." },
+          { "dimension": "naturalness", "detail": "s4/s5/s11/s13/s22/s27/s30/s31: 有人在走->有人在走路, 找警察->叫警察, 不开了->停了, 很响地关上了->关上了，声音很大, 趁->在她下来的时候." }
+        ]
+      },
+      "changesSummary": "Etapa 3: plantada acústica da porta do terraço (s6), explicada pausa do invasor ao ouvir Xiaomei abrir a porta (s17, s28), adicionada luz externa (s24), mesa sob a janela (s25) e pressa ao sair sem checar bateria (s15). Etapa 4: aplicadas 8 correções de naturalidade do Juiz B."
+    },
+    {
+      "attempt": 2,
+      "deterministic": {
+        "pass": true,
+        "warningsCount": 0,
+        "sentenceCount": 34,
+        "totalHanzi": 435,
+        "distribution": [
+          { "level": 1, "count": 297, "percentage": 88.1 },
+          { "level": 2, "count": 40, "percentage": 11.9 }
+        ],
+        "warnings": []
+      },
+      "qualitative": {
+        "coherence": 5.0,
+        "naturalness": 2.8,
+        "criticalPlotHoles": 0,
+        "issues": [
+          { "dimension": "naturalness", "detail": "Simplificação da Etapa 5 introduziu desvios em s14 (走下楼), s18 (手放在墙上), s19 (每下一楼), s20 (楼里很黑), s24 (一点儿灯/看里面) e s32 (看楼上)." }
+        ]
+      },
+      "changesSummary": "Reescrito vocabulário da Etapa 5 mantendo 0 avisos determinísticos e corrigindo os problemas apontados pelo Juiz B (走楼梯, 每下一层, 很安静, 往里面看, 往楼上看)."
+    },
+    {
+      "attempt": 3,
+      "deterministic": {
+        "pass": true,
+        "warningsCount": 0,
+        "sentenceCount": 34,
+        "totalHanzi": 428,
+        "distribution": [
+          { "level": 1, "count": 296, "percentage": 88.6 },
+          { "level": 2, "count": 38, "percentage": 11.4 }
+        ],
+        "warnings": []
+      },
+      "qualitative": {
+        "coherence": 5.0,
+        "naturalness": 4.6,
+        "criticalPlotHoles": 0,
+        "issues": []
+      },
+      "changesSummary": ""
+    }
+  ]
+}

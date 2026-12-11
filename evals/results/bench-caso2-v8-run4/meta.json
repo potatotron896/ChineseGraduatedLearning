@@ -1,0 +1,53 @@
+{
+  "version": "v8",
+  "run": 4,
+  "firstPass": {
+    "file": "evals\\results\\bench-caso2-v8-run4\\chapter.draft.txt",
+    "slug": "bench-caso2-v8-run4",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": false,
+    "warningsCount": 6,
+    "sentenceCount": 36,
+    "totalHanzi": 455,
+    "distribution": [
+      { "level": 1, "count": 206, "percentage": 68 },
+      { "level": 2, "count": 89, "percentage": 29.4 },
+      { "level": 3, "count": 2, "percentage": 0.7 },
+      { "level": 6, "count": 6, "percentage": 2 }
+    ],
+    "targetReport": ["门:10", "听见:3", "上去:3"],
+    "reviewReport": ["楼:14", "房间:5"],
+    "warnings": [
+      "Frases > 18 hanzi: s6(21), s8(21), s12(20), s16(20), s29(20)",
+      "Palavra-alvo \"听见\" apareceu 3x (mínimo 5)",
+      "Palavra-alvo \"上去\" apareceu 3x (mínimo 5)",
+      "HSK 1: 68.0% (meta ≥ 88%)",
+      "HSK 2: 29.4% (meta ≤ 12%)",
+      "HSK 3+: 2.6% (meta ≤ 0%)"
+    ]
+  },
+  "finalDraftCheck": {
+    "file": "evals\\results\\bench-caso2-v8-run4\\chapter.draft.txt",
+    "slug": "bench-caso2-v8-run4",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": true,
+    "warningsCount": 0,
+    "sentenceCount": 37,
+    "totalHanzi": 390,
+    "distribution": [
+      { "level": 1, "count": 271, "percentage": 88.6 },
+      { "level": 2, "count": 35, "percentage": 11.4 }
+    ],
+    "targetReport": ["门:10", "听见:5", "上去:5"],
+    "reviewReport": ["楼:13", "房间:4"],
+    "aboveLevel": [],
+    "unknownWords": [],
+    "warnings": []
+  },
+  "coherenceFixes": "1) Eliminada ida desnecessária à frente do elevador após as 22h (Xiaomei já sabia da regra). 2) Substituída janela 'pouco aberta' por janela aberta com a mesa logo em frente para sustentar a entrada do invasor. 3) Antecipada a bateria fraca do celular ao chegar no térreo (s21), justificando ela ficar sem bateria na hora de ligar para a polícia (s35) e sair para procurar ajuda fora (s37). 4) Corrigido 'ouvir novamente a porta bater' (s31) e 'olhar para o 6º andar' estando no térreo (s33 -> 楼上). 5) Alinhada a percepção inicial em s3 ('som no 6º andar') com a hipótese do vento em s11.",
+  "grammarFixes": "1) Substituídos calques e erros gramaticais apontados pelo Juiz B: '自己的门' -> '门', '或者' em pergunta alternativa -> '吗/还是', '一边…一边…' com 听见 -> '走的时候，又听见', '很快' para ação imediata -> '马上'. 2) Corrigido aspecto de estado em s23-s24 ('门关着', '窗户开着') e s33 ('看着黑黑的楼上'). 3) Corrigido uso de lanterna em s25 ('用手机的灯看了看房间里') e percepção de silêncio em s34 ('上面没人了')."
+}

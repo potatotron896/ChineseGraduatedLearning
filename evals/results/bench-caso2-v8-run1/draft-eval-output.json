@@ -1,0 +1,63 @@
+{
+  "slug": "bench-caso2-v8-run1",
+  "chapterId": "ch-2",
+  "step": 1.5,
+  "skillVersion": "v8",
+  "benchmarkCase": "caso2",
+  "evaluator": "ide-subagents",
+  "maxAttempts": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 4,
+        "sentenceCount": 36,
+        "totalHanzi": 456,
+        "distribution": [
+          { "level": 1, "count": 278, "percentage": 79.9 },
+          { "level": 2, "count": 64, "percentage": 18.4 },
+          { "level": 3, "count": 1, "percentage": 0.3 },
+          { "level": 6, "count": 5, "percentage": 1.4 }
+        ],
+        "warnings": [
+          "Frases > 18 hanzi: s13(20)",
+          "HSK 1: 79.9% (meta ≥ 88%)",
+          "HSK 2: 18.4% (meta ≤ 12%)",
+          "HSK 3+: 1.7% (meta ≤ 0%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 3.0,
+        "naturalness": 3.0,
+        "criticalPlotHoles": 0,
+        "issues": [
+          { "dimension": "coherence", "detail": "Acústica da porta do terraço no 1º andar não estava justificada; menção prévia à bateria fraca contradizia o uso da lanterna; demora do invasor no 6º andar sem indicação." },
+          { "dimension": "naturalness", "detail": "s3 有人在走, s7 上去的门, s11 或者 em pergunta, s13 这个旧楼, s14 走下去, s24 手冷了起来, s27 响了很大一声, s29 才...了, s31 手机黑了, s32 repetição." }
+        ]
+      },
+      "changesSummary": "Etapa 3: removida menção prévia de bateria fraca, plantada acústica da porta do terraço em s8/s10 e ajustada linha do tempo do invasor (coerência 4.5). Etapa 4: corrigidos classificadores, STPVO, 还是 em pergunta, 走路, 走楼梯, 变冷了, 响了一声，声音很大 e 没电了，打不开了 (naturalidade 4.7)."
+    },
+    {
+      "attempt": 2,
+      "deterministic": {
+        "pass": true,
+        "warningsCount": 0,
+        "sentenceCount": 38,
+        "totalHanzi": 420,
+        "distribution": [
+          { "level": 1, "count": 288, "percentage": 88.1 },
+          { "level": 2, "count": 38, "percentage": 11.9 }
+        ],
+        "warnings": []
+      },
+      "qualitative": {
+        "coherence": 4.5,
+        "naturalness": 5.0,
+        "criticalPlotHoles": 0,
+        "issues": []
+      },
+      "changesSummary": "Etapa 5: ajustado vocabulário para HSK 1 >= 88% e HSK 2 <= 12%, mantendo 0 avisos; revalidado após Etapa 5 com Juiz A (4.5) e Juiz B (5.0)."
+    }
+  ]
+}

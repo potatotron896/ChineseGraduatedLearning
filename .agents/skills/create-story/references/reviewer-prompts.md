@@ -1,8 +1,8 @@
-# Prompts dos subagentes revisores (Eval Gate — Etapa 3)
+# Prompts dos subagentes revisores (Etapas 3 e 4)
 
 Quem escreveu não deve ser o único a revisar: o autor sabe o que "quis dizer" e não vê os próprios furos. Use `invoke_subagent` com o tipo `research` (só leitura, sem contexto da conversa). Cole os textos direto no prompt, ou passe os caminhos dos arquivos.
 
-Em cada tentativa do **Eval Gate (até 3 tentativas)**, rode **§1 e §2 em paralelo** com `node scripts/check-story.mjs --draft=<arquivo> --json` e siga a escala de `evals/rubrics/draft-rubric.md`.
+Rode **§1 (Coerência — Etapa 3)** e **§2 (Mandarim — Etapa 4)** em **fases separadas**, seguindo a escala de `evals/rubrics/draft-rubric.md`. Só passe para a fase seguinte depois de resolver a anterior.
 
 ## §1. Juiz A — Leitor cético (Coerência Narrativa)
 
@@ -34,7 +34,7 @@ Responda com:
    - `criticalPlotHoles`: quantidade inteira de itens com gravidade `quebra a história`
 ```
 
-## §2. Juiz B — Revisor nativo (Qualidade do Mandarim & Ritmo do Capítulo)
+## §2. Juiz B — Revisor nativo (Qualidade do Mandarim)
 
 > Passe **só o chinês**, sem tradução: a tradução contamina o revisor com a estrutura do português.
 
@@ -42,9 +42,6 @@ Responda com:
 Você é um professor nativo de Mandarim (Putonghua) e editor de leituras graduadas para estudantes
 de nível HSK <nível>. Abaixo há frases numeradas de um capítulo, uma por linha, SEM tradução.
 
-Avalie duas dimensões de forma independente:
-
-### A. Qualidade do Mandarim (`naturalness` — anti-translationese)
 Para cada frase com problema, aponte:
 - erro gramatical (ordem STPVO, classificador, 不/没, 的/得/地, 了/着/过 mal usado, 两/二);
 - frase que soa traduzida literalmente de outro idioma (translationese), artificial, de livro didático, ou que um nativo nunca diria;
@@ -52,17 +49,8 @@ Para cada frase com problema, aponte:
 - conectivo artificial ou falta de coesão natural com a frase anterior.
 Dê a versão corrigida mantendo o MESMO sentido e vocabulário igual ou mais simples (não suba o nível HSK). Ignore frases corretas e naturais.
 
-### B. Ritmo do Capítulo (`rhythm` — cadência narrativa)
-Avalie o capítulo como um todo (sempre respeitando o teto de palavras por frase do nível HSK <nível>):
-- variação de estrutura e extensão das frases (evita "lista de compras" com várias frases seguidas no mesmo molde);
-- equilíbrio entre narração, ação e diálogo;
-- progressão dramática (tensão, respiro e virada);
-- ritmo do clímax e do gancho final (nem apressado nem enrolado).
-Aponte trechos específicos (ex: `s10–s15`) que estejam monótonos, expositivos demais ou apressados, e sugira como melhorar o ritmo mantendo o mesmo nível HSK.
-
-### Bloco final obrigatório para o Eval Gate:
+Bloco final obrigatório para registro:
 - `naturalness`: nota de 1.0 a 5.0 (5 = mandarim idiomático e natural; 3 = 2–4 frases rígidas; 1 = translationese evidente)
-- `rhythm`: nota de 1.0 a 5.0 (5 = cadência envolvente e bom gancho; 3 = trechos monótonos ou final apressado; 1 = ritmo quebrado/cansativo)
 
 Frases:
 <s1 ...>

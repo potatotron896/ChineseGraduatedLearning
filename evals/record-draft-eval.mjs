@@ -18,7 +18,7 @@ import {
   generateMarkdownReport,
 } from "./lib/storage.mjs";
 
-const QUAL_DIMS = ["coherence", "naturalness", "rhythm"];
+const REQUIRED_QUAL_DIMS = ["coherence", "naturalness"];
 const PASS_THRESHOLD = 4.0;
 
 const args = process.argv.slice(2);
@@ -49,13 +49,25 @@ function validateAttempt(raw, index) {
   }
 
   const scores = {};
-  for (const dim of QUAL_DIMS) {
+  for (const dim of REQUIRED_QUAL_DIMS) {
     const val = Number(qual[dim]);
     if (!Number.isFinite(val) || val < 1 || val > 5) {
       throw new Error(`Tentativa #${attemptNum}: nota inválida em qualitative.${dim} (deve ser 1–5)`);
     }
     scores[dim] = Number(val.toFixed(1));
   }
+
+  let hasRhythm = false;
+  if (qual.rhythm !== undefined && qual.rhythm !== null) {
+    const rhythmVal = Number(qual.rhythm);
+    if (!Number.isFinite(rhythmVal) || rhythmVal < 1 || rhythmVal > 5) {
+      throw new Error(`Tentativa #${attemptNum}: nota inválida em qualitative.rhythm (deve ser 1–5)`);
+    }
+    scores.rhythm = Number(rhythmVal.toFixed(1));
+    hasRhythm = true;
+  }
+
+  const activeDims = hasRhythm ? [...REQUIRED_QUAL_DIMS, "rhythm"] : REQUIRED_QUAL_DIMS;
 
   const criticalPlotHoles = Number.isFinite(Number(qual.criticalPlotHoles))
     ? Math.max(0, Math.trunc(Number(qual.criticalPlotHoles)))
@@ -70,9 +82,9 @@ function validateAttempt(raw, index) {
         }))
     : [];
 
-  const qualAverage = avg(QUAL_DIMS.map((d) => scores[d]), 2);
+  const qualAverage = avg(activeDims.map((d) => scores[d]), 2);
   const qualPass =
-    QUAL_DIMS.every((d) => scores[d] >= PASS_THRESHOLD) && criticalPlotHoles === 0;
+    activeDims.every((d) => scores[d] >= PASS_THRESHOLD) && criticalPlotHoles === 0;
   const pass = detPass && qualPass;
 
   return {
@@ -88,7 +100,7 @@ function validateAttempt(raw, index) {
     qualitative: {
       coherence: scores.coherence,
       naturalness: scores.naturalness,
-      rhythm: scores.rhythm,
+      ...(hasRhythm ? { rhythm: scores.rhythm } : {}),
       average: qualAverage,
       criticalPlotHoles,
       pass: qualPass,
@@ -135,7 +147,7 @@ function validatePayload(data) {
       warningsCount: last.deterministic.warningsCount,
       coherence: last.qualitative.coherence,
       naturalness: last.qualitative.naturalness,
-      rhythm: last.qualitative.rhythm,
+      ...(last.qualitative.rhythm !== undefined ? { rhythm: last.qualitative.rhythm } : {}),
       qualitativeAverage: last.qualitative.average,
       criticalPlotHoles: last.qualitative.criticalPlotHoles,
     },

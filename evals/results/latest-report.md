@@ -1,6 +1,6 @@
 # Relatório de Evals — WenDu (文读)
 
-> Atualizado em: 2026-12-11T00:49:27.916Z
+> Atualizado em: 2026-12-11T01:15:49.422Z
 
 ## 1. Resumo Determinístico (Última Rodada)
 
@@ -390,6 +390,11 @@
 | `bench-caso2-v7-run3` | `ch-2` | **4.38/5** | 4 | 4.5 | 4.5 | 4.5 | ✅ | ide-blind-judge | 2026-12-11 |
 | `bench-caso2-v7-run4` | `ch-2` | **4.25/5** | 4 | 4.5 | 4 | 4.5 | ✅ | ide-blind-judge | 2026-12-11 |
 | `bench-caso2-v7-run5` | `ch-2` | **4.38/5** | 4.5 | 4.5 | 4.5 | 4 | ✅ | ide-blind-judge | 2026-12-11 |
+| `bench-caso2-v8-run1` | `ch-2` | **4.63/5** | 4 | 4.5 | 5 | 5 | ✅ | ide-blind-judge | 2026-12-11 |
+| `bench-caso2-v8-run2` | `ch-2` | **4.75/5** | 4.5 | 5 | 4.5 | 5 | ✅ | ide-blind-judge | 2026-12-11 |
+| `bench-caso2-v8-run3` | `ch-2` | **4.7/5** | 4.3 | 5 | 5 | 4.5 | ✅ | ide-blind-judge | 2026-12-11 |
+| `bench-caso2-v8-run4` | `ch-2` | **4.4/5** | 3.6 | 4 | 5 | 5 | ⚠️ | ide-blind-judge | 2026-12-11 |
+| `bench-caso2-v8-run5` | `ch-2` | **4.8/5** | 4.7 | 5 | 5 | 4.5 | ✅ | ide-blind-judge | 2026-12-11 |
 
 ### Observações qualitativas — `bench-caso2-v4-8307d9f` / `ch-bench`
 - **[naturalness]** s10/s18/s20/s31: translationese do PT ('不想有人听见', '用手机看', '她的手很冷，看着那个开着的窗户' com troca de sujeito, '心里有点冷').
@@ -410,6 +415,26 @@
 - **[quizQuality]** comprehensionQuiz ausente no chapter.json (nota 1 pela rubrica).
 - **[ptAndEtymology]** Pequena redundância repetindo notas de tone sandhi de 不 5x; no geral notas muito completas e precisas.
 
+### Observações qualitativas — `bench-caso2-v8-run1` / `ch-2`
+- **[naturalness]** s19 看路 -> 照路; s21 上面什么也没听见; s27 手很冷; s32 现在...了; s33/s38 repetição de 很快; s35 现在她知道.
+- **[coherence]** ch2-s33 diz 拿出手机 embora já estivesse segurando o celular em s19/s25; bateria acaba abruptamente em s34.
+
+### Observações qualitativas — `bench-caso2-v8-run2` / `ch-2`
+- **[naturalness]** s10 上面没人走了; s15 这个老楼 -> 这栋老楼; s28 就要上去了 rígido.
+- **[quizQuality]** q1 (listening): enunciado e opção correta repetem 'depois das 22h/dez da noite'.
+
+### Observações qualitativas — `bench-caso2-v8-run3` / `ch-2`
+- **[naturalness]** s8 只有去楼顶的人上去 sem 才/会; s25 打开手机 sem 的灯; s39 很快走出门.
+- **[ptAndEtymology]** ch2-s12 traduz 出去了 como 'saiu viajando', extrapolando o chinês.
+
+### Observações qualitativas — `bench-caso2-v8-run4` / `ch-2`
+- **[naturalness]** s17 听见上面有人走 ambíguo; s22 大门前面 vs 旁边; s25 看了看房间里; s30 听见楼上很响; s33 看着黑黑的楼上.
+- **[coherence]** ch2-s18 conclui 有人上去了 antes de verificar a chave e ouvir a porta do terraço; omite economia de energia na regra do elevador.
+
+### Observações qualitativas — `bench-caso2-v8-run5` / `ch-2`
+- **[naturalness]** s13 这个楼 -> 这栋楼; s23 晚上窗户怎么开了 -> 窗户怎么开着？
+- **[ptAndEtymology]** literalPt em ch2-s10, s25, s26 usa 'partícula' para glossar 呢/吗/了.
+
 ## 5. Eval Gates de Rascunho (até 3 tentativas)
 
 | História | Capítulo | Degrau | Tentativas | HSK/Det | Coerência | Mandarim | Ritmo | Média | Status | Data |
@@ -420,6 +445,11 @@
 | `bench-caso2-v7-run3` | `ch-2` | HSK 1.5 | 3/3 | ⚠️ (3w) | 4.2 | 3.5 | 3.5 | **3.73/5** | ⚠️ | 2026-12-11 |
 | `bench-caso2-v7-run4` | `ch-2` | HSK 1.5 | 3/3 | ⚠️ (3w) | 2.5 | 3.5 | 3.5 | **3.17/5** | ⚠️ | 2026-12-11 |
 | `bench-caso2-v7-run5` | `ch-2` | HSK 1.5 | 3/3 | ⚠️ (3w) | 2 | 3.5 | 3.5 | **3/5** | ⚠️ | 2026-12-11 |
+| `bench-caso2-v8-run1` | `ch-2` | HSK 1.5 | 2/3 | ✅ | 4.5 | 5 | — | **4.75/5** | ✅ | 2026-12-11 |
+| `bench-caso2-v8-run2` | `ch-2` | HSK 1.5 | 2/3 | ✅ | 4.5 | 4 | — | **4.25/5** | ✅ | 2026-12-11 |
+| `bench-caso2-v8-run3` | `ch-2` | HSK 1.5 | 3/3 | ✅ | 4.5 | 4.3 | — | **4.4/5** | ✅ | 2026-12-11 |
+| `bench-caso2-v8-run4` | `ch-2` | HSK 1.5 | 2/3 | ✅ | 5 | 4.8 | — | **4.9/5** | ✅ | 2026-12-11 |
+| `bench-caso2-v8-run5` | `ch-2` | HSK 1.5 | 3/3 | ✅ | 5 | 4.6 | — | **4.8/5** | ✅ | 2026-12-11 |
 
 ## 6. Histórico Recente (Determinístico)
 

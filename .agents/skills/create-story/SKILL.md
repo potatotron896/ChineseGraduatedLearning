@@ -13,7 +13,7 @@ Use esta skill sempre que o usuário pedir para **criar, continuar, traduzir, ex
 2. **Gramática nativa primeiro, matemática HSK depois.** Escreva como um nativo e só depois ajuste o vocabulário. Nunca traduza do português palavra por palavra (*translationese*).
 3. **Uma variável por vez.** Ou sobe a gramática, ou sobe o vocabulário, nunca os dois juntos (ver degraus).
 4. **Se a justificativa não cabe no vocabulário do nível, mude o enredo.** Nunca corte o motivo de uma ação só porque as palavras são difíceis.
-5. **Ninguém revisa o próprio texto sozinho.** Coerência, naturalidade e ritmo são validados no Eval Gate por subagentes independentes (com isolamento anti-viés).
+5. **Ninguém revisa o próprio texto sozinho.** Coerência e naturalidade são validadas em fases separadas por subagentes independentes (com isolamento anti-viés).
 6. **Os números vêm do script.** Porcentagens de HSK, contagens e limites saem do `check-story.mjs` e do `build-story.mjs`, nunca de estimativa "de cabeça".
 
 ## Mapa de arquivos
@@ -26,7 +26,7 @@ Use esta skill sempre que o usuário pedir para **criar, continuar, traduzir, ex
 | Léxico de palavras (nível HSK, significado, `compoundLogicPt`) | `WORD_LEXICON` em `src/data/word-lexicon.ts` |
 | Etimologia de caracteres | `CHARACTER_DICTIONARY` em `src/data/character-dictionary.ts` |
 | Metas de cada degrau (fonte única) | `STEP_SPECS` em `scripts/lib/story-core.mjs` |
-| Rubrica e histórico do Eval Gate | `evals/rubrics/draft-rubric.md`, `evals/record-draft-eval.mjs`, `evals/results/history.jsonl` |
+| Rubrica e histórico das validações | `evals/rubrics/draft-rubric.md`, `evals/record-draft-eval.mjs`, `evals/results/history.jsonl` |
 | Saída do build | `src/data/stories-index.json`, `public/data/stories/<slug>/<chapterId>.json`, `public/audio/stories/<slug>/<chapterId>.mp3` (+ `.timings.json`) |
 
 > [!IMPORTANT]
@@ -40,9 +40,9 @@ Use esta skill sempre que o usuário pedir para **criar, continuar, traduzir, ex
 - [references/grammar-checklist.md](references/grammar-checklist.md): as 5 regras sintáticas e os polifônicos.
 - [references/tokens-and-etymology.md](references/tokens-and-etymology.md): como escrever o `.ts`, o léxico e a etimologia.
 - [references/quiz.md](references/quiz.md): quiz com áudio via `audioSentenceId`.
-- [references/reviewer-prompts.md](references/reviewer-prompts.md): prompts dos subagentes juízes do Eval Gate.
+- [references/reviewer-prompts.md](references/reviewer-prompts.md): prompts dos subagentes revisores (Juiz A e Juiz B).
 - [references/series-bible-template.md](references/series-bible-template.md): modelo da bíblia da série.
-- `evals/rubrics/draft-rubric.md`: critérios de aprovação, escala de notas (coerência, mandarim, ritmo) e formato JSON de registro do Eval Gate.
+- `evals/rubrics/draft-rubric.md`: critérios de aprovação, escala de notas (`coherence`, `naturalness`) e formato JSON de registro.
 
 ---
 
@@ -74,49 +74,46 @@ Escreva o capítulo **só em hanzi**, uma frase por linha, em `content/stories/<
 ```
 Linhas iniciadas por `//` são comentários.
 
-Ainda não monte tokens, pinyin nem etimologia. Separar as palavras com espaços (`我 今天 在 茶馆 喝茶 。`) deixa a contagem mais precisa. Antes de abrir o Eval Gate, faça você mesmo uma revisão rápida com `grammar-checklist.md`.
+Ainda não monte tokens, pinyin nem etimologia. Separar as palavras com espaços (`我 今天 在 茶馆 喝茶 。`) deixa a contagem mais precisa.
 
-### Etapa 3: Eval Gate do Rascunho (até 3 tentativas) ⏸
-Leia `evals/rubrics/draft-rubric.md` e `references/reviewer-prompts.md`. Execute um ciclo fechado de **no máximo 3 tentativas** para validar todos os critérios ao mesmo tempo no rascunho atual:
+### Etapa 3: Revisão de coerência narrativa (Juiz A — leitor cético)
+Leia `evals/rubrics/draft-rubric.md` e `references/reviewer-prompts.md` §1. Use `invoke_subagent` (`research`) passando a bíblia, os resumos dos capítulos anteriores, o rascunho em chinês e uma tradução PT rápida.
+- Foque **exclusivamente** em lógica, motivação dos personagens, regras do mundo e causalidade (sem cortar explicações por tamanho/HSK).
+- Corrija **todos** os furos apontados ou rebata com justificativa que **já está no texto**. Repita até obter **`criticalPlotHoles = 0`** e **`coherence ≥ 4.0`**.
 
-Em **cada tentativa** (`1` a `3`), rode os 3 avaliadores **em paralelo**:
-1. **Determinístico (% de cada HSK, tamanho, alvos e revisão):**
-   ```
-   node scripts/check-story.mjs --draft=content/stories/<slug>/ch-<n>.draft.txt --json
-   ```
-   (Use também sem `--json` ou com `--verbose` quando precisar inspecionar `⬆️ Acima do nível`, `🆕 Fora do WORD_LEXICON` e `📚 Já introduzidas antes`.)
-2. **Juiz A — Coerência Narrativa:** `invoke_subagent` (`research`) com `reviewer-prompts.md` §1, passando `bible.md`, resumos dos capítulos anteriores, o rascunho em chinês e uma tradução PT rápida.
-3. **Juiz B — Qualidade do Mandarim & Ritmo:** `invoke_subagent` (`research`) com `reviewer-prompts.md` §2, passando **só o chinês** (sem tradução, para evitar viés do português).
+### Etapa 4: Revisão gramatical e naturalidade (você + Juiz B — revisor nativo)
+1. Faça você mesmo a auditoria de `grammar-checklist.md`.
+2. Rode `invoke_subagent` (`research`) com `references/reviewer-prompts.md` §2 passando **só o chinês** (sem tradução, para evitar viés do português). Aplique as correções mantendo o sentido e o enredo já validados na Etapa 3 até obter **`naturalness ≥ 4.0`**.
 
-**Critério de aprovação da tentativa (`PASS`):**
-- Determinístico: **0 avisos** (`pass: true`) — % de cada HSK, tamanho e alvos dentro das metas do degrau.
-- Coerência: **`coherence ≥ 4.0`** e **`criticalPlotHoles = 0`**.
-- Qualidade do Mandarim (anti-translationese): **`naturalness ≥ 4.0`**.
-- Ritmo do Capítulo: **`rhythm ≥ 4.0`**.
+### Etapa 5: Checagem de vocabulário e tamanho ⏸
+Rode o script determinístico no rascunho:
+```
+node scripts/check-story.mjs --draft=content/stories/<slug>/ch-<n>.draft.txt --json
+```
+(Use também sem `--json` ou com `--verbose` para inspecionar `⬆️ Acima do nível`, `🆕 Fora do WORD_LEXICON` e `📚 Já introduzidas antes`.)
+Ajuste o texto até sair **0 avisos (`pass: true`)** dentro das metas do degrau.
 
-**Regras do loop:**
-- **Passou na tentativa 1 ou 2 (*early exit*):** encerre o loop imediatamente.
-- **Reprovou:** corrija **todos** os pontos levantados (coerência + mandarim + ritmo + % HSK) em bloco no `.draft.txt`, anote um resumo curto das mudanças (`changesSummary`) e inicie a próxima tentativa.
-- **Falhou após a 3ª tentativa (política de escape):** não aprove escondido nem tente uma 4ª rodada por conta própria. Registre as 3 tentativas com `finalPass: false` e pare no ⏸ mostrando o melhor rascunho e o que ficou pendente para o usuário decidir.
+> [!WARNING]
+> Mudou frases para bater a meta de HSK ou tamanho? **Revalide as frases alteradas** com Juiz A (§1) e Juiz B (§2) antes de fechar o rascunho. Trocar uma palavra pode reintroduzir furo de coerência ou *translationese*.
 
 **Registro obrigatório no histórico:**
-Ao sair do loop (seja por aprovação ou após 3 tentativas), salve o JSON das tentativas em `evals/results/draft-eval-output.json` (seguindo `evals/rubrics/draft-rubric.md`) e execute:
+Salve o JSON da validação em `evals/results/draft-eval-output.json` (seguindo `evals/rubrics/draft-rubric.md`) e execute:
 ```
 node evals/record-draft-eval.mjs --input=evals/results/draft-eval-output.json
 ```
 
-Mostre ao usuário a **tabela de evolução das tentativas**, o relatório de vocabulário e o texto final em chinês. Só tokenize depois da aprovação.
+Mostre ao usuário o relatório de vocabulário, as notas de coerência/mandarim e o texto final em chinês. Só tokenize depois da aprovação.
 
-### Etapa 4: Tokens, léxico e etimologia
+### Etapa 6: Tokens, léxico e etimologia
 Siga `tokens-and-etymology.md`: adicione as palavras novas ao `WORD_LEXICON` e os caracteres novos ao `CHARACTER_DICTIONARY` (com etimologia rica), escreva os `makeSentence(...)` com pinyin, tradução, tradução literal e `grammarNotes`, defina `pedagogicalStep` (e `themeWords`, se houver) e registre a história em `stories-raw.ts`. Depois valide:
 ```
 node scripts/check-story.mjs --slug=<slug>
 ```
 
-### Etapa 5: Quiz com áudio
+### Etapa 7: Quiz com áudio
 Siga `quiz.md`: 3 perguntas por capítulo, sempre ligadas a frases via `audioSentenceId` (sem copiar milissegundos à mão).
 
-### Etapa 6: Build e relatório final
+### Etapa 8: Build e relatório final
 ```
 node scripts/build-story.mjs --slug=<slug>
 ```
@@ -128,11 +125,11 @@ O build gera o áudio, os timestamps e preenche o áudio do quiz. Corrija qualqu
 - Palavras-alvo: 词:7, 词:5 ... · Revisão: 词:3 ...
 - Padrão repetido: <qual>
 - Mostrar sem dizer: <3 exemplos>
-- Eval Gate (rascunho): <Aprovado/Escape> em K/3 tentativa(s) · Coerência X/5 · Mandarim Y/5 · Ritmo Z/5 · HSK ✅
+- Validação (rascunho): Coerência X/5 (0 furos críticos) · Mandarim Y/5 · HSK ✅
 - Coerência: <furos apontados pelo Juiz A e como foram resolvidos>
-- Gramática & Ritmo: <principais correções do Juiz B>
+- Gramática: <principais correções do Juiz B>
 - Avisos restantes: nenhum / <lista justificada>
 ```
 
 ## Edição de histórias existentes
-Para mudanças pontuais, pule as Etapas 1–2. Ainda assim, **toda frase alterada** passa pela **Etapa 3** (Eval Gate contra a bíblia + mandarim/ritmo + % HSK) e a história é revalidada com `check-story.mjs --slug` e `build-story.mjs --slug`. Histórias antigas sem `pedagogicalStep` são validadas pelo `targetRule` (modo legado). Ao reescrever uma delas, adicione `pedagogicalStep`.
+Para mudanças pontuais, pule as Etapas 1–2. Ainda assim, **toda frase alterada** passa pelas Etapas 3–5 (coerência contra a bíblia → mandarim → % HSK) e a história é revalidada com `check-story.mjs --slug` e `build-story.mjs --slug`. Histórias antigas sem `pedagogicalStep` são validadas pelo `targetRule` (modo legado). Ao reescrever uma delas, adicione `pedagogicalStep`.

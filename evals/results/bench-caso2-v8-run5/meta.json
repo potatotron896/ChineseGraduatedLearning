@@ -1,0 +1,51 @@
+{
+  "version": "v8",
+  "run": 5,
+  "firstPass": {
+    "file": "evals\\results\\bench-caso2-v8-run5\\chapter.draft.txt",
+    "slug": "bench-caso2-v8-run5",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": false,
+    "warningsCount": 5,
+    "sentenceCount": 34,
+    "totalHanzi": 465,
+    "distribution": [
+      { "level": 1, "count": 262, "percentage": 74.9 },
+      { "level": 2, "count": 84, "percentage": 24.0 },
+      { "level": 6, "count": 4, "percentage": 1.1 }
+    ],
+    "targetReport": ["门:6", "听见:4", "上去:4"],
+    "reviewReport": ["楼:18", "房间:6"],
+    "warnings": [
+      "Palavra-alvo \"听见\" apareceu 4x (mínimo 5)",
+      "Palavra-alvo \"上去\" apareceu 4x (mínimo 5)",
+      "HSK 1: 74.9% (meta ≥ 88%)",
+      "HSK 2: 24.0% (meta ≤ 12%)",
+      "HSK 3+: 1.1% (meta ≤ 0%)"
+    ]
+  },
+  "finalDraftCheck": {
+    "file": "evals\\results\\bench-caso2-v8-run5\\chapter.draft.txt",
+    "slug": "bench-caso2-v8-run5",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": true,
+    "warningsCount": 0,
+    "sentenceCount": 34,
+    "totalHanzi": 428,
+    "distribution": [
+      { "level": 1, "count": 296, "percentage": 88.6 },
+      { "level": 2, "count": 38, "percentage": 11.4 }
+    ],
+    "targetReport": ["门:9", "听见:5", "上去:5"],
+    "reviewReport": ["楼:20", "房间:2"],
+    "aboveLevel": [],
+    "unknownWords": [],
+    "warnings": []
+  },
+  "coherenceFixes": "1) Plantada em s6 a acústica da porta pesada do terraço (ouve-se do 1º andar) para justificar s30. 2) Explicado por que o invasor não subiu às 22h15: ele ouviu Xiaomei abrir a porta em s17/s28 e ficou imóvel no 6º andar até ela descer (s31). 3) Adicionada luz externa em s24 e mesa logo abaixo da janela em s25/s27 para justificar a visualização e o furto pela janela entreaberta. 4) Justificada a falta de bateria em s15 (saiu com pressa sem olhar a bateria antes de tentar ligar em s29).",
+  "grammarFixes": "1) Corrigidos calques e naturalidade iniciais (Etapa 4): '有人在走' -> '有人在走路', '打电话找警察' -> '打电话叫警察', '电梯就不开了' -> '电梯就停了', '开着一点儿' -> '开了一点儿', '很响地关上了' -> '关上了，声音很大', '趁她下来' -> '在她下来的时候'. 2) Corrigidos desvios introduzidos na simplificação da Etapa 5 após revalidação do Juiz B: '走下楼' (regra geral) -> '走楼梯', '每下一楼' -> '每下一层', '楼里很黑，她什么也没听见' -> '楼里很安静，她什么也没听见', '外面有一点儿灯，她看里面' -> '外面有灯，她往里面看', '看楼上' -> '往楼上看'."
+}

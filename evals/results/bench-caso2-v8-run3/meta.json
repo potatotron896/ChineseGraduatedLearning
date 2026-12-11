@@ -1,0 +1,51 @@
+{
+  "version": "v8",
+  "run": 3,
+  "firstPass": {
+    "file": "evals\\results\\bench-caso2-v8-run3\\chapter.draft.txt",
+    "slug": "bench-caso2-v8-run3",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": false,
+    "warningsCount": 5,
+    "sentenceCount": 36,
+    "totalHanzi": 478,
+    "distribution": [
+      { "level": 1, "count": 264, "percentage": 75 },
+      { "level": 2, "count": 83, "percentage": 23.6 },
+      { "level": 6, "count": 5, "percentage": 1.4 }
+    ],
+    "targetReport": ["门:8", "听见:4", "上去:5"],
+    "reviewReport": ["楼:18", "房间:6"],
+    "warnings": [
+      "Frases > 18 hanzi: s10(19), s14(19)",
+      "Palavra-alvo \"听见\" apareceu 4x (mínimo 5)",
+      "HSK 1: 75.0% (meta ≥ 88%)",
+      "HSK 2: 23.6% (meta ≤ 12%)",
+      "HSK 3+: 1.4% (meta ≤ 0%)"
+    ]
+  },
+  "finalDraftCheck": {
+    "file": "evals\\results\\bench-caso2-v8-run3\\chapter.draft.txt",
+    "slug": "bench-caso2-v8-run3",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": true,
+    "warningsCount": 0,
+    "sentenceCount": 39,
+    "totalHanzi": 468,
+    "distribution": [
+      { "level": 1, "count": 315, "percentage": 88.2 },
+      { "level": 2, "count": 42, "percentage": 11.8 }
+    ],
+    "targetReport": ["门:11", "听见:5", "上去:5"],
+    "reviewReport": ["楼:15", "房间:3"],
+    "aboveLevel": [],
+    "unknownWords": [],
+    "warnings": []
+  },
+  "coherenceFixes": "1) Justificada a descida ao 1º andar com o celular com pouca bateria: Xiaomei pensa que pode ser o Sr. Wang de volta e não quer chamar a polícia à toa, esquecendo na pressa de carregar o aparelho. 2) Explicado como ela enxerga na sala escura: ela usa a luz do celular (o que também esgota a bateria logo depois). 3) Plantado antes que o Sr. Wang já havia dito que a chave fica na mesa do 1º andar e que a porta do terraço é grande, difícil de abrir e faz barulho alto ao fechar (justificando a demora do invasor e a identificação acústica). 4) Alinhado o desfecho: sem bateria, ela sai rápido para procurar alguém lá fora para ligar para a polícia.",
+  "grammarFixes": "1) Corrigidos erros gramaticais e calques apontados pelo Juiz B: '有人在走' -> '有人在走路', '上去楼顶' -> '是要上去', '桌子上很空' -> '桌子上什么也没有', '门前' -> '门口', '一直在开门' -> '开了门，已经上去了', '再听' -> '又听了听，什么也没听见'. 2) Substituídos termos fora do nível ou HSK 2 excedentes após a Etapa 5 ('叔叔' -> '先生', '十五' -> '十 五', '关机' -> '不能用了') mantendo naturalidade 4.3/5."
+}

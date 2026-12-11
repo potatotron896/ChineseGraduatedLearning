@@ -1,0 +1,52 @@
+{
+  "version": "v8",
+  "run": 2,
+  "firstPass": {
+    "file": "evals\\results\\bench-caso2-v8-run2\\chapter.draft.txt",
+    "slug": "bench-caso2-v8-run2",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": false,
+    "warningsCount": 5,
+    "sentenceCount": 33,
+    "totalHanzi": 488,
+    "distribution": [
+      { "level": 1, "count": 270, "percentage": 74.4 },
+      { "level": 2, "count": 84, "percentage": 23.1 },
+      { "level": 3, "count": 2, "percentage": 0.6 },
+      { "level": 6, "count": 7, "percentage": 1.9 }
+    ],
+    "targetReport": ["门:9", "听见:4", "上去:5"],
+    "reviewReport": ["楼:21", "房间:5"],
+    "warnings": [
+      "Frases > 18 hanzi: s6(19), s10(21), s12(19), s23(21), s28(21)",
+      "Palavra-alvo \"听见\" apareceu 4x (mínimo 5)",
+      "HSK 1: 74.4% (meta ≥ 88%)",
+      "HSK 2: 23.1% (meta ≤ 12%)",
+      "HSK 3+: 2.5% (meta ≤ 0%)"
+    ]
+  },
+  "finalDraftCheck": {
+    "file": "evals\\results\\bench-caso2-v8-run2\\chapter.draft.txt",
+    "slug": "bench-caso2-v8-run2",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": true,
+    "warningsCount": 0,
+    "sentenceCount": 35,
+    "totalHanzi": 428,
+    "distribution": [
+      { "level": 1, "count": 294, "percentage": 88.3 },
+      { "level": 2, "count": 39, "percentage": 11.7 }
+    ],
+    "targetReport": ["门:10", "听见:5", "上去:5"],
+    "reviewReport": ["楼:23", "房间:2"],
+    "aboveLevel": [],
+    "unknownWords": [],
+    "warnings": []
+  },
+  "coherenceFixes": "1) Corrigida a contradição entre não ligar para a polícia (s28) e sair a pé para buscá-la (s33): Xiaomei sai do prédio escuro por segurança e liga imediatamente para a polícia do lado de fora. 2) Justificada a demora do invasor no 6º andar: ao ouvir Xiaomei abrir a porta no 5º andar, ele parou no 6º andar e só subiu ao terraço quando ela desceu. 3) Plantado que a janela fica ao lado da porta no corredor e que a porta do terraço é grande e faz barulho ao fechar.",
+  "grammarFixes": "1) Substituídos calques: 有人在走 -> 有人在走路, 上去的门 -> 楼顶的门, 照亮 -> 打开手机的灯, 一声很大的响声 -> 很大的声音, 等……以后……已经 -> 听见……就要……了. 2) Removidos termos fora do léxico/HSK3+ (叔叔, 走廊, 呼吸, 肯定, 十五, 楼里) mantendo naturalidade (4.0/5) na revalidação pós-HSK."
+}

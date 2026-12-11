@@ -1,0 +1,53 @@
+{
+  "version": "v8",
+  "run": 1,
+  "firstPass": {
+    "file": "evals\\results\\bench-caso2-v8-run1\\chapter.draft.txt",
+    "slug": "bench-caso2-v8-run1",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": false,
+    "warningsCount": 4,
+    "sentenceCount": 36,
+    "totalHanzi": 456,
+    "distribution": [
+      { "level": 1, "count": 278, "percentage": 79.9 },
+      { "level": 2, "count": 64, "percentage": 18.4 },
+      { "level": 3, "count": 1, "percentage": 0.3 },
+      { "level": 6, "count": 5, "percentage": 1.4 }
+    ],
+    "targetReport": ["门:8", "听见:5", "上去:5"],
+    "reviewReport": ["楼:13", "房间:6"],
+    "warnings": [
+      "Frases > 18 hanzi: s13(20)",
+      "HSK 1: 79.9% (meta ≥ 88%)",
+      "HSK 2: 18.4% (meta ≤ 12%)",
+      "HSK 3+: 1.7% (meta ≤ 0%)"
+    ]
+  },
+  "finalDraftCheck": {
+    "file": "evals\\results\\bench-caso2-v8-run1\\chapter.draft.txt",
+    "slug": "bench-caso2-v8-run1",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": true,
+    "warningsCount": 0,
+    "sentenceCount": 38,
+    "totalHanzi": 420,
+    "distribution": [
+      { "level": 1, "count": 288, "percentage": 88.1 },
+      { "level": 2, "count": 38, "percentage": 11.9 }
+    ],
+    "targetReport": ["门:8", "听见:5", "上去:5"],
+    "reviewReport": ["楼:15", "房间:4"],
+    "aboveLevel": [],
+    "unknownWords": [
+      { "word": "猫", "count": 1 }
+    ],
+    "warnings": []
+  },
+  "coherenceFixes": "1) Removida a menção prévia de bateria fraca antes de Xiaomei sair do quarto (evitando que ela saia sabendo que está quase sem bateria e gaste na lanterna; agora a bateria acaba apenas ao tentar ligar para a polícia após usar a lanterna no corredor e na sala). 2) Plantada no início a regra acústica da porta do terraço ('那个门声音很大，一楼也听得见') para justificar que ela ouça a porta bater do 1º andar, e removido o detalhe de ouvir passos pequenos no terraço lá de baixo. 3) Ajustada a linha do tempo do invasor (ele já estava no 6º andar antes, e só destranca a porta do terraço enquanto Xiaomei verifica o térreo).",
+  "grammarFixes": "1) Substituído '有人在走' por '有人在走路' em s3. 2) Substituído '或者' por '还是' em pergunta de alternativa ('是风，还是猫呢？'). 3) Corrigido classificador de prédio em s15 ('这个楼' -> '这栋楼'). 4) Corrigida direção/naturalidade em s17 ('只能走下去' -> '大家都要走楼梯'). 5) Eliminados calques/translationese: '手冷了起来' -> '手很冷', '响了很大一声' -> '响了，声音很大', '手机黑了' -> '手机没电了，打不开了', '打开手机看路' -> '打开手机的灯看路', '用手机看里面' -> '用手机的灯往里面看', '很快走出门去' -> '很快跑出门去，她要去找人帮她'."
+}
