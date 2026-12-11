@@ -1,0 +1,30 @@
+{
+  "slug": "bench-caso2-v1-9881a58",
+  "chapterId": "ch-bench",
+  "evaluator": "ide-agent",
+  "scores": {
+    "naturalness": 3.5,
+    "coherence": 4.0,
+    "quizQuality": 1.0,
+    "ptAndEtymology": 4.5
+  },
+  "issues": [
+    {
+      "dimension": "naturalness",
+      "detail": "s20 ('门关了，不能开' em vez de '门关着，打不开'), s23 ('用手机看' sem luz), s35 ('听见楼上没有声音了' translationese), s12 (condicional sem 如果/要是)."
+    },
+    {
+      "dimension": "coherence",
+      "detail": "s6 ('不知道怎么上去' ao 6º andar morando no 5º), s8 (chama 王叔叔 de 王先生 e diz 不在家 em vez de viajando), s32 (afirma ouvir alguém subir quando só ouviu a porta bater)."
+    },
+    {
+      "dimension": "quizQuality",
+      "detail": "comprehensionQuiz ausente no chapter.json (nota 1 pela rubrica)."
+    },
+    {
+      "dimension": "ptAndEtymology",
+      "detail": "Pequena redundância repetindo notas de tone sandhi de 不 5x; no geral notas muito completas e precisas."
+    }
+  ]
+}
+

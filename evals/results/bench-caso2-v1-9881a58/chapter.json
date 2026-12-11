@@ -1,0 +1,296 @@
+{
+  "title": "第二章：不见的钥匙",
+  "titlePinyin": "Dì-èr zhāng: Bú jiàn de yàoshi",
+  "titlePt": "Capítulo 2: A Chave Desaparecida",
+  "step": 1.5,
+  "sentences": [
+    {
+      "id": "s1",
+      "zhText": "晚上十点十五分，小美在五楼的家里。",
+      "pinyinText": "Wǎnshang shí diǎn shíwǔ fēn, Xiǎoměi zài wǔ lóu de jiālǐ.",
+      "translationPt": "Às 22h15, Xiaomei está em casa no quinto andar.",
+      "literalPt": "Noite dez horas quinze minutos, Xiaomei em cinco andar de casa-dentro.",
+      "grammarNotes": "Ordem canônica STPVO: marcador de tempo ('晚上十点十五分') no início, seguido do sujeito ('小美') e localização ('在五楼的家里')."
+    },
+    {
+      "id": "s2",
+      "zhText": "她听见六楼有声音。",
+      "pinyinText": "Tā tīngjiàn liù lóu yǒu shēngyīn.",
+      "translationPt": "Ela ouviu um som no sexto andar.",
+      "literalPt": "Ela ouvir-perceber seis andar haver som.",
+      "grammarNotes": "'听见' (tīngjiàn) é um verbo com complemento de resultado: '听' (escutar) + '见' (perceber) = ouvir de fato."
+    },
+    {
+      "id": "s3",
+      "zhText": "但是六楼三个月没有人住了。",
+      "pinyinText": "Dànshì liù lóu sān gè yuè méiyǒu rén zhù le.",
+      "translationPt": "Mas faz três meses que ninguém mora no sexto andar.",
+      "literalPt": "Mas seis andar três [classificador] mês não-haver pessoa morar [mudança].",
+      "grammarNotes": "'没有' nega o verbo '有' (haver/existir) — nunca se usa '*不有'. O '了' no final indica uma situação contínua que mudou/perdura."
+    },
+    {
+      "id": "s4",
+      "zhText": "这个老楼有六层。",
+      "pinyinText": "Zhège lǎo lóu yǒu liù céng.",
+      "translationPt": "Este prédio antigo tem seis andares.",
+      "literalPt": "Este [classificador] velho prédio ter seis andares.",
+      "grammarNotes": "'层' (céng) é o classificador específico para andares de um edifício."
+    },
+    {
+      "id": "s5",
+      "zhText": "晚上十点以后，电梯不能用。",
+      "pinyinText": "Wǎnshang shí diǎn yǐhòu, diàntī bù néng yòng.",
+      "translationPt": "Depois das dez da noite, o elevador não pode ser usado.",
+      "literalPt": "Noite dez horas depois, elevador não poder usar.",
+      "grammarNotes": "'以后' (yǐhòu) vem sempre depois da expressão de tempo ('十点以后' = depois das 10h)."
+    },
+    {
+      "id": "s6",
+      "zhText": "小美想去六楼看看，但是不知道怎么上去。",
+      "pinyinText": "Xiǎoměi xiǎng qù liù lóu kànkan, dànshì bù zhīdào zěnme shàngqù.",
+      "translationPt": "Xiaomei quer ir ao sexto andar dar uma olhada, mas não sabe como subir até lá.",
+      "literalPt": "Xiaomei querer ir seis andar olhar-olhar, mas não saber como subir-ir.",
+      "grammarNotes": "'看看' (reduplicação de verbo) suaviza a ação ('dar uma olhada'). '上去' (shàngqù) indica movimento para cima, afastando-se de onde o falante está."
+    },
+    {
+      "id": "s7",
+      "zhText": "六楼上面的门，只有王先生的蓝色钥匙能开。",
+      "pinyinText": "Liù lóu shàngmiàn de mén, zhǐyǒu Wáng xiānsheng de lán sè yàoshi néng kāi.",
+      "translationPt": "A porta acima do sexto andar só pode ser aberta com a chave azul do Sr. Wang.",
+      "literalPt": "Seis andar em-cima de porta, somente Wang senhor de azul cor chave poder abrir.",
+      "grammarNotes": "Uso da partícula estrutural '的' (de) para posse e modificação ('王先生的蓝色钥匙')."
+    },
+    {
+      "id": "s8",
+      "zhText": "王先生不在家，小美没有他的电话。",
+      "pinyinText": "Wáng xiānsheng bú zài jiā, Xiǎoměi méiyǒu tā de diànhuà.",
+      "translationPt": "O Sr. Wang não está em casa, e Xiaomei não tem o telefone dele.",
+      "literalPt": "Wang senhor não estar casa, Xiaomei não-ter ele de telefone.",
+      "grammarNotes": "Tone Sandhi: '不' (bù, 4º tom) muda para 'bú' (2º tom) antes de '在' (zài, 4º tom)."
+    },
+    {
+      "id": "s9",
+      "zhText": "她想，上面可能没有人。",
+      "pinyinText": "Tā xiǎng, shàngmiàn kěnéng méiyǒu rén.",
+      "translationPt": "Ela pensa que talvez não haja ninguém lá em cima.",
+      "literalPt": "Ela pensar, em-cima possivelmente não-haver pessoa.",
+      "grammarNotes": "'可能' (kěnéng) funciona aqui como advérbio de possibilidade ('talvez')."
+    },
+    {
+      "id": "s10",
+      "zhText": "她现在先不叫别人，先下楼看看。",
+      "pinyinText": "Tā xiànzài xiān bú jiào biérén, xiān xià lóu kànkan.",
+      "translationPt": "Agora ela não chama ninguém ainda; primeiro desce para dar uma olhada.",
+      "literalPt": "Ela agora primeiro não chamar outras-pessoas, primeiro descer andar olhar-olhar.",
+      "grammarNotes": "Tone Sandhi: '不' vira 'bú' antes de '叫' (jiào, 4º tom). '先...再...' ou repetição de '先' marca prioridade da ação."
+    },
+    {
+      "id": "s11",
+      "zhText": "她去一楼看王先生的房间。",
+      "pinyinText": "Tā qù yì lóu kàn Wáng xiānsheng de fángjiān.",
+      "translationPt": "Ela vai ao primeiro andar ver a sala do Sr. Wang.",
+      "literalPt": "Ela ir um andar ver Wang senhor de sala.",
+      "grammarNotes": "Tone Sandhi: '一' (yī) antes de 2º tom ('楼' lóu) é pronunciado no 4º tom ('yì lóu')."
+    },
+    {
+      "id": "s12",
+      "zhText": "钥匙在里面，上面就没有人。",
+      "pinyinText": "Yàoshi zài lǐmiàn, shàngmiàn jiù méiyǒu rén.",
+      "translationPt": "Se a chave estiver lá dentro, então não há ninguém lá em cima.",
+      "literalPt": "Chave estar dentro, em-cima então não-haver pessoa.",
+      "grammarNotes": "'就' (jiù) conecta a condição implícita à consequência lógica ('então')."
+    },
+    {
+      "id": "s13",
+      "zhText": "小美打开门，走出家门。",
+      "pinyinText": "Xiǎoměi dǎkāi mén, zǒuchū jiāmén.",
+      "translationPt": "Xiaomei abre a porta e sai de casa.",
+      "literalPt": "Xiaomei abrir porta, andar-sair casa-porta.",
+      "grammarNotes": "'走出' (zǒuchū) combina o verbo de movimento '走' (andar) com o direcional '出' (sair)."
+    },
+    {
+      "id": "s14",
+      "zhText": "楼里很黑，也很冷。",
+      "pinyinText": "Lóulǐ hěn hēi, yě hěn lěng.",
+      "translationPt": "Dentro do prédio está escuro e também frio.",
+      "literalPt": "Prédio-dentro muito escuro, também muito frio.",
+      "grammarNotes": "Adjetivos predicativos simples ('黑', '冷') exigem o advérbio de grau '很' (hěn) quando não há contraste explícito."
+    },
+    {
+      "id": "s15",
+      "zhText": "没有电梯，她走下楼。",
+      "pinyinText": "Méiyǒu diàntī, tā zǒu xià lóu.",
+      "translationPt": "Sem elevador, ela desce as escadas a pé.",
+      "literalPt": "Não-haver elevador, ela andar descer andar.",
+      "grammarNotes": "'走下楼' significa descer os andares caminhando."
+    },
+    {
+      "id": "s16",
+      "zhText": "她从五楼走到一楼。",
+      "pinyinText": "Tā cóng wǔ lóu zǒu dào yì lóu.",
+      "translationPt": "Ela caminha do quinto andar até o primeiro andar.",
+      "literalPt": "Ela de cinco andar andar até um andar.",
+      "grammarNotes": "Estrutura '从 A 走到 B' ('cóng A zǒu dào B') indica deslocamento de um ponto inicial a um ponto final."
+    },
+    {
+      "id": "s17",
+      "zhText": "王先生的房间在一楼大门边。",
+      "pinyinText": "Wáng xiānsheng de fángjiān zài yì lóu dàmén biān.",
+      "translationPt": "A sala do Sr. Wang fica ao lado da porta principal do primeiro andar.",
+      "literalPt": "Wang senhor de sala estar um andar grande-porta lado.",
+      "grammarNotes": "'在 + Lugar + 边' indica localização próxima ('ao lado de...')."
+    },
+    {
+      "id": "s18",
+      "zhText": "房间里没有灯，很黑。",
+      "pinyinText": "Fángjiān lǐ méiyǒu dēng, hěn hēi.",
+      "translationPt": "Não há luz na sala; está muito escuro.",
+      "literalPt": "Sala dentro não-haver luz, muito escuro.",
+      "grammarNotes": "Negação existencial com '没有' e adjetivo predicativo com '很'."
+    },
+    {
+      "id": "s19",
+      "zhText": "她走过去，想打开门。",
+      "pinyinText": "Tā zǒu guòqù, xiǎng dǎkāi mén.",
+      "translationPt": "Ela caminha até lá e tenta abrir a porta.",
+      "literalPt": "Ela andar passar-ir, querer abrir porta.",
+      "grammarNotes": "'走过去' (zǒu guòqù) indica caminhar em direção a um ponto distante do falante."
+    },
+    {
+      "id": "s20",
+      "zhText": "但是，门关了，不能开。",
+      "pinyinText": "Dànshì, mén guān le, bù néng kāi.",
+      "translationPt": "Porém, a porta está fechada e não pode ser aberta.",
+      "literalPt": "Mas, porta fechar [estado], não poder abrir.",
+      "grammarNotes": "'关了' indica o estado resultante da porta fechada."
+    },
+    {
+      "id": "s21",
+      "zhText": "小美看见旁边的窗户开了一点儿。",
+      "pinyinText": "Xiǎoměi kànjiàn pángbiān de chuānghu kāi le yìdiǎnr.",
+      "translationPt": "Xiaomei vê que a janela ao lado está um pouco aberta.",
+      "literalPt": "Xiaomei ver-perceber lado de janela abrir [estado] um-pouco.",
+      "grammarNotes": "Tone Sandhi: '一' antes de '点' (3º tom) é pronunciado 'yìdiǎnr' (4º tom)."
+    },
+    {
+      "id": "s22",
+      "zhText": "她觉得不对，往里面看。",
+      "pinyinText": "Tā juéde bú duì, wǎng lǐmiàn kàn.",
+      "translationPt": "Ela acha estranho e olha para dentro.",
+      "literalPt": "Ela sentir não certo, em-direção-a dentro olhar.",
+      "grammarNotes": "Polifônico '觉': lê-se 'jué' em '觉得' (juéde, sentir/achar). Tone Sandhi: '不' vira 'bú' antes de '对' (duì, 4º tom). '往 + direção + Verbo' indica a direção do olhar."
+    },
+    {
+      "id": "s23",
+      "zhText": "她用手机看里面的桌子。",
+      "pinyinText": "Tā yòng shǒujī kàn lǐmiàn de zhuōzi.",
+      "translationPt": "Ela usa o celular para olhar a mesa lá dentro.",
+      "literalPt": "Ela usar celular olhar dentro de mesa.",
+      "grammarNotes": "Construção serial '用 + instrumento + Verbo' ('usar X para fazer Y')."
+    },
+    {
+      "id": "s24",
+      "zhText": "平时，蓝色的钥匙就在桌子上。",
+      "pinyinText": "Píngshí, lán sè de yàoshi jiù zài zhuōzi shàng.",
+      "translationPt": "Normalmente, a chave azul fica bem em cima da mesa.",
+      "literalPt": "Normalmente, azul cor de chave justamente estar mesa em-cima.",
+      "grammarNotes": "'就' (jiù) enfatiza a posição habitual ('bem ali em cima da mesa')."
+    },
+    {
+      "id": "s25",
+      "zhText": "现在，桌子上什么都没有。",
+      "pinyinText": "Xiànzài, zhuōzi shàng shénme dōu méiyǒu.",
+      "translationPt": "Agora, não há absolutamente nada em cima da mesa.",
+      "literalPt": "Agora, mesa em-cima o-quê tudo não-haver.",
+      "grammarNotes": "Estrutura '什么都 + 没有' expressa negação total ('nada mesmo')."
+    },
+    {
+      "id": "s26",
+      "zhText": "蓝色的钥匙不见了！",
+      "pinyinText": "Lán sè de yàoshi bú jiàn le!",
+      "translationPt": "A chave azul sumiu!",
+      "literalPt": "Azul cor de chave não ver [mudança]!",
+      "grammarNotes": "'不见了' (bú jiàn le) significa 'desapareceu/sumiu'. Tone Sandhi: '不' vira 'bú' antes de '见' (4º tom)."
+    },
+    {
+      "id": "s27",
+      "zhText": "小美想：谁进了这里？",
+      "pinyinText": "Xiǎoměi xiǎng: shéi jìn le zhèlǐ?",
+      "translationPt": "Xiaomei pensa: quem entrou aqui?",
+      "literalPt": "Xiaomei pensar: quem entrar [aspecto] aqui?",
+      "grammarNotes": "'了' logo após o verbo '进' marca ação concluída no passado."
+    },
+    {
+      "id": "s28",
+      "zhText": "谁用钥匙上去了？",
+      "pinyinText": "Shéi yòng yàoshi shàngqù le?",
+      "translationPt": "Quem subiu usando a chave?",
+      "literalPt": "Quem usar chave subir-ir [aspecto]?",
+      "grammarNotes": "Ordem STPVO com frase interrogativa: o pronome interrogativo '谁' (quem) permanece na posição do sujeito."
+    },
+    {
+      "id": "s29",
+      "zhText": "就在这时候，她听见上面有声音。",
+      "pinyinText": "Jiù zài zhè shíhou, tā tīngjiàn shàngmiàn yǒu shēngyīn.",
+      "translationPt": "Bem nesse momento, ela ouve um barulho lá em cima.",
+      "literalPt": "Justamente em este momento, ela ouvir-perceber em-cima haver som.",
+      "grammarNotes": "'就在这时候' (jiù zài zhè shíhou) é uma expressão idiomática para 'bem nessa hora'."
+    },
+    {
+      "id": "s30",
+      "zhText": "她听见上面的门关上了，有很大的声音！",
+      "pinyinText": "Tā tīngjiàn shàngmiàn de mén guānshàng le, yǒu hěn dà de shēngyīn!",
+      "translationPt": "Ela ouve a porta lá de cima bater com um barulho muito alto!",
+      "literalPt": "Ela ouvir-perceber em-cima de porta fechar-fechado [aspecto], haver muito grande de som!",
+      "grammarNotes": "'关上' (guānshàng) é um composto de resultado que enfatiza o fechamento completo da porta."
+    },
+    {
+      "id": "s31",
+      "zhText": "小美抬头往上看。",
+      "pinyinText": "Xiǎoměi táitóu wǎng shàng kàn.",
+      "translationPt": "Xiaomei levanta a cabeça e olha para cima.",
+      "literalPt": "Xiaomei levantar-cabeça em-direção-a cima olhar.",
+      "grammarNotes": "'往上看' (wǎng shàng kàn) usa '往' para indicar a direção do olhar ('para cima')."
+    },
+    {
+      "id": "s32",
+      "zhText": "她听见有人上去了！",
+      "pinyinText": "Tā tīngjiàn yǒu rén shàngqù le!",
+      "translationPt": "Ela ouviu alguém subir!",
+      "literalPt": "Ela ouvir-perceber haver pessoa subir-ir [aspecto]!",
+      "grammarNotes": "Construção existencial '有人 + Verbo' ('há alguém que...')."
+    },
+    {
+      "id": "s33",
+      "zhText": "真的有人用钥匙上去了！",
+      "pinyinText": "Zhēn de yǒu rén yòng yàoshi shàngqù le!",
+      "translationPt": "Realmente alguém subiu usando a chave!",
+      "literalPt": "Verdadeiro de haver pessoa usar chave subir-ir [aspecto]!",
+      "grammarNotes": "'真的' funciona como advérbio de ênfase ('realmente / de verdade')."
+    },
+    {
+      "id": "s34",
+      "zhText": "小美看着黑黑的楼上。",
+      "pinyinText": "Xiǎoměi kànzhe hēihēi de lóushàng.",
+      "translationPt": "Xiaomei fica olhando para os andares escuros lá em cima.",
+      "literalPt": "Xiaomei olhar-[duração] escuro-escuro de andar-cima.",
+      "grammarNotes": "Polifônico '着': aqui lê-se 'zhe' (partícula durativa indicando olhar fixo), diferente de 'zháo' em '睡着'."
+    },
+    {
+      "id": "s35",
+      "zhText": "她又听见楼上没有声音了。",
+      "pinyinText": "Tā yòu tīngjiàn lóushàng méiyǒu shēngyīn le.",
+      "translationPt": "Ela percebe que lá em cima ficou sem som novamente.",
+      "literalPt": "Ela novamente ouvir-perceber andar-cima não-haver som [mudança].",
+      "grammarNotes": "'又' (yòu) indica repetição de um estado já ocorrido antes (o silêncio voltou)."
+    },
+    {
+      "id": "s36",
+      "zhText": "现在，她站在门外，不知道要不要上去。",
+      "pinyinText": "Xiànzài, tā zhàn zài ménwài, bù zhīdào yào bú yào shàngqù.",
+      "translationPt": "Agora, ela está parada do lado de fora da porta, sem saber se deve subir ou não.",
+      "literalPt": "Agora, ela ficar-de-pé em porta-fora, não saber querer-não-querer subir-ir.",
+      "grammarNotes": "Pergunta indireta A-não-A ('要不要' = se deve ou não). Tone Sandhi: '不' vira 'bú' antes de '要' (yào, 4º tom)."
+    }
+  ]
+}

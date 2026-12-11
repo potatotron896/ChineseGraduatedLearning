@@ -1,9 +1,10 @@
 # Evals — WenDu (文读)
 
-Sistema leve de avaliação de qualidade das histórias graduadas em Mandarim, dividido em **2 etapas** (sem precisar de chave de API externa):
+Sistema leve de avaliação de qualidade das histórias graduadas em Mandarim, dividido em **3 frentes** (sem precisar de chave de API externa):
 
-1. **Etapa 1 — Determinística (Node, custo zero):** transforma as regras pedagógicas de `scripts/lib/story-core.mjs`, cobertura de léxico/etimologia, integridade de frases e estrutura do quiz em notas de `0–100`, salva no histórico (`evals/results/history.jsonl`) e compara contra a rodada anterior.
-2. **Etapa 2 — Qualitativa (pela própria IDE):** o agente/subagentes da IDE avaliam naturalidade do mandarim, coerência narrativa, qualidade do quiz e tradução/etimologia usando a rubrica fixa (`evals/rubrics/story-rubric.md`) e gravam o JSON no mesmo histórico.
+0. **Eval Gate de Rascunho (durante a criação, até 3 tentativas):** antes de tokenizar, valida o `.draft.txt` em loop de até 3 rodadas combinando `check-story.mjs --draft --json` (% de cada HSK e metas de tamanho) + subagentes juízes isolados (`coherence`, `naturalness` e `rhythm` em `evals/rubrics/draft-rubric.md`), gravando todas as tentativas como `type: "draft-gate"` em `evals/results/history.jsonl`.
+1. **Etapa 1 — Determinística pós-build (Node, custo zero):** transforma as regras pedagógicas de `scripts/lib/story-core.mjs`, cobertura de léxico/etimologia, integridade de frases e estrutura do quiz em notas de `0–100`, salva no histórico (`evals/results/history.jsonl`) e compara contra a rodada anterior.
+2. **Etapa 2 — Qualitativa pós-build (pela própria IDE):** o agente/subagentes da IDE avaliam naturalidade do mandarim, coerência narrativa, qualidade do quiz e tradução/etimologia usando a rubrica fixa (`evals/rubrics/story-rubric.md`) e gravam o JSON no mesmo histórico.
 
 ---
 
@@ -41,7 +42,19 @@ node evals/run.mjs --report
 
 ---
 
+### Eval Gate de Rascunho (durante a criação do capítulo)
+1. Valide o rascunho em JSON:
+   ```powershell
+   node scripts/check-story.mjs --draft=content/stories/<slug>/ch-<n>.draft.txt --json
+   ```
+2. Rode os juízes de coerência (`bible.md` + chinês + PT) e mandarim/ritmo (**só chinês**) seguindo `evals/rubrics/draft-rubric.md` (até 3 tentativas).
+3. Registre o resultado das tentativas no histórico:
+   ```powershell
+   node evals/record-draft-eval.mjs --input=evals/results/draft-eval-output.json
+   ```
+
 ## Critérios de aprovação
+- **Eval Gate de Rascunho (`pass`):** `0` avisos determinísticos (% HSK / tamanho / alvos), `coherence` ≥ **4.0/5.0** (com `0` furos críticos), `naturalness` ≥ **4.0/5.0** e `rhythm` ≥ **4.0/5.0** (em até 3 tentativas).
 - **Determinístico (`pass`):** zero avisos pedagógicos, zero avisos de quiz, zero frases incompletas, 100% de cobertura no léxico/dicionário e nota geral ≥ **85/100**.
 - **Qualitativo (`pass`):** todas as 4 dimensões (`naturalness`, `coherence`, `quizQuality`, `ptAndEtymology`) ≥ **4.0/5.0**.
 

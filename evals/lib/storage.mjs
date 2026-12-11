@@ -56,6 +56,14 @@ export function findPreviousQualitative(history, slug, chapterId) {
   return null;
 }
 
+export function findPreviousDraftGate(history, slug, chapterId) {
+  for (let i = history.length - 1; i >= 0; i--) {
+    const r = history[i];
+    if (r.type === "draft-gate" && r.slug === slug && r.chapterId === chapterId) return r;
+  }
+  return null;
+}
+
 export function formatDelta(current, previous, suffix = "", decimals = 1) {
   if (previous === null || previous === undefined) return "baseline";
   const diff = Number((current - previous).toFixed(decimals));
@@ -79,11 +87,18 @@ export function generateMarkdownReport(history) {
 
   const detRuns = history.filter((r) => r.type === "deterministic");
   const qualRuns = history.filter((r) => r.type === "qualitative");
+  const draftRuns = history.filter((r) => r.type === "draft-gate");
 
   // Última avaliação qualitativa por capítulo (slug::chapterId)
   const latestQualByChapter = new Map();
   for (const q of qualRuns) {
     latestQualByChapter.set(`${q.slug}::${q.chapterId}`, q);
+  }
+
+  // Último Eval Gate de rascunho por capítulo (slug::chapterId)
+  const latestDraftByChapter = new Map();
+  for (const d of draftRuns) {
+    latestDraftByChapter.set(`${d.slug}::${d.chapterId}`, d);
   }
 
   const lines = [];
@@ -197,9 +212,31 @@ export function generateMarkdownReport(history) {
     }
   }
 
-  // 5. Histórico recente (últimas 10 rodadas determinísticas)
+  // 5. Eval Gates de Rascunho (3 tentativas)
+  lines.push("## 5. Eval Gates de Rascunho (até 3 tentativas)");
+  lines.push("");
+  if (latestDraftByChapter.size === 0) {
+    lines.push(
+      "_Nenhum Eval Gate de rascunho registrado ainda. Use `evals/rubrics/draft-rubric.md` durante a criação de capítulos e registre com `node evals/record-draft-eval.mjs`._"
+    );
+    lines.push("");
+  } else {
+    lines.push(
+      "| História | Capítulo | Degrau | Tentativas | HSK/Det | Coerência | Mandarim | Ritmo | Média | Status | Data |"
+    );
+    lines.push("|---|---|---|---:|---|---:|---:|---:|---:|---|---|");
+    for (const d of latestDraftByChapter.values()) {
+      const f = d.finalScores;
+      lines.push(
+        `| \`${d.slug}\` | \`${d.chapterId}\` | ${d.step !== null && d.step !== undefined ? `HSK ${d.step}` : "—"} | ${d.attemptsUsed}/${d.maxAttempts} | ${f.deterministicPass ? "✅" : `⚠️ (${f.warningsCount}w)`} | ${f.coherence} | ${f.naturalness} | ${f.rhythm} | **${f.qualitativeAverage}/5** | ${d.finalPass ? "✅" : "⚠️"} | ${d.timestamp.slice(0, 10)} |`
+      );
+    }
+    lines.push("");
+  }
+
+  // 6. Histórico recente (últimas 10 rodadas determinísticas)
   if (detRuns.length > 0) {
-    lines.push("## 5. Histórico Recente (Determinístico)");
+    lines.push("## 6. Histórico Recente (Determinístico)");
     lines.push("");
     lines.push("| Data | Commit | Escopo | Pass Rate | Geral | Pedag. | Léxico | Quiz |");
     lines.push("|---|---|---|---:|---:|---:|---:|---:|");

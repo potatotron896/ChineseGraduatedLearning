@@ -1,6 +1,6 @@
 # Relatório de Evals — WenDu (文读)
 
-> Atualizado em: 2026-12-10T23:01:34.014Z
+> Atualizado em: 2026-12-11T00:00:35.436Z
 
 ## 1. Resumo Determinístico (Última Rodada)
 
@@ -375,9 +375,36 @@
 
 ## 4. Avaliações Qualitativas (IDE Judge)
 
-_Nenhuma avaliação qualitativa registrada ainda. Peça no chat da IDE para rodar a eval qualitativa de um capítulo usando `evals/rubrics/story-rubric.md`._
+| História | Capítulo | Média | Naturalidade | Coerência | Quiz | PT/Etimol. | Status | Avaliador | Data |
+|---|---|---:|---:|---:|---:|---:|---|---|---|
+| `bench-caso2-v4-8307d9f` | `ch-bench` | **3.38/5** | 3 | 3.5 | 3.5 | 3.5 | ⚠️ | ide-agent | 2026-12-10 |
+| `bench-caso2-v6-b9ff84a` | `ch-bench` | **4.25/5** | 4.5 | 4.5 | 3.5 | 4.5 | ⚠️ | ide-agent | 2026-12-10 |
+| `bench-caso2-v1-9881a58` | `ch-bench` | **3.25/5** | 3.5 | 4 | 1 | 4.5 | ⚠️ | ide-agent | 2026-12-10 |
 
-## 5. Histórico Recente (Determinístico)
+### Observações qualitativas — `bench-caso2-v4-8307d9f` / `ch-bench`
+- **[naturalness]** s10/s18/s20/s31: translationese do PT ('不想有人听见', '用手机看', '她的手很冷，看着那个开着的窗户' com troca de sujeito, '心里有点冷').
+- **[naturalness]** s13 ('走下六楼'), s12 ('他蓝色的钥匙') e repetição de '没有说话' (s1, s2, s26).
+- **[coherence]** s6/s11: motivação fraca para descer ao térreo antes de explicar a chave; troca '王叔叔' por '王先生' e diz '不在家/去别的地方工作了'.
+- **[quizQuality]** Quiz sem questão de listening (audioSentenceId) e distratores gramaticalmente fracos no cloze (q3 mistura substantivos em lacuna verbal).
+- **[ptAndEtymology]** grammarNotes em string simples com meta-comentários internos (s26, s10) e tradução extrapolada em s31 ('iluminando').
+
+### Observações qualitativas — `bench-caso2-v6-b9ff84a` / `ch-bench`
+- **[naturalness]** ch2-s23 ('看里面' sem 往), ch2-s17 ('门前面' vs '门前') e repetição próxima em ch2-s17/18 e ch2-s33/35.
+- **[coherence]** ch2-s7/9 não menciona explicitamente que 王叔叔 estava viajando; conveniência do celular sem bateria em ch2-s36 (mitigada pelo uso da lanterna).
+- **[quizQuality]** q1 (listening): hintPt contém a transcrição exata em chinês da frase de áudio, entregando a resposta.
+- **[ptAndEtymology]** ch2-s10 traduz '他的房间' como 'quarto dele' em vez de 'escritório' conforme o briefing.
+
+### Observações qualitativas — `bench-caso2-v1-9881a58` / `ch-bench`
+- **[naturalness]** s20 ('门关了，不能开' em vez de '门关着，打不开'), s23 ('用手机看' sem luz), s35 ('听见楼上没有声音了' translationese), s12 (condicional sem 如果/要是).
+- **[coherence]** s6 ('不知道怎么上去' ao 6º andar morando no 5º), s8 (chama 王叔叔 de 王先生 e diz 不在家 em vez de viajando), s32 (afirma ouvir alguém subir quando só ouviu a porta bater).
+- **[quizQuality]** comprehensionQuiz ausente no chapter.json (nota 1 pela rubrica).
+- **[ptAndEtymology]** Pequena redundância repetindo notas de tone sandhi de 不 5x; no geral notas muito completas e precisas.
+
+## 5. Eval Gates de Rascunho (até 3 tentativas)
+
+_Nenhum Eval Gate de rascunho registrado ainda. Use `evals/rubrics/draft-rubric.md` durante a criação de capítulos e registre com `node evals/record-draft-eval.mjs`._
+
+## 6. Histórico Recente (Determinístico)
 
 | Data | Commit | Escopo | Pass Rate | Geral | Pedag. | Léxico | Quiz |
 |---|---|---|---:|---:|---:|---:|---:|

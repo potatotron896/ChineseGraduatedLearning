@@ -36,6 +36,7 @@ import {
 
 const args = process.argv.slice(2);
 const VERBOSE = args.includes("--verbose");
+const JSON_OUT = args.includes("--json");
 const SLUG = args.find((a) => a.startsWith("--slug="))?.slice("--slug=".length) ?? null;
 const DRAFTS = args.filter((a) => a.startsWith("--draft=")).map((a) => a.slice("--draft=".length));
 
@@ -142,7 +143,9 @@ function checkDraft(file, modules, lookup) {
   if (!fs.existsSync(abs)) throw new Error(`Rascunho não encontrado: ${file}`);
   const { meta, sentences } = parseDraft(abs, lookup);
   const story = meta.story ? modules.RAW_STORIES.find((s) => s.slug === meta.story) : null;
-  if (meta.story && !story) console.log(`ℹ️  @story ${meta.story} ainda não existe em RAW_STORIES (ok para história nova)`);
+  if (!JSON_OUT && meta.story && !story) {
+    console.log(`ℹ️  @story ${meta.story} ainda não existe em RAW_STORIES (ok para história nova)`);
+  }
 
   const stepRaw = meta.step ?? story?.pedagogicalStep;
   const step = stepRaw !== undefined ? Number(stepRaw) : undefined;
@@ -153,10 +156,8 @@ function checkDraft(file, modules, lookup) {
   const themeWords = [...new Set([...(story?.themeWords || []), ...meta.theme])];
   const chapter = { sentences, targetWords: meta.target, reviewWords: meta.review };
 
-  console.log(`\n📝 Rascunho: ${path.relative(ROOT, abs)} — metas ${spec.label}${meta.chapter ? ` · capítulo ${meta.chapter}` : ""}`);
   const metrics = validateChapterMetrics(chapter, spec, themeWords);
   const { distribution } = computeHskDistribution(sentences.flatMap((s) => s.tokens));
-  printMetrics("   ", metrics, distribution);
 
   // Palavras fora do léxico → precisam de entrada em WORD_LEXICON antes de tokenizar
   const unknown = new Map();
@@ -165,6 +166,33 @@ function checkDraft(file, modules, lookup) {
       if (!t.isPunctuation && !t.known) unknown.set(t.hanzi, (unknown.get(t.hanzi) || 0) + 1);
     }
   }
+
+  if (JSON_OUT) {
+    return {
+      warningsCount: metrics.warnings.length,
+      result: {
+        file: path.relative(ROOT, abs),
+        slug: meta.story || null,
+        chapter: meta.chapter ? Number(meta.chapter) : null,
+        step,
+        specLabel: spec.label,
+        pass: metrics.warnings.length === 0,
+        warningsCount: metrics.warnings.length,
+        sentenceCount: metrics.sentenceCount,
+        totalHanzi: metrics.totalHanzi,
+        distribution,
+        targetReport: metrics.targetReport,
+        reviewReport: metrics.reviewReport,
+        aboveLevel: metrics.aboveLevel,
+        unknownWords: [...unknown.entries()].map(([word, count]) => ({ word, count })),
+        warnings: metrics.warnings,
+      },
+    };
+  }
+
+  console.log(`\n📝 Rascunho: ${path.relative(ROOT, abs)} — metas ${spec.label}${meta.chapter ? ` · capítulo ${meta.chapter}` : ""}`);
+  printMetrics("   ", metrics, distribution);
+
   if (unknown.size) {
     console.log(
       `   🆕 Fora do WORD_LEXICON (nível estimado pelo caractere; adicionar antes de tokenizar): ${[...unknown.entries()]
@@ -192,7 +220,7 @@ function checkDraft(file, modules, lookup) {
 
   for (const w of metrics.warnings) console.warn(`   ⚠️  ${w}`);
   if (metrics.warnings.length === 0) console.log("   ✅ Dentro das metas do degrau.");
-  return metrics.warnings.length;
+  return { warningsCount: metrics.warnings.length, result: null };
 }
 
 function checkStory(story) {
@@ -216,7 +244,16 @@ async function main() {
 
   if (DRAFTS.length) {
     const lookup = makeLookup(modules.WORD_LEXICON, modules.CHARACTER_DICTIONARY);
-    for (const d of DRAFTS) warnings += checkDraft(d, modules, lookup);
+    const jsonResults = [];
+    for (const d of DRAFTS) {
+      const { warningsCount, result } = checkDraft(d, modules, lookup);
+      warnings += warningsCount;
+      if (result) jsonResults.push(result);
+    }
+    if (JSON_OUT) {
+      console.log(JSON.stringify(jsonResults.length === 1 ? jsonResults[0] : jsonResults, null, 2));
+      process.exit(warnings === 0 ? 0 : 1);
+    }
   } else {
     const stories = SLUG ? modules.RAW_STORIES.filter((s) => s.slug === SLUG) : modules.RAW_STORIES;
     if (SLUG && stories.length === 0) throw new Error(`--slug=${SLUG} não encontrado em RAW_STORIES`);
