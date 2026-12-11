@@ -1,0 +1,227 @@
+{
+  "commit": "481b89f",
+  "titlePt": "Capítulo 1: A Água Estranha",
+  "sentences": [
+    {
+      "id": "sa1-s1",
+      "zh": "九月二十八日早上，浣熊市很安静。",
+      "pt": "Na manhã de 28 de setembro, Raccoon City estava muito silenciosa."
+    },
+    {
+      "id": "sa1-s2",
+      "zh": "保罗住在一家老楼的六楼。",
+      "pt": "Paul morava no sexto andar de um prédio antigo."
+    },
+    {
+      "id": "sa1-s3",
+      "zh": "他今年三十四岁，一个人住。",
+      "pt": "Ele tinha trinta e quatro anos e morava sozinho."
+    },
+    {
+      "id": "sa1-s4",
+      "zh": "保罗不是警察，也不是医生。",
+      "pt": "Paul não era policial, nem era médico."
+    },
+    {
+      "id": "sa1-s5",
+      "zh": "他的工作很简单：帮人修门和修锁。",
+      "pt": "O trabalho dele era muito simples: ajudar as pessoas a consertar portas e fechaduras."
+    },
+    {
+      "id": "sa1-s6",
+      "zh": "早上七点，保罗喝了一口家里的水。",
+      "pt": "Às sete da manhã, Paul bebeu um gole da água de casa."
+    },
+    {
+      "id": "sa1-s7",
+      "zh": "水的味道很奇怪，有点苦。",
+      "pt": "O gosto da água era muito estranho, um pouco amargo."
+    },
+    {
+      "id": "sa1-s8",
+      "zh": "他马上把水吐了出来，没有再喝。",
+      "pt": "Ele imediatamente cuspiu a água para fora e não bebeu mais."
+    },
+    {
+      "id": "sa1-s9",
+      "zh": "“今天的水怎么这么奇怪？”他想。",
+      "pt": "“Por que a água de hoje está tão estranha?”, ele pensou."
+    },
+    {
+      "id": "sa1-s10",
+      "zh": "保罗出门前，把门锁了两次。",
+      "pt": "Antes de sair, Paul trancou a porta duas vezes."
+    },
+    {
+      "id": "sa1-s11",
+      "zh": "他又拉了一下门，这才放心。",
+      "pt": "Ele puxou a porta mais uma vez, e só então ficou tranquilo."
+    },
+    {
+      "id": "sa1-s12",
+      "zh": "他先去楼下小店买了六瓶水。",
+      "pt": "Ele primeiro foi à lojinha lá embaixo e comprou seis garrafas de água."
+    },
+    {
+      "id": "sa1-s13",
+      "zh": "他带了两瓶水在包里。",
+      "pt": "Ele levou duas garrafas de água na bolsa."
+    },
+    {
+      "id": "sa1-s14",
+      "zh": "剩下的四瓶水，他放回六楼家里。",
+      "pt": "As outras quatro garrafas de água, ele colocou de volta em casa, no sexto andar."
+    },
+    {
+      "id": "sa1-s15",
+      "zh": "上午九点，保罗去三楼帮玛丽奶奶修锁。",
+      "pt": "Às nove da manhã, Paul foi ao terceiro andar ajudar a Sra. Mary a consertar a fechadura."
+    },
+    {
+      "id": "sa1-s16",
+      "zh": "玛丽奶奶的门锁旧了，很难打开。",
+      "pt": "A fechadura da porta da Sra. Mary estava velha e muito difícil de abrir."
+    },
+    {
+      "id": "sa1-s17",
+      "zh": "保罗慢慢地修，二十分钟就修好了。",
+      "pt": "Paul consertou devagar, e em vinte minutos já ficou pronta."
+    },
+    {
+      "id": "sa1-s18",
+      "zh": "玛丽奶奶笑着说：“你修得真好！”",
+      "pt": "A Sra. Mary sorriu e disse: “Você consertou muito bem mesmo!”"
+    },
+    {
+      "id": "sa1-s19",
+      "zh": "她给保罗倒了一杯水，但保罗没有喝。",
+      "pt": "Ela serviu um copo de água para Paul, mas Paul não bebeu."
+    },
+    {
+      "id": "sa1-s20",
+      "zh": "他从包里拿出一瓶水，送给奶奶。",
+      "pt": "Ele tirou uma garrafa de água da bolsa e deu para a senhora."
+    },
+    {
+      "id": "sa1-s21",
+      "zh": "“奶奶，今天的水有点奇怪，喝这瓶吧。”",
+      "pt": "“Sra. Mary, a água de hoje está um pouco estranha, beba esta garrafa.”"
+    },
+    {
+      "id": "sa1-s22",
+      "zh": "离开三楼时，保罗走进了电梯。",
+      "pt": "Ao sair do terceiro andar, Paul entrou no elevador."
+    },
+    {
+      "id": "sa1-s23",
+      "zh": "电梯到了四楼，门慢慢开了。",
+      "pt": "O elevador chegou ao quarto andar e a porta abriu devagar."
+    },
+    {
+      "id": "sa1-s24",
+      "zh": "四楼的邻居彼得走进了电梯。",
+      "pt": "O vizinho do quarto andar, Peter, entrou no elevador."
+    },
+    {
+      "id": "sa1-s25",
+      "zh": "彼得在保护伞公司工作。",
+      "pt": "Peter trabalhava na corporação Umbrella."
+    },
+    {
+      "id": "sa1-s26",
+      "zh": "今天的彼得看起来很奇怪。",
+      "pt": "Hoje Peter parecia muito estranho."
+    },
+    {
+      "id": "sa1-s27",
+      "zh": "他的脸很白，脸上全是汗。",
+      "pt": "O rosto dele estava muito pálido e coberto de suor."
+    },
+    {
+      "id": "sa1-s28",
+      "zh": "他的右手有伤，一直在发抖。",
+      "pt": "A mão direita dele estava ferida e não parava de tremer."
+    },
+    {
+      "id": "sa1-s29",
+      "zh": "电梯里很静，只能听见他的呼吸声。",
+      "pt": "O elevador estava muito silencioso; só se podia ouvir a respiração dele."
+    },
+    {
+      "id": "sa1-s30",
+      "zh": "保罗问：“你生病了吗？要去医院吗？”",
+      "pt": "Paul perguntou: “Você ficou doente? Precisa ir ao hospital?”"
+    },
+    {
+      "id": "sa1-s31",
+      "zh": "彼得没有看保罗，只是盯着地板。",
+      "pt": "Peter não olhou para Paul; apenas ficou encarando o chão."
+    },
+    {
+      "id": "sa1-s32",
+      "zh": "电梯门开时，彼得突然抓住保罗的手。",
+      "pt": "Quando a porta do elevador abriu, Peter de repente agarrou a mão de Paul."
+    },
+    {
+      "id": "sa1-s33",
+      "zh": "他的手很热，像火一样。",
+      "pt": "A mão dele estava muito quente, como fogo."
+    },
+    {
+      "id": "sa1-s34",
+      "zh": "彼得轻声说：“别喝这里的水。”",
+      "pt": "Peter disse baixinho: “Não beba a água daqui.”"
+    },
+    {
+      "id": "sa1-s35",
+      "zh": "“今晚就离开浣熊市，别回头。”",
+      "pt": "“Saia de Raccoon City ainda hoje à noite, não olhe para trás.”"
+    },
+    {
+      "id": "sa1-s36",
+      "zh": "说完，彼得快步走出了电梯。",
+      "pt": "Depois de falar, Peter saiu apressado do elevador."
+    },
+    {
+      "id": "sa1-s37",
+      "zh": "保罗站在原地，心里觉得很奇怪。",
+      "pt": "Paul ficou parado no mesmo lugar, achando tudo muito estranho."
+    },
+    {
+      "id": "sa1-s38",
+      "zh": "晚上回到家，保罗打开了电视。",
+      "pt": "Ao voltar para casa à noite, Paul ligou a televisão."
+    },
+    {
+      "id": "sa1-s39",
+      "zh": "新闻说，城里很多人突然生病了。",
+      "pt": "O noticiário disse que muitas pessoas na cidade adoeceram de repente."
+    },
+    {
+      "id": "sa1-s40",
+      "zh": "医院已经满了，警察也在路上。",
+      "pt": "O hospital já estava lotado, e a polícia também estava nas ruas."
+    },
+    {
+      "id": "sa1-s41",
+      "zh": "窗外很远的地方，响起了警车声。",
+      "pt": "Bem longe, do lado de fora da janela, soaram sirenes de viaturas."
+    },
+    {
+      "id": "sa1-s42",
+      "zh": "保罗关掉电视，看着桌上的四瓶水。",
+      "pt": "Paul desligou a televisão e olhou para as quatro garrafas de água sobre a mesa."
+    },
+    {
+      "id": "sa1-s43",
+      "zh": "睡觉前，他又把门锁了两次。",
+      "pt": "Antes de dormir, ele trancou a porta duas vezes novamente."
+    },
+    {
+      "id": "sa1-s44",
+      "zh": "他不知道，明天会是他最后一天平静生活。",
+      "pt": "Ele não sabia que o dia seguinte seria o último dia de sua vida tranquila."
+    }
+  ],
+  "quiz": []
+}

@@ -1,0 +1,108 @@
+{
+  "slug": "bench-caso2-v7-2f9cd90",
+  "chapterId": "ch-bench",
+  "step": 1.5,
+  "evaluator": "ide-subagents",
+  "maxAttempts": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 6,
+        "sentenceCount": 36,
+        "totalHanzi": 515,
+        "distribution": [
+          { "level": 1, "count": 261, "percentage": 72.7 },
+          { "level": 2, "count": 90, "percentage": 25.1 },
+          { "level": 6, "count": 8, "percentage": 2.2 }
+        ],
+        "warnings": [
+          "Caracteres: 515 (meta HSK 1.5: 350-500)",
+          "Frases > 18 hanzi: s7(24), s8(19), s15(19)",
+          "Palavra-alvo \"上去\" apareceu 3x (mínimo 5)",
+          "HSK 1: 72.7% (meta ≥ 88%)",
+          "HSK 2: 25.1% (meta ≤ 12%)",
+          "HSK 3+: 2.2% (meta ≤ 0%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 2.5,
+        "naturalness": 3.5,
+        "rhythm": 3.5,
+        "criticalPlotHoles": 2,
+        "issues": [
+          { "dimension": "coherence", "detail": "s23-s27: volta para a escada escura ao invés de dar passos para a rua; s7-s8: salto causal para descer ao térreo." },
+          { "dimension": "naturalness", "detail": "Translationese em s2, s6, s7, s8, s16, s17, s21, s22, s26, s30." },
+          { "dimension": "rhythm", "detail": "15/36 frases iniciando com 小美/她; zero diálogo." }
+        ]
+      },
+      "changesSummary": "Reestruturação completa para reduzir hanzi e HSK 2/3+, inclusão de diálogo curto, variação de aberturas e remoção do arco da porta de saída sem sinal."
+    },
+    {
+      "attempt": 2,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 6,
+        "sentenceCount": 34,
+        "totalHanzi": 364,
+        "distribution": [
+          { "level": 1, "count": 212, "percentage": 80.3 },
+          { "level": 2, "count": 51, "percentage": 19.3 },
+          { "level": 3, "count": 1, "percentage": 0.4 }
+        ],
+        "warnings": [
+          "Frases > 18 hanzi: s2(19)",
+          "Palavra-alvo \"听见\" apareceu 4x (mínimo 5)",
+          "Palavra-alvo \"上去\" apareceu 4x (mínimo 5)",
+          "HSK 1: 80.3% (meta ≥ 88%)",
+          "HSK 2: 19.3% (meta ≤ 12%)",
+          "HSK 3+: 0.4% (meta ≤ 0%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 2.5,
+        "naturalness": 4.2,
+        "rhythm": 4.5,
+        "criticalPlotHoles": 2,
+        "issues": [
+          { "dimension": "coherence", "detail": "s21-s29: sobe ao 6º andar sem motivo após planejar pegar coisas no 5º; s28: 门没有关好 ambíguo no 5º andar." },
+          { "dimension": "naturalness", "detail": "Ajustes pontuais em s8, s16, s18 (地), s23, s33." }
+        ]
+      },
+      "changesSummary": "Corrigidos s8/s16/s18/s23/s33, adicionado motivo do celular no 5º andar, encerramento no 5º andar sem subida suicida, removida 清楚 (HSK 3) e reduzidos termos HSK 2."
+    },
+    {
+      "attempt": 3,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 4,
+        "sentenceCount": 34,
+        "totalHanzi": 368,
+        "distribution": [
+          { "level": 1, "count": 222, "percentage": 82.5 },
+          { "level": 2, "count": 46, "percentage": 17.1 },
+          { "level": 3, "count": 1, "percentage": 0.4 }
+        ],
+        "warnings": [
+          "Palavra-alvo \"上去\" apareceu 4x (mínimo 5)",
+          "HSK 1: 82.5% (meta ≥ 88%)",
+          "HSK 2: 17.1% (meta ≤ 12%)",
+          "HSK 3+: 0.4% (meta ≤ 0%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 3.2,
+        "naturalness": 4.2,
+        "rhythm": 4.4,
+        "criticalPlotHoles": 1,
+        "issues": [
+          { "dimension": "coherence", "detail": "s25-s26: decisão de subir 5 andares para pegar celular e depois descer para buscar ajuda, mas se tranca em s34." },
+          { "dimension": "naturalness", "detail": "Ajustes menores em s9, s18, s23, s25." }
+        ]
+      },
+      "changesSummary": ""
+    }
+  ]
+}
+

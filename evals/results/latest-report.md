@@ -1,6 +1,6 @@
 # Relatório de Evals — WenDu (文读)
 
-> Atualizado em: 2026-12-11T00:00:35.436Z
+> Atualizado em: 2026-12-11T00:14:47.641Z
 
 ## 1. Resumo Determinístico (Última Rodada)
 
@@ -402,7 +402,9 @@
 
 ## 5. Eval Gates de Rascunho (até 3 tentativas)
 
-_Nenhum Eval Gate de rascunho registrado ainda. Use `evals/rubrics/draft-rubric.md` durante a criação de capítulos e registre com `node evals/record-draft-eval.mjs`._
+| História | Capítulo | Degrau | Tentativas | HSK/Det | Coerência | Mandarim | Ritmo | Média | Status | Data |
+|---|---|---|---:|---|---:|---:|---:|---:|---|---|
+| `bench-caso2-v7-2f9cd90` | `ch-bench` | HSK 1.5 | 3/3 | ⚠️ (4w) | 3.2 | 4.2 | 4.4 | **3.93/5** | ⚠️ | 2026-12-11 |
 
 ## 6. Histórico Recente (Determinístico)
 
