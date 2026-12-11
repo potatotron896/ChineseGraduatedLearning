@@ -1,0 +1,5122 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-11T00:31:45.564Z",
+    "latestCommit": "b00ff33",
+    "latestDeterministicAt": "2026-12-10T23:01:33.929Z",
+    "totalRuns": {
+      "deterministic": 1,
+      "qualitative": 3,
+      "draftGate": 1
+    }
+  },
+  "summary": {
+    "totalChapters": 74,
+    "passedChapters": 6,
+    "passRate": 8.1,
+    "passRateDelta": null,
+    "scores": {
+      "overall": 90.2,
+      "pedagogical": 97.8,
+      "lexicon": 96.5,
+      "sentences": 100,
+      "quiz": 59.1
+    },
+    "deltas": {
+      "overall": null,
+      "pedagogical": null,
+      "lexicon": null,
+      "sentences": null,
+      "quiz": null
+    }
+  },
+  "stories": [
+    {
+      "slug": "cha-da-manha-em-pequim",
+      "titlePt": "A Casa de Chá nas Manhãs de Pequim",
+      "titleZh": "北京早上的茶馆",
+      "targetHsk": 1,
+      "category": "Cotidiano",
+      "specMode": "legacy",
+      "averageOverall": 90,
+      "passedChapters": 0,
+      "totalChapters": 2,
+      "chapters": [
+        {
+          "slug": "cha-da-manha-em-pequim",
+          "storyTitle": "A Casa de Chá nas Manhãs de Pequim",
+          "chapterId": "ch-1",
+          "chapterNumber": 1,
+          "chapterTitlePt": "Capítulo 1: Uma Xícara de Chá Quente",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 100,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 34,
+            "hanzi": 323,
+            "totalWords": 215,
+            "uniqueWords": 99,
+            "uniqueChars": 111,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 193,
+                "percentage": 89.8
+              },
+              {
+                "level": 2,
+                "count": 22,
+                "percentage": 10.2
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "cha-da-manha-em-pequim",
+          "storyTitle": "A Casa de Chá nas Manhãs de Pequim",
+          "chapterId": "ch-2",
+          "chapterNumber": 2,
+          "chapterTitlePt": "Capítulo 2: Dois Livros Antigos",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 100,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 36,
+            "hanzi": 441,
+            "totalWords": 287,
+            "uniqueWords": 117,
+            "uniqueChars": 128,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 256,
+                "percentage": 89.2
+              },
+              {
+                "level": 2,
+                "count": 31,
+                "percentage": 10.8
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        }
+      ]
+    },
+    {
+      "slug": "o-gato-da-livraria-antiga",
+      "titlePt": "O Gatinho da Livraria Antiga",
+      "titleZh": "书店里的小猫",
+      "targetHsk": 1,
+      "category": "Cotidiano",
+      "specMode": "legacy",
+      "averageOverall": 90,
+      "passedChapters": 0,
+      "totalChapters": 1,
+      "chapters": [
+        {
+          "slug": "o-gato-da-livraria-antiga",
+          "storyTitle": "O Gatinho da Livraria Antiga",
+          "chapterId": "ch-1",
+          "chapterNumber": 1,
+          "chapterTitlePt": "Capítulo 1: Uma Tarde de Chuva",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 98,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 34,
+            "hanzi": 368,
+            "totalWords": 232,
+            "uniqueWords": 104,
+            "uniqueChars": 105,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 205,
+                "percentage": 88.4
+              },
+              {
+                "level": 2,
+                "count": 27,
+                "percentage": 11.6
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (5): 午, 正, 位, 它, 阳"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        }
+      ]
+    },
+    {
+      "slug": "a-lanterna-vermelha-da-rua-antiga",
+      "titlePt": "A Lanterna Vermelha da Rua Antiga",
+      "titleZh": "老街上的红灯笼",
+      "targetHsk": 2,
+      "category": "Viagem & Gastronomia",
+      "specMode": "legacy",
+      "averageOverall": 70,
+      "passedChapters": 0,
+      "totalChapters": 1,
+      "chapters": [
+        {
+          "slug": "a-lanterna-vermelha-da-rua-antiga",
+          "storyTitle": "A Lanterna Vermelha da Rua Antiga",
+          "chapterId": "ch-1",
+          "chapterNumber": 1,
+          "chapterTitlePt": "Capítulo 1: A Rua Antiga à Noite",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 70,
+            "pedagogical": 55,
+            "lexicon": 91,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 3,
+            "hanzi": 49,
+            "totalWords": 26,
+            "uniqueWords": 25,
+            "uniqueChars": 43,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 19,
+                "percentage": 73.1
+              },
+              {
+                "level": 2,
+                "count": 6,
+                "percentage": 23.1
+              },
+              {
+                "level": 3,
+                "count": 1,
+                "percentage": 3.8
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [
+              "Frases: 3 (meta legado targetHsk 2: 40-55)",
+              "Caracteres: 49 (meta legado targetHsk 2: 500-750)",
+              "Frases > 18 hanzi: s303(21)"
+            ],
+            "lexicon": [
+              "Palavras fora do WORD_LEXICON (5): 灯笼, 买了, 两张, 火车票, 要去",
+              "Caracteres fora do CHARACTER_DICTIONARY (1): 非"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        }
+      ]
+    },
+    {
+      "slug": "a-montanha-vazia-e-a-coragem",
+      "titlePt": "O Guerreiro e a Coragem na Montanha Vazia",
+      "titleZh": "空山里的勇气",
+      "targetHsk": 2,
+      "category": "Cultura & Folclore",
+      "specMode": "legacy",
+      "averageOverall": 88.3,
+      "passedChapters": 0,
+      "totalChapters": 10,
+      "chapters": [
+        {
+          "slug": "a-montanha-vazia-e-a-coragem",
+          "storyTitle": "O Guerreiro e a Coragem na Montanha Vazia",
+          "chapterId": "ch-1",
+          "chapterNumber": 1,
+          "chapterTitlePt": "Capítulo 1: O Espadachim que Sentia Medo",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 89,
+            "pedagogical": 100,
+            "lexicon": 95,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 47,
+            "hanzi": 502,
+            "totalWords": 342,
+            "uniqueWords": 152,
+            "uniqueChars": 160,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 229,
+                "percentage": 67
+              },
+              {
+                "level": 2,
+                "count": 100,
+                "percentage": 29.2
+              },
+              {
+                "level": 3,
+                "count": 13,
+                "percentage": 3.8
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (22): 李, 云, 带, 长, 重, 强, 因, 件, 其, 低..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-montanha-vazia-e-a-coragem",
+          "storyTitle": "O Guerreiro e a Coragem na Montanha Vazia",
+          "chapterId": "ch-2",
+          "chapterNumber": 2,
+          "chapterTitlePt": "Capítulo 2: O Ancião na Casa de Chá",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 89,
+            "pedagogical": 100,
+            "lexicon": 96,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 41,
+            "hanzi": 511,
+            "totalWords": 339,
+            "uniqueWords": 148,
+            "uniqueChars": 150,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 262,
+                "percentage": 77.3
+              },
+              {
+                "level": 2,
+                "count": 71,
+                "percentage": 20.9
+              },
+              {
+                "level": 3,
+                "count": 6,
+                "percentage": 1.8
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (16): 午, 李, 云, 低, 位, 正, 答, 强, 几, 决..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-montanha-vazia-e-a-coragem",
+          "storyTitle": "O Guerreiro e a Coragem na Montanha Vazia",
+          "chapterId": "ch-3",
+          "chapterNumber": 3,
+          "chapterTitlePt": "Capítulo 3: Saindo pelos Portões da Cidade",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 89,
+            "pedagogical": 100,
+            "lexicon": 94,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 46,
+            "hanzi": 500,
+            "totalWords": 344,
+            "uniqueWords": 170,
+            "uniqueChars": 173,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 233,
+                "percentage": 67.7
+              },
+              {
+                "level": 2,
+                "count": 105,
+                "percentage": 30.5
+              },
+              {
+                "level": 3,
+                "count": 6,
+                "percentage": 1.7
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (28): 李, 云, 行, 带, 吃, 厚, 伸, 身, 非, 几..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-montanha-vazia-e-a-coragem",
+          "storyTitle": "O Guerreiro e a Coragem na Montanha Vazia",
+          "chapterId": "ch-4",
+          "chapterNumber": 4,
+          "chapterTitlePt": "Capítulo 4: A Ponte de Madeira sobre o Grande Rio",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 88,
+            "pedagogical": 100,
+            "lexicon": 93,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 45,
+            "hanzi": 505,
+            "totalWords": 340,
+            "uniqueWords": 163,
+            "uniqueChars": 161,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 202,
+                "percentage": 59.4
+              },
+              {
+                "level": 2,
+                "count": 134,
+                "percentage": 39.4
+              },
+              {
+                "level": 3,
+                "count": 4,
+                "percentage": 1.2
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (34): 中, 午, 李, 云, 宽, 流, 非, 座, 窄, 谷..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-montanha-vazia-e-a-coragem",
+          "storyTitle": "O Guerreiro e a Coragem na Montanha Vazia",
+          "chapterId": "ch-5",
+          "chapterNumber": 5,
+          "chapterTitlePt": "Capítulo 5: A Noite Escura na Floresta da Montanha",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 88,
+            "pedagogical": 100,
+            "lexicon": 93,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 45,
+            "hanzi": 513,
+            "totalWords": 339,
+            "uniqueWords": 180,
+            "uniqueChars": 186,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 206,
+                "percentage": 60.8
+              },
+              {
+                "level": 2,
+                "count": 128,
+                "percentage": 37.8
+              },
+              {
+                "level": 3,
+                "count": 5,
+                "percentage": 1.5
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (36): 阳, 李, 云, 夜, 非, 吹, 叶, 沙, 传, 紧..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-montanha-vazia-e-a-coragem",
+          "storyTitle": "O Guerreiro e a Coragem na Montanha Vazia",
+          "chapterId": "ch-6",
+          "chapterNumber": 6,
+          "chapterTitlePt": "Capítulo 6: O Choro na Neve da Montanha",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 88,
+            "pedagogical": 100,
+            "lexicon": 93,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 43,
+            "hanzi": 521,
+            "totalWords": 348,
+            "uniqueWords": 166,
+            "uniqueChars": 173,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 250,
+                "percentage": 71.8
+              },
+              {
+                "level": 2,
+                "count": 92,
+                "percentage": 26.4
+              },
+              {
+                "level": 3,
+                "count": 6,
+                "percentage": 1.7
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (34): 午, 处, 越, 厚, 滑, 李, 云, 冻, 吹, 身..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-montanha-vazia-e-a-coragem",
+          "storyTitle": "O Guerreiro e a Coragem na Montanha Vazia",
+          "chapterId": "ch-7",
+          "chapterNumber": 7,
+          "chapterTitlePt": "Capítulo 7: A Pequena Mesa de Chá no Topo da Montanha",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 88,
+            "pedagogical": 100,
+            "lexicon": 93,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 41,
+            "hanzi": 513,
+            "totalWords": 325,
+            "uniqueWords": 172,
+            "uniqueChars": 177,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 229,
+                "percentage": 70.5
+              },
+              {
+                "level": 2,
+                "count": 89,
+                "percentage": 27.4
+              },
+              {
+                "level": 3,
+                "count": 7,
+                "percentage": 2.2
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (36): 午, 阳, 终, 于, 处, 李, 云, 沿, 窄, 非..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-montanha-vazia-e-a-coragem",
+          "storyTitle": "O Guerreiro e a Coragem na Montanha Vazia",
+          "chapterId": "ch-8",
+          "chapterNumber": 8,
+          "chapterTitlePt": "Capítulo 8: A Confissão do Guerreiro",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 88,
+            "pedagogical": 100,
+            "lexicon": 92,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 41,
+            "hanzi": 527,
+            "totalWords": 345,
+            "uniqueWords": 164,
+            "uniqueChars": 172,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 236,
+                "percentage": 68.4
+              },
+              {
+                "level": 2,
+                "count": 103,
+                "percentage": 29.9
+              },
+              {
+                "level": 3,
+                "count": 6,
+                "percentage": 1.7
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (38): 李, 云, 告, 诉, 件, 强, 断, 继, 续, 历..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-montanha-vazia-e-a-coragem",
+          "storyTitle": "O Guerreiro e a Coragem na Montanha Vazia",
+          "chapterId": "ch-9",
+          "chapterNumber": 9,
+          "chapterTitlePt": "Capítulo 9: A Pedra na Neve e a Revelação",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 88,
+            "pedagogical": 100,
+            "lexicon": 92,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 42,
+            "hanzi": 510,
+            "totalWords": 344,
+            "uniqueWords": 157,
+            "uniqueChars": 170,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 212,
+                "percentage": 61.6
+              },
+              {
+                "level": 2,
+                "count": 120,
+                "percentage": 34.9
+              },
+              {
+                "level": 3,
+                "count": 12,
+                "percentage": 3.5
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (39): 埋, 吹, 李, 云, 答, 它, 当, 夜, 所, 谈..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-montanha-vazia-e-a-coragem",
+          "storyTitle": "O Guerreiro e a Coragem na Montanha Vazia",
+          "chapterId": "ch-10",
+          "chapterNumber": 10,
+          "chapterTitlePt": "Capítulo 10: O Caminho de Volta da Montanha",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 88,
+            "pedagogical": 100,
+            "lexicon": 93,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 41,
+            "hanzi": 532,
+            "totalWords": 347,
+            "uniqueWords": 162,
+            "uniqueChars": 173,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 237,
+                "percentage": 68.3
+              },
+              {
+                "level": 2,
+                "count": 99,
+                "percentage": 28.5
+              },
+              {
+                "level": 3,
+                "count": 11,
+                "percentage": 3.2
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (34): 李, 云, 端, 稳, 滑, 躺, 吹, 平, 低, 而..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        }
+      ]
+    },
+    {
+      "slug": "a-liberdade-alem-das-muralhas",
+      "titlePt": "A Liberdade Além das Altas Muralhas",
+      "titleZh": "高墙之外的自由",
+      "targetHsk": 2,
+      "category": "Mistério & Aventura",
+      "specMode": "legacy",
+      "averageOverall": 87.4,
+      "passedChapters": 0,
+      "totalChapters": 10,
+      "chapters": [
+        {
+          "slug": "a-liberdade-alem-das-muralhas",
+          "storyTitle": "A Liberdade Além das Altas Muralhas",
+          "chapterId": "ch-1",
+          "chapterNumber": 1,
+          "chapterTitlePt": "Capítulo 1: A Casa Sob a Alta Muralha",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 89,
+            "pedagogical": 100,
+            "lexicon": 94,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 46,
+            "hanzi": 530,
+            "totalWords": 374,
+            "uniqueWords": 197,
+            "uniqueChars": 202,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 238,
+                "percentage": 63.6
+              },
+              {
+                "level": 2,
+                "count": 128,
+                "percentage": 34.2
+              },
+              {
+                "level": 3,
+                "count": 8,
+                "percentage": 2.1
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (33): 座, 围, 圈, 比, 所, 长, 脖, 布, 几, 它..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-liberdade-alem-das-muralhas",
+          "storyTitle": "A Liberdade Além das Altas Muralhas",
+          "chapterId": "ch-2",
+          "chapterNumber": 2,
+          "chapterTitlePt": "Capítulo 2: O Grande Incêndio e a Perda",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 88,
+            "pedagogical": 100,
+            "lexicon": 91,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 41,
+            "hanzi": 500,
+            "totalWords": 341,
+            "uniqueWords": 192,
+            "uniqueChars": 185,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 197,
+                "percentage": 57.8
+              },
+              {
+                "level": 2,
+                "count": 139,
+                "percentage": 40.8
+              },
+              {
+                "level": 3,
+                "count": 5,
+                "percentage": 1.5
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (46): 处, 浓, 喊, 牙, 跟, 附, 座, 压, 跪, 力..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-liberdade-alem-das-muralhas",
+          "storyTitle": "A Liberdade Além das Altas Muralhas",
+          "chapterId": "ch-3",
+          "chapterNumber": 3,
+          "chapterTitlePt": "Capítulo 3: A Nova Lâmina e o Treino",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 88,
+            "pedagogical": 100,
+            "lexicon": 91,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 42,
+            "hanzi": 507,
+            "totalWords": 355,
+            "uniqueWords": 196,
+            "uniqueChars": 220,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 210,
+                "percentage": 59.2
+              },
+              {
+                "level": 2,
+                "count": 142,
+                "percentage": 40
+              },
+              {
+                "level": 3,
+                "count": 3,
+                "percentage": 0.8
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (58): 长, 参, 兵, 队, 晶, 学, 绳, 急, 中, 转..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-liberdade-alem-das-muralhas",
+          "storyTitle": "A Liberdade Além das Altas Muralhas",
+          "chapterId": "ch-4",
+          "chapterNumber": 4,
+          "chapterTitlePt": "Capítulo 4: A Primeira Vez Fora da Muralha",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 88,
+            "pedagogical": 100,
+            "lexicon": 92,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 41,
+            "hanzi": 543,
+            "totalWords": 368,
+            "uniqueWords": 215,
+            "uniqueChars": 229,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 189,
+                "percentage": 51.4
+              },
+              {
+                "level": 2,
+                "count": 173,
+                "percentage": 47
+              },
+              {
+                "level": 3,
+                "count": 6,
+                "percentage": 1.6
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (54): 骑, 带, 队, 中, 终, 于, 绿, 连, 整, 几..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-liberdade-alem-das-muralhas",
+          "storyTitle": "A Liberdade Além das Altas Muralhas",
+          "chapterId": "ch-5",
+          "chapterNumber": 5,
+          "chapterTitlePt": "Capítulo 5: Sombras na Névoa",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 88,
+            "pedagogical": 100,
+            "lexicon": 90,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 41,
+            "hanzi": 556,
+            "totalWords": 377,
+            "uniqueWords": 205,
+            "uniqueChars": 223,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 194,
+                "percentage": 51.5
+              },
+              {
+                "level": 2,
+                "count": 165,
+                "percentage": 43.8
+              },
+              {
+                "level": 3,
+                "count": 18,
+                "percentage": 4.8
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (64): 非, 雾, 阳, 蹲, 粗, 枝, 绳, 卡, 摔, 处..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-liberdade-alem-das-muralhas",
+          "storyTitle": "A Liberdade Além das Altas Muralhas",
+          "chapterId": "ch-6",
+          "chapterNumber": 6,
+          "chapterTitlePt": "Capítulo 6: O Livro Antigo do Porão",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 88,
+            "pedagogical": 100,
+            "lexicon": 90,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 40,
+            "hanzi": 564,
+            "totalWords": 354,
+            "uniqueWords": 217,
+            "uniqueChars": 227,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 202,
+                "percentage": 57.1
+              },
+              {
+                "level": 2,
+                "count": 143,
+                "percentage": 40.4
+              },
+              {
+                "level": 3,
+                "count": 9,
+                "percentage": 2.5
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (63): 几, 队, 悄, 夜, 带, 满, 碎, 蹲, 挪, 喊..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-liberdade-alem-das-muralhas",
+          "storyTitle": "A Liberdade Além das Altas Muralhas",
+          "chapterId": "ch-7",
+          "chapterNumber": 7,
+          "chapterTitlePt": "Capítulo 7: A Traição Dentro da Cidade",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 88,
+            "pedagogical": 100,
+            "lexicon": 91,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 40,
+            "hanzi": 545,
+            "totalWords": 348,
+            "uniqueWords": 205,
+            "uniqueChars": 232,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 177,
+                "percentage": 50.9
+              },
+              {
+                "level": 2,
+                "count": 160,
+                "percentage": 46
+              },
+              {
+                "level": 3,
+                "count": 11,
+                "percentage": 3.2
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (58): 夜, 内, 巷, 步, 响, 几, 立, 刻, 蒙, 武..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-liberdade-alem-das-muralhas",
+          "storyTitle": "A Liberdade Além das Altas Muralhas",
+          "chapterId": "ch-8",
+          "chapterNumber": 8,
+          "chapterTitlePt": "Capítulo 8: A Batalha na Tempestade",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 81,
+            "pedagogical": 85,
+            "lexicon": 88,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 40,
+            "hanzi": 573,
+            "totalWords": 357,
+            "uniqueWords": 209,
+            "uniqueChars": 236,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 169,
+                "percentage": 47.3
+              },
+              {
+                "level": 2,
+                "count": 170,
+                "percentage": 47.6
+              },
+              {
+                "level": 3,
+                "count": 18,
+                "percentage": 5
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [
+              "HSK >2: 5.0% (meta ≤ 5%)"
+            ],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (80): 狂, 吹, 越, 队, 破, 刺, 骨, 喊, 堵, 拦..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-liberdade-alem-das-muralhas",
+          "storyTitle": "A Liberdade Além das Altas Muralhas",
+          "chapterId": "ch-9",
+          "chapterNumber": 9,
+          "chapterTitlePt": "Capítulo 9: Adeus, Velho Amigo",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 88,
+            "pedagogical": 100,
+            "lexicon": 91,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 40,
+            "hanzi": 566,
+            "totalWords": 360,
+            "uniqueWords": 207,
+            "uniqueChars": 226,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 188,
+                "percentage": 52.2
+              },
+              {
+                "level": 2,
+                "count": 163,
+                "percentage": 45.3
+              },
+              {
+                "level": 3,
+                "count": 9,
+                "percentage": 2.5
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (57): 忍, 悲, 冲, 中, 斩, 力, 轰, 稳, 堵, 终..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-liberdade-alem-das-muralhas",
+          "storyTitle": "A Liberdade Além das Altas Muralhas",
+          "chapterId": "ch-10",
+          "chapterNumber": 10,
+          "chapterTitlePt": "Capítulo 10: O Dia em que Vimos o Mar",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 88,
+            "pedagogical": 100,
+            "lexicon": 91,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 40,
+            "hanzi": 588,
+            "totalWords": 374,
+            "uniqueWords": 209,
+            "uniqueChars": 232,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 188,
+                "percentage": 50.3
+              },
+              {
+                "level": 2,
+                "count": 177,
+                "percentage": 47.3
+              },
+              {
+                "level": 3,
+                "count": 9,
+                "percentage": 2.4
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (62): 终, 于, 紧, 阳, 特, 骑, 寻, 正, 绿, 油..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        }
+      ]
+    },
+    {
+      "slug": "a-loja-que-comprava-tempo",
+      "titlePt": "A Pequena Loja do Tempo",
+      "titleZh": "时间的小店",
+      "targetHsk": 1,
+      "category": "Mistério & Aventura",
+      "specMode": "legacy",
+      "averageOverall": 89.9,
+      "passedChapters": 0,
+      "totalChapters": 10,
+      "chapters": [
+        {
+          "slug": "a-loja-que-comprava-tempo",
+          "storyTitle": "A Pequena Loja do Tempo",
+          "chapterId": "ch-1",
+          "chapterNumber": 1,
+          "chapterTitlePt": "Capítulo 1: O Homem Sem Tempo",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 99,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 34,
+            "hanzi": 363,
+            "totalWords": 257,
+            "uniqueWords": 117,
+            "uniqueChars": 122,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 243,
+                "percentage": 94.6
+              },
+              {
+                "level": 2,
+                "count": 14,
+                "percentage": 5.4
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (3): 吃, 重, 午"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-loja-que-comprava-tempo",
+          "storyTitle": "A Pequena Loja do Tempo",
+          "chapterId": "ch-2",
+          "chapterNumber": 2,
+          "chapterTitlePt": "Capítulo 2: A Pequena Loja na Noite Chuvosa",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 98,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 34,
+            "hanzi": 384,
+            "totalWords": 258,
+            "uniqueWords": 123,
+            "uniqueChars": 122,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 222,
+                "percentage": 86
+              },
+              {
+                "level": 2,
+                "count": 36,
+                "percentage": 14
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (6): 急, 递, 卖, 答, 舒, 睁"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-loja-que-comprava-tempo",
+          "storyTitle": "A Pequena Loja do Tempo",
+          "chapterId": "ch-3",
+          "chapterNumber": 3,
+          "chapterTitlePt": "Capítulo 3: A Troca Estranha",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 99,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 33,
+            "hanzi": 398,
+            "totalWords": 273,
+            "uniqueWords": 116,
+            "uniqueChars": 123,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 235,
+                "percentage": 86.1
+              },
+              {
+                "level": 2,
+                "count": 31,
+                "percentage": 11.4
+              },
+              {
+                "level": 3,
+                "count": 7,
+                "percentage": 2.6
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (4): 卖, 带, 答, 它"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-loja-que-comprava-tempo",
+          "storyTitle": "A Pequena Loja do Tempo",
+          "chapterId": "ch-4",
+          "chapterNumber": 4,
+          "chapterTitlePt": "Capítulo 4: Correndo Cada Vez Mais Rápido",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 99,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 33,
+            "hanzi": 405,
+            "totalWords": 287,
+            "uniqueWords": 119,
+            "uniqueChars": 129,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 247,
+                "percentage": 86.1
+              },
+              {
+                "level": 2,
+                "count": 37,
+                "percentage": 12.9
+              },
+              {
+                "level": 3,
+                "count": 3,
+                "percentage": 1
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (5): 几, 中, 午, 带, 却"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-loja-que-comprava-tempo",
+          "storyTitle": "A Pequena Loja do Tempo",
+          "chapterId": "ch-5",
+          "chapterNumber": 5,
+          "chapterTitlePt": "Capítulo 5: O Chá Sem Cor",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 98,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 33,
+            "hanzi": 400,
+            "totalWords": 279,
+            "uniqueWords": 127,
+            "uniqueChars": 122,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 240,
+                "percentage": 86
+              },
+              {
+                "level": 2,
+                "count": 39,
+                "percentage": 14
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (6): 绿, 阳, 影, 几, 步, 爸"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-loja-que-comprava-tempo",
+          "storyTitle": "A Pequena Loja do Tempo",
+          "chapterId": "ch-6",
+          "chapterNumber": 6,
+          "chapterTitlePt": "Capítulo 6: As Memórias que Desapareceram",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 99,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 33,
+            "hanzi": 393,
+            "totalWords": 267,
+            "uniqueWords": 129,
+            "uniqueChars": 132,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 227,
+                "percentage": 85
+              },
+              {
+                "level": 2,
+                "count": 30,
+                "percentage": 11.2
+              },
+              {
+                "level": 3,
+                "count": 10,
+                "percentage": 3.7
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (2): 影, 摸"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-loja-que-comprava-tempo",
+          "storyTitle": "A Pequena Loja do Tempo",
+          "chapterId": "ch-7",
+          "chapterNumber": 7,
+          "chapterTitlePt": "Capítulo 7: O Relógio Parado às Oito Horas",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 99,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 33,
+            "hanzi": 400,
+            "totalWords": 285,
+            "uniqueWords": 118,
+            "uniqueChars": 125,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 243,
+                "percentage": 85.3
+              },
+              {
+                "level": 2,
+                "count": 35,
+                "percentage": 12.3
+              },
+              {
+                "level": 3,
+                "count": 7,
+                "percentage": 2.5
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (4): 吓, 几, 百, 比"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-loja-que-comprava-tempo",
+          "storyTitle": "A Pequena Loja do Tempo",
+          "chapterId": "ch-8",
+          "chapterNumber": 8,
+          "chapterTitlePt": "Capítulo 8: O 'Eu' Dentro dos Frascos",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 99,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 33,
+            "hanzi": 426,
+            "totalWords": 281,
+            "uniqueWords": 126,
+            "uniqueChars": 132,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 239,
+                "percentage": 85.1
+              },
+              {
+                "level": 2,
+                "count": 31,
+                "percentage": 11
+              },
+              {
+                "level": 3,
+                "count": 11,
+                "percentage": 3.9
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (4): 吃, 流, 中, 成"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-loja-que-comprava-tempo",
+          "storyTitle": "A Pequena Loja do Tempo",
+          "chapterId": "ch-9",
+          "chapterNumber": 9,
+          "chapterTitlePt": "Capítulo 9: Eu Mesmo Quarenta Anos Depois",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 99,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 33,
+            "hanzi": 384,
+            "totalWords": 265,
+            "uniqueWords": 125,
+            "uniqueChars": 131,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 226,
+                "percentage": 85.3
+              },
+              {
+                "level": 2,
+                "count": 24,
+                "percentage": 9.1
+              },
+              {
+                "level": 3,
+                "count": 15,
+                "percentage": 5.7
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (4): 跟, 重, 理, 正"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-loja-que-comprava-tempo",
+          "storyTitle": "A Pequena Loja do Tempo",
+          "chapterId": "ch-10",
+          "chapterNumber": 10,
+          "chapterTitlePt": "Capítulo 10: A Primeira Xícara de Chá de Hoje",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 89,
+            "pedagogical": 100,
+            "lexicon": 97,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 33,
+            "hanzi": 396,
+            "totalWords": 276,
+            "uniqueWords": 128,
+            "uniqueChars": 129,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 237,
+                "percentage": 85.9
+              },
+              {
+                "level": 2,
+                "count": 37,
+                "percentage": 13.4
+              },
+              {
+                "level": 3,
+                "count": 2,
+                "percentage": 0.7
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (10): 阳, 云, 它, 影, 跟, 正, 答, 袋, 几, 理"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        }
+      ]
+    },
+    {
+      "slug": "a-ligacao-das-duas-da-manha",
+      "titlePt": "A Ligação das Duas da Manhã",
+      "titleZh": "两点钟的电话",
+      "targetHsk": 1,
+      "category": "Mistério & Suspense",
+      "specMode": "legacy",
+      "averageOverall": 90,
+      "passedChapters": 0,
+      "totalChapters": 5,
+      "chapters": [
+        {
+          "slug": "a-ligacao-das-duas-da-manha",
+          "storyTitle": "A Ligação das Duas da Manhã",
+          "chapterId": "ch-1",
+          "chapterNumber": 1,
+          "chapterTitlePt": "Capítulo 1: Não Abra a Porta",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 100,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 36,
+            "hanzi": 318,
+            "totalWords": 208,
+            "uniqueWords": 107,
+            "uniqueChars": 113,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 182,
+                "percentage": 87.5
+              },
+              {
+                "level": 2,
+                "count": 26,
+                "percentage": 12.5
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (1): 喂"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-ligacao-das-duas-da-manha",
+          "storyTitle": "A Ligação das Duas da Manhã",
+          "chapterId": "ch-2",
+          "chapterNumber": 2,
+          "chapterTitlePt": "Capítulo 2: A Pessoa Atrás da Porta",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 100,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 36,
+            "hanzi": 328,
+            "totalWords": 233,
+            "uniqueWords": 85,
+            "uniqueChars": 91,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 199,
+                "percentage": 85.4
+              },
+              {
+                "level": 2,
+                "count": 34,
+                "percentage": 14.6
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (1): 户"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-ligacao-das-duas-da-manha",
+          "storyTitle": "A Ligação das Duas da Manhã",
+          "chapterId": "ch-3",
+          "chapterNumber": 3,
+          "chapterTitlePt": "Capítulo 3: A Pessoa no Carro Branco",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 100,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 37,
+            "hanzi": 372,
+            "totalWords": 269,
+            "uniqueWords": 106,
+            "uniqueChars": 116,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 239,
+                "percentage": 88.8
+              },
+              {
+                "level": 2,
+                "count": 30,
+                "percentage": 11.2
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (1): 户"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-ligacao-das-duas-da-manha",
+          "storyTitle": "A Ligação das Duas da Manhã",
+          "chapterId": "ch-4",
+          "chapterNumber": 4,
+          "chapterTitlePt": "Capítulo 4: O Papel Embaixo do Copo",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 99,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 36,
+            "hanzi": 361,
+            "totalWords": 250,
+            "uniqueWords": 111,
+            "uniqueChars": 114,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 214,
+                "percentage": 85.6
+              },
+              {
+                "level": 2,
+                "count": 36,
+                "percentage": 14.4
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (3): 答, 几, 行"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-ligacao-das-duas-da-manha",
+          "storyTitle": "A Ligação das Duas da Manhã",
+          "chapterId": "ch-5",
+          "chapterNumber": 5,
+          "chapterTitlePt": "Capítulo 5: A Porta às Duas e Meia",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 100,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 37,
+            "hanzi": 391,
+            "totalWords": 285,
+            "uniqueWords": 125,
+            "uniqueChars": 132,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 246,
+                "percentage": 86.3
+              },
+              {
+                "level": 2,
+                "count": 39,
+                "percentage": 13.7
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (1): 所"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        }
+      ]
+    },
+    {
+      "slug": "o-passageiro-que-nao-existe",
+      "titlePt": "O Passageiro que Não Existe",
+      "titleZh": "雨夜里的客人",
+      "targetHsk": 1,
+      "category": "Mistério & Sci-Fi",
+      "specMode": "legacy",
+      "averageOverall": 90,
+      "passedChapters": 0,
+      "totalChapters": 5,
+      "chapters": [
+        {
+          "slug": "o-passageiro-que-nao-existe",
+          "storyTitle": "O Passageiro que Não Existe",
+          "chapterId": "ch-1",
+          "chapterNumber": 1,
+          "chapterTitlePt": "Capítulo 1: O Táxi na Noite de Chuva",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 98,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 36,
+            "hanzi": 351,
+            "totalWords": 244,
+            "uniqueWords": 113,
+            "uniqueChars": 112,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 219,
+                "percentage": 89.8
+              },
+              {
+                "level": 2,
+                "count": 25,
+                "percentage": 10.2
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (5): 件, 低, 答, 座, 位"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "o-passageiro-que-nao-existe",
+          "storyTitle": "O Passageiro que Não Existe",
+          "chapterId": "ch-2",
+          "chapterNumber": 2,
+          "chapterTitlePt": "Capítulo 2: A Loja de Dez Anos Atrás",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 99,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 36,
+            "hanzi": 374,
+            "totalWords": 251,
+            "uniqueWords": 118,
+            "uniqueChars": 127,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 215,
+                "percentage": 85.7
+              },
+              {
+                "level": 2,
+                "count": 36,
+                "percentage": 14.3
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (4): 位, 翻, 行, 却"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "o-passageiro-que-nao-existe",
+          "storyTitle": "O Passageiro que Não Existe",
+          "chapterId": "ch-3",
+          "chapterNumber": 3,
+          "chapterTitlePt": "Capítulo 3: A Luz do Número 5 da Rua Oeste",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 99,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 36,
+            "hanzi": 391,
+            "totalWords": 266,
+            "uniqueWords": 132,
+            "uniqueChars": 137,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 229,
+                "percentage": 86.1
+              },
+              {
+                "level": 2,
+                "count": 37,
+                "percentage": 13.9
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (2): 几, 位"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "o-passageiro-que-nao-existe",
+          "storyTitle": "O Passageiro que Não Existe",
+          "chapterId": "ch-4",
+          "chapterNumber": 4,
+          "chapterTitlePt": "Capítulo 4: De Volta à Rua Leste nº 9",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 99,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 38,
+            "hanzi": 392,
+            "totalWords": 272,
+            "uniqueWords": 128,
+            "uniqueChars": 126,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 234,
+                "percentage": 86
+              },
+              {
+                "level": 2,
+                "count": 38,
+                "percentage": 14
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (2): 终, 于"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "o-passageiro-que-nao-existe",
+          "storyTitle": "O Passageiro que Não Existe",
+          "chapterId": "ch-5",
+          "chapterNumber": 5,
+          "chapterTitlePt": "Capítulo 5: O Caminho de Volta Sob a Luz",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 99,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 37,
+            "hanzi": 397,
+            "totalWords": 269,
+            "uniqueWords": 118,
+            "uniqueChars": 121,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 234,
+                "percentage": 87
+              },
+              {
+                "level": 2,
+                "count": 35,
+                "percentage": 13
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (2): 终, 于"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        }
+      ]
+    },
+    {
+      "slug": "o-homem-que-veio-do-amanha",
+      "titlePt": "O Homem que Veio do Amanhã",
+      "titleZh": "明天来的人",
+      "targetHsk": 2,
+      "category": "Mistério & Sci-Fi",
+      "specMode": "legacy",
+      "averageOverall": 93.5,
+      "passedChapters": 0,
+      "totalChapters": 11,
+      "chapters": [
+        {
+          "slug": "o-homem-que-veio-do-amanha",
+          "storyTitle": "O Homem que Veio do Amanhã",
+          "chapterId": "ch-1",
+          "chapterNumber": 1,
+          "chapterTitlePt": "Capítulo 1: O Estranho na Noite de Chuva",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 89,
+            "pedagogical": 100,
+            "lexicon": 96,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 48,
+            "hanzi": 515,
+            "totalWords": 373,
+            "uniqueWords": 166,
+            "uniqueChars": 169,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 292,
+                "percentage": 78.3
+              },
+              {
+                "level": 2,
+                "count": 81,
+                "percentage": 21.7
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (21): 岁, 台, 件, 流, 答, 遍, 般, 夜, 卡, 伸..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "o-homem-que-veio-do-amanha",
+          "storyTitle": "O Homem que Veio do Amanhã",
+          "chapterId": "ch-2",
+          "chapterNumber": 2,
+          "chapterTitlePt": "Capítulo 2: O Mundo de 2099",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 89,
+            "pedagogical": 100,
+            "lexicon": 94,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 45,
+            "hanzi": 511,
+            "totalWords": 352,
+            "uniqueWords": 162,
+            "uniqueChars": 179,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 252,
+                "percentage": 71.6
+              },
+              {
+                "level": 2,
+                "count": 95,
+                "percentage": 27
+              },
+              {
+                "level": 3,
+                "count": 5,
+                "percentage": 1.4
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (29): 栋, 喘, 靠, 告, 诉, 底, 转, 玩, 继, 续..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "o-homem-que-veio-do-amanha",
+          "storyTitle": "O Homem que Veio do Amanhã",
+          "chapterId": "ch-3",
+          "chapterNumber": 3,
+          "chapterTitlePt": "Capítulo 3: Olhos Vermelhos",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 89,
+            "pedagogical": 100,
+            "lexicon": 94,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 46,
+            "hanzi": 506,
+            "totalWords": 365,
+            "uniqueWords": 176,
+            "uniqueChars": 169,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 246,
+                "percentage": 67.4
+              },
+              {
+                "level": 2,
+                "count": 116,
+                "percentage": 31.8
+              },
+              {
+                "level": 3,
+                "count": 3,
+                "percentage": 0.8
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (27): 户, 夜, 盏, 几, 乎, 整, 跟, 喊, 拼, 命..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "o-homem-que-veio-do-amanha",
+          "storyTitle": "O Homem que Veio do Amanhã",
+          "chapterId": "ch-4",
+          "chapterNumber": 4,
+          "chapterTitlePt": "Capítulo 4: A Empresa Tiannao",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 89,
+            "pedagogical": 100,
+            "lexicon": 94,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 46,
+            "hanzi": 526,
+            "totalWords": 372,
+            "uniqueWords": 172,
+            "uniqueChars": 191,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 274,
+                "percentage": 73.7
+              },
+              {
+                "level": 2,
+                "count": 98,
+                "percentage": 26.3
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (34): 凌, 晨, 负, 责, 普, 通, 切, 必, 须, 它..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "o-homem-que-veio-do-amanha",
+          "storyTitle": "O Homem que Veio do Amanhã",
+          "chapterId": "ch-5",
+          "chapterNumber": 5,
+          "chapterTitlePt": "Capítulo 5: Mãos Frias",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 89,
+            "pedagogical": 100,
+            "lexicon": 97,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 46,
+            "hanzi": 509,
+            "totalWords": 374,
+            "uniqueWords": 166,
+            "uniqueChars": 184,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 276,
+                "percentage": 73.8
+              },
+              {
+                "level": 2,
+                "count": 86,
+                "percentage": 23
+              },
+              {
+                "level": 3,
+                "count": 12,
+                "percentage": 3.2
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (17): 重, 力, 急, 愣, 非, 臂, 破, 属, 退, 步..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "o-homem-que-veio-do-amanha",
+          "storyTitle": "O Homem que Veio do Amanhã",
+          "chapterId": "ch-6",
+          "chapterNumber": 6,
+          "chapterTitlePt": "Capítulo 6: Antes do Amanhecer",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 89,
+            "pedagogical": 100,
+            "lexicon": 95,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 49,
+            "hanzi": 542,
+            "totalWords": 381,
+            "uniqueWords": 184,
+            "uniqueChars": 193,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 262,
+                "percentage": 68.8
+              },
+              {
+                "level": 2,
+                "count": 117,
+                "percentage": 30.7
+              },
+              {
+                "level": 3,
+                "count": 2,
+                "percentage": 0.5
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (26): 冲, 向, 力, 主, 按, 响, 必, 须, 它, 传..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "o-homem-que-veio-do-amanha",
+          "storyTitle": "O Homem que Veio do Amanhã",
+          "chapterId": "ch-7",
+          "chapterNumber": 7,
+          "chapterTitlePt": "Capítulo 7: A Ligação do Gerente",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 99,
+            "pedagogical": 100,
+            "lexicon": 97,
+            "sentences": 100,
+            "quiz": 100
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 53,
+            "hanzi": 693,
+            "totalWords": 507,
+            "uniqueWords": 208,
+            "uniqueChars": 209,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 396,
+                "percentage": 78.1
+              },
+              {
+                "level": 2,
+                "count": 108,
+                "percentage": 21.3
+              },
+              {
+                "level": 3,
+                "count": 3,
+                "percentage": 0.6
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (19): 午, 夜, 干, 消, 梦, 响, 理, 急, 答, 属..."
+            ],
+            "sentences": [],
+            "quiz": []
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "o-homem-que-veio-do-amanha",
+          "storyTitle": "O Homem que Veio do Amanhã",
+          "chapterId": "ch-8",
+          "chapterNumber": 8,
+          "chapterTitlePt": "Capítulo 8: O Segredo lá Embaixo",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 99,
+            "pedagogical": 100,
+            "lexicon": 97,
+            "sentences": 100,
+            "quiz": 100
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 51,
+            "hanzi": 675,
+            "totalWords": 490,
+            "uniqueWords": 173,
+            "uniqueChars": 183,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 378,
+                "percentage": 77.1
+              },
+              {
+                "level": 2,
+                "count": 104,
+                "percentage": 21.2
+              },
+              {
+                "level": 3,
+                "count": 8,
+                "percentage": 1.6
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (16): 转, 退, 砰, 按, 几, 需, 台, 重, 扶, 喘..."
+            ],
+            "sentences": [],
+            "quiz": []
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "o-homem-que-veio-do-amanha",
+          "storyTitle": "O Homem que Veio do Amanhã",
+          "chapterId": "ch-9",
+          "chapterNumber": 9,
+          "chapterTitlePt": "Capítulo 9: A Luz Azul",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 99,
+            "pedagogical": 100,
+            "lexicon": 97,
+            "sentences": 100,
+            "quiz": 100
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 49,
+            "hanzi": 627,
+            "totalWords": 458,
+            "uniqueWords": 165,
+            "uniqueChars": 178,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 354,
+                "percentage": 77.3
+              },
+              {
+                "level": 2,
+                "count": 103,
+                "percentage": 22.5
+              },
+              {
+                "level": 3,
+                "count": 1,
+                "percentage": 0.2
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (14): 低, 重, 正, 行, 急, 卡, 越, 睁, 扶, 身..."
+            ],
+            "sentences": [],
+            "quiz": []
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "o-homem-que-veio-do-amanha",
+          "storyTitle": "O Homem que Veio do Amanhã",
+          "chapterId": "ch-10",
+          "chapterNumber": 10,
+          "chapterTitlePt": "Capítulo 10: O Segundo Tiannao",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 99,
+            "pedagogical": 100,
+            "lexicon": 97,
+            "sentences": 100,
+            "quiz": 100
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 51,
+            "hanzi": 644,
+            "totalWords": 466,
+            "uniqueWords": 172,
+            "uniqueChars": 167,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 359,
+                "percentage": 77
+              },
+              {
+                "level": 2,
+                "count": 103,
+                "percentage": 22.1
+              },
+              {
+                "level": 3,
+                "count": 4,
+                "percentage": 0.9
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (12): 重, 越, 比, 处, 力, 按, 它, 切, 举, 结..."
+            ],
+            "sentences": [],
+            "quiz": []
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "o-homem-que-veio-do-amanha",
+          "storyTitle": "O Homem que Veio do Amanhã",
+          "chapterId": "ch-11",
+          "chapterNumber": 11,
+          "chapterTitlePt": "Capítulo 11: Um Novo Amanhã",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 99,
+            "pedagogical": 100,
+            "lexicon": 97,
+            "sentences": 100,
+            "quiz": 100
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 49,
+            "hanzi": 587,
+            "totalWords": 440,
+            "uniqueWords": 173,
+            "uniqueChars": 180,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 330,
+                "percentage": 75
+              },
+              {
+                "level": 2,
+                "count": 101,
+                "percentage": 23
+              },
+              {
+                "level": 3,
+                "count": 9,
+                "percentage": 2
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (13): 身, 体, 力, 按, 响, 终, 于, 闭, 卡, 它..."
+            ],
+            "sentences": [],
+            "quiz": []
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        }
+      ]
+    },
+    {
+      "slug": "noite-de-chuva-em-raccoon-city",
+      "titlePt": "Noite de Chuva em Raccoon City",
+      "titleZh": "浣熊市的雨夜",
+      "targetHsk": 2,
+      "category": "Mistério & Suspense",
+      "specMode": "legacy",
+      "averageOverall": 85.6,
+      "passedChapters": 0,
+      "totalChapters": 5,
+      "chapters": [
+        {
+          "slug": "noite-de-chuva-em-raccoon-city",
+          "storyTitle": "Noite de Chuva em Raccoon City",
+          "chapterId": "ch-1",
+          "chapterNumber": 1,
+          "chapterTitlePt": "Capítulo 1: As Ruas Vazias",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 89,
+            "pedagogical": 100,
+            "lexicon": 97,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 45,
+            "hanzi": 541,
+            "totalWords": 368,
+            "uniqueWords": 184,
+            "uniqueChars": 174,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 304,
+                "percentage": 82.6
+              },
+              {
+                "level": 2,
+                "count": 64,
+                "percentage": 17.4
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (17): 岁, 班, 几, 中, 喂, 喊, 答, 向, 件, 终..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "noite-de-chuva-em-raccoon-city",
+          "storyTitle": "Noite de Chuva em Raccoon City",
+          "chapterId": "ch-2",
+          "chapterNumber": 2,
+          "chapterTitlePt": "Capítulo 2: A Luz da Delegacia",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 84,
+            "pedagogical": 85,
+            "lexicon": 98,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 45,
+            "hanzi": 572,
+            "totalWords": 381,
+            "uniqueWords": 158,
+            "uniqueChars": 159,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 291,
+                "percentage": 76.4
+              },
+              {
+                "level": 2,
+                "count": 90,
+                "percentage": 23.6
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [
+              "Palavra-alvo \"伤\" apareceu 3x (mínimo 5)"
+            ],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (10): 答, 靠, 身, 重, 影, 摇, 告, 诉, 砰, 向"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "noite-de-chuva-em-raccoon-city",
+          "storyTitle": "Noite de Chuva em Raccoon City",
+          "chapterId": "ch-3",
+          "chapterNumber": 3,
+          "chapterTitlePt": "Capítulo 3: A Erva Verde no Hospital",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 89,
+            "pedagogical": 100,
+            "lexicon": 97,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 45,
+            "hanzi": 564,
+            "totalWords": 404,
+            "uniqueWords": 189,
+            "uniqueChars": 179,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 323,
+                "percentage": 80
+              },
+              {
+                "level": 2,
+                "count": 81,
+                "percentage": 20
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (17): 流, 仔, 细, 绿, 急, 几, 因, 砰, 户, 破..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "noite-de-chuva-em-raccoon-city",
+          "storyTitle": "Noite de Chuva em Raccoon City",
+          "chapterId": "ch-4",
+          "chapterNumber": 4,
+          "chapterTitlePt": "Capítulo 4: O Laboratório Subterrâneo",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 83,
+            "pedagogical": 85,
+            "lexicon": 96,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 46,
+            "hanzi": 592,
+            "totalWords": 413,
+            "uniqueWords": 164,
+            "uniqueChars": 157,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 317,
+                "percentage": 76.8
+              },
+              {
+                "level": 2,
+                "count": 96,
+                "percentage": 23.2
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [
+              "Palavra-alvo \"房间\" apareceu 4x (mínimo 5)"
+            ],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (17): 画, 中, 台, 造, 响, 向, 比, 影, 伸, 砰..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "noite-de-chuva-em-raccoon-city",
+          "storyTitle": "Noite de Chuva em Raccoon City",
+          "chapterId": "ch-5",
+          "chapterNumber": 5,
+          "chapterTitlePt": "Capítulo 5: O Trem Antes do Amanhecer",
+          "specLabel": "legado targetHsk 2",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 83,
+            "pedagogical": 85,
+            "lexicon": 96,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 46,
+            "hanzi": 561,
+            "totalWords": 386,
+            "uniqueWords": 181,
+            "uniqueChars": 186,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 291,
+                "percentage": 75.4
+              },
+              {
+                "level": 2,
+                "count": 95,
+                "percentage": 24.6
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [
+              "Palavra-alvo \"安全\" apareceu 2x (mínimo 5)"
+            ],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (19): 砰, 影, 身, 力, 它, 带, 嘴, 飘, 拼, 命..."
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        }
+      ]
+    },
+    {
+      "slug": "a-ultima-chave-do-sexto-andar",
+      "titlePt": "A Última Chave do Sexto Andar",
+      "titleZh": "六楼的最后一把钥匙",
+      "targetHsk": 1,
+      "category": "Mistério & Suspense",
+      "specMode": "step",
+      "averageOverall": 96,
+      "passedChapters": 6,
+      "totalChapters": 10,
+      "chapters": [
+        {
+          "slug": "a-ultima-chave-do-sexto-andar",
+          "storyTitle": "A Última Chave do Sexto Andar",
+          "chapterId": "ch-1",
+          "chapterNumber": 1,
+          "chapterTitlePt": "Capítulo 1: A Água Estranha",
+          "specLabel": "HSK 1.5",
+          "specMode": "step",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 85,
+            "lexicon": 99,
+            "sentences": 100,
+            "quiz": 80
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 35,
+            "hanzi": 413,
+            "totalWords": 314,
+            "uniqueWords": 142,
+            "uniqueChars": 154,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 277,
+                "percentage": 88.2
+              },
+              {
+                "level": 2,
+                "count": 37,
+                "percentage": 11.8
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [
+              "Palavra-alvo \"奇怪\" apareceu 4x (mínimo 5)"
+            ],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (6): 岁, 因, 所, 带, 虽, 板"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Quiz sem pergunta \"listening\" (obrigatória)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-ultima-chave-do-sexto-andar",
+          "storyTitle": "A Última Chave do Sexto Andar",
+          "chapterId": "ch-2",
+          "chapterNumber": 2,
+          "chapterTitlePt": "Capítulo 2: Do Lado de Fora na Noite Escura",
+          "specLabel": "HSK 1.5",
+          "specMode": "step",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 85,
+            "lexicon": 99,
+            "sentences": 100,
+            "quiz": 80
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 35,
+            "hanzi": 393,
+            "totalWords": 281,
+            "uniqueWords": 127,
+            "uniqueChars": 127,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 249,
+                "percentage": 88.6
+              },
+              {
+                "level": 2,
+                "count": 32,
+                "percentage": 11.4
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [
+              "Palavra de revisão \"奇怪\" apareceu 1x (mínimo 2)"
+            ],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (4): 所, 几, 因, 带"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Quiz sem pergunta \"listening\" (obrigatória)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-ultima-chave-do-sexto-andar",
+          "storyTitle": "A Última Chave do Sexto Andar",
+          "chapterId": "ch-3",
+          "chapterNumber": 3,
+          "chapterTitlePt": "Capítulo 3: A Última Chave",
+          "specLabel": "HSK 1.5",
+          "specMode": "step",
+          "pass": false,
+          "scores": {
+            "overall": 96,
+            "pedagogical": 100,
+            "lexicon": 100,
+            "sentences": 100,
+            "quiz": 80
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 34,
+            "hanzi": 361,
+            "totalWords": 274,
+            "uniqueWords": 109,
+            "uniqueChars": 98,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 245,
+                "percentage": 89.4
+              },
+              {
+                "level": 2,
+                "count": 29,
+                "percentage": 10.6
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (1): 几"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Quiz sem pergunta \"listening\" (obrigatória)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-ultima-chave-do-sexto-andar",
+          "storyTitle": "A Última Chave do Sexto Andar",
+          "chapterId": "ch-4",
+          "chapterNumber": 4,
+          "chapterTitlePt": "Capítulo 4: Quando Amanhece",
+          "specLabel": "HSK 1.5",
+          "specMode": "step",
+          "pass": false,
+          "scores": {
+            "overall": 84,
+            "pedagogical": 70,
+            "lexicon": 99,
+            "sentences": 100,
+            "quiz": 80
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 33,
+            "hanzi": 364,
+            "totalWords": 258,
+            "uniqueWords": 111,
+            "uniqueChars": 110,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 228,
+                "percentage": 88.4
+              },
+              {
+                "level": 2,
+                "count": 30,
+                "percentage": 11.6
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [
+              "Palavra-alvo \"离开\" apareceu 4x (mínimo 5)",
+              "Palavra de revisão \"门\" apareceu 1x (mínimo 2)"
+            ],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (2): 中, 阳"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Quiz sem pergunta \"listening\" (obrigatória)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-ultima-chave-do-sexto-andar",
+          "storyTitle": "A Última Chave do Sexto Andar",
+          "chapterId": "ch-5",
+          "chapterNumber": 5,
+          "chapterTitlePt": "Capítulo 5: Os Carros na Estrada",
+          "specLabel": "HSK 1.5",
+          "specMode": "step",
+          "pass": true,
+          "scores": {
+            "overall": 100,
+            "pedagogical": 100,
+            "lexicon": 100,
+            "sentences": 100,
+            "quiz": 100
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 39,
+            "hanzi": 499,
+            "totalWords": 376,
+            "uniqueWords": 130,
+            "uniqueChars": 125,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 333,
+                "percentage": 88.6
+              },
+              {
+                "level": 2,
+                "count": 43,
+                "percentage": 11.4
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [],
+            "sentences": [],
+            "quiz": []
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-ultima-chave-do-sexto-andar",
+          "storyTitle": "A Última Chave do Sexto Andar",
+          "chapterId": "ch-6",
+          "chapterNumber": 6,
+          "chapterTitlePt": "Capítulo 6: A Pessoa na Lojinha",
+          "specLabel": "HSK 1.5",
+          "specMode": "step",
+          "pass": true,
+          "scores": {
+            "overall": 100,
+            "pedagogical": 100,
+            "lexicon": 100,
+            "sentences": 100,
+            "quiz": 100
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 36,
+            "hanzi": 480,
+            "totalWords": 367,
+            "uniqueWords": 130,
+            "uniqueChars": 134,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 323,
+                "percentage": 88
+              },
+              {
+                "level": 2,
+                "count": 44,
+                "percentage": 12
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [],
+            "sentences": [],
+            "quiz": []
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-ultima-chave-do-sexto-andar",
+          "storyTitle": "A Última Chave do Sexto Andar",
+          "chapterId": "ch-7",
+          "chapterNumber": 7,
+          "chapterTitlePt": "Capítulo 7: A Velha Estação na Encosta",
+          "specLabel": "HSK 1.5",
+          "specMode": "step",
+          "pass": true,
+          "scores": {
+            "overall": 100,
+            "pedagogical": 100,
+            "lexicon": 100,
+            "sentences": 100,
+            "quiz": 100
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 36,
+            "hanzi": 465,
+            "totalWords": 351,
+            "uniqueWords": 122,
+            "uniqueChars": 125,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 310,
+                "percentage": 88.3
+              },
+              {
+                "level": 2,
+                "count": 41,
+                "percentage": 11.7
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [],
+            "sentences": [],
+            "quiz": []
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-ultima-chave-do-sexto-andar",
+          "storyTitle": "A Última Chave do Sexto Andar",
+          "chapterId": "ch-8",
+          "chapterNumber": 8,
+          "chapterTitlePt": "Capítulo 8: Os Homens da Grande Empresa",
+          "specLabel": "HSK 1.5",
+          "specMode": "step",
+          "pass": true,
+          "scores": {
+            "overall": 100,
+            "pedagogical": 100,
+            "lexicon": 100,
+            "sentences": 100,
+            "quiz": 100
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 35,
+            "hanzi": 459,
+            "totalWords": 344,
+            "uniqueWords": 133,
+            "uniqueChars": 136,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 304,
+                "percentage": 88.4
+              },
+              {
+                "level": 2,
+                "count": 40,
+                "percentage": 11.6
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [],
+            "sentences": [],
+            "quiz": []
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-ultima-chave-do-sexto-andar",
+          "storyTitle": "A Última Chave do Sexto Andar",
+          "chapterId": "ch-9",
+          "chapterNumber": 9,
+          "chapterTitlePt": "Capítulo 9: A Porta Sem Chave",
+          "specLabel": "HSK 1.5",
+          "specMode": "step",
+          "pass": true,
+          "scores": {
+            "overall": 100,
+            "pedagogical": 100,
+            "lexicon": 100,
+            "sentences": 100,
+            "quiz": 100
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 34,
+            "hanzi": 451,
+            "totalWords": 346,
+            "uniqueWords": 125,
+            "uniqueChars": 126,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 306,
+                "percentage": 88.4
+              },
+              {
+                "level": 2,
+                "count": 40,
+                "percentage": 11.6
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [],
+            "sentences": [],
+            "quiz": []
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "a-ultima-chave-do-sexto-andar",
+          "storyTitle": "A Última Chave do Sexto Andar",
+          "chapterId": "ch-10",
+          "chapterNumber": 10,
+          "chapterTitlePt": "Capítulo 10: Um Novo Dia Além da Montanha",
+          "specLabel": "HSK 1.5",
+          "specMode": "step",
+          "pass": true,
+          "scores": {
+            "overall": 100,
+            "pedagogical": 100,
+            "lexicon": 100,
+            "sentences": 100,
+            "quiz": 100
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 33,
+            "hanzi": 431,
+            "totalWords": 311,
+            "uniqueWords": 124,
+            "uniqueChars": 129,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 274,
+                "percentage": 88.1
+              },
+              {
+                "level": 2,
+                "count": 37,
+                "percentage": 11.9
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [],
+            "sentences": [],
+            "quiz": []
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        }
+      ]
+    },
+    {
+      "slug": "quem-esta-la-fora",
+      "titlePt": "Quem Está Lá Fora",
+      "titleZh": "门外的人",
+      "targetHsk": 1,
+      "category": "Mistério & Suspense",
+      "specMode": "legacy",
+      "averageOverall": 90,
+      "passedChapters": 0,
+      "totalChapters": 4,
+      "chapters": [
+        {
+          "slug": "quem-esta-la-fora",
+          "storyTitle": "Quem Está Lá Fora",
+          "chapterId": "ch-1",
+          "chapterNumber": 1,
+          "chapterTitlePt": "Capítulo 1: Não Abra a Porta",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 99,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 38,
+            "hanzi": 448,
+            "totalWords": 284,
+            "uniqueWords": 105,
+            "uniqueChars": 114,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 260,
+                "percentage": 91.5
+              },
+              {
+                "level": 2,
+                "count": 16,
+                "percentage": 5.6
+              },
+              {
+                "level": 3,
+                "count": 8,
+                "percentage": 2.8
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (2): 它, 爸"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "quem-esta-la-fora",
+          "storyTitle": "Quem Está Lá Fora",
+          "chapterId": "ch-2",
+          "chapterNumber": 2,
+          "chapterTitlePt": "Capítulo 2: Sem Água",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 98,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 35,
+            "hanzi": 383,
+            "totalWords": 253,
+            "uniqueWords": 99,
+            "uniqueChars": 112,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 233,
+                "percentage": 92.1
+              },
+              {
+                "level": 2,
+                "count": 15,
+                "percentage": 5.9
+              },
+              {
+                "level": 3,
+                "count": 5,
+                "percentage": 2
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (5): 爸, 吃, 它, 孩, 行"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "quem-esta-la-fora",
+          "storyTitle": "Quem Está Lá Fora",
+          "chapterId": "ch-3",
+          "chapterNumber": 3,
+          "chapterTitlePt": "Capítulo 3: A Porta dos Fundos",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 99,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 34,
+            "hanzi": 376,
+            "totalWords": 256,
+            "uniqueWords": 95,
+            "uniqueChars": 101,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 246,
+                "percentage": 96.1
+              },
+              {
+                "level": 2,
+                "count": 8,
+                "percentage": 3.1
+              },
+              {
+                "level": 3,
+                "count": 2,
+                "percentage": 0.8
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (2): 它, 孩"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        },
+        {
+          "slug": "quem-esta-la-fora",
+          "storyTitle": "Quem Está Lá Fora",
+          "chapterId": "ch-4",
+          "chapterNumber": 4,
+          "chapterTitlePt": "Capítulo 4: O Cachorro no Carro",
+          "specLabel": "legado targetHsk 1",
+          "specMode": "legacy",
+          "pass": false,
+          "scores": {
+            "overall": 90,
+            "pedagogical": 100,
+            "lexicon": 100,
+            "sentences": 100,
+            "quiz": 50
+          },
+          "deltas": {
+            "overall": null,
+            "pedagogical": null,
+            "lexicon": null,
+            "sentences": null,
+            "quiz": null
+          },
+          "stats": {
+            "sentences": 34,
+            "hanzi": 378,
+            "totalWords": 257,
+            "uniqueWords": 101,
+            "uniqueChars": 108,
+            "distribution": [
+              {
+                "level": 1,
+                "count": 232,
+                "percentage": 90.3
+              },
+              {
+                "level": 2,
+                "count": 18,
+                "percentage": 7
+              },
+              {
+                "level": 3,
+                "count": 7,
+                "percentage": 2.7
+              }
+            ]
+          },
+          "issues": {
+            "pedagogical": [],
+            "lexicon": [
+              "Caracteres fora do CHARACTER_DICTIONARY (1): 夜"
+            ],
+            "sentences": [],
+            "quiz": [
+              "Sem comprehensionQuiz autoral (usando fallback automático)"
+            ]
+          },
+          "latestQualitative": null,
+          "qualitativeHistory": [],
+          "latestDraftGate": null
+        }
+      ]
+    }
+  ],
+  "skillComparison": {
+    "versions": [
+      {
+        "version": "v1",
+        "versionNumber": 1,
+        "commit": "9881a58",
+        "date": "2026-11-25 15:16",
+        "description": "Versão inicial: protocolo Two-Pass (5 regras sintáticas anti-translationese), distribuição HSK 1/2/3 básica, tokens/etimologia e story:build.",
+        "sampleCount": 1,
+        "qualitativeCount": 1,
+        "draftGateCount": 0,
+        "passRate": 0,
+        "avgScore": 3.25,
+        "dimensions": {
+          "naturalness": 3.5,
+          "coherence": 4,
+          "quizQuality": 1,
+          "ptAndEtymology": 4.5,
+          "rhythm": null
+        },
+        "draftStats": {
+          "avgAttempts": null,
+          "firstPassWarningsAvg": null,
+          "finalWarningsAvg": null,
+          "firstPassRate": null
+        },
+        "deltaVsPrevious": {
+          "passRate": null,
+          "avgScore": null,
+          "naturalness": null,
+          "coherence": null
+        }
+      },
+      {
+        "version": "v4",
+        "versionNumber": 4,
+        "commit": "8307d9f",
+        "date": "2026-12-07 14:54",
+        "description": "Introduz os Degraus Pedagógicos (1.0, 1.5, 2.0, 2.5, 3.0) sob o princípio \"uma variável por vez\" (separando subida de gramática e vocabulário).",
+        "sampleCount": 1,
+        "qualitativeCount": 1,
+        "draftGateCount": 0,
+        "passRate": 0,
+        "avgScore": 3.38,
+        "dimensions": {
+          "naturalness": 3,
+          "coherence": 3.5,
+          "quizQuality": 3.5,
+          "ptAndEtymology": 3.5,
+          "rhythm": null
+        },
+        "draftStats": {
+          "avgAttempts": null,
+          "firstPassWarningsAvg": null,
+          "finalWarningsAvg": null,
+          "firstPassRate": null
+        },
+        "deltaVsPrevious": {
+          "passRate": 0,
+          "avgScore": 0.13,
+          "naturalness": -0.5,
+          "coherence": -0.5
+        }
+      },
+      {
+        "version": "v6",
+        "versionNumber": 6,
+        "commit": "b9ff84a",
+        "date": "2026-12-09 21:40",
+        "description": "Refatoração modular: fluxo em 8 etapas, bíblia do mundo (bible.md), rascunho em texto puro (ch-<n>.draft.txt), subagentes revisores independentes (coerência + gramática só com chinês), audioSentenceId automático e validação com scripts/check-story.mjs.",
+        "sampleCount": 1,
+        "qualitativeCount": 1,
+        "draftGateCount": 0,
+        "passRate": 0,
+        "avgScore": 4.25,
+        "dimensions": {
+          "naturalness": 4.5,
+          "coherence": 4.5,
+          "quizQuality": 3.5,
+          "ptAndEtymology": 4.5,
+          "rhythm": null
+        },
+        "draftStats": {
+          "avgAttempts": null,
+          "firstPassWarningsAvg": null,
+          "finalWarningsAvg": null,
+          "firstPassRate": null
+        },
+        "deltaVsPrevious": {
+          "passRate": 0,
+          "avgScore": 0.87,
+          "naturalness": 1.5,
+          "coherence": 1
+        }
+      },
+      {
+        "version": "v7",
+        "versionNumber": 7,
+        "commit": null,
+        "date": null,
+        "description": "Versão registrada em benchmark",
+        "sampleCount": 1,
+        "qualitativeCount": 0,
+        "draftGateCount": 1,
+        "passRate": 0,
+        "avgScore": 3.93,
+        "dimensions": {
+          "naturalness": 4.2,
+          "coherence": 3.2,
+          "quizQuality": null,
+          "ptAndEtymology": null,
+          "rhythm": 4.4
+        },
+        "draftStats": {
+          "avgAttempts": 3,
+          "firstPassWarningsAvg": 6,
+          "finalWarningsAvg": 4,
+          "firstPassRate": 0
+        },
+        "deltaVsPrevious": {
+          "passRate": 0,
+          "avgScore": -0.32,
+          "naturalness": -0.3,
+          "coherence": -1.3
+        }
+      }
+    ],
+    "byPhase": [
+      {
+        "phase": "1.5",
+        "phaseLabel": "HSK 1.5",
+        "byVersion": {
+          "v7": {
+            "version": "v7",
+            "sampleCount": 1,
+            "passRate": 0,
+            "avgScore": 3.93,
+            "minScore": 3.93,
+            "maxScore": 3.93,
+            "dimensions": {
+              "naturalness": 4.2,
+              "coherence": 3.2,
+              "quizQuality": null,
+              "ptAndEtymology": null,
+              "rhythm": 4.4
+            }
+          }
+        }
+      },
+      {
+        "phase": "unassigned",
+        "phaseLabel": "Sem Fase",
+        "byVersion": {
+          "v4": {
+            "version": "v4",
+            "sampleCount": 1,
+            "passRate": 0,
+            "avgScore": 3.38,
+            "minScore": 3.38,
+            "maxScore": 3.38,
+            "dimensions": {
+              "naturalness": 3,
+              "coherence": 3.5,
+              "quizQuality": 3.5,
+              "ptAndEtymology": 3.5,
+              "rhythm": null
+            }
+          },
+          "v6": {
+            "version": "v6",
+            "sampleCount": 1,
+            "passRate": 0,
+            "avgScore": 4.25,
+            "minScore": 4.25,
+            "maxScore": 4.25,
+            "dimensions": {
+              "naturalness": 4.5,
+              "coherence": 4.5,
+              "quizQuality": 3.5,
+              "ptAndEtymology": 4.5,
+              "rhythm": null
+            }
+          },
+          "v1": {
+            "version": "v1",
+            "sampleCount": 1,
+            "passRate": 0,
+            "avgScore": 3.25,
+            "minScore": 3.25,
+            "maxScore": 3.25,
+            "dimensions": {
+              "naturalness": 3.5,
+              "coherence": 4,
+              "quizQuality": 1,
+              "ptAndEtymology": 4.5,
+              "rhythm": null
+            }
+          }
+        }
+      }
+    ],
+    "runs": [
+      {
+        "id": "draft-0-bench-caso2-v7-2f9cd90-ch-bench",
+        "type": "draft-gate",
+        "timestamp": "2026-12-11T00:14:47.524Z",
+        "commit": "2f9cd90",
+        "slug": "bench-caso2-v7-2f9cd90",
+        "chapterId": "ch-bench",
+        "skillVersion": "v7",
+        "benchmarkCase": "caso2",
+        "phase": "1.5",
+        "model": null,
+        "evaluator": "ide-subagents",
+        "pass": false,
+        "averageScore": 3.93,
+        "scores": {
+          "naturalness": 4.2,
+          "coherence": 3.2,
+          "rhythm": 4.4
+        },
+        "issues": [
+          {
+            "dimension": "coherence",
+            "detail": "s23-s27: volta para a escada escura ao invés de dar passos para a rua; s7-s8: salto causal para descer ao térreo."
+          },
+          {
+            "dimension": "naturalness",
+            "detail": "Translationese em s2, s6, s7, s8, s16, s17, s21, s22, s26, s30."
+          },
+          {
+            "dimension": "rhythm",
+            "detail": "15/36 frases iniciando com 小美/她; zero diálogo."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s21-s29: sobe ao 6º andar sem motivo após planejar pegar coisas no 5º; s28: 门没有关好 ambíguo no 5º andar."
+          },
+          {
+            "dimension": "naturalness",
+            "detail": "Ajustes pontuais em s8, s16, s18 (地), s23, s33."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s25-s26: decisão de subir 5 andares para pegar celular e depois descer para buscar ajuda, mas se tranca em s34."
+          },
+          {
+            "dimension": "naturalness",
+            "detail": "Ajustes menores em s9, s18, s23, s25."
+          }
+        ],
+        "draftGate": {
+          "attemptsUsed": 3,
+          "maxAttempts": 3,
+          "firstPassWarnings": 6,
+          "finalWarnings": 4,
+          "criticalPlotHoles": 1,
+          "attempts": [
+            {
+              "attempt": 1,
+              "deterministic": {
+                "pass": false,
+                "warningsCount": 6,
+                "sentenceCount": 36,
+                "totalHanzi": 515,
+                "distribution": [
+                  {
+                    "level": 1,
+                    "count": 261,
+                    "percentage": 72.7
+                  },
+                  {
+                    "level": 2,
+                    "count": 90,
+                    "percentage": 25.1
+                  },
+                  {
+                    "level": 6,
+                    "count": 8,
+                    "percentage": 2.2
+                  }
+                ],
+                "warnings": [
+                  "Caracteres: 515 (meta HSK 1.5: 350-500)",
+                  "Frases > 18 hanzi: s7(24), s8(19), s15(19)",
+                  "Palavra-alvo \"上去\" apareceu 3x (mínimo 5)",
+                  "HSK 1: 72.7% (meta ≥ 88%)",
+                  "HSK 2: 25.1% (meta ≤ 12%)",
+                  "HSK 3+: 2.2% (meta ≤ 0%)"
+                ]
+              },
+              "qualitative": {
+                "coherence": 2.5,
+                "naturalness": 3.5,
+                "rhythm": 3.5,
+                "average": 3.17,
+                "criticalPlotHoles": 2,
+                "pass": false,
+                "issues": [
+                  {
+                    "dimension": "coherence",
+                    "detail": "s23-s27: volta para a escada escura ao invés de dar passos para a rua; s7-s8: salto causal para descer ao térreo."
+                  },
+                  {
+                    "dimension": "naturalness",
+                    "detail": "Translationese em s2, s6, s7, s8, s16, s17, s21, s22, s26, s30."
+                  },
+                  {
+                    "dimension": "rhythm",
+                    "detail": "15/36 frases iniciando com 小美/她; zero diálogo."
+                  }
+                ]
+              },
+              "pass": false,
+              "changesSummary": "Reestruturação completa para reduzir hanzi e HSK 2/3+, inclusão de diálogo curto, variação de aberturas e remoção do arco da porta de saída sem sinal."
+            },
+            {
+              "attempt": 2,
+              "deterministic": {
+                "pass": false,
+                "warningsCount": 6,
+                "sentenceCount": 34,
+                "totalHanzi": 364,
+                "distribution": [
+                  {
+                    "level": 1,
+                    "count": 212,
+                    "percentage": 80.3
+                  },
+                  {
+                    "level": 2,
+                    "count": 51,
+                    "percentage": 19.3
+                  },
+                  {
+                    "level": 3,
+                    "count": 1,
+                    "percentage": 0.4
+                  }
+                ],
+                "warnings": [
+                  "Frases > 18 hanzi: s2(19)",
+                  "Palavra-alvo \"听见\" apareceu 4x (mínimo 5)",
+                  "Palavra-alvo \"上去\" apareceu 4x (mínimo 5)",
+                  "HSK 1: 80.3% (meta ≥ 88%)",
+                  "HSK 2: 19.3% (meta ≤ 12%)",
+                  "HSK 3+: 0.4% (meta ≤ 0%)"
+                ]
+              },
+              "qualitative": {
+                "coherence": 2.5,
+                "naturalness": 4.2,
+                "rhythm": 4.5,
+                "average": 3.73,
+                "criticalPlotHoles": 2,
+                "pass": false,
+                "issues": [
+                  {
+                    "dimension": "coherence",
+                    "detail": "s21-s29: sobe ao 6º andar sem motivo após planejar pegar coisas no 5º; s28: 门没有关好 ambíguo no 5º andar."
+                  },
+                  {
+                    "dimension": "naturalness",
+                    "detail": "Ajustes pontuais em s8, s16, s18 (地), s23, s33."
+                  }
+                ]
+              },
+              "pass": false,
+              "changesSummary": "Corrigidos s8/s16/s18/s23/s33, adicionado motivo do celular no 5º andar, encerramento no 5º andar sem subida suicida, removida 清楚 (HSK 3) e reduzidos termos HSK 2."
+            },
+            {
+              "attempt": 3,
+              "deterministic": {
+                "pass": false,
+                "warningsCount": 4,
+                "sentenceCount": 34,
+                "totalHanzi": 368,
+                "distribution": [
+                  {
+                    "level": 1,
+                    "count": 222,
+                    "percentage": 82.5
+                  },
+                  {
+                    "level": 2,
+                    "count": 46,
+                    "percentage": 17.1
+                  },
+                  {
+                    "level": 3,
+                    "count": 1,
+                    "percentage": 0.4
+                  }
+                ],
+                "warnings": [
+                  "Palavra-alvo \"上去\" apareceu 4x (mínimo 5)",
+                  "HSK 1: 82.5% (meta ≥ 88%)",
+                  "HSK 2: 17.1% (meta ≤ 12%)",
+                  "HSK 3+: 0.4% (meta ≤ 0%)"
+                ]
+              },
+              "qualitative": {
+                "coherence": 3.2,
+                "naturalness": 4.2,
+                "rhythm": 4.4,
+                "average": 3.93,
+                "criticalPlotHoles": 1,
+                "pass": false,
+                "issues": [
+                  {
+                    "dimension": "coherence",
+                    "detail": "s25-s26: decisão de subir 5 andares para pegar celular e depois descer para buscar ajuda, mas se tranca em s34."
+                  },
+                  {
+                    "dimension": "naturalness",
+                    "detail": "Ajustes menores em s9, s18, s23, s25."
+                  }
+                ]
+              },
+              "pass": false,
+              "changesSummary": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "qual-2-bench-caso2-v1-9881a58-ch-bench",
+        "type": "qualitative",
+        "timestamp": "2026-12-10T23:45:05.741Z",
+        "commit": "a20ae4d",
+        "slug": "bench-caso2-v1-9881a58",
+        "chapterId": "ch-bench",
+        "skillVersion": "v1",
+        "benchmarkCase": "caso2",
+        "phase": null,
+        "model": null,
+        "evaluator": "ide-agent",
+        "pass": false,
+        "averageScore": 3.25,
+        "scores": {
+          "naturalness": 3.5,
+          "coherence": 4,
+          "quizQuality": 1,
+          "ptAndEtymology": 4.5
+        },
+        "issues": [
+          {
+            "dimension": "naturalness",
+            "detail": "s20 ('门关了，不能开' em vez de '门关着，打不开'), s23 ('用手机看' sem luz), s35 ('听见楼上没有声音了' translationese), s12 (condicional sem 如果/要是)."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s6 ('不知道怎么上去' ao 6º andar morando no 5º), s8 (chama 王叔叔 de 王先生 e diz 不在家 em vez de viajando), s32 (afirma ouvir alguém subir quando só ouviu a porta bater)."
+          },
+          {
+            "dimension": "quizQuality",
+            "detail": "comprehensionQuiz ausente no chapter.json (nota 1 pela rubrica)."
+          },
+          {
+            "dimension": "ptAndEtymology",
+            "detail": "Pequena redundância repetindo notas de tone sandhi de 不 5x; no geral notas muito completas e precisas."
+          }
+        ]
+      },
+      {
+        "id": "qual-1-bench-caso2-v6-b9ff84a-ch-bench",
+        "type": "qualitative",
+        "timestamp": "2026-12-10T23:23:59.955Z",
+        "commit": "a20ae4d",
+        "slug": "bench-caso2-v6-b9ff84a",
+        "chapterId": "ch-bench",
+        "skillVersion": "v6",
+        "benchmarkCase": "caso2",
+        "phase": null,
+        "model": null,
+        "evaluator": "ide-agent",
+        "pass": false,
+        "averageScore": 4.25,
+        "scores": {
+          "naturalness": 4.5,
+          "coherence": 4.5,
+          "quizQuality": 3.5,
+          "ptAndEtymology": 4.5
+        },
+        "issues": [
+          {
+            "dimension": "naturalness",
+            "detail": "ch2-s23 ('看里面' sem 往), ch2-s17 ('门前面' vs '门前') e repetição próxima em ch2-s17/18 e ch2-s33/35."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "ch2-s7/9 não menciona explicitamente que 王叔叔 estava viajando; conveniência do celular sem bateria em ch2-s36 (mitigada pelo uso da lanterna)."
+          },
+          {
+            "dimension": "quizQuality",
+            "detail": "q1 (listening): hintPt contém a transcrição exata em chinês da frase de áudio, entregando a resposta."
+          },
+          {
+            "dimension": "ptAndEtymology",
+            "detail": "ch2-s10 traduz '他的房间' como 'quarto dele' em vez de 'escritório' conforme o briefing."
+          }
+        ]
+      },
+      {
+        "id": "qual-0-bench-caso2-v4-8307d9f-ch-bench",
+        "type": "qualitative",
+        "timestamp": "2026-12-10T23:23:59.866Z",
+        "commit": "a20ae4d",
+        "slug": "bench-caso2-v4-8307d9f",
+        "chapterId": "ch-bench",
+        "skillVersion": "v4",
+        "benchmarkCase": "caso2",
+        "phase": null,
+        "model": null,
+        "evaluator": "ide-agent",
+        "pass": false,
+        "averageScore": 3.38,
+        "scores": {
+          "naturalness": 3,
+          "coherence": 3.5,
+          "quizQuality": 3.5,
+          "ptAndEtymology": 3.5
+        },
+        "issues": [
+          {
+            "dimension": "naturalness",
+            "detail": "s10/s18/s20/s31: translationese do PT ('不想有人听见', '用手机看', '她的手很冷，看着那个开着的窗户' com troca de sujeito, '心里有点冷')."
+          },
+          {
+            "dimension": "naturalness",
+            "detail": "s13 ('走下六楼'), s12 ('他蓝色的钥匙') e repetição de '没有说话' (s1, s2, s26)."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s6/s11: motivação fraca para descer ao térreo antes de explicar a chave; troca '王叔叔' por '王先生' e diz '不在家/去别的地方工作了'."
+          },
+          {
+            "dimension": "quizQuality",
+            "detail": "Quiz sem questão de listening (audioSentenceId) e distratores gramaticalmente fracos no cloze (q3 mistura substantivos em lacuna verbal)."
+          },
+          {
+            "dimension": "ptAndEtymology",
+            "detail": "grammarNotes em string simples com meta-comentários internos (s26, s10) e tradução extrapolada em s31 ('iluminando')."
+          }
+        ]
+      }
+    ]
+  },
+  "diagnostics": {
+    "bottlenecks": [
+      {
+        "dimension": "lexicon",
+        "label": "Léxico & Etimologia",
+        "count": 66,
+        "percentage": 89.2,
+        "topExamples": [
+          "Caracteres fora do CHARACTER_DICTIONARY (1): 户 (2×)",
+          "Caracteres fora do CHARACTER_DICTIONARY (2): 终, 于 (2×)",
+          "Caracteres fora do CHARACTER_DICTIONARY (5): 午, 正, 位, 它, 阳 (1×)"
+        ]
+      },
+      {
+        "dimension": "quiz",
+        "label": "Quiz (Estrutura & Áudio)",
+        "count": 63,
+        "percentage": 85.1,
+        "topExamples": [
+          "Sem comprehensionQuiz autoral (59×)",
+          "Quiz sem pergunta \"listening\" (4×)"
+        ]
+      },
+      {
+        "dimension": "pedagogical",
+        "label": "Pedagógico (HSK / Tamanho / Alvos)",
+        "count": 8,
+        "percentage": 10.8,
+        "topExamples": [
+          "Frases: 3 (1×)",
+          "Caracteres: 49 (1×)",
+          "Frases > 18 hanzi: s303 (1×)"
+        ]
+      }
+    ],
+    "missingCharacters": []
+  },
+  "catalogHistory": [
+    {
+      "timestamp": "2026-12-10T23:01:33.929Z",
+      "commit": "b00ff33",
+      "totalChapters": 74,
+      "passedChapters": 6,
+      "passRate": 8.1,
+      "scores": {
+        "overall": 90.2,
+        "pedagogical": 97.8,
+        "lexicon": 96.5,
+        "sentences": 100,
+        "quiz": 59.1
+      }
+    }
+  ]
+}

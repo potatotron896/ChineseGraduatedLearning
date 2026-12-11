@@ -48,10 +48,21 @@ function validatePayload(data) {
         }))
     : [];
 
+  const rawStep = data.step ?? data.phase;
+  const parsedStep = rawStep !== undefined && rawStep !== null && rawStep !== "" ? Number(rawStep) : null;
+
   return {
     slug: data.slug.trim(),
     chapterId: data.chapterId.trim(),
     evaluator: String(data.evaluator || "ide-agent").trim(),
+    ...(typeof data.skillVersion === "string" && data.skillVersion.trim()
+      ? { skillVersion: data.skillVersion.trim() }
+      : {}),
+    ...(typeof data.benchmarkCase === "string" && data.benchmarkCase.trim()
+      ? { benchmarkCase: data.benchmarkCase.trim() }
+      : {}),
+    ...(Number.isFinite(parsedStep) ? { step: parsedStep } : {}),
+    ...(typeof data.model === "string" && data.model.trim() ? { model: data.model.trim() } : {}),
     scores: normalizedScores,
     issues,
   };
@@ -86,6 +97,10 @@ function main() {
       slug: valid.slug,
       chapterId: valid.chapterId,
       evaluator: valid.evaluator,
+      ...(valid.skillVersion ? { skillVersion: valid.skillVersion } : {}),
+      ...(valid.benchmarkCase ? { benchmarkCase: valid.benchmarkCase } : {}),
+      ...(valid.step !== undefined ? { step: valid.step } : {}),
+      ...(valid.model ? { model: valid.model } : {}),
       scores: valid.scores,
       average,
       pass,

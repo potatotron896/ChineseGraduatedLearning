@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { ROOT } from "../../scripts/lib/story-core.mjs";
+import { buildQualityReport } from "../../scripts/build-quality-data.mjs";
 
 export const RESULTS_DIR = path.join(ROOT, "evals/results");
 export const HISTORY_PATH = path.join(RESULTS_DIR, "history.jsonl");
@@ -250,5 +251,10 @@ export function generateMarkdownReport(history) {
 
   const content = lines.join("\n");
   fs.writeFileSync(LATEST_REPORT_PATH, content, "utf8");
+  try {
+    buildQualityReport({ historyRecords: history });
+  } catch (err) {
+    console.warn(`⚠️ Falha ao atualizar src/data/quality-report.json: ${err.message}`);
+  }
   return LATEST_REPORT_PATH;
 }

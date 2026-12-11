@@ -11,6 +11,7 @@
     "story:check": "node scripts/check-story.mjs",
     "eval": "node evals/run.mjs",
     "eval:report": "node evals/run.mjs --report",
+    "quality:build": "node scripts/build-quality-data.mjs",
     "db:migrate": "node scripts/db-migrate.mjs",
     "league:settle": "node scripts/league-settle.mjs"
   },

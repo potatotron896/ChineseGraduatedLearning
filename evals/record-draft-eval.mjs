@@ -112,13 +112,21 @@ function validatePayload(data) {
   const maxAttempts = Number.isFinite(Number(data.maxAttempts)) ? Number(data.maxAttempts) : 3;
   const attempts = data.attempts.map((a, idx) => validateAttempt(a, idx));
   const last = attempts[attempts.length - 1];
-  const step = data.step !== undefined && data.step !== null ? Number(data.step) : null;
+  const rawStep = data.step ?? data.phase;
+  const step = rawStep !== undefined && rawStep !== null && rawStep !== "" ? Number(rawStep) : null;
 
   return {
     slug: data.slug.trim(),
     chapterId: data.chapterId.trim(),
     step: Number.isFinite(step) ? step : null,
     evaluator: String(data.evaluator || "ide-subagents").trim(),
+    ...(typeof data.skillVersion === "string" && data.skillVersion.trim()
+      ? { skillVersion: data.skillVersion.trim() }
+      : {}),
+    ...(typeof data.benchmarkCase === "string" && data.benchmarkCase.trim()
+      ? { benchmarkCase: data.benchmarkCase.trim() }
+      : {}),
+    ...(typeof data.model === "string" && data.model.trim() ? { model: data.model.trim() } : {}),
     maxAttempts,
     attemptsUsed: attempts.length,
     finalPass: last.pass,

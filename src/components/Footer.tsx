@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 
 export function Footer() {
   return (
@@ -7,6 +8,13 @@ export function Footer() {
         <p>
           <span className="font-zh font-medium text-ink">文读</span>{" "}
           <span>WenDu — Leitura Graduada de Mandarim HSK 3.0</span>
+          <span className="mx-2 text-border">·</span>
+          <Link
+            href="/qualidade"
+            className="text-muted hover:text-jade underline underline-offset-4 decoration-border hover:decoration-jade transition-colors"
+          >
+            Qualidade &amp; Evals
+          </Link>
         </p>
         <p>
           Desenvolvido por{" "}
