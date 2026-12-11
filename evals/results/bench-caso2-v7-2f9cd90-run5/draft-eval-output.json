@@ -1,0 +1,106 @@
+{
+  "slug": "bench-caso2-v7-run5",
+  "chapterId": "ch-2",
+  "step": 1.5,
+  "evaluator": "ide-subagents",
+  "maxAttempts": 3,
+  "finalPass": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 3,
+        "sentenceCount": 35,
+        "totalHanzi": 461,
+        "distribution": [
+          { "level": 1, "count": 257, "percentage": 80.6 },
+          { "level": 2, "count": 55, "percentage": 17.2 },
+          { "level": 6, "count": 7, "percentage": 2.2 }
+        ],
+        "warnings": [
+          "HSK 1: 80.6% (meta ≥ 88%)",
+          "HSK 2: 17.2% (meta ≤ 12%)",
+          "HSK 3+: 2.2% (meta ≤ 0%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 1.5,
+        "naturalness": 2.5,
+        "rhythm": 2.5,
+        "criticalPlotHoles": 1,
+        "issues": [
+          { "dimension": "coherence", "detail": "Impossibilidade física/temporal do deslocamento do antagonista na escada sem cruzar com Xiaomei." },
+          { "dimension": "coherence", "detail": "Acústica implausível (ouvir passos no terraço do 1º andar); celular sem bateria sem aviso prévio; falta motivo para o invasor ir ao 6º andar antes da chave." },
+          { "dimension": "naturalness", "detail": "s5, s6, s12, s16, s19, s21, s29, s34 com translationese ou erros de modificador/sujeito oculto." },
+          { "dimension": "rhythm", "detail": "Monotonia estrutural em s10-s18; falta de diálogo/pensamento direto; repetição em s28-s35." }
+        ]
+      },
+      "changesSummary": "Substituído 王叔叔 por 老王, removidos termos fora do léxico, adicionada espera de 10 minutos, aviso prévio de bateria fraca, janela aberta ao lado da mesa, pensamento direto e enxugamento da descida."
+    },
+    {
+      "attempt": 2,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 6,
+        "sentenceCount": 33,
+        "totalHanzi": 436,
+        "distribution": [
+          { "level": 1, "count": 259, "percentage": 79.0 },
+          { "level": 2, "count": 67, "percentage": 20.4 },
+          { "level": 6, "count": 2, "percentage": 0.6 }
+        ],
+        "warnings": [
+          "Frases > 18 hanzi: s12(19)",
+          "Palavra-alvo \"听见\" apareceu 3x (mínimo 5)",
+          "Palavra-alvo \"上去\" apareceu 4x (mínimo 5)",
+          "HSK 1: 79.0% (meta ≥ 88%)",
+          "HSK 2: 20.4% (meta ≤ 12%)",
+          "HSK 3+: 0.6% (meta ≤ 0%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 2.5,
+        "naturalness": 3.5,
+        "rhythm": 3.0,
+        "criticalPlotHoles": 1,
+        "issues": [
+          { "dimension": "coherence", "detail": "Movimentação do antagonista ainda sem explicação de por que foi ao 6º andar antes da chave; Xiaomei não tenta pedir ajuda no térreo; espera de 10 min sem notar bateria." },
+          { "dimension": "naturalness", "detail": "s7 citação intercalada ocidental; s9 porque rígido; s12 redundância 下楼去一楼; s14/s15 repetição de 可是; s25 响了很大一声." },
+          { "dimension": "rhythm", "detail": "s11-s15 lista de fatos com 她……; s25-s30 clímax travado por repetição." }
+        ]
+      },
+      "changesSummary": "Ajustada espera para 20 minutos, explicada ida ao 6º andar antes da chave, adicionadas justificativas de noite tarde/porta trancada no térreo, trocado 可是 por 但是, ajustado s7/s12/s14/s15/s25, removidas palavras desconhecidas e garantido 听见 5x."
+    },
+    {
+      "attempt": 3,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 3,
+        "sentenceCount": 34,
+        "totalHanzi": 433,
+        "distribution": [
+          { "level": 1, "count": 282, "percentage": 83.7 },
+          { "level": 2, "count": 55, "percentage": 16.3 }
+        ],
+        "warnings": [
+          "Palavra-alvo \"上去\" apareceu 4x (mínimo 5)",
+          "HSK 1: 83.7% (meta ≥ 88%)",
+          "HSK 2: 16.3% (meta ≤ 12%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 2.0,
+        "naturalness": 3.5,
+        "rhythm": 3.5,
+        "criticalPlotHoles": 2,
+        "issues": [
+          { "dimension": "coherence", "detail": "Cruzamento na escada / teletransporte do antagonista (s13-s27); motivação de ir ao 6º andar antes da chave (s24); horário 22h10 vs 22h15 da bíblia." },
+          { "dimension": "naturalness", "detail": "s6 看外面, s9 先没, s13 falta 就, s15 才看见快没电了, s17 没听见声音, s22 看进去, s24 那人, s29 不好去叫别人, s34 听见没了声音." },
+          { "dimension": "rhythm", "detail": "s24-s27 excesso de exclamações; s28-s34 lista de obstáculos e repetição antes do gancho." }
+        ]
+      },
+      "changesSummary": ""
+    }
+  ]
+}

@@ -1,12 +1,12 @@
 {
   "meta": {
-    "generatedAt": "2026-12-11T00:31:45.564Z",
+    "generatedAt": "2026-12-11T00:49:28.102Z",
     "latestCommit": "b00ff33",
     "latestDeterministicAt": "2026-12-10T23:01:33.929Z",
     "totalRuns": {
       "deterministic": 1,
-      "qualitative": 3,
-      "draftGate": 1
+      "qualitative": 13,
+      "draftGate": 6
     }
   },
   "summary": {
@@ -4588,16 +4588,16 @@
         "commit": "b9ff84a",
         "date": "2026-12-09 21:40",
         "description": "Refatoração modular: fluxo em 8 etapas, bíblia do mundo (bible.md), rascunho em texto puro (ch-<n>.draft.txt), subagentes revisores independentes (coerência + gramática só com chinês), audioSentenceId automático e validação com scripts/check-story.mjs.",
-        "sampleCount": 1,
-        "qualitativeCount": 1,
+        "sampleCount": 6,
+        "qualitativeCount": 6,
         "draftGateCount": 0,
-        "passRate": 0,
-        "avgScore": 4.25,
+        "passRate": 83.3,
+        "avgScore": 4.45,
         "dimensions": {
-          "naturalness": 4.5,
+          "naturalness": 4.45,
           "coherence": 4.5,
-          "quizQuality": 3.5,
-          "ptAndEtymology": 4.5,
+          "quizQuality": 4.25,
+          "ptAndEtymology": 4.58,
           "rhythm": null
         },
         "draftStats": {
@@ -4607,9 +4607,9 @@
           "firstPassRate": null
         },
         "deltaVsPrevious": {
-          "passRate": 0,
-          "avgScore": 0.87,
-          "naturalness": 1.5,
+          "passRate": 83.3,
+          "avgScore": 1.07,
+          "naturalness": 1.45,
           "coherence": 1
         }
       },
@@ -4619,29 +4619,29 @@
         "commit": null,
         "date": null,
         "description": "Versão registrada em benchmark",
-        "sampleCount": 1,
-        "qualitativeCount": 0,
-        "draftGateCount": 1,
-        "passRate": 0,
-        "avgScore": 3.93,
+        "sampleCount": 11,
+        "qualitativeCount": 5,
+        "draftGateCount": 6,
+        "passRate": 45.5,
+        "avgScore": 3.84,
         "dimensions": {
-          "naturalness": 4.2,
-          "coherence": 3.2,
-          "quizQuality": null,
-          "ptAndEtymology": null,
-          "rhythm": 4.4
+          "naturalness": 3.98,
+          "coherence": 3.49,
+          "quizQuality": 4.4,
+          "ptAndEtymology": 4.4,
+          "rhythm": 3.73
         },
         "draftStats": {
           "avgAttempts": 3,
-          "firstPassWarningsAvg": 6,
-          "finalWarningsAvg": 4,
+          "firstPassWarningsAvg": 5.3,
+          "finalWarningsAvg": 3.2,
           "firstPassRate": 0
         },
         "deltaVsPrevious": {
-          "passRate": 0,
-          "avgScore": -0.32,
-          "naturalness": -0.3,
-          "coherence": -1.3
+          "passRate": -37.8,
+          "avgScore": -0.61,
+          "naturalness": -0.47,
+          "coherence": -1.01
         }
       }
     ],
@@ -4650,19 +4650,34 @@
         "phase": "1.5",
         "phaseLabel": "HSK 1.5",
         "byVersion": {
+          "v6": {
+            "version": "v6",
+            "sampleCount": 5,
+            "passRate": 100,
+            "avgScore": 4.49,
+            "minScore": 4.38,
+            "maxScore": 4.63,
+            "dimensions": {
+              "naturalness": 4.44,
+              "coherence": 4.5,
+              "quizQuality": 4.4,
+              "ptAndEtymology": 4.6,
+              "rhythm": null
+            }
+          },
           "v7": {
             "version": "v7",
-            "sampleCount": 1,
-            "passRate": 0,
-            "avgScore": 3.93,
-            "minScore": 3.93,
-            "maxScore": 3.93,
+            "sampleCount": 11,
+            "passRate": 45.5,
+            "avgScore": 3.84,
+            "minScore": 3,
+            "maxScore": 4.5,
             "dimensions": {
-              "naturalness": 4.2,
-              "coherence": 3.2,
-              "quizQuality": null,
-              "ptAndEtymology": null,
-              "rhythm": 4.4
+              "naturalness": 3.98,
+              "coherence": 3.49,
+              "quizQuality": 4.4,
+              "ptAndEtymology": 4.4,
+              "rhythm": 3.73
             }
           }
         }
@@ -4720,6 +4735,1579 @@
       }
     ],
     "runs": [
+      {
+        "id": "draft-5-bench-caso2-v7-run5-ch-2",
+        "type": "draft-gate",
+        "timestamp": "2026-12-11T00:49:27.779Z",
+        "commit": "22999e2",
+        "slug": "bench-caso2-v7-run5",
+        "chapterId": "ch-2",
+        "skillVersion": "v7",
+        "benchmarkCase": "caso2",
+        "phase": "1.5",
+        "model": "Gemini 4 Hydrogen (Medium)",
+        "evaluator": "ide-subagents",
+        "pass": false,
+        "averageScore": 3,
+        "scores": {
+          "naturalness": 3.5,
+          "coherence": 2,
+          "rhythm": 3.5
+        },
+        "issues": [
+          {
+            "dimension": "coherence",
+            "detail": "Impossibilidade física/temporal do deslocamento do antagonista na escada sem cruzar com Xiaomei."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "Acústica implausível (ouvir passos no terraço do 1º andar); celular sem bateria sem aviso prévio; falta motivo para o invasor ir ao 6º andar antes da chave."
+          },
+          {
+            "dimension": "naturalness",
+            "detail": "s5, s6, s12, s16, s19, s21, s29, s34 com translationese ou erros de modificador/sujeito oculto."
+          },
+          {
+            "dimension": "rhythm",
+            "detail": "Monotonia estrutural em s10-s18; falta de diálogo/pensamento direto; repetição em s28-s35."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "Movimentação do antagonista ainda sem explicação de por que foi ao 6º andar antes da chave; Xiaomei não tenta pedir ajuda no térreo; espera de 10 min sem notar bateria."
+          },
+          {
+            "dimension": "naturalness",
+            "detail": "s7 citação intercalada ocidental; s9 porque rígido; s12 redundância 下楼去一楼; s14/s15 repetição de 可是; s25 响了很大一声."
+          },
+          {
+            "dimension": "rhythm",
+            "detail": "s11-s15 lista de fatos com 她……; s25-s30 clímax travado por repetição."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "Cruzamento na escada / teletransporte do antagonista (s13-s27); motivação de ir ao 6º andar antes da chave (s24); horário 22h10 vs 22h15 da bíblia."
+          },
+          {
+            "dimension": "naturalness",
+            "detail": "s6 看外面, s9 先没, s13 falta 就, s15 才看见快没电了, s17 没听见声音, s22 看进去, s24 那人, s29 不好去叫别人, s34 听见没了声音."
+          },
+          {
+            "dimension": "rhythm",
+            "detail": "s24-s27 excesso de exclamações; s28-s34 lista de obstáculos e repetição antes do gancho."
+          }
+        ],
+        "draftGate": {
+          "attemptsUsed": 3,
+          "maxAttempts": 3,
+          "firstPassWarnings": 3,
+          "finalWarnings": 3,
+          "criticalPlotHoles": 2,
+          "attempts": [
+            {
+              "attempt": 1,
+              "deterministic": {
+                "pass": false,
+                "warningsCount": 3,
+                "sentenceCount": 35,
+                "totalHanzi": 461,
+                "distribution": [
+                  {
+                    "level": 1,
+                    "count": 257,
+                    "percentage": 80.6
+                  },
+                  {
+                    "level": 2,
+                    "count": 55,
+                    "percentage": 17.2
+                  },
+                  {
+                    "level": 6,
+                    "count": 7,
+                    "percentage": 2.2
+                  }
+                ],
+                "warnings": [
+                  "HSK 1: 80.6% (meta ≥ 88%)",
+                  "HSK 2: 17.2% (meta ≤ 12%)",
+                  "HSK 3+: 2.2% (meta ≤ 0%)"
+                ]
+              },
+              "qualitative": {
+                "coherence": 1.5,
+                "naturalness": 2.5,
+                "rhythm": 2.5,
+                "average": 2.17,
+                "criticalPlotHoles": 1,
+                "pass": false,
+                "issues": [
+                  {
+                    "dimension": "coherence",
+                    "detail": "Impossibilidade física/temporal do deslocamento do antagonista na escada sem cruzar com Xiaomei."
+                  },
+                  {
+                    "dimension": "coherence",
+                    "detail": "Acústica implausível (ouvir passos no terraço do 1º andar); celular sem bateria sem aviso prévio; falta motivo para o invasor ir ao 6º andar antes da chave."
+                  },
+                  {
+                    "dimension": "naturalness",
+                    "detail": "s5, s6, s12, s16, s19, s21, s29, s34 com translationese ou erros de modificador/sujeito oculto."
+                  },
+                  {
+                    "dimension": "rhythm",
+                    "detail": "Monotonia estrutural em s10-s18; falta de diálogo/pensamento direto; repetição em s28-s35."
+                  }
+                ]
+              },
+              "pass": false,
+              "changesSummary": "Substituído 王叔叔 por 老王, removidos termos fora do léxico, adicionada espera de 10 minutos, aviso prévio de bateria fraca, janela aberta ao lado da mesa, pensamento direto e enxugamento da descida."
+            },
+            {
+              "attempt": 2,
+              "deterministic": {
+                "pass": false,
+                "warningsCount": 6,
+                "sentenceCount": 33,
+                "totalHanzi": 436,
+                "distribution": [
+                  {
+                    "level": 1,
+                    "count": 259,
+                    "percentage": 79
+                  },
+                  {
+                    "level": 2,
+                    "count": 67,
+                    "percentage": 20.4
+                  },
+                  {
+                    "level": 6,
+                    "count": 2,
+                    "percentage": 0.6
+                  }
+                ],
+                "warnings": [
+                  "Frases > 18 hanzi: s12(19)",
+                  "Palavra-alvo \"听见\" apareceu 3x (mínimo 5)",
+                  "Palavra-alvo \"上去\" apareceu 4x (mínimo 5)",
+                  "HSK 1: 79.0% (meta ≥ 88%)",
+                  "HSK 2: 20.4% (meta ≤ 12%)",
+                  "HSK 3+: 0.6% (meta ≤ 0%)"
+                ]
+              },
+              "qualitative": {
+                "coherence": 2.5,
+                "naturalness": 3.5,
+                "rhythm": 3,
+                "average": 3,
+                "criticalPlotHoles": 1,
+                "pass": false,
+                "issues": [
+                  {
+                    "dimension": "coherence",
+                    "detail": "Movimentação do antagonista ainda sem explicação de por que foi ao 6º andar antes da chave; Xiaomei não tenta pedir ajuda no térreo; espera de 10 min sem notar bateria."
+                  },
+                  {
+                    "dimension": "naturalness",
+                    "detail": "s7 citação intercalada ocidental; s9 porque rígido; s12 redundância 下楼去一楼; s14/s15 repetição de 可是; s25 响了很大一声."
+                  },
+                  {
+                    "dimension": "rhythm",
+                    "detail": "s11-s15 lista de fatos com 她……; s25-s30 clímax travado por repetição."
+                  }
+                ]
+              },
+              "pass": false,
+              "changesSummary": "Ajustada espera para 20 minutos, explicada ida ao 6º andar antes da chave, adicionadas justificativas de noite tarde/porta trancada no térreo, trocado 可是 por 但是, ajustado s7/s12/s14/s15/s25, removidas palavras desconhecidas e garantido 听见 5x."
+            },
+            {
+              "attempt": 3,
+              "deterministic": {
+                "pass": false,
+                "warningsCount": 3,
+                "sentenceCount": 34,
+                "totalHanzi": 433,
+                "distribution": [
+                  {
+                    "level": 1,
+                    "count": 282,
+                    "percentage": 83.7
+                  },
+                  {
+                    "level": 2,
+                    "count": 55,
+                    "percentage": 16.3
+                  }
+                ],
+                "warnings": [
+                  "Palavra-alvo \"上去\" apareceu 4x (mínimo 5)",
+                  "HSK 1: 83.7% (meta ≥ 88%)",
+                  "HSK 2: 16.3% (meta ≤ 12%)"
+                ]
+              },
+              "qualitative": {
+                "coherence": 2,
+                "naturalness": 3.5,
+                "rhythm": 3.5,
+                "average": 3,
+                "criticalPlotHoles": 2,
+                "pass": false,
+                "issues": [
+                  {
+                    "dimension": "coherence",
+                    "detail": "Cruzamento na escada / teletransporte do antagonista (s13-s27); motivação de ir ao 6º andar antes da chave (s24); horário 22h10 vs 22h15 da bíblia."
+                  },
+                  {
+                    "dimension": "naturalness",
+                    "detail": "s6 看外面, s9 先没, s13 falta 就, s15 才看见快没电了, s17 没听见声音, s22 看进去, s24 那人, s29 不好去叫别人, s34 听见没了声音."
+                  },
+                  {
+                    "dimension": "rhythm",
+                    "detail": "s24-s27 excesso de exclamações; s28-s34 lista de obstáculos e repetição antes do gancho."
+                  }
+                ]
+              },
+              "pass": false,
+              "changesSummary": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "draft-4-bench-caso2-v7-run4-ch-2",
+        "type": "draft-gate",
+        "timestamp": "2026-12-11T00:49:27.276Z",
+        "commit": "22999e2",
+        "slug": "bench-caso2-v7-run4",
+        "chapterId": "ch-2",
+        "skillVersion": "v7",
+        "benchmarkCase": "caso2",
+        "phase": "1.5",
+        "model": "Gemini 4 Hydrogen (Medium)",
+        "evaluator": "ide-subagents",
+        "pass": false,
+        "averageScore": 3.17,
+        "scores": {
+          "naturalness": 3.5,
+          "coherence": 2.5,
+          "rhythm": 3.5
+        },
+        "issues": [
+          {
+            "dimension": "coherence",
+            "detail": "s2/s32-36: linha do tempo do invasor no 6º andar até bater a porta do terraço."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s26/s37: bateria do celular morre subitamente sem aviso prévio."
+          },
+          {
+            "dimension": "naturalness",
+            "detail": "s14/s18/s28/s29: 没有电梯, 听了一听, 锁在桌子上, 上去楼顶."
+          },
+          {
+            "dimension": "rhythm",
+            "detail": "s8-s15: excesso de exposição logística logo após o gancho inicial."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s30-33: invasor esperando no escuro sem abrir o terraço antes."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s29-30: certeza de que o barulho no 1º andar veio da porta do terraço."
+          },
+          {
+            "dimension": "naturalness",
+            "detail": "s15/s19/s21/s31: 走进楼里, 房间前面, 开了一点, comma splice em s31."
+          },
+          {
+            "dimension": "rhythm",
+            "detail": "s3-s5 exposição precoce e s31-s33 clímax superexplicado."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s2-s4/s27/s30-31: invasor esperando no 6º andar até Xiaomei descer sem motivo forte para não subir ao terraço antes."
+          },
+          {
+            "dimension": "naturalness",
+            "detail": "s11/s13/s27/s33: 现在十点以后, 黑黑的楼, 很上面, 黑着."
+          },
+          {
+            "dimension": "rhythm",
+            "detail": "s7-s11 bloco expositivo estático e s28-s31 dedução em 4 frases."
+          }
+        ],
+        "draftGate": {
+          "attemptsUsed": 3,
+          "maxAttempts": 3,
+          "firstPassWarnings": 5,
+          "finalWarnings": 3,
+          "criticalPlotHoles": 1,
+          "attempts": [
+            {
+              "attempt": 1,
+              "deterministic": {
+                "pass": false,
+                "warningsCount": 5,
+                "sentenceCount": 38,
+                "totalHanzi": 497,
+                "distribution": [
+                  {
+                    "level": 1,
+                    "count": 260,
+                    "percentage": 78.8
+                  },
+                  {
+                    "level": 2,
+                    "count": 61,
+                    "percentage": 18.5
+                  },
+                  {
+                    "level": 3,
+                    "count": 1,
+                    "percentage": 0.3
+                  },
+                  {
+                    "level": 6,
+                    "count": 8,
+                    "percentage": 2.4
+                  }
+                ],
+                "warnings": [
+                  "Frases > 18 hanzi: s5(20)",
+                  "Palavra-alvo \"上去\" apareceu 4x (mínimo 5)",
+                  "HSK 1: 78.8% (meta ≥ 88%)",
+                  "HSK 2: 18.5% (meta ≤ 12%)",
+                  "HSK 3+: 2.7% (meta ≤ 0%)"
+                ]
+              },
+              "qualitative": {
+                "coherence": 3,
+                "naturalness": 3,
+                "rhythm": 3,
+                "average": 3,
+                "criticalPlotHoles": 0,
+                "pass": false,
+                "issues": [
+                  {
+                    "dimension": "coherence",
+                    "detail": "s2/s32-36: linha do tempo do invasor no 6º andar até bater a porta do terraço."
+                  },
+                  {
+                    "dimension": "coherence",
+                    "detail": "s26/s37: bateria do celular morre subitamente sem aviso prévio."
+                  },
+                  {
+                    "dimension": "naturalness",
+                    "detail": "s14/s18/s28/s29: 没有电梯, 听了一听, 锁在桌子上, 上去楼顶."
+                  },
+                  {
+                    "dimension": "rhythm",
+                    "detail": "s8-s15: excesso de exposição logística logo após o gancho inicial."
+                  }
+                ]
+              },
+              "pass": false,
+              "changesSummary": "Espaçamento de palavras compostas, redução de vocabulário HSK 2/3+, inclusão de 5ª ocorrência de 上去, antecipação da bateria fraca e condensação da exposição inicial."
+            },
+            {
+              "attempt": 2,
+              "deterministic": {
+                "pass": false,
+                "warningsCount": 3,
+                "sentenceCount": 35,
+                "totalHanzi": 424,
+                "distribution": [
+                  {
+                    "level": 1,
+                    "count": 271,
+                    "percentage": 84.4
+                  },
+                  {
+                    "level": 2,
+                    "count": 44,
+                    "percentage": 13.7
+                  },
+                  {
+                    "level": 6,
+                    "count": 6,
+                    "percentage": 1.9
+                  }
+                ],
+                "warnings": [
+                  "HSK 1: 84.4% (meta ≥ 88%)",
+                  "HSK 2: 13.7% (meta ≤ 12%)",
+                  "HSK 3+: 1.9% (meta ≤ 0%)"
+                ]
+              },
+              "qualitative": {
+                "coherence": 3,
+                "naturalness": 3.8,
+                "rhythm": 3.5,
+                "average": 3.43,
+                "criticalPlotHoles": 0,
+                "pass": false,
+                "issues": [
+                  {
+                    "dimension": "coherence",
+                    "detail": "s30-33: invasor esperando no escuro sem abrir o terraço antes."
+                  },
+                  {
+                    "dimension": "coherence",
+                    "detail": "s29-30: certeza de que o barulho no 1º andar veio da porta do terraço."
+                  },
+                  {
+                    "dimension": "naturalness",
+                    "detail": "s15/s19/s21/s31: 走进楼里, 房间前面, 开了一点, comma splice em s31."
+                  },
+                  {
+                    "dimension": "rhythm",
+                    "detail": "s3-s5 exposição precoce e s31-s33 clímax superexplicado."
+                  }
+                ]
+              },
+              "pass": false,
+              "changesSummary": "Substituídos termos desconhecidos (王叔叔→王先生, 躲, 邻居家), removidos termos HSK 2 excedentes, movida a reação imediata para logo após os passos no 6º andar, corrigidos 门前/开着一点/走下楼 e explicada a espera do invasor."
+            },
+            {
+              "attempt": 3,
+              "deterministic": {
+                "pass": false,
+                "warningsCount": 3,
+                "sentenceCount": 34,
+                "totalHanzi": 397,
+                "distribution": [
+                  {
+                    "level": 1,
+                    "count": 275,
+                    "percentage": 85.7
+                  },
+                  {
+                    "level": 2,
+                    "count": 46,
+                    "percentage": 14.3
+                  }
+                ],
+                "warnings": [
+                  "Palavra-alvo \"听见\" apareceu 4x (mínimo 5)",
+                  "HSK 1: 85.7% (meta ≥ 88%)",
+                  "HSK 2: 14.3% (meta ≤ 12%)"
+                ]
+              },
+              "qualitative": {
+                "coherence": 2.5,
+                "naturalness": 3.5,
+                "rhythm": 3.5,
+                "average": 3.17,
+                "criticalPlotHoles": 1,
+                "pass": false,
+                "issues": [
+                  {
+                    "dimension": "coherence",
+                    "detail": "s2-s4/s27/s30-31: invasor esperando no 6º andar até Xiaomei descer sem motivo forte para não subir ao terraço antes."
+                  },
+                  {
+                    "dimension": "naturalness",
+                    "detail": "s11/s13/s27/s33: 现在十点以后, 黑黑的楼, 很上面, 黑着."
+                  },
+                  {
+                    "dimension": "rhythm",
+                    "detail": "s7-s11 bloco expositivo estático e s28-s31 dedução em 4 frases."
+                  }
+                ]
+              },
+              "pass": false,
+              "changesSummary": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "draft-3-bench-caso2-v7-run3-ch-2",
+        "type": "draft-gate",
+        "timestamp": "2026-12-11T00:49:26.904Z",
+        "commit": "22999e2",
+        "slug": "bench-caso2-v7-run3",
+        "chapterId": "ch-2",
+        "skillVersion": "v7",
+        "benchmarkCase": "caso2",
+        "phase": "1.5",
+        "model": "Gemini 4 Hydrogen (Medium)",
+        "evaluator": "ide-subagents",
+        "pass": false,
+        "averageScore": 3.73,
+        "scores": {
+          "naturalness": 3.5,
+          "coherence": 4.2,
+          "rhythm": 3.5
+        },
+        "issues": [
+          {
+            "dimension": "coherence",
+            "detail": "s2-s7, s16-s26, s29-s30: Linha do tempo e paradeiro impossível do invasor (quebra a história)."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s24-s27: Acústica improvável do terraço até o lado de fora do térreo (incomoda)."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s14-s16, s32-s35: Esquecer celular e cogitar subir no escuro é forçado (incomoda)."
+          },
+          {
+            "dimension": "naturalness",
+            "detail": "s6, s7, s9, s15, s18, s19, s35: Conectivos de livro didático, 没有电梯/没有灯 em vez de 不开/没开灯 e 楼上楼下."
+          },
+          {
+            "dimension": "rhythm",
+            "detail": "s10-s15 bloco expositivo longo e s28-s31 repetição pós-clímax."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s13-s27: Deslocamento do invasor sem cruzar com Xiaomei na escada (quebra a história)."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s11, s18-s20: Falta explicação de que a chave ficava visível na mesa."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s8 vs s28: Celular sem bateria descoberto só no fim por conveniência."
+          },
+          {
+            "dimension": "naturalness",
+            "detail": "s8, s10 (顶门), s11 (去玩), s13 (电梯不开), s14 (走下一楼), s17, s18, s23, s27, s29, s30."
+          },
+          {
+            "dimension": "rhythm",
+            "detail": "s8-s13 exposição longa, s25-s27 repetição no clímax, falta pensamento direto."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s9-s10: Motivo duplo para não chamar polícia (incomoda); s14-s17: visibilidade da mesa no escuro (detalhe); s31-s33: hesitação em subir (incomoda)."
+          },
+          {
+            "dimension": "naturalness",
+            "detail": "s3, s5, s8, s9, s11, s16, s18/s19/s21/s26 (蓝钥匙->蓝色的钥匙), s24, s27 (上去楼顶了 erro gramatical), s28, s31 (听见...很静)."
+          },
+          {
+            "dimension": "rhythm",
+            "detail": "s8-s10 e s16-s19 expositivos, s11-s19 extensão uniforme, s26-s29 repetição no clímax."
+          }
+        ],
+        "draftGate": {
+          "attemptsUsed": 3,
+          "maxAttempts": 3,
+          "firstPassWarnings": 6,
+          "finalWarnings": 3,
+          "criticalPlotHoles": 0,
+          "attempts": [
+            {
+              "attempt": 1,
+              "deterministic": {
+                "pass": false,
+                "warningsCount": 6,
+                "sentenceCount": 35,
+                "totalHanzi": 514,
+                "distribution": [
+                  {
+                    "level": 1,
+                    "count": 255,
+                    "percentage": 74.3
+                  },
+                  {
+                    "level": 2,
+                    "count": 80,
+                    "percentage": 23.3
+                  },
+                  {
+                    "level": 3,
+                    "count": 1,
+                    "percentage": 0.3
+                  },
+                  {
+                    "level": 6,
+                    "count": 7,
+                    "percentage": 2
+                  }
+                ],
+                "warnings": [
+                  "Caracteres: 514 (meta HSK 1.5: 350-500)",
+                  "Frases > 18 hanzi: s3(23), s11(23), s12(20), s15(20)",
+                  "Palavra-alvo \"上去\" apareceu 4x (mínimo 5)",
+                  "HSK 1: 74.3% (meta ≥ 88%)",
+                  "HSK 2: 23.3% (meta ≤ 12%)",
+                  "HSK 3+: 2.3% (meta ≤ 0%)"
+                ]
+              },
+              "qualitative": {
+                "coherence": 2.5,
+                "naturalness": 3.5,
+                "rhythm": 3.5,
+                "average": 3.17,
+                "criticalPlotHoles": 1,
+                "pass": false,
+                "issues": [
+                  {
+                    "dimension": "coherence",
+                    "detail": "s2-s7, s16-s26, s29-s30: Linha do tempo e paradeiro impossível do invasor (quebra a história)."
+                  },
+                  {
+                    "dimension": "coherence",
+                    "detail": "s24-s27: Acústica improvável do terraço até o lado de fora do térreo (incomoda)."
+                  },
+                  {
+                    "dimension": "coherence",
+                    "detail": "s14-s16, s32-s35: Esquecer celular e cogitar subir no escuro é forçado (incomoda)."
+                  },
+                  {
+                    "dimension": "naturalness",
+                    "detail": "s6, s7, s9, s15, s18, s19, s35: Conectivos de livro didático, 没有电梯/没有灯 em vez de 不开/没开灯 e 楼上楼下."
+                  },
+                  {
+                    "dimension": "rhythm",
+                    "detail": "s10-s15 bloco expositivo longo e s28-s31 repetição pós-clímax."
+                  }
+                ]
+              },
+              "pass": false,
+              "changesSummary": "Reduzido tamanho para 33 frases / 429 hanzi (todas <= 18 hanzi exceto s3/s10), substituído translationese em s6/s7/s15/s18/s19/s35, ajustada posição interna na janela do térreo e reduzidos termos HSK 2/3."
+            },
+            {
+              "attempt": 2,
+              "deterministic": {
+                "pass": false,
+                "warningsCount": 5,
+                "sentenceCount": 33,
+                "totalHanzi": 429,
+                "distribution": [
+                  {
+                    "level": 1,
+                    "count": 264,
+                    "percentage": 82.2
+                  },
+                  {
+                    "level": 2,
+                    "count": 52,
+                    "percentage": 16.2
+                  },
+                  {
+                    "level": 6,
+                    "count": 5,
+                    "percentage": 1.6
+                  }
+                ],
+                "warnings": [
+                  "Frases > 18 hanzi: s3(20), s10(19)",
+                  "Palavra-alvo \"上去\" apareceu 4x (mínimo 5)",
+                  "HSK 1: 82.2% (meta ≥ 88%)",
+                  "HSK 2: 16.2% (meta ≤ 12%)",
+                  "HSK 3+: 1.6% (meta ≤ 0%)"
+                ]
+              },
+              "qualitative": {
+                "coherence": 2.5,
+                "naturalness": 3.5,
+                "rhythm": 3.5,
+                "average": 3.17,
+                "criticalPlotHoles": 1,
+                "pass": false,
+                "issues": [
+                  {
+                    "dimension": "coherence",
+                    "detail": "s13-s27: Deslocamento do invasor sem cruzar com Xiaomei na escada (quebra a história)."
+                  },
+                  {
+                    "dimension": "coherence",
+                    "detail": "s11, s18-s20: Falta explicação de que a chave ficava visível na mesa."
+                  },
+                  {
+                    "dimension": "coherence",
+                    "detail": "s8 vs s28: Celular sem bateria descoberto só no fim por conveniência."
+                  },
+                  {
+                    "dimension": "naturalness",
+                    "detail": "s8, s10 (顶门), s11 (去玩), s13 (电梯不开), s14 (走下一楼), s17, s18, s23, s27, s29, s30."
+                  },
+                  {
+                    "dimension": "rhythm",
+                    "detail": "s8-s13 exposição longa, s25-s27 repetição no clímax, falta pensamento direto."
+                  }
+                ]
+              },
+              "pass": false,
+              "changesSummary": "Substituído 王叔叔 por 老王 (HSK 1 no léxico) e 十点十五分 por 十点多 para zerar palavras desconhecidas; corrigidos 顶门->楼顶的门, 去玩->走, 电梯不开->电梯停了, 走下一楼->走到一楼; plantada falta de bateria e chave na mesa; adicionados pensamentos diretos e frases curtas."
+            },
+            {
+              "attempt": 3,
+              "deterministic": {
+                "pass": false,
+                "warningsCount": 3,
+                "sentenceCount": 33,
+                "totalHanzi": 392,
+                "distribution": [
+                  {
+                    "level": 1,
+                    "count": 250,
+                    "percentage": 84.7
+                  },
+                  {
+                    "level": 2,
+                    "count": 45,
+                    "percentage": 15.3
+                  }
+                ],
+                "warnings": [
+                  "Palavra-alvo \"听见\" apareceu 3x (mínimo 5)",
+                  "HSK 1: 84.7% (meta ≥ 88%)",
+                  "HSK 2: 15.3% (meta ≤ 12%)"
+                ]
+              },
+              "qualitative": {
+                "coherence": 4.2,
+                "naturalness": 3.5,
+                "rhythm": 3.5,
+                "average": 3.73,
+                "criticalPlotHoles": 0,
+                "pass": false,
+                "issues": [
+                  {
+                    "dimension": "coherence",
+                    "detail": "s9-s10: Motivo duplo para não chamar polícia (incomoda); s14-s17: visibilidade da mesa no escuro (detalhe); s31-s33: hesitação em subir (incomoda)."
+                  },
+                  {
+                    "dimension": "naturalness",
+                    "detail": "s3, s5, s8, s9, s11, s16, s18/s19/s21/s26 (蓝钥匙->蓝色的钥匙), s24, s27 (上去楼顶了 erro gramatical), s28, s31 (听见...很静)."
+                  },
+                  {
+                    "dimension": "rhythm",
+                    "detail": "s8-s10 e s16-s19 expositivos, s11-s19 extensão uniforme, s26-s29 repetição no clímax."
+                  }
+                ]
+              },
+              "pass": false,
+              "changesSummary": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "draft-2-bench-caso2-v7-run2-ch-2",
+        "type": "draft-gate",
+        "timestamp": "2026-12-11T00:49:26.568Z",
+        "commit": "22999e2",
+        "slug": "bench-caso2-v7-run2",
+        "chapterId": "ch-2",
+        "skillVersion": "v7",
+        "benchmarkCase": "caso2",
+        "phase": "1.5",
+        "model": "Gemini 4 Hydrogen (Medium)",
+        "evaluator": "ide-subagents",
+        "pass": false,
+        "averageScore": 3.4,
+        "scores": {
+          "naturalness": 3.8,
+          "coherence": 2.5,
+          "rhythm": 3.9
+        },
+        "issues": [
+          {
+            "dimension": "coherence",
+            "detail": "s34, s36, s38: protagonista no 1º andar com invasor no prédio não tem justificativa para não sair pela porta da rua ou pedir ajuda."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s35 vs s15, s24: celular descarrega subitamente sem aviso prévio de bateria baixa."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s21 vs s6: chama 王叔叔 mesmo sabendo que ele está viajando."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s28-s29, s37: ouvir passos do 6º andar/terraço estando no 1º andar é implausível."
+          },
+          {
+            "dimension": "naturalness",
+            "detail": "s3, s5, s6, s8, s10, s11, s14, s18, s19, s23, s26, s31, s35, s36, s37, s38: translationese (电梯不开, 叫警察, 开着一点儿), erro de 也/吗+还是 e s5/s6 acima de 18 hanzi."
+          },
+          {
+            "dimension": "rhythm",
+            "detail": "s12-s18 lento/expositivo; s30-s33 esfria o clímax explicando o óbvio."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s4, s15, s18-s19, s30-s33: contradição cronológica — alguém estava no 6º andar às 22h15, mas s32 diz que pegou a chave no 1º andar agora há pouco e já subiu sem cruzar na escada."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s34-s39: protagonista no térreo não bate na porta de nenhum vizinho antes de cogitar subir sozinha."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s35: regra do portão principal trancado introduzida sem aviso prévio."
+          },
+          {
+            "dimension": "naturalness",
+            "detail": "s2-s7, s11-s12, s18-s20, s24-s26, s30, s32, s38-s39: 蓝钥匙 sem 的, 这个老楼, 听见自己在走路, 房间门前."
+          },
+          {
+            "dimension": "rhythm",
+            "detail": "s1-s8 acumula exposição antes da ação; repetição de 这时/现在."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s8-s13 e s15: sai de casa sabendo da bateria baixa sem ligar a descida à suspeita do terraço."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s37: afirma que a porta do 6º andar ficou mal fechada sem ter mostrado isso quando ela saiu."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s34: apenas chama no corredor durante chuva forte em vez de bater nas portas dos vizinhos."
+          },
+          {
+            "dimension": "naturalness",
+            "detail": "s3, s5, s10, s11, s16, s22, s23, s25, s33, s34, s36: 每天 na mesa (usar 平时), 没人说话 (usar 没人回答), 听见外面的雨 (usar 雨声)."
+          },
+          {
+            "dimension": "rhythm",
+            "detail": "s1-s3 e s10-s12 expositivos; s31-s32 apressados após o clímax."
+          }
+        ],
+        "draftGate": {
+          "attemptsUsed": 3,
+          "maxAttempts": 3,
+          "firstPassWarnings": 5,
+          "finalWarnings": 3,
+          "criticalPlotHoles": 2,
+          "attempts": [
+            {
+              "attempt": 1,
+              "deterministic": {
+                "pass": false,
+                "warningsCount": 5,
+                "sentenceCount": 38,
+                "totalHanzi": 478,
+                "distribution": [
+                  {
+                    "level": 1,
+                    "count": 256,
+                    "percentage": 77.6
+                  },
+                  {
+                    "level": 2,
+                    "count": 67,
+                    "percentage": 20.3
+                  },
+                  {
+                    "level": 6,
+                    "count": 7,
+                    "percentage": 2.1
+                  }
+                ],
+                "warnings": [
+                  "Frases > 18 hanzi: s5(22), s6(20)",
+                  "Palavra-alvo \"听见\" apareceu 4x (mínimo 5)",
+                  "HSK 1: 77.6% (meta ≥ 88%)",
+                  "HSK 2: 20.3% (meta ≤ 12%)",
+                  "HSK 3+: 2.1% (meta ≤ 0%)"
+                ]
+              },
+              "qualitative": {
+                "coherence": 2.5,
+                "naturalness": 3.2,
+                "rhythm": 3.5,
+                "average": 3.07,
+                "criticalPlotHoles": 2,
+                "pass": false,
+                "issues": [
+                  {
+                    "dimension": "coherence",
+                    "detail": "s34, s36, s38: protagonista no 1º andar com invasor no prédio não tem justificativa para não sair pela porta da rua ou pedir ajuda."
+                  },
+                  {
+                    "dimension": "coherence",
+                    "detail": "s35 vs s15, s24: celular descarrega subitamente sem aviso prévio de bateria baixa."
+                  },
+                  {
+                    "dimension": "coherence",
+                    "detail": "s21 vs s6: chama 王叔叔 mesmo sabendo que ele está viajando."
+                  },
+                  {
+                    "dimension": "coherence",
+                    "detail": "s28-s29, s37: ouvir passos do 6º andar/terraço estando no 1º andar é implausível."
+                  },
+                  {
+                    "dimension": "naturalness",
+                    "detail": "s3, s5, s6, s8, s10, s11, s14, s18, s19, s23, s26, s31, s35, s36, s37, s38: translationese (电梯不开, 叫警察, 开着一点儿), erro de 也/吗+还是 e s5/s6 acima de 18 hanzi."
+                  },
+                  {
+                    "dimension": "rhythm",
+                    "detail": "s12-s18 lento/expositivo; s30-s33 esfria o clímax explicando o óbvio."
+                  }
+                ]
+              },
+              "pass": false,
+              "changesSummary": "Substituído 王叔叔 por 王先生, 旅游 por 去北京, 猫 por 小狗; separadas palavras com espaços; plantada bateria fraca em s16; justificado portão fechado em s35; corrigidos 电梯停了, 给警察打电话, 门前 e frases >18 hanzi."
+            },
+            {
+              "attempt": 2,
+              "deterministic": {
+                "pass": false,
+                "warningsCount": 3,
+                "sentenceCount": 39,
+                "totalHanzi": 461,
+                "distribution": [
+                  {
+                    "level": 1,
+                    "count": 316,
+                    "percentage": 86.8
+                  },
+                  {
+                    "level": 2,
+                    "count": 48,
+                    "percentage": 13.2
+                  }
+                ],
+                "warnings": [
+                  "Palavra-alvo \"听见\" apareceu 4x (mínimo 5)",
+                  "HSK 1: 86.8% (meta ≥ 88%)",
+                  "HSK 2: 13.2% (meta ≤ 12%)"
+                ]
+              },
+              "qualitative": {
+                "coherence": 2.5,
+                "naturalness": 3.5,
+                "rhythm": 3.8,
+                "average": 3.27,
+                "criticalPlotHoles": 2,
+                "pass": false,
+                "issues": [
+                  {
+                    "dimension": "coherence",
+                    "detail": "s4, s15, s18-s19, s30-s33: contradição cronológica — alguém estava no 6º andar às 22h15, mas s32 diz que pegou a chave no 1º andar agora há pouco e já subiu sem cruzar na escada."
+                  },
+                  {
+                    "dimension": "coherence",
+                    "detail": "s34-s39: protagonista no térreo não bate na porta de nenhum vizinho antes de cogitar subir sozinha."
+                  },
+                  {
+                    "dimension": "coherence",
+                    "detail": "s35: regra do portão principal trancado introduzida sem aviso prévio."
+                  },
+                  {
+                    "dimension": "naturalness",
+                    "detail": "s2-s7, s11-s12, s18-s20, s24-s26, s30, s32, s38-s39: 蓝钥匙 sem 的, 这个老楼, 听见自己在走路, 房间门前."
+                  },
+                  {
+                    "dimension": "rhythm",
+                    "detail": "s1-s8 acumula exposição antes da ação; repetição de 这时/现在."
+                  }
+                ]
+              },
+              "pass": false,
+              "changesSummary": "Corrigida cronologia (chave levada antes das 22h); adicionada chuva forte fora e tentativa de chamar vizinhos em s34-s35; justificada subida pela porta do 6º andar mal fechada; antecipada ação na abertura (s4-s9); corrigidos 蓝色的钥匙, 往里面看, 黑黑的楼梯."
+            },
+            {
+              "attempt": 3,
+              "deterministic": {
+                "pass": false,
+                "warningsCount": 3,
+                "sentenceCount": 39,
+                "totalHanzi": 469,
+                "distribution": [
+                  {
+                    "level": 1,
+                    "count": 318,
+                    "percentage": 86.4
+                  },
+                  {
+                    "level": 2,
+                    "count": 50,
+                    "percentage": 13.6
+                  }
+                ],
+                "warnings": [
+                  "Palavra-alvo \"听见\" apareceu 4x (mínimo 5)",
+                  "HSK 1: 86.4% (meta ≥ 88%)",
+                  "HSK 2: 13.6% (meta ≤ 12%)"
+                ]
+              },
+              "qualitative": {
+                "coherence": 2.5,
+                "naturalness": 3.8,
+                "rhythm": 3.9,
+                "average": 3.4,
+                "criticalPlotHoles": 2,
+                "pass": false,
+                "issues": [
+                  {
+                    "dimension": "coherence",
+                    "detail": "s8-s13 e s15: sai de casa sabendo da bateria baixa sem ligar a descida à suspeita do terraço."
+                  },
+                  {
+                    "dimension": "coherence",
+                    "detail": "s37: afirma que a porta do 6º andar ficou mal fechada sem ter mostrado isso quando ela saiu."
+                  },
+                  {
+                    "dimension": "coherence",
+                    "detail": "s34: apenas chama no corredor durante chuva forte em vez de bater nas portas dos vizinhos."
+                  },
+                  {
+                    "dimension": "naturalness",
+                    "detail": "s3, s5, s10, s11, s16, s22, s23, s25, s33, s34, s36: 每天 na mesa (usar 平时), 没人说话 (usar 没人回答), 听见外面的雨 (usar 雨声)."
+                  },
+                  {
+                    "dimension": "rhythm",
+                    "detail": "s1-s3 e s10-s12 expositivos; s31-s32 apressados após o clímax."
+                  }
+                ]
+              },
+              "pass": false,
+              "changesSummary": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "draft-1-bench-caso2-v7-run1-ch-2",
+        "type": "draft-gate",
+        "timestamp": "2026-12-11T00:49:26.196Z",
+        "commit": "22999e2",
+        "slug": "bench-caso2-v7-run1",
+        "chapterId": "ch-2",
+        "skillVersion": "v7",
+        "benchmarkCase": "caso2",
+        "phase": "1.5",
+        "model": "Gemini 4 Hydrogen (Medium)",
+        "evaluator": "ide-subagents",
+        "pass": false,
+        "averageScore": 3.13,
+        "scores": {
+          "naturalness": 3.8,
+          "coherence": 2,
+          "rhythm": 3.6
+        },
+        "issues": [
+          {
+            "dimension": "coherence",
+            "detail": "s11–s15: falta nexo causal explícito para descer ao 1º andar."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s2, s20, s30–s33: cronologia do antagonista forçada entre o 6º andar e o terraço."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s26, s35: celular descarregar sem preparação prévia no texto."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s35–s36: dilema de subir 6 andares no escuro contra a própria segurança."
+          },
+          {
+            "dimension": "naturalness",
+            "detail": "s10, s35: 叫警察 é translationese; usar 给警察打电话."
+          },
+          {
+            "dimension": "naturalness",
+            "detail": "s15, s34: 下去一楼 e 上去楼顶 são agramaticais com objeto direto de lugar."
+          },
+          {
+            "dimension": "naturalness",
+            "detail": "s17, s24, s25, s28, s33: 没有电梯, 开着一点, 晚上的风, 凉了下来 e posição de 刚才 soam literais."
+          },
+          {
+            "dimension": "rhythm",
+            "detail": "s9–s18: exposição excessiva e conectivos pesados quebram a tensão."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s2, s20, s32, s34: cronologia do invasor ainda soa forçada ao afirmar que pegou a chave há pouco."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s6, s22, s38: falta mostrar que vizinhos do 1º andar dormem e ajustar dilema final."
+          },
+          {
+            "dimension": "naturalness",
+            "detail": "s27: 她用手机的亮看房间里 é erro grave (亮 não é substantivo)."
+          },
+          {
+            "dimension": "naturalness",
+            "detail": "s5, s10, s18, s20, s23, s25, s26, s31: ajustes menores de colocação e conectivos."
+          },
+          {
+            "dimension": "rhythm",
+            "detail": "s9–s15: bloco expositivo ainda longo; s24–s29 repete sujeito 她."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s2, s14, s17, s27, s29: linha temporal/espacial impossível do antagonista entre 6º andar, escada e 1º andar."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s2, s6: contradição com a bíblia sobre haver apenas um apartamento no 6º andar."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s19, s26–s27: som da porta do terraço ouvido do 1º andar sem preparação."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s10, s22, s32: bateria do celular acaba justo na hora de ligar."
+          },
+          {
+            "dimension": "coherence",
+            "detail": "s33, s36: ignora bater na porta de um vizinho no 1º andar."
+          },
+          {
+            "dimension": "naturalness",
+            "detail": "s10, s12, s13, s15, s21, s22, s23, s26, s35: pequenos ajustes de conectivos e repetições."
+          },
+          {
+            "dimension": "rhythm",
+            "detail": "s12–s15 expositivo e s30–s31 redundante após s29."
+          }
+        ],
+        "draftGate": {
+          "attemptsUsed": 3,
+          "maxAttempts": 3,
+          "firstPassWarnings": 7,
+          "finalWarnings": 3,
+          "criticalPlotHoles": 2,
+          "attempts": [
+            {
+              "attempt": 1,
+              "deterministic": {
+                "pass": false,
+                "warningsCount": 7,
+                "sentenceCount": 36,
+                "totalHanzi": 504,
+                "distribution": [
+                  {
+                    "level": 1,
+                    "count": 282,
+                    "percentage": 76.2
+                  },
+                  {
+                    "level": 2,
+                    "count": 81,
+                    "percentage": 21.9
+                  },
+                  {
+                    "level": 6,
+                    "count": 7,
+                    "percentage": 1.9
+                  }
+                ],
+                "warnings": [
+                  "Caracteres: 504 (meta HSK 1.5: 350-500)",
+                  "Frases > 18 hanzi: s2(19), s14(20), s27(19), s36(23)",
+                  "Palavra-alvo \"听见\" apareceu 4x (mínimo 5)",
+                  "Palavra-alvo \"上去\" apareceu 3x (mínimo 5)",
+                  "HSK 1: 76.2% (meta ≥ 88%)",
+                  "HSK 2: 21.9% (meta ≤ 12%)",
+                  "HSK 3+: 1.9% (meta ≤ 0%)"
+                ]
+              },
+              "qualitative": {
+                "coherence": 3,
+                "naturalness": 3,
+                "rhythm": 3.5,
+                "average": 3.17,
+                "criticalPlotHoles": 0,
+                "pass": false,
+                "issues": [
+                  {
+                    "dimension": "coherence",
+                    "detail": "s11–s15: falta nexo causal explícito para descer ao 1º andar."
+                  },
+                  {
+                    "dimension": "coherence",
+                    "detail": "s2, s20, s30–s33: cronologia do antagonista forçada entre o 6º andar e o terraço."
+                  },
+                  {
+                    "dimension": "coherence",
+                    "detail": "s26, s35: celular descarregar sem preparação prévia no texto."
+                  },
+                  {
+                    "dimension": "coherence",
+                    "detail": "s35–s36: dilema de subir 6 andares no escuro contra a própria segurança."
+                  },
+                  {
+                    "dimension": "naturalness",
+                    "detail": "s10, s35: 叫警察 é translationese; usar 给警察打电话."
+                  },
+                  {
+                    "dimension": "naturalness",
+                    "detail": "s15, s34: 下去一楼 e 上去楼顶 são agramaticais com objeto direto de lugar."
+                  },
+                  {
+                    "dimension": "naturalness",
+                    "detail": "s17, s24, s25, s28, s33: 没有电梯, 开着一点, 晚上的风, 凉了下来 e posição de 刚才 soam literais."
+                  },
+                  {
+                    "dimension": "rhythm",
+                    "detail": "s9–s18: exposição excessiva e conectivos pesados quebram a tensão."
+                  }
+                ]
+              },
+              "pass": false,
+              "changesSummary": "Corrigida gramática de 下去/上去 e 叫警察, reduzidas palavras HSK 2/desconhecidas, adicionada preparação da bateria do celular e ajustada a linha temporal do invasor na escada."
+            },
+            {
+              "attempt": 2,
+              "deterministic": {
+                "pass": false,
+                "warningsCount": 5,
+                "sentenceCount": 38,
+                "totalHanzi": 480,
+                "distribution": [
+                  {
+                    "level": 1,
+                    "count": 313,
+                    "percentage": 86.2
+                  },
+                  {
+                    "level": 2,
+                    "count": 50,
+                    "percentage": 13.8
+                  }
+                ],
+                "warnings": [
+                  "Frases > 18 hanzi: s38(20)",
+                  "Palavra-alvo \"听见\" apareceu 3x (mínimo 5)",
+                  "Palavra-alvo \"上去\" apareceu 3x (mínimo 5)",
+                  "HSK 1: 86.2% (meta ≥ 88%)",
+                  "HSK 2: 13.8% (meta ≤ 12%)"
+                ]
+              },
+              "qualitative": {
+                "coherence": 3,
+                "naturalness": 3.5,
+                "rhythm": 3.8,
+                "average": 3.43,
+                "criticalPlotHoles": 0,
+                "pass": false,
+                "issues": [
+                  {
+                    "dimension": "coherence",
+                    "detail": "s2, s20, s32, s34: cronologia do invasor ainda soa forçada ao afirmar que pegou a chave há pouco."
+                  },
+                  {
+                    "dimension": "coherence",
+                    "detail": "s6, s22, s38: falta mostrar que vizinhos do 1º andar dormem e ajustar dilema final."
+                  },
+                  {
+                    "dimension": "naturalness",
+                    "detail": "s27: 她用手机的亮看房间里 é erro grave (亮 não é substantivo)."
+                  },
+                  {
+                    "dimension": "naturalness",
+                    "detail": "s5, s10, s18, s20, s23, s25, s26, s31: ajustes menores de colocação e conectivos."
+                  },
+                  {
+                    "dimension": "rhythm",
+                    "detail": "s9–s15: bloco expositivo ainda longo; s24–s29 repete sujeito 她."
+                  }
+                ]
+              },
+              "pass": false,
+              "changesSummary": "Corrigido s27 (手机的亮 -> 打开手机), ajustada cronologia do invasor, adicionados vizinhos dormindo no 1º andar, elevadas ocorrências de 听见 e 上去 para 5x e reduzidas palavras HSK 2."
+            },
+            {
+              "attempt": 3,
+              "deterministic": {
+                "pass": false,
+                "warningsCount": 3,
+                "sentenceCount": 36,
+                "totalHanzi": 445,
+                "distribution": [
+                  {
+                    "level": 1,
+                    "count": 297,
+                    "percentage": 85.8
+                  },
+                  {
+                    "level": 2,
+                    "count": 49,
+                    "percentage": 14.2
+                  }
+                ],
+                "warnings": [
+                  "Frases > 18 hanzi: s36(21)",
+                  "HSK 1: 85.8% (meta ≥ 88%)",
+                  "HSK 2: 14.2% (meta ≤ 12%)"
+                ]
+              },
+              "qualitative": {
+                "coherence": 2,
+                "naturalness": 3.8,
+                "rhythm": 3.6,
+                "average": 3.13,
+                "criticalPlotHoles": 2,
+                "pass": false,
+                "issues": [
+                  {
+                    "dimension": "coherence",
+                    "detail": "s2, s14, s17, s27, s29: linha temporal/espacial impossível do antagonista entre 6º andar, escada e 1º andar."
+                  },
+                  {
+                    "dimension": "coherence",
+                    "detail": "s2, s6: contradição com a bíblia sobre haver apenas um apartamento no 6º andar."
+                  },
+                  {
+                    "dimension": "coherence",
+                    "detail": "s19, s26–s27: som da porta do terraço ouvido do 1º andar sem preparação."
+                  },
+                  {
+                    "dimension": "coherence",
+                    "detail": "s10, s22, s32: bateria do celular acaba justo na hora de ligar."
+                  },
+                  {
+                    "dimension": "coherence",
+                    "detail": "s33, s36: ignora bater na porta de um vizinho no 1º andar."
+                  },
+                  {
+                    "dimension": "naturalness",
+                    "detail": "s10, s12, s13, s15, s21, s22, s23, s26, s35: pequenos ajustes de conectivos e repetições."
+                  },
+                  {
+                    "dimension": "rhythm",
+                    "detail": "s12–s15 expositivo e s30–s31 redundante após s29."
+                  }
+                ]
+              },
+              "pass": false,
+              "changesSummary": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "qual-12-bench-caso2-v7-run5-ch-2",
+        "type": "qualitative",
+        "timestamp": "2026-12-11T00:49:20.997Z",
+        "commit": "22999e2",
+        "slug": "bench-caso2-v7-run5",
+        "chapterId": "ch-2",
+        "skillVersion": "v7",
+        "benchmarkCase": "caso2",
+        "phase": "1.5",
+        "model": "Gemini 4 Hydrogen (Medium)",
+        "evaluator": "ide-blind-judge",
+        "pass": true,
+        "averageScore": 4.38,
+        "scores": {
+          "naturalness": 4.5,
+          "coherence": 4.5,
+          "quizQuality": 4.5,
+          "ptAndEtymology": 4
+        },
+        "issues": []
+      },
+      {
+        "id": "qual-11-bench-caso2-v7-run4-ch-2",
+        "type": "qualitative",
+        "timestamp": "2026-12-11T00:49:20.880Z",
+        "commit": "22999e2",
+        "slug": "bench-caso2-v7-run4",
+        "chapterId": "ch-2",
+        "skillVersion": "v7",
+        "benchmarkCase": "caso2",
+        "phase": "1.5",
+        "model": "Gemini 4 Hydrogen (Medium)",
+        "evaluator": "ide-blind-judge",
+        "pass": true,
+        "averageScore": 4.25,
+        "scores": {
+          "naturalness": 4,
+          "coherence": 4.5,
+          "quizQuality": 4,
+          "ptAndEtymology": 4.5
+        },
+        "issues": []
+      },
+      {
+        "id": "qual-10-bench-caso2-v7-run3-ch-2",
+        "type": "qualitative",
+        "timestamp": "2026-12-11T00:49:20.742Z",
+        "commit": "22999e2",
+        "slug": "bench-caso2-v7-run3",
+        "chapterId": "ch-2",
+        "skillVersion": "v7",
+        "benchmarkCase": "caso2",
+        "phase": "1.5",
+        "model": "Gemini 4 Hydrogen (Medium)",
+        "evaluator": "ide-blind-judge",
+        "pass": true,
+        "averageScore": 4.38,
+        "scores": {
+          "naturalness": 4,
+          "coherence": 4.5,
+          "quizQuality": 4.5,
+          "ptAndEtymology": 4.5
+        },
+        "issues": []
+      },
+      {
+        "id": "qual-9-bench-caso2-v7-run2-ch-2",
+        "type": "qualitative",
+        "timestamp": "2026-12-11T00:49:20.643Z",
+        "commit": "22999e2",
+        "slug": "bench-caso2-v7-run2",
+        "chapterId": "ch-2",
+        "skillVersion": "v7",
+        "benchmarkCase": "caso2",
+        "phase": "1.5",
+        "model": "Gemini 4 Hydrogen (Medium)",
+        "evaluator": "ide-blind-judge",
+        "pass": true,
+        "averageScore": 4.5,
+        "scores": {
+          "naturalness": 4.5,
+          "coherence": 4.5,
+          "quizQuality": 4.5,
+          "ptAndEtymology": 4.5
+        },
+        "issues": []
+      },
+      {
+        "id": "qual-8-bench-caso2-v7-run1-ch-2",
+        "type": "qualitative",
+        "timestamp": "2026-12-11T00:49:20.507Z",
+        "commit": "22999e2",
+        "slug": "bench-caso2-v7-run1",
+        "chapterId": "ch-2",
+        "skillVersion": "v7",
+        "benchmarkCase": "caso2",
+        "phase": "1.5",
+        "model": "Gemini 4 Hydrogen (Medium)",
+        "evaluator": "ide-blind-judge",
+        "pass": true,
+        "averageScore": 4.38,
+        "scores": {
+          "naturalness": 4.5,
+          "coherence": 4,
+          "quizQuality": 4.5,
+          "ptAndEtymology": 4.5
+        },
+        "issues": []
+      },
+      {
+        "id": "qual-7-bench-caso2-v6-run5-ch-2",
+        "type": "qualitative",
+        "timestamp": "2026-12-11T00:49:20.354Z",
+        "commit": "22999e2",
+        "slug": "bench-caso2-v6-run5",
+        "chapterId": "ch-2",
+        "skillVersion": "v6",
+        "benchmarkCase": "caso2",
+        "phase": "1.5",
+        "model": "Gemini 4 Hydrogen (Medium)",
+        "evaluator": "ide-blind-judge",
+        "pass": true,
+        "averageScore": 4.5,
+        "scores": {
+          "naturalness": 4.5,
+          "coherence": 4.5,
+          "quizQuality": 4.5,
+          "ptAndEtymology": 4.5
+        },
+        "issues": []
+      },
+      {
+        "id": "qual-6-bench-caso2-v6-run4-ch-2",
+        "type": "qualitative",
+        "timestamp": "2026-12-11T00:49:20.201Z",
+        "commit": "22999e2",
+        "slug": "bench-caso2-v6-run4",
+        "chapterId": "ch-2",
+        "skillVersion": "v6",
+        "benchmarkCase": "caso2",
+        "phase": "1.5",
+        "model": "Gemini 4 Hydrogen (Medium)",
+        "evaluator": "ide-blind-judge",
+        "pass": true,
+        "averageScore": 4.42,
+        "scores": {
+          "naturalness": 4.2,
+          "coherence": 4.5,
+          "quizQuality": 4.5,
+          "ptAndEtymology": 4.5
+        },
+        "issues": []
+      },
+      {
+        "id": "qual-5-bench-caso2-v6-run3-ch-2",
+        "type": "qualitative",
+        "timestamp": "2026-12-11T00:49:20.083Z",
+        "commit": "22999e2",
+        "slug": "bench-caso2-v6-run3",
+        "chapterId": "ch-2",
+        "skillVersion": "v6",
+        "benchmarkCase": "caso2",
+        "phase": "1.5",
+        "model": "Gemini 4 Hydrogen (Medium)",
+        "evaluator": "ide-blind-judge",
+        "pass": true,
+        "averageScore": 4.63,
+        "scores": {
+          "naturalness": 4.5,
+          "coherence": 4.5,
+          "quizQuality": 4.5,
+          "ptAndEtymology": 5
+        },
+        "issues": []
+      },
+      {
+        "id": "qual-4-bench-caso2-v6-run2-ch-2",
+        "type": "qualitative",
+        "timestamp": "2026-12-11T00:49:19.959Z",
+        "commit": "22999e2",
+        "slug": "bench-caso2-v6-run2",
+        "chapterId": "ch-2",
+        "skillVersion": "v6",
+        "benchmarkCase": "caso2",
+        "phase": "1.5",
+        "model": "Gemini 4 Hydrogen (Medium)",
+        "evaluator": "ide-blind-judge",
+        "pass": true,
+        "averageScore": 4.5,
+        "scores": {
+          "naturalness": 4.5,
+          "coherence": 4.5,
+          "quizQuality": 4.5,
+          "ptAndEtymology": 4.5
+        },
+        "issues": []
+      },
+      {
+        "id": "qual-3-bench-caso2-v6-run1-ch-2",
+        "type": "qualitative",
+        "timestamp": "2026-12-11T00:49:19.852Z",
+        "commit": "22999e2",
+        "slug": "bench-caso2-v6-run1",
+        "chapterId": "ch-2",
+        "skillVersion": "v6",
+        "benchmarkCase": "caso2",
+        "phase": "1.5",
+        "model": "Gemini 4 Hydrogen (Medium)",
+        "evaluator": "ide-blind-judge",
+        "pass": true,
+        "averageScore": 4.38,
+        "scores": {
+          "naturalness": 4.5,
+          "coherence": 4.5,
+          "quizQuality": 4,
+          "ptAndEtymology": 4.5
+        },
+        "issues": []
+      },
       {
         "id": "draft-0-bench-caso2-v7-2f9cd90-ch-bench",
         "type": "draft-gate",

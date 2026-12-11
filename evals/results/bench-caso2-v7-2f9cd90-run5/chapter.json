@@ -1,0 +1,822 @@
+{
+  "id": "ch-2",
+  "chapterNumber": 2,
+  "titleZh": "不见的蓝钥匙",
+  "titlePinyin": "Bújiàn de lán yàoshi",
+  "titlePt": "A Chave Azul Desaparecida",
+  "summaryPt": "Às 22h10, Xiaomei ouve passos no corredor do 6º andar. Como o elevador para após as 22h, ela desce as escadas até o térreo para checar a chave azul no quarto de Lao Wang, encontra a janela aberta, percebe que a chave sumiu e ouve a porta do terraço bater lá em cima.",
+  "pedagogicalStep": 1.5,
+  "targetHsk": 1,
+  "targetWords": ["门", "听见", "上去"],
+  "reviewWords": ["楼", "房间"],
+  "sentences": [
+    {
+      "id": "ch2-s1",
+      "zhText": "晚上十点十分，小美在六楼的房间里。",
+      "pinyinText": "Wǎnshang shí diǎn shí fēn, Xiǎoměi zài liù lóu de fángjiān lǐ.",
+      "translationPt": "Às dez e dez da noite, Xiaomei está no seu quarto no sexto andar.",
+      "literalPt": "Noite dez horas dez minutos, Xiaomei em seis andar de quarto dentro.",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s1-t0", "hanzi": "晚上", "pinyin": "wǎnshang", "hskLevel": 1 },
+        { "id": "ch2-s1-t1", "hanzi": "十", "pinyin": "shí", "hskLevel": 1 },
+        { "id": "ch2-s1-t2", "hanzi": "点", "pinyin": "diǎn", "hskLevel": 1 },
+        { "id": "ch2-s1-t3", "hanzi": "十", "pinyin": "shí", "hskLevel": 1 },
+        { "id": "ch2-s1-t4", "hanzi": "分", "pinyin": "fēn", "hskLevel": 1 },
+        { "id": "ch2-s1-t5", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s1-t6", "hanzi": "小美", "pinyin": "Xiǎoměi", "hskLevel": 1 },
+        { "id": "ch2-s1-t7", "hanzi": "在", "pinyin": "zài", "hskLevel": 1 },
+        { "id": "ch2-s1-t8", "hanzi": "六", "pinyin": "liù", "hskLevel": 1 },
+        { "id": "ch2-s1-t9", "hanzi": "楼", "pinyin": "lóu", "hskLevel": 1 },
+        { "id": "ch2-s1-t10", "hanzi": "的", "pinyin": "de", "hskLevel": 1 },
+        { "id": "ch2-s1-t11", "hanzi": "房间", "pinyin": "fángjiān", "hskLevel": 2 },
+        { "id": "ch2-s1-t12", "hanzi": "里", "pinyin": "lǐ", "hskLevel": 1 },
+        { "id": "ch2-s1-t13", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s2",
+      "zhText": "突然，她听见门外有人走路。",
+      "pinyinText": "Tūrán, tā tīngjiàn mén wài yǒu rén zǒulù.",
+      "translationPt": "De repente, ela ouve alguém andando do lado de fora da porta.",
+      "literalPt": "De-repente, ela ouve porta fora ter pessoa andar.",
+      "grammarNotes": [
+        {
+          "pattern": "听见 + 有人 + Verbo",
+          "explanationPt": "Usa-se 听见 (ouvir) seguido de 有人 + ação para indicar o som percebido.",
+          "hskLevel": 1
+        }
+      ],
+      "tokens": [
+        { "id": "ch2-s2-t0", "hanzi": "突然", "pinyin": "tūrán", "hskLevel": 2 },
+        { "id": "ch2-s2-t1", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s2-t2", "hanzi": "她", "pinyin": "tā", "hskLevel": 1 },
+        { "id": "ch2-s2-t3", "hanzi": "听见", "pinyin": "tīngjiàn", "hskLevel": 1 },
+        { "id": "ch2-s2-t4", "hanzi": "门", "pinyin": "mén", "hskLevel": 1 },
+        { "id": "ch2-s2-t5", "hanzi": "外", "pinyin": "wài", "hskLevel": 1 },
+        { "id": "ch2-s2-t6", "hanzi": "有", "pinyin": "yǒu", "hskLevel": 1 },
+        { "id": "ch2-s2-t7", "hanzi": "人", "pinyin": "rén", "hskLevel": 1 },
+        { "id": "ch2-s2-t8", "hanzi": "走路", "pinyin": "zǒulù", "hskLevel": 1 },
+        { "id": "ch2-s2-t9", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s3",
+      "zhText": "她听了听，觉得很奇怪。",
+      "pinyinText": "Tā tīng le tīng, juéde hěn qíguài.",
+      "translationPt": "Ela escutou um pouco e achou muito estranho.",
+      "literalPt": "Ela ouviu-ouviu, sentir muito estranho.",
+      "grammarNotes": [
+        {
+          "pattern": "Verbo + 了 + Verbo (听了听)",
+          "explanationPt": "Reduplicação verbal no passado para indicar uma ação breve ('escutou um pouco').",
+          "hskLevel": 1
+        }
+      ],
+      "tokens": [
+        { "id": "ch2-s3-t0", "hanzi": "她", "pinyin": "tā", "hskLevel": 1 },
+        { "id": "ch2-s3-t1", "hanzi": "听", "pinyin": "tīng", "hskLevel": 1 },
+        { "id": "ch2-s3-t2", "hanzi": "了", "pinyin": "le", "hskLevel": 1 },
+        { "id": "ch2-s3-t3", "hanzi": "听", "pinyin": "tīng", "hskLevel": 1 },
+        { "id": "ch2-s3-t4", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s3-t5", "hanzi": "觉得", "pinyin": "juéde", "hskLevel": 1 },
+        { "id": "ch2-s3-t6", "hanzi": "很", "pinyin": "hěn", "hskLevel": 1 },
+        { "id": "ch2-s3-t7", "hanzi": "奇怪", "pinyin": "qíguài", "hskLevel": 2 },
+        { "id": "ch2-s3-t8", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s4",
+      "zhText": "旁边的房间三个月没人住了。",
+      "pinyinText": "Pángbiān de fángjiān sān gè yuè méi rén zhù le.",
+      "translationPt": "No quarto ao lado não mora ninguém há três meses.",
+      "literalPt": "Ao-lado de quarto três meses não-tem pessoa morar.",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s4-t0", "hanzi": "旁边", "pinyin": "pángbiān", "hskLevel": 2 },
+        { "id": "ch2-s4-t1", "hanzi": "的", "pinyin": "de", "hskLevel": 1 },
+        { "id": "ch2-s4-t2", "hanzi": "房间", "pinyin": "fángjiān", "hskLevel": 2 },
+        { "id": "ch2-s4-t3", "hanzi": "三", "pinyin": "sān", "hskLevel": 1 },
+        { "id": "ch2-s4-t4", "hanzi": "个", "pinyin": "gè", "hskLevel": 1 },
+        { "id": "ch2-s4-t5", "hanzi": "月", "pinyin": "yuè", "hskLevel": 1 },
+        { "id": "ch2-s4-t6", "hanzi": "没", "pinyin": "méi", "hskLevel": 1 },
+        { "id": "ch2-s4-t7", "hanzi": "人", "pinyin": "rén", "hskLevel": 1 },
+        { "id": "ch2-s4-t8", "hanzi": "住", "pinyin": "zhù", "hskLevel": 1 },
+        { "id": "ch2-s4-t9", "hanzi": "了", "pinyin": "le", "hskLevel": 1 },
+        { "id": "ch2-s4-t10", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s5",
+      "zhText": "楼上的门也锁着，只能用老王的蓝钥匙开。",
+      "pinyinText": "Lóushàng de mén yě suǒ zhe, zhǐ néng yòng Lǎo Wáng de lán yàoshi kāi.",
+      "translationPt": "A porta lá em cima também está trancada; só abre com a chave azul do Lao Wang.",
+      "literalPt": "Andar-de-cima de porta também trancar (estado), só poder usar Lao Wang de azul chave abrir.",
+      "grammarNotes": [
+        {
+          "pattern": "Verbo + 着 (锁着)",
+          "explanationPt": "A partícula 着 indica estado contínuo resultante de uma ação ('está trancada').",
+          "hskLevel": 2
+        }
+      ],
+      "tokens": [
+        { "id": "ch2-s5-t0", "hanzi": "楼上", "pinyin": "lóushàng", "hskLevel": 1 },
+        { "id": "ch2-s5-t1", "hanzi": "的", "pinyin": "de", "hskLevel": 1 },
+        { "id": "ch2-s5-t2", "hanzi": "门", "pinyin": "mén", "hskLevel": 1 },
+        { "id": "ch2-s5-t3", "hanzi": "也", "pinyin": "yě", "hskLevel": 1 },
+        { "id": "ch2-s5-t4", "hanzi": "锁", "pinyin": "suǒ", "hskLevel": 2 },
+        { "id": "ch2-s5-t5", "hanzi": "着", "pinyin": "zhe", "hskLevel": 2 },
+        { "id": "ch2-s5-t6", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s5-t7", "hanzi": "只", "pinyin": "zhǐ", "hskLevel": 1 },
+        { "id": "ch2-s5-t8", "hanzi": "能", "pinyin": "néng", "hskLevel": 1 },
+        { "id": "ch2-s5-t9", "hanzi": "用", "pinyin": "yòng", "hskLevel": 1 },
+        { "id": "ch2-s5-t10", "hanzi": "老王", "pinyin": "Lǎo Wáng", "hskLevel": 1 },
+        { "id": "ch2-s5-t11", "hanzi": "的", "pinyin": "de", "hskLevel": 1 },
+        { "id": "ch2-s5-t12", "hanzi": "蓝", "pinyin": "lán", "hskLevel": 2 },
+        { "id": "ch2-s5-t13", "hanzi": "钥匙", "pinyin": "yàoshi", "hskLevel": 2 },
+        { "id": "ch2-s5-t14", "hanzi": "开", "pinyin": "kāi", "hskLevel": 1 },
+        { "id": "ch2-s5-t15", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s6",
+      "zhText": "小美打开门看外面，没人。",
+      "pinyinText": "Xiǎoměi dǎkāi mén kàn wàimiàn, méi rén.",
+      "translationPt": "Xiaomei abre a porta e olha para fora; não há ninguém.",
+      "literalPt": "Xiaomei abrir porta olhar fora, não-tem pessoa.",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s6-t0", "hanzi": "小美", "pinyin": "Xiǎoměi", "hskLevel": 1 },
+        { "id": "ch2-s6-t1", "hanzi": "打开", "pinyin": "dǎkāi", "hskLevel": 1 },
+        { "id": "ch2-s6-t2", "hanzi": "门", "pinyin": "mén", "hskLevel": 1 },
+        { "id": "ch2-s6-t3", "hanzi": "看", "pinyin": "kàn", "hskLevel": 1 },
+        { "id": "ch2-s6-t4", "hanzi": "外面", "pinyin": "wàimiàn", "hskLevel": 1 },
+        { "id": "ch2-s6-t5", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s6-t6", "hanzi": "没", "pinyin": "méi", "hskLevel": 1 },
+        { "id": "ch2-s6-t7", "hanzi": "人", "pinyin": "rén", "hskLevel": 1 },
+        { "id": "ch2-s6-t8", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s7",
+      "zhText": "她想：“是谁？老王回来了吗？”",
+      "pinyinText": "Tā xiǎng: “Shì shéi? Lǎo Wáng huílái le ma?”",
+      "translationPt": "Ela pensa: \"Quem é? Será que o Lao Wang voltou?\"",
+      "literalPt": "Ela pensa: \"É quem? Lao Wang voltou (pergunta)?\"",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s7-t0", "hanzi": "她", "pinyin": "tā", "hskLevel": 1 },
+        { "id": "ch2-s7-t1", "hanzi": "想", "pinyin": "xiǎng", "hskLevel": 1 },
+        { "id": "ch2-s7-t2", "hanzi": "：“", "isPunctuation": true },
+        { "id": "ch2-s7-t3", "hanzi": "是", "pinyin": "shì", "hskLevel": 1 },
+        { "id": "ch2-s7-t4", "hanzi": "谁", "pinyin": "shéi", "hskLevel": 1 },
+        { "id": "ch2-s7-t5", "hanzi": "？", "isPunctuation": true },
+        { "id": "ch2-s7-t6", "hanzi": "老王", "pinyin": "Lǎo Wáng", "hskLevel": 1 },
+        { "id": "ch2-s7-t7", "hanzi": "回来", "pinyin": "huílái", "hskLevel": 1 },
+        { "id": "ch2-s7-t8", "hanzi": "了", "pinyin": "le", "hskLevel": 1 },
+        { "id": "ch2-s7-t9", "hanzi": "吗", "pinyin": "ma", "hskLevel": 1 },
+        { "id": "ch2-s7-t10", "hanzi": "？”", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s8",
+      "zhText": "老王去了别的地方，她没有他的电话。",
+      "pinyinText": "Lǎo Wáng qù le bié de dìfang, tā méiyǒu tā de diànhuà.",
+      "translationPt": "Lao Wang foi viajar para outro lugar, e ela não tem o telefone dele.",
+      "literalPt": "Lao Wang foi outro de lugar, ela não-tem dele telefone.",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s8-t0", "hanzi": "老王", "pinyin": "Lǎo Wáng", "hskLevel": 1 },
+        { "id": "ch2-s8-t1", "hanzi": "去", "pinyin": "qù", "hskLevel": 1 },
+        { "id": "ch2-s8-t2", "hanzi": "了", "pinyin": "le", "hskLevel": 1 },
+        { "id": "ch2-s8-t3", "hanzi": "别", "pinyin": "bié", "hskLevel": 2 },
+        { "id": "ch2-s8-t4", "hanzi": "的", "pinyin": "de", "hskLevel": 1 },
+        { "id": "ch2-s8-t5", "hanzi": "地方", "pinyin": "dìfang", "hskLevel": 1 },
+        { "id": "ch2-s8-t6", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s8-t7", "hanzi": "她", "pinyin": "tā", "hskLevel": 1 },
+        { "id": "ch2-s8-t8", "hanzi": "没有", "pinyin": "méiyǒu", "hskLevel": 1 },
+        { "id": "ch2-s8-t9", "hanzi": "他", "pinyin": "tā", "hskLevel": 1 },
+        { "id": "ch2-s8-t10", "hanzi": "的", "pinyin": "de", "hskLevel": 1 },
+        { "id": "ch2-s8-t11", "hanzi": "电话", "pinyin": "diànhuà", "hskLevel": 1 },
+        { "id": "ch2-s8-t12", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s9",
+      "zhText": "还不知道是谁，她先没叫警察。",
+      "pinyinText": "Hái bù zhīdào shì shéi, tā xiān méi jiào jǐngchá.",
+      "translationPt": "Como ainda não sabe quem é, ela não chamou a polícia por enquanto.",
+      "literalPt": "Ainda não saber é quem, ela primeiro não chamou polícia.",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s9-t0", "hanzi": "还", "pinyin": "hái", "hskLevel": 1 },
+        { "id": "ch2-s9-t1", "hanzi": "不", "pinyin": "bù", "hskLevel": 1 },
+        { "id": "ch2-s9-t2", "hanzi": "知道", "pinyin": "zhīdào", "hskLevel": 1 },
+        { "id": "ch2-s9-t3", "hanzi": "是", "pinyin": "shì", "hskLevel": 1 },
+        { "id": "ch2-s9-t4", "hanzi": "谁", "pinyin": "shéi", "hskLevel": 1 },
+        { "id": "ch2-s9-t5", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s9-t6", "hanzi": "她", "pinyin": "tā", "hskLevel": 1 },
+        { "id": "ch2-s9-t7", "hanzi": "先", "pinyin": "xiān", "hskLevel": 1 },
+        { "id": "ch2-s9-t8", "hanzi": "没", "pinyin": "méi", "hskLevel": 1 },
+        { "id": "ch2-s9-t9", "hanzi": "叫", "pinyin": "jiào", "hskLevel": 1 },
+        { "id": "ch2-s9-t10", "hanzi": "警察", "pinyin": "jǐngchá", "hskLevel": 2 },
+        { "id": "ch2-s9-t11", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s10",
+      "zhText": "她关上门，在房间里等了二十分钟。",
+      "pinyinText": "Tā guān shàng mén, zài fángjiān lǐ děng le èrshí fēnzhōng.",
+      "translationPt": "Ela fecha a porta e espera vinte minutos no quarto.",
+      "literalPt": "Ela fechar-em-cima porta, em quarto dentro esperou vinte minutos.",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s10-t0", "hanzi": "她", "pinyin": "tā", "hskLevel": 1 },
+        { "id": "ch2-s10-t1", "hanzi": "关", "pinyin": "guān", "hskLevel": 1 },
+        { "id": "ch2-s10-t2", "hanzi": "上", "pinyin": "shàng", "hskLevel": 1 },
+        { "id": "ch2-s10-t3", "hanzi": "门", "pinyin": "mén", "hskLevel": 1 },
+        { "id": "ch2-s10-t4", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s10-t5", "hanzi": "在", "pinyin": "zài", "hskLevel": 1 },
+        { "id": "ch2-s10-t6", "hanzi": "房间", "pinyin": "fángjiān", "hskLevel": 2 },
+        { "id": "ch2-s10-t7", "hanzi": "里", "pinyin": "lǐ", "hskLevel": 1 },
+        { "id": "ch2-s10-t8", "hanzi": "等", "pinyin": "děng", "hskLevel": 1 },
+        { "id": "ch2-s10-t9", "hanzi": "了", "pinyin": "le", "hskLevel": 1 },
+        { "id": "ch2-s10-t10", "hanzi": "二", "pinyin": "èr", "hskLevel": 1 },
+        { "id": "ch2-s10-t11", "hanzi": "十", "pinyin": "shí", "hskLevel": 1 },
+        { "id": "ch2-s10-t12", "hanzi": "分钟", "pinyin": "fēnzhōng", "hskLevel": 1 },
+        { "id": "ch2-s10-t13", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s11",
+      "zhText": "外面很安静，但是她还是想去看一看。",
+      "pinyinText": "Wàimiàn hěn ānjìng, dànshì tā háishì xiǎng qù kàn yí kàn.",
+      "translationPt": "Lá fora está muito quieto, mas ela ainda quer ir dar uma olhada.",
+      "literalPt": "Fora muito quieto, mas ela ainda quer ir olhar-um-olhar.",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s11-t0", "hanzi": "外面", "pinyin": "wàimiàn", "hskLevel": 1 },
+        { "id": "ch2-s11-t1", "hanzi": "很", "pinyin": "hěn", "hskLevel": 1 },
+        { "id": "ch2-s11-t2", "hanzi": "安静", "pinyin": "ānjìng", "hskLevel": 2 },
+        { "id": "ch2-s11-t3", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s11-t4", "hanzi": "但是", "pinyin": "dànshì", "hskLevel": 1 },
+        { "id": "ch2-s11-t5", "hanzi": "她", "pinyin": "tā", "hskLevel": 1 },
+        { "id": "ch2-s11-t6", "hanzi": "还是", "pinyin": "háishì", "hskLevel": 1 },
+        { "id": "ch2-s11-t7", "hanzi": "想", "pinyin": "xiǎng", "hskLevel": 1 },
+        { "id": "ch2-s11-t8", "hanzi": "去", "pinyin": "qù", "hskLevel": 1 },
+        { "id": "ch2-s11-t9", "hanzi": "看", "pinyin": "kàn", "hskLevel": 1 },
+        { "id": "ch2-s11-t10", "hanzi": "一", "pinyin": "yí", "hskLevel": 1 },
+        { "id": "ch2-s11-t11", "hanzi": "看", "pinyin": "kàn", "hskLevel": 1 },
+        { "id": "ch2-s11-t12", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s12",
+      "zhText": "她想去一楼，看老王的蓝钥匙还在不在。",
+      "pinyinText": "Tā xiǎng qù yī lóu, kàn Lǎo Wáng de lán yàoshi hái zài bú zài.",
+      "translationPt": "Ela quer ir ao primeiro andar para ver se a chave azul do Lao Wang ainda está lá.",
+      "literalPt": "Ela quer ir um andar, ver Lao Wang de azul chave ainda estar-não-estar.",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s12-t0", "hanzi": "她", "pinyin": "tā", "hskLevel": 1 },
+        { "id": "ch2-s12-t1", "hanzi": "想", "pinyin": "xiǎng", "hskLevel": 1 },
+        { "id": "ch2-s12-t2", "hanzi": "去", "pinyin": "qù", "hskLevel": 1 },
+        { "id": "ch2-s12-t3", "hanzi": "一", "pinyin": "yī", "hskLevel": 1 },
+        { "id": "ch2-s12-t4", "hanzi": "楼", "pinyin": "lóu", "hskLevel": 1 },
+        { "id": "ch2-s12-t5", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s12-t6", "hanzi": "看", "pinyin": "kàn", "hskLevel": 1 },
+        { "id": "ch2-s12-t7", "hanzi": "老王", "pinyin": "Lǎo Wáng", "hskLevel": 1 },
+        { "id": "ch2-s12-t8", "hanzi": "的", "pinyin": "de", "hskLevel": 1 },
+        { "id": "ch2-s12-t9", "hanzi": "蓝", "pinyin": "lán", "hskLevel": 2 },
+        { "id": "ch2-s12-t10", "hanzi": "钥匙", "pinyin": "yàoshi", "hskLevel": 2 },
+        { "id": "ch2-s12-t11", "hanzi": "还", "pinyin": "hái", "hskLevel": 1 },
+        { "id": "ch2-s12-t12", "hanzi": "在", "pinyin": "zài", "hskLevel": 1 },
+        { "id": "ch2-s12-t13", "hanzi": "不", "pinyin": "bú", "hskLevel": 1 },
+        { "id": "ch2-s12-t14", "hanzi": "在", "pinyin": "zài", "hskLevel": 1 },
+        { "id": "ch2-s12-t15", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s13",
+      "zhText": "晚上十点以后电梯停了，她走下楼。",
+      "pinyinText": "Wǎnshang shí diǎn yǐhòu diàntī tíng le, tā zǒu xià lóu.",
+      "translationPt": "Depois das dez da noite o elevador para de funcionar, então ela desce a pé.",
+      "literalPt": "Noite dez horas depois elevador parou, ela andar descer andar.",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s13-t0", "hanzi": "晚上", "pinyin": "wǎnshang", "hskLevel": 1 },
+        { "id": "ch2-s13-t1", "hanzi": "十", "pinyin": "shí", "hskLevel": 1 },
+        { "id": "ch2-s13-t2", "hanzi": "点", "pinyin": "diǎn", "hskLevel": 1 },
+        { "id": "ch2-s13-t3", "hanzi": "以后", "pinyin": "yǐhòu", "hskLevel": 1 },
+        { "id": "ch2-s13-t4", "hanzi": "电梯", "pinyin": "diàntī", "hskLevel": 2 },
+        { "id": "ch2-s13-t5", "hanzi": "停", "pinyin": "tíng", "hskLevel": 2 },
+        { "id": "ch2-s13-t6", "hanzi": "了", "pinyin": "le", "hskLevel": 1 },
+        { "id": "ch2-s13-t7", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s13-t8", "hanzi": "她", "pinyin": "tā", "hskLevel": 1 },
+        { "id": "ch2-s13-t9", "hanzi": "走", "pinyin": "zǒu", "hskLevel": 1 },
+        { "id": "ch2-s13-t10", "hanzi": "下", "pinyin": "xià", "hskLevel": 1 },
+        { "id": "ch2-s13-t11", "hanzi": "楼", "pinyin": "lóu", "hskLevel": 1 },
+        { "id": "ch2-s13-t12", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s14",
+      "zhText": "楼梯很黑。",
+      "pinyinText": "Lóutī hěn hēi.",
+      "translationPt": "A escada está muito escura.",
+      "literalPt": "Escada muito escura.",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s14-t0", "hanzi": "楼梯", "pinyin": "lóutī", "hskLevel": 2 },
+        { "id": "ch2-s14-t1", "hanzi": "很", "pinyin": "hěn", "hskLevel": 1 },
+        { "id": "ch2-s14-t2", "hanzi": "黑", "pinyin": "hēi", "hskLevel": 1 },
+        { "id": "ch2-s14-t3", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s15",
+      "zhText": "她急着走，打开手机的灯，才看见快没电了。",
+      "pinyinText": "Tā jí zhe zǒu, dǎkāi shǒujī de dēng, cái kànjiàn kuài méi diàn le.",
+      "translationPt": "Ela estava com pressa de ir; ao ligar a lanterna do celular, só então viu que estava quase sem bateria.",
+      "literalPt": "Ela apressada (estado) ir, abrir celular de luz, só-então ver quase sem bateria.",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s15-t0", "hanzi": "她", "pinyin": "tā", "hskLevel": 1 },
+        { "id": "ch2-s15-t1", "hanzi": "急", "pinyin": "jí", "hskLevel": 2 },
+        { "id": "ch2-s15-t2", "hanzi": "着", "pinyin": "zhe", "hskLevel": 2 },
+        { "id": "ch2-s15-t3", "hanzi": "走", "pinyin": "zǒu", "hskLevel": 1 },
+        { "id": "ch2-s15-t4", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s15-t5", "hanzi": "打开", "pinyin": "dǎkāi", "hskLevel": 1 },
+        { "id": "ch2-s15-t6", "hanzi": "手机", "pinyin": "shǒujī", "hskLevel": 1 },
+        { "id": "ch2-s15-t7", "hanzi": "的", "pinyin": "de", "hskLevel": 1 },
+        { "id": "ch2-s15-t8", "hanzi": "灯", "pinyin": "dēng", "hskLevel": 2 },
+        { "id": "ch2-s15-t9", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s15-t10", "hanzi": "才", "pinyin": "cái", "hskLevel": 2 },
+        { "id": "ch2-s15-t11", "hanzi": "看见", "pinyin": "kànjiàn", "hskLevel": 1 },
+        { "id": "ch2-s15-t12", "hanzi": "快", "pinyin": "kuài", "hskLevel": 1 },
+        { "id": "ch2-s15-t13", "hanzi": "没", "pinyin": "méi", "hskLevel": 1 },
+        { "id": "ch2-s15-t14", "hanzi": "电", "pinyin": "diàn", "hskLevel": 1 },
+        { "id": "ch2-s15-t15", "hanzi": "了", "pinyin": "le", "hskLevel": 1 },
+        { "id": "ch2-s15-t16", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s16",
+      "zhText": "她很怕，但是还是一步一步走下去。",
+      "pinyinText": "Tā hěn pà, dànshì háishì yí bù yí bù zǒu xiàqù.",
+      "translationPt": "Ela está com muito medo, mas mesmo assim desce passo a passo.",
+      "literalPt": "Ela muito medo, mas ainda-assim um passo um passo andar descer.",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s16-t0", "hanzi": "她", "pinyin": "tā", "hskLevel": 1 },
+        { "id": "ch2-s16-t1", "hanzi": "很", "pinyin": "hěn", "hskLevel": 1 },
+        { "id": "ch2-s16-t2", "hanzi": "怕", "pinyin": "pà", "hskLevel": 2 },
+        { "id": "ch2-s16-t3", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s16-t4", "hanzi": "但是", "pinyin": "dànshì", "hskLevel": 1 },
+        { "id": "ch2-s16-t5", "hanzi": "还是", "pinyin": "háishì", "hskLevel": 1 },
+        { "id": "ch2-s16-t6", "hanzi": "一", "pinyin": "yí", "hskLevel": 1 },
+        { "id": "ch2-s16-t7", "hanzi": "步", "pinyin": "bù", "hskLevel": 2 },
+        { "id": "ch2-s16-t8", "hanzi": "一", "pinyin": "yí", "hskLevel": 1 },
+        { "id": "ch2-s16-t9", "hanzi": "步", "pinyin": "bù", "hskLevel": 2 },
+        { "id": "ch2-s16-t10", "hanzi": "走", "pinyin": "zǒu", "hskLevel": 1 },
+        { "id": "ch2-s16-t11", "hanzi": "下去", "pinyin": "xiàqù", "hskLevel": 1 },
+        { "id": "ch2-s16-t12", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s17",
+      "zhText": "五楼到二楼都很安静，她没听见声音。",
+      "pinyinText": "Wǔ lóu dào èr lóu dōu hěn ānjìng, tā méi tīngjiàn shēngyīn.",
+      "translationPt": "Do quinto ao segundo andar está tudo muito quieto; ela não ouve nenhum som.",
+      "literalPt": "Cinco andar até dois andar tudo muito quieto, ela não ouviu som.",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s17-t0", "hanzi": "五", "pinyin": "wǔ", "hskLevel": 1 },
+        { "id": "ch2-s17-t1", "hanzi": "楼", "pinyin": "lóu", "hskLevel": 1 },
+        { "id": "ch2-s17-t2", "hanzi": "到", "pinyin": "dào", "hskLevel": 1 },
+        { "id": "ch2-s17-t3", "hanzi": "二", "pinyin": "èr", "hskLevel": 1 },
+        { "id": "ch2-s17-t4", "hanzi": "楼", "pinyin": "lóu", "hskLevel": 1 },
+        { "id": "ch2-s17-t5", "hanzi": "都", "pinyin": "dōu", "hskLevel": 1 },
+        { "id": "ch2-s17-t6", "hanzi": "很", "pinyin": "hěn", "hskLevel": 1 },
+        { "id": "ch2-s17-t7", "hanzi": "安静", "pinyin": "ānjìng", "hskLevel": 2 },
+        { "id": "ch2-s17-t8", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s17-t9", "hanzi": "她", "pinyin": "tā", "hskLevel": 1 },
+        { "id": "ch2-s17-t10", "hanzi": "没", "pinyin": "méi", "hskLevel": 1 },
+        { "id": "ch2-s17-t11", "hanzi": "听见", "pinyin": "tīngjiàn", "hskLevel": 1 },
+        { "id": "ch2-s17-t12", "hanzi": "声音", "pinyin": "shēngyīn", "hskLevel": 2 },
+        { "id": "ch2-s17-t13", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s18",
+      "zhText": "很快，她到了一楼。",
+      "pinyinText": "Hěn kuài, tā dào le yī lóu.",
+      "translationPt": "Logo, ela chega ao primeiro andar.",
+      "literalPt": "Muito rápido, ela chegou um andar.",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s18-t0", "hanzi": "很", "pinyin": "hěn", "hskLevel": 1 },
+        { "id": "ch2-s18-t1", "hanzi": "快", "pinyin": "kuài", "hskLevel": 1 },
+        { "id": "ch2-s18-t2", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s18-t3", "hanzi": "她", "pinyin": "tā", "hskLevel": 1 },
+        { "id": "ch2-s18-t4", "hanzi": "到", "pinyin": "dào", "hskLevel": 1 },
+        { "id": "ch2-s18-t5", "hanzi": "了", "pinyin": "le", "hskLevel": 1 },
+        { "id": "ch2-s18-t6", "hanzi": "一", "pinyin": "yī", "hskLevel": 1 },
+        { "id": "ch2-s18-t7", "hanzi": "楼", "pinyin": "lóu", "hskLevel": 1 },
+        { "id": "ch2-s18-t8", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s19",
+      "zhText": "老王的门还关着，里面没开灯。",
+      "pinyinText": "Lǎo Wáng de mén hái guān zhe, lǐmiàn méi kāi dēng.",
+      "translationPt": "A porta do Lao Wang ainda está fechada, e a luz lá dentro está apagada.",
+      "literalPt": "Lao Wang de porta ainda fechar (estado), dentro não abrir luz.",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s19-t0", "hanzi": "老王", "pinyin": "Lǎo Wáng", "hskLevel": 1 },
+        { "id": "ch2-s19-t1", "hanzi": "的", "pinyin": "de", "hskLevel": 1 },
+        { "id": "ch2-s19-t2", "hanzi": "门", "pinyin": "mén", "hskLevel": 1 },
+        { "id": "ch2-s19-t3", "hanzi": "还", "pinyin": "hái", "hskLevel": 1 },
+        { "id": "ch2-s19-t4", "hanzi": "关", "pinyin": "guān", "hskLevel": 1 },
+        { "id": "ch2-s19-t5", "hanzi": "着", "pinyin": "zhe", "hskLevel": 2 },
+        { "id": "ch2-s19-t6", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s19-t7", "hanzi": "里面", "pinyin": "lǐmiàn", "hskLevel": 1 },
+        { "id": "ch2-s19-t8", "hanzi": "没", "pinyin": "méi", "hskLevel": 1 },
+        { "id": "ch2-s19-t9", "hanzi": "开", "pinyin": "kāi", "hskLevel": 1 },
+        { "id": "ch2-s19-t10", "hanzi": "灯", "pinyin": "dēng", "hskLevel": 2 },
+        { "id": "ch2-s19-t11", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s20",
+      "zhText": "但是旁边的窗户开着！",
+      "pinyinText": "Dànshì pángbiān de chuānghu kāi zhe!",
+      "translationPt": "Mas a janela ao lado está aberta!",
+      "literalPt": "Mas ao-lado de janela abrir (estado)!",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s20-t0", "hanzi": "但是", "pinyin": "dànshì", "hskLevel": 1 },
+        { "id": "ch2-s20-t1", "hanzi": "旁边", "pinyin": "pángbiān", "hskLevel": 2 },
+        { "id": "ch2-s20-t2", "hanzi": "的", "pinyin": "de", "hskLevel": 1 },
+        { "id": "ch2-s20-t3", "hanzi": "窗户", "pinyin": "chuānghu", "hskLevel": 2 },
+        { "id": "ch2-s20-t4", "hanzi": "开", "pinyin": "kāi", "hskLevel": 1 },
+        { "id": "ch2-s20-t5", "hanzi": "着", "pinyin": "zhe", "hskLevel": 2 },
+        { "id": "ch2-s20-t6", "hanzi": "！", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s21",
+      "zhText": "桌子就在窗户旁边。",
+      "pinyinText": "Zhuōzi jiù zài chuānghu pángbiān.",
+      "translationPt": "A mesa fica bem ao lado da janela.",
+      "literalPt": "Mesa exatamente em janela ao-lado.",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s21-t0", "hanzi": "桌子", "pinyin": "zhuōzi", "hskLevel": 1 },
+        { "id": "ch2-s21-t1", "hanzi": "就", "pinyin": "jiù", "hskLevel": 1 },
+        { "id": "ch2-s21-t2", "hanzi": "在", "pinyin": "zài", "hskLevel": 1 },
+        { "id": "ch2-s21-t3", "hanzi": "窗户", "pinyin": "chuānghu", "hskLevel": 2 },
+        { "id": "ch2-s21-t4", "hanzi": "旁边", "pinyin": "pángbiān", "hskLevel": 2 },
+        { "id": "ch2-s21-t5", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s22",
+      "zhText": "她看进去，桌子上什么也没有，钥匙不见了！",
+      "pinyinText": "Tā kàn jìnqù, zhuōzi shàng shénme yě méiyǒu, yàoshi bújiàn le!",
+      "translationPt": "Ela olha para dentro: não há nada sobre a mesa, a chave sumiu!",
+      "literalPt": "Ela olhar entrar, mesa sobre o-que também não-tem, chave sumiu!",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s22-t0", "hanzi": "她", "pinyin": "tā", "hskLevel": 1 },
+        { "id": "ch2-s22-t1", "hanzi": "看", "pinyin": "kàn", "hskLevel": 1 },
+        { "id": "ch2-s22-t2", "hanzi": "进去", "pinyin": "jìnqù", "hskLevel": 1 },
+        { "id": "ch2-s22-t3", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s22-t4", "hanzi": "桌子", "pinyin": "zhuōzi", "hskLevel": 1 },
+        { "id": "ch2-s22-t5", "hanzi": "上", "pinyin": "shàng", "hskLevel": 1 },
+        { "id": "ch2-s22-t6", "hanzi": "什么", "pinyin": "shénme", "hskLevel": 1 },
+        { "id": "ch2-s22-t7", "hanzi": "也", "pinyin": "yě", "hskLevel": 1 },
+        { "id": "ch2-s22-t8", "hanzi": "没有", "pinyin": "méiyǒu", "hskLevel": 1 },
+        { "id": "ch2-s22-t9", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s22-t10", "hanzi": "钥匙", "pinyin": "yàoshi", "hskLevel": 2 },
+        { "id": "ch2-s22-t11", "hanzi": "不见", "pinyin": "bújiàn", "hskLevel": 1 },
+        { "id": "ch2-s22-t12", "hanzi": "了", "pinyin": "le", "hskLevel": 1 },
+        { "id": "ch2-s22-t13", "hanzi": "！", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s23",
+      "zhText": "“钥匙呢？”",
+      "pinyinText": "“Yàoshi ne?”",
+      "translationPt": "\"Cadê a chave?\"",
+      "literalPt": "\"Chave (e quanto a)?\"",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s23-t0", "hanzi": "“", "isPunctuation": true },
+        { "id": "ch2-s23-t1", "hanzi": "钥匙", "pinyin": "yàoshi", "hskLevel": 2 },
+        { "id": "ch2-s23-t2", "hanzi": "呢", "pinyin": "ne", "hskLevel": 1 },
+        { "id": "ch2-s23-t3", "hanzi": "？”", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s24",
+      "zhText": "那人想开楼上的门，所以来拿钥匙！",
+      "pinyinText": "Nà rén xiǎng kāi lóushàng de mén, suǒyǐ lái ná yàoshi!",
+      "translationPt": "Aquela pessoa queria abrir a porta lá de cima, por isso veio pegar a chave!",
+      "literalPt": "Aquela pessoa querer abrir andar-de-cima de porta, por-isso vir pegar chave!",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s24-t0", "hanzi": "那", "pinyin": "nà", "hskLevel": 1 },
+        { "id": "ch2-s24-t1", "hanzi": "人", "pinyin": "rén", "hskLevel": 1 },
+        { "id": "ch2-s24-t2", "hanzi": "想", "pinyin": "xiǎng", "hskLevel": 1 },
+        { "id": "ch2-s24-t3", "hanzi": "开", "pinyin": "kāi", "hskLevel": 1 },
+        { "id": "ch2-s24-t4", "hanzi": "楼上", "pinyin": "lóushàng", "hskLevel": 1 },
+        { "id": "ch2-s24-t5", "hanzi": "的", "pinyin": "de", "hskLevel": 1 },
+        { "id": "ch2-s24-t6", "hanzi": "门", "pinyin": "mén", "hskLevel": 1 },
+        { "id": "ch2-s24-t7", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s24-t8", "hanzi": "所以", "pinyin": "suǒyǐ", "hskLevel": 2 },
+        { "id": "ch2-s24-t9", "hanzi": "来", "pinyin": "lái", "hskLevel": 1 },
+        { "id": "ch2-s24-t10", "hanzi": "拿", "pinyin": "ná", "hskLevel": 2 },
+        { "id": "ch2-s24-t11", "hanzi": "钥匙", "pinyin": "yàoshi", "hskLevel": 2 },
+        { "id": "ch2-s24-t12", "hanzi": "！", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s25",
+      "zhText": "就在这时，她听见上面有很大的关门声！",
+      "pinyinText": "Jiù zài zhè shí, tā tīngjiàn shàngmiàn yǒu hěn dà de guān mén shēng!",
+      "translationPt": "Bem nessa hora, ela ouve um grande som de porta batendo lá em cima!",
+      "literalPt": "Exatamente em este momento, ela ouve em-cima ter muito grande de fechar porta som!",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s25-t0", "hanzi": "就", "pinyin": "jiù", "hskLevel": 1 },
+        { "id": "ch2-s25-t1", "hanzi": "在", "pinyin": "zài", "hskLevel": 1 },
+        { "id": "ch2-s25-t2", "hanzi": "这", "pinyin": "zhè", "hskLevel": 1 },
+        { "id": "ch2-s25-t3", "hanzi": "时", "pinyin": "shí", "hskLevel": 1 },
+        { "id": "ch2-s25-t4", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s25-t5", "hanzi": "她", "pinyin": "tā", "hskLevel": 1 },
+        { "id": "ch2-s25-t6", "hanzi": "听见", "pinyin": "tīngjiàn", "hskLevel": 1 },
+        { "id": "ch2-s25-t7", "hanzi": "上面", "pinyin": "shàngmiàn", "hskLevel": 1 },
+        { "id": "ch2-s25-t8", "hanzi": "有", "pinyin": "yǒu", "hskLevel": 1 },
+        { "id": "ch2-s25-t9", "hanzi": "很", "pinyin": "hěn", "hskLevel": 1 },
+        { "id": "ch2-s25-t10", "hanzi": "大", "pinyin": "dà", "hskLevel": 1 },
+        { "id": "ch2-s25-t11", "hanzi": "的", "pinyin": "de", "hskLevel": 1 },
+        { "id": "ch2-s25-t12", "hanzi": "关", "pinyin": "guān", "hskLevel": 1 },
+        { "id": "ch2-s25-t13", "hanzi": "门", "pinyin": "mén", "hskLevel": 1 },
+        { "id": "ch2-s25-t14", "hanzi": "声", "pinyin": "shēng", "hskLevel": 2 },
+        { "id": "ch2-s25-t15", "hanzi": "！", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s26",
+      "zhText": "楼里很静，一定是楼上的门关上了！",
+      "pinyinText": "Lóu lǐ hěn jìng, yídìng shì lóushàng de mén guān shàng le!",
+      "translationPt": "O prédio está muito quieto; com certeza é a porta lá de cima que fechou!",
+      "literalPt": "Prédio dentro muito quieto, com-certeza é andar-de-cima de porta fechou!",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s26-t0", "hanzi": "楼", "pinyin": "lóu", "hskLevel": 1 },
+        { "id": "ch2-s26-t1", "hanzi": "里", "pinyin": "lǐ", "hskLevel": 1 },
+        { "id": "ch2-s26-t2", "hanzi": "很", "pinyin": "hěn", "hskLevel": 1 },
+        { "id": "ch2-s26-t3", "hanzi": "静", "pinyin": "jìng", "hskLevel": 2 },
+        { "id": "ch2-s26-t4", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s26-t5", "hanzi": "一定", "pinyin": "yídìng", "hskLevel": 2 },
+        { "id": "ch2-s26-t6", "hanzi": "是", "pinyin": "shì", "hskLevel": 1 },
+        { "id": "ch2-s26-t7", "hanzi": "楼上", "pinyin": "lóushàng", "hskLevel": 1 },
+        { "id": "ch2-s26-t8", "hanzi": "的", "pinyin": "de", "hskLevel": 1 },
+        { "id": "ch2-s26-t9", "hanzi": "门", "pinyin": "mén", "hskLevel": 1 },
+        { "id": "ch2-s26-t10", "hanzi": "关", "pinyin": "guān", "hskLevel": 1 },
+        { "id": "ch2-s26-t11", "hanzi": "上", "pinyin": "shàng", "hskLevel": 1 },
+        { "id": "ch2-s26-t12", "hanzi": "了", "pinyin": "le", "hskLevel": 1 },
+        { "id": "ch2-s26-t13", "hanzi": "！", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s27",
+      "zhText": "那个人拿了钥匙，已经上去了！",
+      "pinyinText": "Nàge rén ná le yàoshi, yǐjīng shàngqù le!",
+      "translationPt": "Aquela pessoa pegou a chave e já subiu!",
+      "literalPt": "Aquela pessoa pegou chave, já subiu!",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s27-t0", "hanzi": "那", "pinyin": "nà", "hskLevel": 1 },
+        { "id": "ch2-s27-t1", "hanzi": "个", "pinyin": "gè", "hskLevel": 1 },
+        { "id": "ch2-s27-t2", "hanzi": "人", "pinyin": "rén", "hskLevel": 1 },
+        { "id": "ch2-s27-t3", "hanzi": "拿", "pinyin": "ná", "hskLevel": 2 },
+        { "id": "ch2-s27-t4", "hanzi": "了", "pinyin": "le", "hskLevel": 1 },
+        { "id": "ch2-s27-t5", "hanzi": "钥匙", "pinyin": "yàoshi", "hskLevel": 2 },
+        { "id": "ch2-s27-t6", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s27-t7", "hanzi": "已经", "pinyin": "yǐjīng", "hskLevel": 2 },
+        { "id": "ch2-s27-t8", "hanzi": "上去", "pinyin": "shàngqù", "hskLevel": 1 },
+        { "id": "ch2-s27-t9", "hanzi": "了", "pinyin": "le", "hskLevel": 1 },
+        { "id": "ch2-s27-t10", "hanzi": "！", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s28",
+      "zhText": "小美想叫警察，但是手机已经没电了。",
+      "pinyinText": "Xiǎoměi xiǎng jiào jǐngchá, dànshì shǒujī yǐjīng méi diàn le.",
+      "translationPt": "Xiaomei quer chamar a polícia, mas o celular já ficou sem bateria.",
+      "literalPt": "Xiaomei quer chamar polícia, mas celular já não-tem eletricidade.",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s28-t0", "hanzi": "小美", "pinyin": "Xiǎoměi", "hskLevel": 1 },
+        { "id": "ch2-s28-t1", "hanzi": "想", "pinyin": "xiǎng", "hskLevel": 1 },
+        { "id": "ch2-s28-t2", "hanzi": "叫", "pinyin": "jiào", "hskLevel": 1 },
+        { "id": "ch2-s28-t3", "hanzi": "警察", "pinyin": "jǐngchá", "hskLevel": 2 },
+        { "id": "ch2-s28-t4", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s28-t5", "hanzi": "但是", "pinyin": "dànshì", "hskLevel": 1 },
+        { "id": "ch2-s28-t6", "hanzi": "手机", "pinyin": "shǒujī", "hskLevel": 1 },
+        { "id": "ch2-s28-t7", "hanzi": "已经", "pinyin": "yǐjīng", "hskLevel": 2 },
+        { "id": "ch2-s28-t8", "hanzi": "没", "pinyin": "méi", "hskLevel": 1 },
+        { "id": "ch2-s28-t9", "hanzi": "电", "pinyin": "diàn", "hskLevel": 1 },
+        { "id": "ch2-s28-t10", "hanzi": "了", "pinyin": "le", "hskLevel": 1 },
+        { "id": "ch2-s28-t11", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s29",
+      "zhText": "现在太晚了，大家都睡了，她不好去叫别人。",
+      "pinyinText": "Xiànzài tài wǎn le, dàjiā dōu shuì le, tā bù hǎo qù jiào biérén.",
+      "translationPt": "Agora está tarde demais e todos já dormiram; ela fica sem jeito de chamar os vizinhos.",
+      "literalPt": "Agora muito tarde, todos já dormiram, ela não bom ir chamar outros.",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s29-t0", "hanzi": "现在", "pinyin": "xiànzài", "hskLevel": 1 },
+        { "id": "ch2-s29-t1", "hanzi": "太", "pinyin": "tài", "hskLevel": 1 },
+        { "id": "ch2-s29-t2", "hanzi": "晚", "pinyin": "wǎn", "hskLevel": 1 },
+        { "id": "ch2-s29-t3", "hanzi": "了", "pinyin": "le", "hskLevel": 1 },
+        { "id": "ch2-s29-t4", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s29-t5", "hanzi": "大家", "pinyin": "dàjiā", "hskLevel": 2 },
+        { "id": "ch2-s29-t6", "hanzi": "都", "pinyin": "dōu", "hskLevel": 1 },
+        { "id": "ch2-s29-t7", "hanzi": "睡", "pinyin": "shuì", "hskLevel": 1 },
+        { "id": "ch2-s29-t8", "hanzi": "了", "pinyin": "le", "hskLevel": 1 },
+        { "id": "ch2-s29-t9", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s29-t10", "hanzi": "她", "pinyin": "tā", "hskLevel": 1 },
+        { "id": "ch2-s29-t11", "hanzi": "不", "pinyin": "bù", "hskLevel": 1 },
+        { "id": "ch2-s29-t12", "hanzi": "好", "pinyin": "hǎo", "hskLevel": 1 },
+        { "id": "ch2-s29-t13", "hanzi": "去", "pinyin": "qù", "hskLevel": 1 },
+        { "id": "ch2-s29-t14", "hanzi": "叫", "pinyin": "jiào", "hskLevel": 1 },
+        { "id": "ch2-s29-t15", "hanzi": "别人", "pinyin": "biérén", "hskLevel": 1 },
+        { "id": "ch2-s29-t16", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s30",
+      "zhText": "一楼的大门也锁着，外面很黑。",
+      "pinyinText": "Yī lóu de dàmén yě suǒ zhe, wàimiàn hěn hēi.",
+      "translationPt": "A porta principal do térreo também está trancada, e lá fora está muito escuro.",
+      "literalPt": "Um andar de grande-porta também trancar (estado), fora muito escuro.",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s30-t0", "hanzi": "一", "pinyin": "yī", "hskLevel": 1 },
+        { "id": "ch2-s30-t1", "hanzi": "楼", "pinyin": "lóu", "hskLevel": 1 },
+        { "id": "ch2-s30-t2", "hanzi": "的", "pinyin": "de", "hskLevel": 1 },
+        { "id": "ch2-s30-t3", "hanzi": "大门", "pinyin": "dàmén", "hskLevel": 1 },
+        { "id": "ch2-s30-t4", "hanzi": "也", "pinyin": "yě", "hskLevel": 1 },
+        { "id": "ch2-s30-t5", "hanzi": "锁", "pinyin": "suǒ", "hskLevel": 2 },
+        { "id": "ch2-s30-t6", "hanzi": "着", "pinyin": "zhe", "hskLevel": 2 },
+        { "id": "ch2-s30-t7", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s30-t8", "hanzi": "外面", "pinyin": "wàimiàn", "hskLevel": 1 },
+        { "id": "ch2-s30-t9", "hanzi": "很", "pinyin": "hěn", "hskLevel": 1 },
+        { "id": "ch2-s30-t10", "hanzi": "黑", "pinyin": "hēi", "hskLevel": 1 },
+        { "id": "ch2-s30-t11", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s31",
+      "zhText": "她听见上面有声音，那人真的上去了！",
+      "pinyinText": "Tā tīngjiàn shàngmiàn yǒu shēngyīn, nà rén zhēnde shàngqù le!",
+      "translationPt": "Ela ouve som lá em cima — aquela pessoa realmente subiu!",
+      "literalPt": "Ela ouve em-cima ter som, aquela pessoa realmente subiu!",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s31-t0", "hanzi": "她", "pinyin": "tā", "hskLevel": 1 },
+        { "id": "ch2-s31-t1", "hanzi": "听见", "pinyin": "tīngjiàn", "hskLevel": 1 },
+        { "id": "ch2-s31-t2", "hanzi": "上面", "pinyin": "shàngmiàn", "hskLevel": 1 },
+        { "id": "ch2-s31-t3", "hanzi": "有", "pinyin": "yǒu", "hskLevel": 1 },
+        { "id": "ch2-s31-t4", "hanzi": "声音", "pinyin": "shēngyīn", "hskLevel": 2 },
+        { "id": "ch2-s31-t5", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s31-t6", "hanzi": "那", "pinyin": "nà", "hskLevel": 1 },
+        { "id": "ch2-s31-t7", "hanzi": "人", "pinyin": "rén", "hskLevel": 1 },
+        { "id": "ch2-s31-t8", "hanzi": "真的", "pinyin": "zhēnde", "hskLevel": 1 },
+        { "id": "ch2-s31-t9", "hanzi": "上去", "pinyin": "shàngqù", "hskLevel": 1 },
+        { "id": "ch2-s31-t10", "hanzi": "了", "pinyin": "le", "hskLevel": 1 },
+        { "id": "ch2-s31-t11", "hanzi": "！", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s32",
+      "zhText": "楼下现在只有她一个人。",
+      "pinyinText": "Lóuxià xiànzài zhǐyǒu tā yí gè rén.",
+      "translationPt": "No térreo agora só há ela sozinha.",
+      "literalPt": "Andar-de-baixo agora só-tem ela uma pessoa.",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s32-t0", "hanzi": "楼下", "pinyin": "lóuxià", "hskLevel": 1 },
+        { "id": "ch2-s32-t1", "hanzi": "现在", "pinyin": "xiànzài", "hskLevel": 1 },
+        { "id": "ch2-s32-t2", "hanzi": "只有", "pinyin": "zhǐyǒu", "hskLevel": 2 },
+        { "id": "ch2-s32-t3", "hanzi": "她", "pinyin": "tā", "hskLevel": 1 },
+        { "id": "ch2-s32-t4", "hanzi": "一", "pinyin": "yí", "hskLevel": 1 },
+        { "id": "ch2-s32-t5", "hanzi": "个", "pinyin": "gè", "hskLevel": 1 },
+        { "id": "ch2-s32-t6", "hanzi": "人", "pinyin": "rén", "hskLevel": 1 },
+        { "id": "ch2-s32-t7", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s33",
+      "zhText": "她不敢上去，但是她的房间在六楼。",
+      "pinyinText": "Tā bù gǎn shàngqù, dànshì tā de fángjiān zài liù lóu.",
+      "translationPt": "Ela não tem coragem de subir, mas o quarto dela fica no sexto andar.",
+      "literalPt": "Ela não ousar subir, mas dela quarto em seis andar.",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s33-t0", "hanzi": "她", "pinyin": "tā", "hskLevel": 1 },
+        { "id": "ch2-s33-t1", "hanzi": "不", "pinyin": "bù", "hskLevel": 1 },
+        { "id": "ch2-s33-t2", "hanzi": "敢", "pinyin": "gǎn", "hskLevel": 2 },
+        { "id": "ch2-s33-t3", "hanzi": "上去", "pinyin": "shàngqù", "hskLevel": 1 },
+        { "id": "ch2-s33-t4", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s33-t5", "hanzi": "但是", "pinyin": "dànshì", "hskLevel": 1 },
+        { "id": "ch2-s33-t6", "hanzi": "她", "pinyin": "tā", "hskLevel": 1 },
+        { "id": "ch2-s33-t7", "hanzi": "的", "pinyin": "de", "hskLevel": 1 },
+        { "id": "ch2-s33-t8", "hanzi": "房间", "pinyin": "fángjiān", "hskLevel": 2 },
+        { "id": "ch2-s33-t9", "hanzi": "在", "pinyin": "zài", "hskLevel": 1 },
+        { "id": "ch2-s33-t10", "hanzi": "六", "pinyin": "liù", "hskLevel": 1 },
+        { "id": "ch2-s33-t11", "hanzi": "楼", "pinyin": "lóu", "hskLevel": 1 },
+        { "id": "ch2-s33-t12", "hanzi": "。", "isPunctuation": true }
+      ]
+    },
+    {
+      "id": "ch2-s34",
+      "zhText": "小美听见上面没了声音，不知道要不要上去。",
+      "pinyinText": "Xiǎoměi tīngjiàn shàngmiàn méi le shēngyīn, bù zhīdào yào bú yào shàngqù.",
+      "translationPt": "Xiaomei percebe que não há mais som lá em cima, sem saber se deve subir ou não.",
+      "literalPt": "Xiaomei ouve em-cima não-tem som, não saber querer-não-querer subir.",
+      "grammarNotes": [],
+      "tokens": [
+        { "id": "ch2-s34-t0", "hanzi": "小美", "pinyin": "Xiǎoměi", "hskLevel": 1 },
+        { "id": "ch2-s34-t1", "hanzi": "听见", "pinyin": "tīngjiàn", "hskLevel": 1 },
+        { "id": "ch2-s34-t2", "hanzi": "上面", "pinyin": "shàngmiàn", "hskLevel": 1 },
+        { "id": "ch2-s34-t3", "hanzi": "没", "pinyin": "méi", "hskLevel": 1 },
+        { "id": "ch2-s34-t4", "hanzi": "了", "pinyin": "le", "hskLevel": 1 },
+        { "id": "ch2-s34-t5", "hanzi": "声音", "pinyin": "shēngyīn", "hskLevel": 2 },
+        { "id": "ch2-s34-t6", "hanzi": "，", "isPunctuation": true },
+        { "id": "ch2-s34-t7", "hanzi": "不", "pinyin": "bù", "hskLevel": 1 },
+        { "id": "ch2-s34-t8", "hanzi": "知道", "pinyin": "zhīdào", "hskLevel": 1 },
+        { "id": "ch2-s34-t9", "hanzi": "要", "pinyin": "yào", "hskLevel": 1 },
+        { "id": "ch2-s34-t10", "hanzi": "不", "pinyin": "bú", "hskLevel": 1 },
+        { "id": "ch2-s34-t11", "hanzi": "要", "pinyin": "yào", "hskLevel": 1 },
+        { "id": "ch2-s34-t12", "hanzi": "上去", "pinyin": "shàngqù", "hskLevel": 1 },
+        { "id": "ch2-s34-t13", "hanzi": "。", "isPunctuation": true }
+      ]
+    }
+  ],
+  "comprehensionQuiz": [
+    {
+      "id": "q1",
+      "type": "listening",
+      "audioSentenceId": "ch2-s13",
+      "promptPt": "Ouça o trecho. Por que Xiaomei desce as escadas a pé?",
+      "hintPt": "晚上十点以后电梯停了，她走下楼。",
+      "options": [
+        { "id": "a", "labelPt": "Porque o elevador para de funcionar depois das 22h." },
+        { "id": "b", "labelPt": "Porque o elevador está em manutenção há três meses." },
+        { "id": "c", "labelPt": "Porque Lao Wang pediu para ela não usar o elevador." }
+      ],
+      "correctOptionId": "a",
+      "explanationPt": "O texto diz que depois das dez da noite o elevador para (晚上十点以后电梯停了), então ela desce a pé."
+    },
+    {
+      "id": "q2",
+      "type": "comprehension",
+      "audioSentenceId": "ch2-s24",
+      "promptZh": "那个人为什么来一楼？",
+      "promptPinyin": "Nàge rén wèishénme lái yī lóu?",
+      "promptPt": "Por que aquela pessoa veio até o primeiro andar?",
+      "options": [
+        { "id": "a", "labelPt": "Porque queria encontrar Lao Wang para conversar." },
+        { "id": "b", "labelPt": "Porque queria abrir a porta lá de cima, então veio pegar a chave azul." },
+        { "id": "c", "labelPt": "Porque estava procurando um quarto vazio para morar." }
+      ],
+      "correctOptionId": "b",
+      "explanationPt": "Como a porta lá de cima só abre com a chave azul do Lao Wang (ch2-s5), a pessoa veio ao primeiro andar pegar a chave (ch2-s24)."
+    },
+    {
+      "id": "q3",
+      "type": "cloze",
+      "audioSentenceId": "ch2-s25",
+      "targetVocab": "听见",
+      "promptZh": "就在这时，她____上面有很大的关门声！",
+      "promptPinyin": "Jiù zài zhè shí, tā ____ shàngmiàn yǒu hěn dà de guān mén shēng!",
+      "promptPt": "Complete a frase com a palavra correta:",
+      "options": [
+        { "id": "a", "labelPt": "听见 (tīngjiàn)" },
+        { "id": "b", "labelPt": "看见 (kànjiàn)" },
+        { "id": "c", "labelPt": "上去 (shàngqù)" }
+      ],
+      "correctOptionId": "a",
+      "explanationPt": "听见 (tīngjiàn) significa 'ouvir / escutar', combinando com 很大的关门声 (um grande som de porta fechando)."
+    }
+  ]
+}

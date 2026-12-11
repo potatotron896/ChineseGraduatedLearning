@@ -1,0 +1,181 @@
+{
+  "version": "v6",
+  "run": 5,
+  "firstPass": {
+    "file": "evals\\results\\bench-caso2-v6-b9ff84a-run5\\chapter.draft.txt",
+    "slug": "bench-caso2-v6-run5",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": false,
+    "warningsCount": 6,
+    "sentenceCount": 37,
+    "totalHanzi": 546,
+    "distribution": [
+      {
+        "level": 1,
+        "count": 280,
+        "percentage": 73.3
+      },
+      {
+        "level": 2,
+        "count": 93,
+        "percentage": 24.3
+      },
+      {
+        "level": 3,
+        "count": 2,
+        "percentage": 0.5
+      },
+      {
+        "level": 6,
+        "count": 7,
+        "percentage": 1.8
+      }
+    ],
+    "targetReport": [
+      "门:7",
+      "听见:5",
+      "上去:4"
+    ],
+    "reviewReport": [
+      "楼:20",
+      "房间:7"
+    ],
+    "aboveLevel": [
+      "房间(HSK2)×7",
+      "楼顶(HSK2)×5",
+      "王叔叔(HSK?)×5",
+      "钥匙(HSK2)×5",
+      "着(HSK2)×4",
+      "声音(HSK2)×4",
+      "蓝(HSK2)×4",
+      "把(HSK2)×3",
+      "往(HSK2)×3",
+      "窗户(HSK2)×3",
+      "拿(HSK2)×3",
+      "只有(HSK2)×2",
+      "已经(HSK2)×2",
+      "扇(HSK2)×2",
+      "有点(HSK2)×2",
+      "刚才(HSK2)×2",
+      "因为(HSK2)×2",
+      "所以(HSK2)×2",
+      "警察(HSK2)×2",
+      "电梯(HSK2)×2",
+      "安静(HSK2)×2",
+      "敲(HSK2)×2",
+      "可是(HSK2)×2",
+      "摸(HSK2)×2",
+      "层(HSK2)×1",
+      "奇怪(HSK2)×1",
+      "慢慢(HSK2)×1",
+      "走廊(HSK3)×1",
+      "虽然(HSK2)×1",
+      "怕(HSK2)×1",
+      "弄(HSK?)×1",
+      "清楚(HSK3)×1",
+      "锁(HSK2)×1",
+      "栋(HSK2)×1",
+      "只能(HSK2)×1",
+      "慢(HSK2)×1",
+      "站(HSK2)×1",
+      "轻轻(HSK2)×1",
+      "旁边(HSK2)×1",
+      "发现(HSK2)×1",
+      "近(HSK2)×1",
+      "才(HSK2)×1",
+      "马上(HSK2)×1",
+      "明白(HSK2)×1",
+      "传来(HSK2)×1",
+      "抬起(HSK2)×1",
+      "头(HSK2)×1",
+      "一动不动(HSK2)×1",
+      "如果(HSK2)×1",
+      "小偷(HSK?)×1",
+      "为什么(HSK2)×1",
+      "口袋(HSK2)×1",
+      "楼梯(HSK2)×1",
+      "应该(HSK2)×1"
+    ],
+    "unknownWords": [
+      {
+        "word": "十五",
+        "count": 1
+      },
+      {
+        "word": "弄",
+        "count": 1
+      },
+      {
+        "word": "猫",
+        "count": 2
+      },
+      {
+        "word": "王叔叔",
+        "count": 5
+      },
+      {
+        "word": "打电话",
+        "count": 1
+      },
+      {
+        "word": "楼道",
+        "count": 2
+      },
+      {
+        "word": "明明",
+        "count": 1
+      },
+      {
+        "word": "小偷",
+        "count": 1
+      }
+    ],
+    "warnings": [
+      "Caracteres: 546 (meta HSK 1.5: 350-500)",
+      "Frases > 18 hanzi: s11(23), s35(22), s37(21)",
+      "Palavra-alvo \"上去\" apareceu 4x (mínimo 5)",
+      "HSK 1: 73.3% (meta ≥ 88%)",
+      "HSK 2: 24.3% (meta ≤ 12%)",
+      "HSK 3+: 2.4% (meta ≤ 0%)"
+    ]
+  },
+  "finalDraftCheck": {
+    "file": "evals\\results\\bench-caso2-v6-b9ff84a-run5\\chapter.draft.txt",
+    "slug": "bench-caso2-v6-run5",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": true,
+    "warningsCount": 0,
+    "sentenceCount": 37,
+    "totalHanzi": 468,
+    "distribution": [
+      {
+        "level": 1,
+        "count": 320,
+        "percentage": 88.6
+      },
+      {
+        "level": 2,
+        "count": 41,
+        "percentage": 11.4
+      }
+    ],
+    "targetReport": [
+      "门:9",
+      "听见:5",
+      "上去:5"
+    ],
+    "reviewReport": [
+      "楼:15",
+      "房间:2"
+    ],
+    "aboveLevel": [],
+    "unknownWords": [],
+    "warnings": []
+  },
+  "coherenceFixes": "1) Resolvida contradição do 6º andar (s3/s34 vs s35): especificado que o apartamento vazio fica fora do quarto de Xiaomei (她的房间外有一个房间，三个月没人住了). 2) Plantada a falta de bateria do celular antes de ela descer (s14: 她的手机也没电了，就在桌子上), evitando deus ex machina no final. 3) Plantada luz externa no térreo (s25: 外面有一点灯) para justificar como ela enxerga a mesa pela janela à noite. 4) Justificado por que ela não sai à rua pedir ajuda no térreo (s35-s36: 大门关了... 外面一个人也没有). 5) Tratado o estrondo final como suspeita coerente com a distância (s32: 是不是楼顶的门关上了？).",
+  "grammarFixes": "1) Corrigido '声音是谁' (s8) para '刚才听见的是谁？'. 2) Corrigido '什么人也没有' e '没有别人' para '一个人也没有' (s6, s36). 3) Corrigido '晚上十点以后没有电梯' (s14-15) para '晚上十点以后，电梯就不能用了'. 4) Corrigido '听见里面很安静' (s20) para '她听了听，里面没听见声音'. 5) Corrigido '蓝钥匙' para '蓝色的钥匙' (s12, s26) e '开着一点儿' para '开了一点儿' (s22). 6) Removido vocabulário HSK 3+ e palavras fora do léxico para atingir 88.6% HSK 1, 11.4% HSK 2, 0% HSK 3+."
+}

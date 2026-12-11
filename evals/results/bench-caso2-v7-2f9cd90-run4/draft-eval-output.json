@@ -1,0 +1,107 @@
+{
+  "slug": "bench-caso2-v7-run4",
+  "chapterId": "ch-2",
+  "step": 1.5,
+  "evaluator": "ide-subagents",
+  "maxAttempts": 3,
+  "finalPass": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 5,
+        "sentenceCount": 38,
+        "totalHanzi": 497,
+        "distribution": [
+          { "level": 1, "count": 260, "percentage": 78.8 },
+          { "level": 2, "count": 61, "percentage": 18.5 },
+          { "level": 3, "count": 1, "percentage": 0.3 },
+          { "level": 6, "count": 8, "percentage": 2.4 }
+        ],
+        "warnings": [
+          "Frases > 18 hanzi: s5(20)",
+          "Palavra-alvo \"上去\" apareceu 4x (mínimo 5)",
+          "HSK 1: 78.8% (meta ≥ 88%)",
+          "HSK 2: 18.5% (meta ≤ 12%)",
+          "HSK 3+: 2.7% (meta ≤ 0%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 3.0,
+        "naturalness": 3.0,
+        "rhythm": 3.0,
+        "criticalPlotHoles": 0,
+        "issues": [
+          { "dimension": "coherence", "detail": "s2/s32-36: linha do tempo do invasor no 6º andar até bater a porta do terraço." },
+          { "dimension": "coherence", "detail": "s26/s37: bateria do celular morre subitamente sem aviso prévio." },
+          { "dimension": "naturalness", "detail": "s14/s18/s28/s29: 没有电梯, 听了一听, 锁在桌子上, 上去楼顶." },
+          { "dimension": "rhythm", "detail": "s8-s15: excesso de exposição logística logo após o gancho inicial." }
+        ]
+      },
+      "changesSummary": "Espaçamento de palavras compostas, redução de vocabulário HSK 2/3+, inclusão de 5ª ocorrência de 上去, antecipação da bateria fraca e condensação da exposição inicial."
+    },
+    {
+      "attempt": 2,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 3,
+        "sentenceCount": 35,
+        "totalHanzi": 424,
+        "distribution": [
+          { "level": 1, "count": 271, "percentage": 84.4 },
+          { "level": 2, "count": 44, "percentage": 13.7 },
+          { "level": 6, "count": 6, "percentage": 1.9 }
+        ],
+        "warnings": [
+          "HSK 1: 84.4% (meta ≥ 88%)",
+          "HSK 2: 13.7% (meta ≤ 12%)",
+          "HSK 3+: 1.9% (meta ≤ 0%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 3.0,
+        "naturalness": 3.8,
+        "rhythm": 3.5,
+        "criticalPlotHoles": 0,
+        "issues": [
+          { "dimension": "coherence", "detail": "s30-33: invasor esperando no escuro sem abrir o terraço antes." },
+          { "dimension": "coherence", "detail": "s29-30: certeza de que o barulho no 1º andar veio da porta do terraço." },
+          { "dimension": "naturalness", "detail": "s15/s19/s21/s31: 走进楼里, 房间前面, 开了一点, comma splice em s31." },
+          { "dimension": "rhythm", "detail": "s3-s5 exposição precoce e s31-s33 clímax superexplicado." }
+        ]
+      },
+      "changesSummary": "Substituídos termos desconhecidos (王叔叔→王先生, 躲, 邻居家), removidos termos HSK 2 excedentes, movida a reação imediata para logo após os passos no 6º andar, corrigidos 门前/开着一点/走下楼 e explicada a espera do invasor."
+    },
+    {
+      "attempt": 3,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 3,
+        "sentenceCount": 34,
+        "totalHanzi": 397,
+        "distribution": [
+          { "level": 1, "count": 275, "percentage": 85.7 },
+          { "level": 2, "count": 46, "percentage": 14.3 }
+        ],
+        "warnings": [
+          "Palavra-alvo \"听见\" apareceu 4x (mínimo 5)",
+          "HSK 1: 85.7% (meta ≥ 88%)",
+          "HSK 2: 14.3% (meta ≤ 12%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 2.5,
+        "naturalness": 3.5,
+        "rhythm": 3.5,
+        "criticalPlotHoles": 1,
+        "issues": [
+          { "dimension": "coherence", "detail": "s2-s4/s27/s30-31: invasor esperando no 6º andar até Xiaomei descer sem motivo forte para não subir ao terraço antes." },
+          { "dimension": "naturalness", "detail": "s11/s13/s27/s33: 现在十点以后, 黑黑的楼, 很上面, 黑着." },
+          { "dimension": "rhythm", "detail": "s7-s11 bloco expositivo estático e s28-s31 dedução em 4 frases." }
+        ]
+      },
+      "changesSummary": ""
+    }
+  ]
+}

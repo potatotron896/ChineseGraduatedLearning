@@ -1,0 +1,4157 @@
+{
+  "id": "ch-2",
+  "chapterNumber": 2,
+  "titleZh": "不见的钥匙",
+  "titlePinyin": "Bújiàn de yàoshi",
+  "titlePt": "A Chave Desaparecida",
+  "summaryPt": "Como o elevador para após as 22h, Xiaomei desce as escadas até o térreo para checar a sala de Lao Wang. Ela encontra a janela entreaberta, percebe que a chave azul sumiu da mesa e ouve uma porta bater lá em cima.",
+  "pedagogicalStep": 1.5,
+  "targetHsk": 1,
+  "targetWords": [
+    "门",
+    "听见",
+    "上去"
+  ],
+  "reviewWords": [
+    "楼",
+    "房间"
+  ],
+  "sentences": [
+    {
+      "id": "ch2-s1",
+      "zhText": "晚上十点十五分，小美在六楼。",
+      "pinyinText": "Wǎnshang shí diǎn shíwǔ fēn, Xiǎoměi zài liù lóu.",
+      "translationPt": "São dez e quinze da noite, e Xiaomei está no sexto andar.",
+      "literalPt": "Noite dez horas dez cinco minutos, Xiaomei em seis andar.",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s1-t0",
+          "hanzi": "晚上",
+          "pinyin": "wǎnshang",
+          "hskLevel": 1,
+          "meaningPt": "noite",
+          "partOfSpeech": "substantivo de tempo",
+          "compoundLogicPt": "晚 (tarde/noite) + 上 (período) → período da noite."
+        },
+        {
+          "id": "ch2-s1-t1",
+          "hanzi": "十",
+          "pinyin": "shí",
+          "hskLevel": 1,
+          "meaningPt": "dez",
+          "partOfSpeech": "numeral",
+          "compoundLogicPt": "Número dez."
+        },
+        {
+          "id": "ch2-s1-t2",
+          "hanzi": "点",
+          "pinyin": "diǎn",
+          "hskLevel": 1,
+          "meaningPt": "um pouco",
+          "partOfSpeech": "quantificador",
+          "compoundLogicPt": "Forma curta de 一点."
+        },
+        {
+          "id": "ch2-s1-t3",
+          "hanzi": "十",
+          "pinyin": "shí",
+          "hskLevel": 1,
+          "meaningPt": "dez",
+          "partOfSpeech": "numeral",
+          "compoundLogicPt": "Número dez."
+        },
+        {
+          "id": "ch2-s1-t4",
+          "hanzi": "五",
+          "pinyin": "wǔ",
+          "hskLevel": 1,
+          "meaningPt": "cinco",
+          "partOfSpeech": "numeral",
+          "compoundLogicPt": "Número cinco."
+        },
+        {
+          "id": "ch2-s1-t5",
+          "hanzi": "分",
+          "pinyin": "fēn",
+          "hskLevel": 1,
+          "meaningPt": "minuto",
+          "partOfSpeech": "classificador",
+          "compoundLogicPt": "Unidade de tempo equivalente a minuto (一分)."
+        },
+        {
+          "id": "ch2-s1-t6",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s1-t7",
+          "hanzi": "小美",
+          "pinyin": "Xiǎoměi",
+          "hskLevel": 1,
+          "meaningPt": "Xiaomei (amiga de Lin Ming)",
+          "partOfSpeech": "nome próprio",
+          "compoundLogicPt": "Formada por 小 (pequeno/carinhoso) + 美 (bela) → nome feminino carinhoso."
+        },
+        {
+          "id": "ch2-s1-t8",
+          "hanzi": "在",
+          "pinyin": "zài",
+          "hskLevel": 1,
+          "meaningPt": "em / estar em",
+          "partOfSpeech": "preposição / verbo",
+          "compoundLogicPt": "Marca localização antes do verbo principal (regra STPVO)."
+        },
+        {
+          "id": "ch2-s1-t9",
+          "hanzi": "六",
+          "pinyin": "liù",
+          "hskLevel": 1,
+          "meaningPt": "seis (6)",
+          "partOfSpeech": "numeral",
+          "compoundLogicPt": "Algarismo 6 em chinês."
+        },
+        {
+          "id": "ch2-s1-t10",
+          "hanzi": "楼",
+          "pinyin": "lóu",
+          "hskLevel": 1,
+          "meaningPt": "prédio / andar",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Edifício de andares ou número do andar (三楼 = 3º andar)."
+        },
+        {
+          "id": "ch2-s1-t11",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s2",
+      "zhText": "她听见外面有人走路。",
+      "pinyinText": "Tā tīngjiàn wàimiàn yǒu rén zǒulù.",
+      "translationPt": "Ela ouve alguém andando lá fora.",
+      "literalPt": "Ela ouve lado-de-fora ter pessoa andar.",
+      "grammarNotes": [
+        {
+          "pattern": "听见 + 有人 + Verbo",
+          "explanationPt": "Usa-se 听见 (ouvir/perceber um som) seguido de uma oração para indicar o que foi escutado.",
+          "hskLevel": 1
+        }
+      ],
+      "tokens": [
+        {
+          "id": "ch2-s2-t0",
+          "hanzi": "她",
+          "pinyin": "tā",
+          "hskLevel": 1,
+          "meaningPt": "ela",
+          "partOfSpeech": "pronome pessoal",
+          "compoundLogicPt": "Radical de mulher (女) + 也 → pronome feminino de 3ª pessoa."
+        },
+        {
+          "id": "ch2-s2-t1",
+          "hanzi": "听见",
+          "pinyin": "tīngjiàn",
+          "hskLevel": 1,
+          "meaningPt": "ouvir (perceber um som)",
+          "partOfSpeech": "verbo + complemento",
+          "compoundLogicPt": "听 (escutar) + 见 (perceber) → captar um som."
+        },
+        {
+          "id": "ch2-s2-t2",
+          "hanzi": "外面",
+          "pinyin": "wàimiàn",
+          "hskLevel": 1,
+          "meaningPt": "lado de fora",
+          "partOfSpeech": "substantivo de lugar",
+          "compoundLogicPt": "外 (fora) + 面 (lado)."
+        },
+        {
+          "id": "ch2-s2-t3",
+          "hanzi": "有",
+          "pinyin": "yǒu",
+          "hskLevel": 1,
+          "meaningPt": "ter / haver",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Indica posse ('ter') ou existência ('haver'). Sua negação é sempre 没有."
+        },
+        {
+          "id": "ch2-s2-t4",
+          "hanzi": "人",
+          "pinyin": "rén",
+          "hskLevel": 1,
+          "meaningPt": "pessoa / gente",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Pictograma de uma pessoa caminhando de perfil."
+        },
+        {
+          "id": "ch2-s2-t5",
+          "hanzi": "走路",
+          "pinyin": "zǒulù",
+          "hskLevel": 1,
+          "meaningPt": "caminhar / andar",
+          "partOfSpeech": "verbo-objeto",
+          "compoundLogicPt": "走 (andar) + 路 (caminho) → caminhar a pé."
+        },
+        {
+          "id": "ch2-s2-t6",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s3",
+      "zhText": "六楼只有两个房间，另一个三个月没人住了。",
+      "pinyinText": "Liù lóu zhǐyǒu liǎng gè fángjiān, lìng yí gè sān gè yuè méi rén zhù le.",
+      "translationPt": "No sexto andar há apenas dois apartamentos; o outro está vazio há três meses.",
+      "literalPt": "Seis andar só-tem dois (cl.) quarto, outro um (cl.) três (cl.) mês não-tem pessoa morar.",
+      "grammarNotes": [
+        {
+          "pattern": "两 + Classificador (两个)",
+          "explanationPt": "Antes de classificadores como 个, usa-se sempre 两 (liǎng), nunca 二 (èr).",
+          "hskLevel": 1
+        }
+      ],
+      "tokens": [
+        {
+          "id": "ch2-s3-t0",
+          "hanzi": "六",
+          "pinyin": "liù",
+          "hskLevel": 1,
+          "meaningPt": "seis (6)",
+          "partOfSpeech": "numeral",
+          "compoundLogicPt": "Algarismo 6 em chinês."
+        },
+        {
+          "id": "ch2-s3-t1",
+          "hanzi": "楼",
+          "pinyin": "lóu",
+          "hskLevel": 1,
+          "meaningPt": "prédio / andar",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Edifício de andares ou número do andar (三楼 = 3º andar)."
+        },
+        {
+          "id": "ch2-s3-t2",
+          "hanzi": "只有",
+          "pinyin": "zhǐyǒu",
+          "hskLevel": 2,
+          "meaningPt": "só haver / ter apenas",
+          "partOfSpeech": "advérbio + verbo",
+          "compoundLogicPt": "只 (apenas) + 有 (haver/ter) → somente existir."
+        },
+        {
+          "id": "ch2-s3-t3",
+          "hanzi": "两",
+          "pinyin": "liǎng",
+          "hskLevel": 1,
+          "meaningPt": "dois",
+          "partOfSpeech": "numeral",
+          "compoundLogicPt": "Forma obrigatória do número 2 antes de classificadores."
+        },
+        {
+          "id": "ch2-s3-t4",
+          "hanzi": "个",
+          "pinyin": "gè",
+          "hskLevel": 1,
+          "meaningPt": "classificador geral",
+          "partOfSpeech": "classificador",
+          "compoundLogicPt": "Classificador universal para pessoas e objetos."
+        },
+        {
+          "id": "ch2-s3-t5",
+          "hanzi": "房间",
+          "pinyin": "fángjiān",
+          "hskLevel": 2,
+          "meaningPt": "quarto / cômodo",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "房 (casa/aposento) + 间 (espaço interno) → quarto."
+        },
+        {
+          "id": "ch2-s3-t6",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s3-t7",
+          "hanzi": "另",
+          "pinyin": "lìng",
+          "hskLevel": 2,
+          "meaningPt": "outro / outra",
+          "partOfSpeech": "pronome",
+          "compoundLogicPt": "Indica alternativa ou lado oposto (另一边 = o outro lado)."
+        },
+        {
+          "id": "ch2-s3-t8",
+          "hanzi": "一",
+          "pinyin": "yì",
+          "hskLevel": 1,
+          "meaningPt": "assim que / logo que",
+          "partOfSpeech": "advérbio / numeral",
+          "compoundLogicPt": "Antes de um verbo (一下雨), indica 'assim que começa a chover'."
+        },
+        {
+          "id": "ch2-s3-t9",
+          "hanzi": "个",
+          "pinyin": "gè",
+          "hskLevel": 1,
+          "meaningPt": "classificador geral",
+          "partOfSpeech": "classificador",
+          "compoundLogicPt": "Classificador universal para pessoas e objetos."
+        },
+        {
+          "id": "ch2-s3-t10",
+          "hanzi": "三",
+          "pinyin": "sān",
+          "hskLevel": 1,
+          "meaningPt": "três",
+          "partOfSpeech": "numeral",
+          "compoundLogicPt": "Três traços horizontais representando o número 3."
+        },
+        {
+          "id": "ch2-s3-t11",
+          "hanzi": "个",
+          "pinyin": "gè",
+          "hskLevel": 1,
+          "meaningPt": "classificador geral",
+          "partOfSpeech": "classificador",
+          "compoundLogicPt": "Classificador universal para pessoas e objetos."
+        },
+        {
+          "id": "ch2-s3-t12",
+          "hanzi": "月",
+          "pinyin": "yuè",
+          "hskLevel": 1,
+          "meaningPt": "lua / mês",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Pictograma da lua crescente."
+        },
+        {
+          "id": "ch2-s3-t13",
+          "hanzi": "没",
+          "pinyin": "méi",
+          "hskLevel": 1,
+          "meaningPt": "não (passado)",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "Forma curta de 没有."
+        },
+        {
+          "id": "ch2-s3-t14",
+          "hanzi": "人",
+          "pinyin": "rén",
+          "hskLevel": 1,
+          "meaningPt": "pessoa / gente",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Pictograma de uma pessoa caminhando de perfil."
+        },
+        {
+          "id": "ch2-s3-t15",
+          "hanzi": "住",
+          "pinyin": "zhù",
+          "hskLevel": 1,
+          "meaningPt": "morar / viver",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Radical de pessoa (亻) + 主 (dono/permanecer) → habitar um lugar."
+        },
+        {
+          "id": "ch2-s3-t16",
+          "hanzi": "了",
+          "pinyin": "le",
+          "hskLevel": 1,
+          "meaningPt": "partícula de conclusão / mudança",
+          "partOfSpeech": "partícula aspectual",
+          "compoundLogicPt": "Após verbo indica ação concluída; no fim da frase indica mudança de situação."
+        },
+        {
+          "id": "ch2-s3-t17",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s4",
+      "zhText": "小美打开门看了看，外面没有人。",
+      "pinyinText": "Xiǎoměi dǎkāi mén kàn le kàn, wàimiàn méiyǒu rén.",
+      "translationPt": "Xiaomei abre a porta e dá uma olhada; não há ninguém lá fora.",
+      "literalPt": "Xiaomei abrir porta olhou-olhou, fora não-tem pessoa.",
+      "grammarNotes": [
+        {
+          "pattern": "Verbo + 了 + Verbo (看了看)",
+          "explanationPt": "Reduplicação verbal no passado para indicar uma ação breve e casual ('dar uma olhada').",
+          "hskLevel": 1
+        }
+      ],
+      "tokens": [
+        {
+          "id": "ch2-s4-t0",
+          "hanzi": "小美",
+          "pinyin": "Xiǎoměi",
+          "hskLevel": 1,
+          "meaningPt": "Xiaomei (amiga de Lin Ming)",
+          "partOfSpeech": "nome próprio",
+          "compoundLogicPt": "Formada por 小 (pequeno/carinhoso) + 美 (bela) → nome feminino carinhoso."
+        },
+        {
+          "id": "ch2-s4-t1",
+          "hanzi": "打开",
+          "pinyin": "dǎkāi",
+          "hskLevel": 1,
+          "meaningPt": "abrir / ligar",
+          "partOfSpeech": "verbo composto",
+          "compoundLogicPt": "打 (bater/acionar com a mão) + 开 (abrir) → abrir um livro ou ligar um computador."
+        },
+        {
+          "id": "ch2-s4-t2",
+          "hanzi": "门",
+          "pinyin": "mén",
+          "hskLevel": 1,
+          "meaningPt": "porta",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Pictograma de uma porta de duas folhas."
+        },
+        {
+          "id": "ch2-s4-t3",
+          "hanzi": "看",
+          "pinyin": "kàn",
+          "hskLevel": 1,
+          "meaningPt": "olhar / ver / ler",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Mão (手) sobre olho (目) fazendo sombra para enxergar melhor → olhar/ler."
+        },
+        {
+          "id": "ch2-s4-t4",
+          "hanzi": "了",
+          "pinyin": "le",
+          "hskLevel": 1,
+          "meaningPt": "partícula de conclusão / mudança",
+          "partOfSpeech": "partícula aspectual",
+          "compoundLogicPt": "Após verbo indica ação concluída; no fim da frase indica mudança de situação."
+        },
+        {
+          "id": "ch2-s4-t5",
+          "hanzi": "看",
+          "pinyin": "kàn",
+          "hskLevel": 1,
+          "meaningPt": "olhar / ver / ler",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Mão (手) sobre olho (目) fazendo sombra para enxergar melhor → olhar/ler."
+        },
+        {
+          "id": "ch2-s4-t6",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s4-t7",
+          "hanzi": "外面",
+          "pinyin": "wàimiàn",
+          "hskLevel": 1,
+          "meaningPt": "lado de fora",
+          "partOfSpeech": "substantivo de lugar",
+          "compoundLogicPt": "外 (fora) + 面 (lado)."
+        },
+        {
+          "id": "ch2-s4-t8",
+          "hanzi": "没有",
+          "pinyin": "méiyǒu",
+          "hskLevel": 1,
+          "meaningPt": "não / não ter / não (no passado)",
+          "partOfSpeech": "negação",
+          "compoundLogicPt": "没 (negar existência/ação) + 有 (ter) → nega posse e ações passadas."
+        },
+        {
+          "id": "ch2-s4-t9",
+          "hanzi": "人",
+          "pinyin": "rén",
+          "hskLevel": 1,
+          "meaningPt": "pessoa / gente",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Pictograma de uma pessoa caminhando de perfil."
+        },
+        {
+          "id": "ch2-s4-t10",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s5",
+      "zhText": "六楼上面是楼顶，那里的门关着。",
+      "pinyinText": "Liù lóu shàngmian shì lóudǐng, nàlǐ de mén guān zhe.",
+      "translationPt": "Acima do sexto andar fica o terraço, e a porta de lá está fechada.",
+      "literalPt": "Seis andar em-cima é terraço, lá de porta fechar (estado).",
+      "grammarNotes": [
+        {
+          "pattern": "Verbo + 着 (关着)",
+          "explanationPt": "A partícula aspectual 着 (zhe) indica um estado contínuo resultante de uma ação ('estar fechado').",
+          "hskLevel": 2
+        }
+      ],
+      "tokens": [
+        {
+          "id": "ch2-s5-t0",
+          "hanzi": "六",
+          "pinyin": "liù",
+          "hskLevel": 1,
+          "meaningPt": "seis (6)",
+          "partOfSpeech": "numeral",
+          "compoundLogicPt": "Algarismo 6 em chinês."
+        },
+        {
+          "id": "ch2-s5-t1",
+          "hanzi": "楼",
+          "pinyin": "lóu",
+          "hskLevel": 1,
+          "meaningPt": "prédio / andar",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Edifício de andares ou número do andar (三楼 = 3º andar)."
+        },
+        {
+          "id": "ch2-s5-t2",
+          "hanzi": "上面",
+          "pinyin": "shàngmiàn",
+          "hskLevel": 1,
+          "meaningPt": "em cima / sobre",
+          "partOfSpeech": "substantivo de lugar",
+          "compoundLogicPt": "上 (acima) + 面 (superfície) → em cima de algo."
+        },
+        {
+          "id": "ch2-s5-t3",
+          "hanzi": "是",
+          "pinyin": "shì",
+          "hskLevel": 1,
+          "meaningPt": "ser / é",
+          "partOfSpeech": "verbo de ligação",
+          "compoundLogicPt": "Conecta sujeito a substantivos ou expressa concordância ('é')."
+        },
+        {
+          "id": "ch2-s5-t4",
+          "hanzi": "楼顶",
+          "pinyin": "lóudǐng",
+          "hskLevel": 2,
+          "meaningPt": "telhado / terraço do prédio",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "楼 (prédio/andar) + 顶 (topo) → a parte mais alta do edifício."
+        },
+        {
+          "id": "ch2-s5-t5",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s5-t6",
+          "hanzi": "那里",
+          "pinyin": "nàlǐ",
+          "hskLevel": 1,
+          "meaningPt": "lá / ali",
+          "partOfSpeech": "pronome de lugar",
+          "compoundLogicPt": "那 (aquele) + 里 (lugar) → naquele local."
+        },
+        {
+          "id": "ch2-s5-t7",
+          "hanzi": "的",
+          "pinyin": "de",
+          "hskLevel": 1,
+          "meaningPt": "de (partícula possessiva/descritiva)",
+          "partOfSpeech": "partícula estrutural",
+          "compoundLogicPt": "Liga modificadores (adjetivos, possuidores) ao substantivo que vem depois."
+        },
+        {
+          "id": "ch2-s5-t8",
+          "hanzi": "门",
+          "pinyin": "mén",
+          "hskLevel": 1,
+          "meaningPt": "porta",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Pictograma de uma porta de duas folhas."
+        },
+        {
+          "id": "ch2-s5-t9",
+          "hanzi": "关着",
+          "pinyin": "guānzhe",
+          "hskLevel": 1,
+          "meaningPt": "fechado(a)",
+          "partOfSpeech": "verbo + aspecto",
+          "compoundLogicPt": "关 (fechar) + 着 (estado contínuo)."
+        },
+        {
+          "id": "ch2-s5-t10",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s6",
+      "zhText": "老王不在家，他去别的地方了。",
+      "pinyinText": "Lǎo Wáng bú zài jiā, tā qù bié de dìfang le.",
+      "translationPt": "Lao Wang não está em casa; ele foi para outro lugar.",
+      "literalPt": "Lao Wang não estar casa, ele ir outro de lugar.",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s6-t0",
+          "hanzi": "老王",
+          "pinyin": "Lǎo Wáng",
+          "hskLevel": 1,
+          "meaningPt": "Velho Wang / Sr. Wang (tratamento familiar)",
+          "partOfSpeech": "nome próprio",
+          "compoundLogicPt": "Formada por 老 (velho/respeitoso) + 王 (sobrenome Wang) → forma cotidiana e afetuosa de chamar um colega ou conhecido mais velho de sobrenome Wang."
+        },
+        {
+          "id": "ch2-s6-t1",
+          "hanzi": "不",
+          "pinyin": "bù",
+          "hskLevel": 1,
+          "meaningPt": "não",
+          "partOfSpeech": "advérbio de negação",
+          "compoundLogicPt": "Negação geral para presente, futuro, hábitos e adjetivos. Antes de 4º tom lê-se bú."
+        },
+        {
+          "id": "ch2-s6-t2",
+          "hanzi": "在",
+          "pinyin": "zài",
+          "hskLevel": 1,
+          "meaningPt": "em / estar em",
+          "partOfSpeech": "preposição / verbo",
+          "compoundLogicPt": "Marca localização antes do verbo principal (regra STPVO)."
+        },
+        {
+          "id": "ch2-s6-t3",
+          "hanzi": "家",
+          "pinyin": "jiā",
+          "hskLevel": 1,
+          "meaningPt": "casa / lar",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Teto (宀) com um porco doméstico (豕) embaixo → símbolo tradicional de lar."
+        },
+        {
+          "id": "ch2-s6-t4",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s6-t5",
+          "hanzi": "他",
+          "pinyin": "tā",
+          "hskLevel": 1,
+          "meaningPt": "ele",
+          "partOfSpeech": "pronome pessoal",
+          "compoundLogicPt": "Radical de pessoa (亻) + 也 → pronome masculino de 3ª pessoa."
+        },
+        {
+          "id": "ch2-s6-t6",
+          "hanzi": "去",
+          "pinyin": "qù",
+          "hskLevel": 1,
+          "meaningPt": "ir",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Verbo de deslocamento afastando-se do ponto de referência."
+        },
+        {
+          "id": "ch2-s6-t7",
+          "hanzi": "别",
+          "pinyin": "bié",
+          "hskLevel": 2,
+          "meaningPt": "não (imperativo)",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "Usado antes de verbos para pedir ou aconselhar 'não faça...' (别怕 = não tenha medo)."
+        },
+        {
+          "id": "ch2-s6-t8",
+          "hanzi": "的",
+          "pinyin": "de",
+          "hskLevel": 1,
+          "meaningPt": "de (partícula possessiva/descritiva)",
+          "partOfSpeech": "partícula estrutural",
+          "compoundLogicPt": "Liga modificadores (adjetivos, possuidores) ao substantivo que vem depois."
+        },
+        {
+          "id": "ch2-s6-t9",
+          "hanzi": "地方",
+          "pinyin": "dìfang",
+          "hskLevel": 1,
+          "meaningPt": "lugar",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "地 (terra/solo) + 方 (direção/região) → lugar ou localidade."
+        },
+        {
+          "id": "ch2-s6-t10",
+          "hanzi": "了",
+          "pinyin": "le",
+          "hskLevel": 1,
+          "meaningPt": "partícula de conclusão / mudança",
+          "partOfSpeech": "partícula aspectual",
+          "compoundLogicPt": "Após verbo indica ação concluída; no fim da frase indica mudança de situação."
+        },
+        {
+          "id": "ch2-s6-t11",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s7",
+      "zhText": "他走以前，蓝色的钥匙在一楼房间里。",
+      "pinyinText": "Tā zǒu yǐqián, lánsè de yàoshi zài yì lóu fángjiān lǐ.",
+      "translationPt": "Antes de ele partir, a chave azul ficava na sala do primeiro andar.",
+      "literalPt": "Ele ir antes, azul de chave em um andar quarto dentro.",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s7-t0",
+          "hanzi": "他",
+          "pinyin": "tā",
+          "hskLevel": 1,
+          "meaningPt": "ele",
+          "partOfSpeech": "pronome pessoal",
+          "compoundLogicPt": "Radical de pessoa (亻) + 也 → pronome masculino de 3ª pessoa."
+        },
+        {
+          "id": "ch2-s7-t1",
+          "hanzi": "走",
+          "pinyin": "zǒu",
+          "hskLevel": 1,
+          "meaningPt": "andar / caminhar / ir embora",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Ato de caminhar a pé."
+        },
+        {
+          "id": "ch2-s7-t2",
+          "hanzi": "以前",
+          "pinyin": "yǐqián",
+          "hskLevel": 1,
+          "meaningPt": "antes / antigamente",
+          "partOfSpeech": "substantivo de tempo",
+          "compoundLogicPt": "以 + 前 (antes) → no passado."
+        },
+        {
+          "id": "ch2-s7-t3",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s7-t4",
+          "hanzi": "蓝色",
+          "pinyin": "lánsè",
+          "hskLevel": 2,
+          "meaningPt": "azul (cor)",
+          "partOfSpeech": "substantivo / adjetivo",
+          "compoundLogicPt": "蓝 (azul) + 色 (cor)."
+        },
+        {
+          "id": "ch2-s7-t5",
+          "hanzi": "的",
+          "pinyin": "de",
+          "hskLevel": 1,
+          "meaningPt": "de (partícula possessiva/descritiva)",
+          "partOfSpeech": "partícula estrutural",
+          "compoundLogicPt": "Liga modificadores (adjetivos, possuidores) ao substantivo que vem depois."
+        },
+        {
+          "id": "ch2-s7-t6",
+          "hanzi": "钥匙",
+          "pinyin": "yàoshi",
+          "hskLevel": 2,
+          "meaningPt": "chave",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "钥 (tranca/chave metálica) + 匙 (peça/colher) → objeto para abrir portas."
+        },
+        {
+          "id": "ch2-s7-t7",
+          "hanzi": "在",
+          "pinyin": "zài",
+          "hskLevel": 1,
+          "meaningPt": "em / estar em",
+          "partOfSpeech": "preposição / verbo",
+          "compoundLogicPt": "Marca localização antes do verbo principal (regra STPVO)."
+        },
+        {
+          "id": "ch2-s7-t8",
+          "hanzi": "一",
+          "pinyin": "yì",
+          "hskLevel": 1,
+          "meaningPt": "assim que / logo que",
+          "partOfSpeech": "advérbio / numeral",
+          "compoundLogicPt": "Antes de um verbo (一下雨), indica 'assim que começa a chover'."
+        },
+        {
+          "id": "ch2-s7-t9",
+          "hanzi": "楼",
+          "pinyin": "lóu",
+          "hskLevel": 1,
+          "meaningPt": "prédio / andar",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Edifício de andares ou número do andar (三楼 = 3º andar)."
+        },
+        {
+          "id": "ch2-s7-t10",
+          "hanzi": "房间",
+          "pinyin": "fángjiān",
+          "hskLevel": 2,
+          "meaningPt": "quarto / cômodo",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "房 (casa/aposento) + 间 (espaço interno) → quarto."
+        },
+        {
+          "id": "ch2-s7-t11",
+          "hanzi": "里",
+          "pinyin": "lǐ",
+          "hskLevel": 1,
+          "meaningPt": "dentro",
+          "partOfSpeech": "localizador",
+          "compoundLogicPt": "Indica interior ou posição interna após um substantivo."
+        },
+        {
+          "id": "ch2-s7-t12",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s8",
+      "zhText": "只有用蓝色的钥匙，才能上去。",
+      "pinyinText": "Zhǐyǒu yòng lánsè de yàoshi, cái néng shàngqù.",
+      "translationPt": "Só usando a chave azul é possível subir.",
+      "literalPt": "Só usar azul de chave, só-então poder subir.",
+      "grammarNotes": [
+        {
+          "pattern": "只有……，才……",
+          "explanationPt": "Estrutura de condição necessária ('somente..., é que...').",
+          "hskLevel": 2
+        }
+      ],
+      "tokens": [
+        {
+          "id": "ch2-s8-t0",
+          "hanzi": "只有",
+          "pinyin": "zhǐyǒu",
+          "hskLevel": 2,
+          "meaningPt": "só haver / ter apenas",
+          "partOfSpeech": "advérbio + verbo",
+          "compoundLogicPt": "只 (apenas) + 有 (haver/ter) → somente existir."
+        },
+        {
+          "id": "ch2-s8-t1",
+          "hanzi": "用",
+          "pinyin": "yòng",
+          "hskLevel": 1,
+          "meaningPt": "usar",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Utilizar um objeto ou ferramenta."
+        },
+        {
+          "id": "ch2-s8-t2",
+          "hanzi": "蓝色",
+          "pinyin": "lánsè",
+          "hskLevel": 2,
+          "meaningPt": "azul (cor)",
+          "partOfSpeech": "substantivo / adjetivo",
+          "compoundLogicPt": "蓝 (azul) + 色 (cor)."
+        },
+        {
+          "id": "ch2-s8-t3",
+          "hanzi": "的",
+          "pinyin": "de",
+          "hskLevel": 1,
+          "meaningPt": "de (partícula possessiva/descritiva)",
+          "partOfSpeech": "partícula estrutural",
+          "compoundLogicPt": "Liga modificadores (adjetivos, possuidores) ao substantivo que vem depois."
+        },
+        {
+          "id": "ch2-s8-t4",
+          "hanzi": "钥匙",
+          "pinyin": "yàoshi",
+          "hskLevel": 2,
+          "meaningPt": "chave",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "钥 (tranca/chave metálica) + 匙 (peça/colher) → objeto para abrir portas."
+        },
+        {
+          "id": "ch2-s8-t5",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s8-t6",
+          "hanzi": "才",
+          "pinyin": "cái",
+          "hskLevel": 2,
+          "meaningPt": "só então / é que (ênfase)",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "Enfatiza que algo é verdadeiramente aquilo (这才是勇气 = isso sim é coragem)."
+        },
+        {
+          "id": "ch2-s8-t7",
+          "hanzi": "能",
+          "pinyin": "néng",
+          "hskLevel": 1,
+          "meaningPt": "poder / conseguir",
+          "partOfSpeech": "verbo modal",
+          "compoundLogicPt": "Expressa capacidade ou possibilidade ('conseguir/poder')."
+        },
+        {
+          "id": "ch2-s8-t8",
+          "hanzi": "上去",
+          "pinyin": "shàngqù",
+          "hskLevel": 1,
+          "meaningPt": "subir",
+          "partOfSpeech": "verbo / complemento",
+          "compoundLogicPt": "上 (subir) + 去 (ir)."
+        },
+        {
+          "id": "ch2-s8-t9",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s9",
+      "zhText": "小美想打电话，但是不知道老王的电话。",
+      "pinyinText": "Xiǎoměi xiǎng dǎ diànhuà, dànshì bù zhīdào Lǎo Wáng de diànhuà.",
+      "translationPt": "Xiaomei quer telefonar, mas não sabe o telefone de Lao Wang.",
+      "literalPt": "Xiaomei querer bater telefone, mas não saber Lao Wang de telefone.",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s9-t0",
+          "hanzi": "小美",
+          "pinyin": "Xiǎoměi",
+          "hskLevel": 1,
+          "meaningPt": "Xiaomei (amiga de Lin Ming)",
+          "partOfSpeech": "nome próprio",
+          "compoundLogicPt": "Formada por 小 (pequeno/carinhoso) + 美 (bela) → nome feminino carinhoso."
+        },
+        {
+          "id": "ch2-s9-t1",
+          "hanzi": "想",
+          "pinyin": "xiǎng",
+          "hskLevel": 1,
+          "meaningPt": "querer / pensar",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "相 (imagem mental) sobre 心 (coração/mente) → pensar ou desejar."
+        },
+        {
+          "id": "ch2-s9-t2",
+          "hanzi": "打",
+          "pinyin": "dǎ",
+          "hskLevel": 1,
+          "meaningPt": "bater / lutar",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Radical de mão (扌) + 丁 → golpear ou combater."
+        },
+        {
+          "id": "ch2-s9-t3",
+          "hanzi": "电话",
+          "pinyin": "diànhuà",
+          "hskLevel": 1,
+          "meaningPt": "telefone / ligação",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "电 (eletricidade) + 话 (fala) → fala elétrica, telefone."
+        },
+        {
+          "id": "ch2-s9-t4",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s9-t5",
+          "hanzi": "但是",
+          "pinyin": "dànshì",
+          "hskLevel": 1,
+          "meaningPt": "mas / porém",
+          "partOfSpeech": "conjunção",
+          "compoundLogicPt": "但 (porém) + 是 (ser) → conjunção adversativa padrão."
+        },
+        {
+          "id": "ch2-s9-t6",
+          "hanzi": "不",
+          "pinyin": "bù",
+          "hskLevel": 1,
+          "meaningPt": "não",
+          "partOfSpeech": "advérbio de negação",
+          "compoundLogicPt": "Negação geral para presente, futuro, hábitos e adjetivos. Antes de 4º tom lê-se bú."
+        },
+        {
+          "id": "ch2-s9-t7",
+          "hanzi": "知道",
+          "pinyin": "zhīdào",
+          "hskLevel": 1,
+          "meaningPt": "saber / conhecer",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "知 (conhecer) + 道 (caminho/princípio) → saber."
+        },
+        {
+          "id": "ch2-s9-t8",
+          "hanzi": "老王",
+          "pinyin": "Lǎo Wáng",
+          "hskLevel": 1,
+          "meaningPt": "Velho Wang / Sr. Wang (tratamento familiar)",
+          "partOfSpeech": "nome próprio",
+          "compoundLogicPt": "Formada por 老 (velho/respeitoso) + 王 (sobrenome Wang) → forma cotidiana e afetuosa de chamar um colega ou conhecido mais velho de sobrenome Wang."
+        },
+        {
+          "id": "ch2-s9-t9",
+          "hanzi": "的",
+          "pinyin": "de",
+          "hskLevel": 1,
+          "meaningPt": "de (partícula possessiva/descritiva)",
+          "partOfSpeech": "partícula estrutural",
+          "compoundLogicPt": "Liga modificadores (adjetivos, possuidores) ao substantivo que vem depois."
+        },
+        {
+          "id": "ch2-s9-t10",
+          "hanzi": "电话",
+          "pinyin": "diànhuà",
+          "hskLevel": 1,
+          "meaningPt": "telefone / ligação",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "电 (eletricidade) + 话 (fala) → fala elétrica, telefone."
+        },
+        {
+          "id": "ch2-s9-t11",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s10",
+      "zhText": "会不会是小狗，还是老王回来了？",
+      "pinyinText": "Huì bú huì shì xiǎo gǒu, háishi Lǎo Wáng huílái le?",
+      "translationPt": "Será que é um cachorrinho, ou será que Lao Wang voltou?",
+      "literalPt": "Poder-não-poder é pequeno cachorro, ou Lao Wang voltou?",
+      "grammarNotes": [
+        {
+          "pattern": "……，还是……？",
+          "explanationPt": "Em perguntas com alternativas ('A ou B?'), usa-se 还是 (háishi), e não 或者.",
+          "hskLevel": 2
+        }
+      ],
+      "tokens": [
+        {
+          "id": "ch2-s10-t0",
+          "hanzi": "会",
+          "pinyin": "huì",
+          "hskLevel": 1,
+          "meaningPt": "vai / poder / saber",
+          "partOfSpeech": "verbo modal",
+          "compoundLogicPt": "Indica probabilidade futura ou habilidade."
+        },
+        {
+          "id": "ch2-s10-t1",
+          "hanzi": "不",
+          "pinyin": "bù",
+          "hskLevel": 1,
+          "meaningPt": "não",
+          "partOfSpeech": "advérbio de negação",
+          "compoundLogicPt": "Negação geral para presente, futuro, hábitos e adjetivos. Antes de 4º tom lê-se bú."
+        },
+        {
+          "id": "ch2-s10-t2",
+          "hanzi": "会",
+          "pinyin": "huì",
+          "hskLevel": 1,
+          "meaningPt": "vai / poder / saber",
+          "partOfSpeech": "verbo modal",
+          "compoundLogicPt": "Indica probabilidade futura ou habilidade."
+        },
+        {
+          "id": "ch2-s10-t3",
+          "hanzi": "是",
+          "pinyin": "shì",
+          "hskLevel": 1,
+          "meaningPt": "ser / é",
+          "partOfSpeech": "verbo de ligação",
+          "compoundLogicPt": "Conecta sujeito a substantivos ou expressa concordância ('é')."
+        },
+        {
+          "id": "ch2-s10-t4",
+          "hanzi": "小",
+          "pinyin": "xiǎo",
+          "hskLevel": 1,
+          "meaningPt": "pequeno(a)",
+          "partOfSpeech": "adjetivo",
+          "compoundLogicPt": "Três pequenos pontos ou grãos → pequeno."
+        },
+        {
+          "id": "ch2-s10-t5",
+          "hanzi": "狗",
+          "pinyin": "gǒu",
+          "hskLevel": 1,
+          "meaningPt": "cachorro / cão",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Animal canino; radical 犭 (animal) + 句."
+        },
+        {
+          "id": "ch2-s10-t6",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s10-t7",
+          "hanzi": "还是",
+          "pinyin": "háishi",
+          "hskLevel": 1,
+          "meaningPt": "continua / ainda é",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "还 (ainda) + 是 (ser) → indica continuidade de um estado."
+        },
+        {
+          "id": "ch2-s10-t8",
+          "hanzi": "老王",
+          "pinyin": "Lǎo Wáng",
+          "hskLevel": 1,
+          "meaningPt": "Velho Wang / Sr. Wang (tratamento familiar)",
+          "partOfSpeech": "nome próprio",
+          "compoundLogicPt": "Formada por 老 (velho/respeitoso) + 王 (sobrenome Wang) → forma cotidiana e afetuosa de chamar um colega ou conhecido mais velho de sobrenome Wang."
+        },
+        {
+          "id": "ch2-s10-t9",
+          "hanzi": "回来",
+          "pinyin": "huílái",
+          "hskLevel": 1,
+          "meaningPt": "voltar (para cá)",
+          "partOfSpeech": "verbo composto",
+          "compoundLogicPt": "回 (voltar) + 来 (vir)."
+        },
+        {
+          "id": "ch2-s10-t10",
+          "hanzi": "了",
+          "pinyin": "le",
+          "hskLevel": 1,
+          "meaningPt": "partícula de conclusão / mudança",
+          "partOfSpeech": "partícula aspectual",
+          "compoundLogicPt": "Após verbo indica ação concluída; no fim da frase indica mudança de situação."
+        },
+        {
+          "id": "ch2-s10-t11",
+          "hanzi": "？",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s11",
+      "zhText": "因为还不知道是谁，所以她没给警察打电话。",
+      "pinyinText": "Yīnwèi hái bù zhīdào shì shéi, suǒyǐ tā méi gěi jǐngchá dǎ diànhuà.",
+      "translationPt": "Como ainda não sabe quem é, ela não ligou para a polícia.",
+      "literalPt": "Porque ainda não saber é quem, então ela não para polícia bater telefone.",
+      "grammarNotes": [
+        {
+          "pattern": "因为……，所以……",
+          "explanationPt": "Conjunção causal dupla ('porque..., por isso...').",
+          "hskLevel": 2
+        }
+      ],
+      "tokens": [
+        {
+          "id": "ch2-s11-t0",
+          "hanzi": "因为",
+          "pinyin": "yīnwèi",
+          "hskLevel": 2,
+          "meaningPt": "porque",
+          "partOfSpeech": "conjunção",
+          "compoundLogicPt": "因 (causa) + 为 (por) → introduz o motivo de algo."
+        },
+        {
+          "id": "ch2-s11-t1",
+          "hanzi": "还",
+          "pinyin": "hái",
+          "hskLevel": 1,
+          "meaningPt": "ainda",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "Polifônico: aqui lê-se hái ('ainda'); como verbo 'devolver' lê-se huán."
+        },
+        {
+          "id": "ch2-s11-t2",
+          "hanzi": "不",
+          "pinyin": "bù",
+          "hskLevel": 1,
+          "meaningPt": "não",
+          "partOfSpeech": "advérbio de negação",
+          "compoundLogicPt": "Negação geral para presente, futuro, hábitos e adjetivos. Antes de 4º tom lê-se bú."
+        },
+        {
+          "id": "ch2-s11-t3",
+          "hanzi": "知道",
+          "pinyin": "zhīdào",
+          "hskLevel": 1,
+          "meaningPt": "saber / conhecer",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "知 (conhecer) + 道 (caminho/princípio) → saber."
+        },
+        {
+          "id": "ch2-s11-t4",
+          "hanzi": "是",
+          "pinyin": "shì",
+          "hskLevel": 1,
+          "meaningPt": "ser / é",
+          "partOfSpeech": "verbo de ligação",
+          "compoundLogicPt": "Conecta sujeito a substantivos ou expressa concordância ('é')."
+        },
+        {
+          "id": "ch2-s11-t5",
+          "hanzi": "谁",
+          "pinyin": "shéi",
+          "hskLevel": 1,
+          "meaningPt": "quem",
+          "partOfSpeech": "pronome interrogativo",
+          "compoundLogicPt": "Pronome interrogativo para pessoas ('quem?')."
+        },
+        {
+          "id": "ch2-s11-t6",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s11-t7",
+          "hanzi": "所以",
+          "pinyin": "suǒyǐ",
+          "hskLevel": 2,
+          "meaningPt": "por isso / então",
+          "partOfSpeech": "conjunção",
+          "compoundLogicPt": "所 (aquilo que) + 以 (usar/resultar) → introduz a consequência."
+        },
+        {
+          "id": "ch2-s11-t8",
+          "hanzi": "她",
+          "pinyin": "tā",
+          "hskLevel": 1,
+          "meaningPt": "ela",
+          "partOfSpeech": "pronome pessoal",
+          "compoundLogicPt": "Radical de mulher (女) + 也 → pronome feminino de 3ª pessoa."
+        },
+        {
+          "id": "ch2-s11-t9",
+          "hanzi": "没",
+          "pinyin": "méi",
+          "hskLevel": 1,
+          "meaningPt": "não (passado)",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "Forma curta de 没有."
+        },
+        {
+          "id": "ch2-s11-t10",
+          "hanzi": "给",
+          "pinyin": "gěi",
+          "hskLevel": 1,
+          "meaningPt": "dar / entregar / para",
+          "partOfSpeech": "verbo / preposição",
+          "compoundLogicPt": "Entregar algo a alguém."
+        },
+        {
+          "id": "ch2-s11-t11",
+          "hanzi": "警察",
+          "pinyin": "jǐngchá",
+          "hskLevel": 2,
+          "meaningPt": "policial / polícia",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "警 (alertar/vigiar) + 察 (investigar/observar) → agente que vigia e protege."
+        },
+        {
+          "id": "ch2-s11-t12",
+          "hanzi": "打",
+          "pinyin": "dǎ",
+          "hskLevel": 1,
+          "meaningPt": "bater / lutar",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Radical de mão (扌) + 丁 → golpear ou combater."
+        },
+        {
+          "id": "ch2-s11-t13",
+          "hanzi": "电话",
+          "pinyin": "diànhuà",
+          "hskLevel": 1,
+          "meaningPt": "telefone / ligação",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "电 (eletricidade) + 话 (fala) → fala elétrica, telefone."
+        },
+        {
+          "id": "ch2-s11-t14",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s12",
+      "zhText": "她想先下楼去看看一楼的房间。",
+      "pinyinText": "Tā xiǎng xiān xià lóu qù kànkan yì lóu de fángjiān.",
+      "translationPt": "Ela quer descer primeiro para dar uma olhada na sala do primeiro andar.",
+      "literalPt": "Ela querer primeiro descer andar ir olhar-olhar um andar de quarto.",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s12-t0",
+          "hanzi": "她",
+          "pinyin": "tā",
+          "hskLevel": 1,
+          "meaningPt": "ela",
+          "partOfSpeech": "pronome pessoal",
+          "compoundLogicPt": "Radical de mulher (女) + 也 → pronome feminino de 3ª pessoa."
+        },
+        {
+          "id": "ch2-s12-t1",
+          "hanzi": "想",
+          "pinyin": "xiǎng",
+          "hskLevel": 1,
+          "meaningPt": "querer / pensar",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "相 (imagem mental) sobre 心 (coração/mente) → pensar ou desejar."
+        },
+        {
+          "id": "ch2-s12-t2",
+          "hanzi": "先",
+          "pinyin": "xiān",
+          "hskLevel": 1,
+          "meaningPt": "primeiro / antes",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "Indica a primeira ação de uma sequência."
+        },
+        {
+          "id": "ch2-s12-t3",
+          "hanzi": "下楼",
+          "pinyin": "xiàlóu",
+          "hskLevel": 1,
+          "meaningPt": "descer as escadas / descer de andar",
+          "partOfSpeech": "verbo separável",
+          "compoundLogicPt": "下 (descer) + 楼 (prédio/andar) → ir para um andar inferior."
+        },
+        {
+          "id": "ch2-s12-t4",
+          "hanzi": "去",
+          "pinyin": "qù",
+          "hskLevel": 1,
+          "meaningPt": "ir",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Verbo de deslocamento afastando-se do ponto de referência."
+        },
+        {
+          "id": "ch2-s12-t5",
+          "hanzi": "看看",
+          "pinyin": "kànkan",
+          "hskLevel": 1,
+          "meaningPt": "dar uma olhada",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Reduplicação de 看."
+        },
+        {
+          "id": "ch2-s12-t6",
+          "hanzi": "一",
+          "pinyin": "yì",
+          "hskLevel": 1,
+          "meaningPt": "assim que / logo que",
+          "partOfSpeech": "advérbio / numeral",
+          "compoundLogicPt": "Antes de um verbo (一下雨), indica 'assim que começa a chover'."
+        },
+        {
+          "id": "ch2-s12-t7",
+          "hanzi": "楼",
+          "pinyin": "lóu",
+          "hskLevel": 1,
+          "meaningPt": "prédio / andar",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Edifício de andares ou número do andar (三楼 = 3º andar)."
+        },
+        {
+          "id": "ch2-s12-t8",
+          "hanzi": "的",
+          "pinyin": "de",
+          "hskLevel": 1,
+          "meaningPt": "de (partícula possessiva/descritiva)",
+          "partOfSpeech": "partícula estrutural",
+          "compoundLogicPt": "Liga modificadores (adjetivos, possuidores) ao substantivo que vem depois."
+        },
+        {
+          "id": "ch2-s12-t9",
+          "hanzi": "房间",
+          "pinyin": "fángjiān",
+          "hskLevel": 2,
+          "meaningPt": "quarto / cômodo",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "房 (casa/aposento) + 间 (espaço interno) → quarto."
+        },
+        {
+          "id": "ch2-s12-t10",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s13",
+      "zhText": "十点以后电梯不能用了，她只能走下去。",
+      "pinyinText": "Shí diǎn yǐhòu diàntī bù néng yòng le, tā zhǐnéng zǒu xiàqù.",
+      "translationPt": "Depois das dez o elevador não pode ser usado, então ela só pode descer a pé.",
+      "literalPt": "Dez horas depois elevador não poder usar, ela só-poder andar descer.",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s13-t0",
+          "hanzi": "十",
+          "pinyin": "shí",
+          "hskLevel": 1,
+          "meaningPt": "dez",
+          "partOfSpeech": "numeral",
+          "compoundLogicPt": "Número dez."
+        },
+        {
+          "id": "ch2-s13-t1",
+          "hanzi": "点",
+          "pinyin": "diǎn",
+          "hskLevel": 1,
+          "meaningPt": "um pouco",
+          "partOfSpeech": "quantificador",
+          "compoundLogicPt": "Forma curta de 一点."
+        },
+        {
+          "id": "ch2-s13-t2",
+          "hanzi": "以后",
+          "pinyin": "yǐhòu",
+          "hskLevel": 1,
+          "meaningPt": "depois / no futuro",
+          "partOfSpeech": "substantivo de tempo",
+          "compoundLogicPt": "以 + 后 (depois)."
+        },
+        {
+          "id": "ch2-s13-t3",
+          "hanzi": "电梯",
+          "pinyin": "diàntī",
+          "hskLevel": 2,
+          "meaningPt": "elevador",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "电 (elétrico) + 梯 (escada) → escada elétrica/elevador."
+        },
+        {
+          "id": "ch2-s13-t4",
+          "hanzi": "不",
+          "pinyin": "bù",
+          "hskLevel": 1,
+          "meaningPt": "não",
+          "partOfSpeech": "advérbio de negação",
+          "compoundLogicPt": "Negação geral para presente, futuro, hábitos e adjetivos. Antes de 4º tom lê-se bú."
+        },
+        {
+          "id": "ch2-s13-t5",
+          "hanzi": "能",
+          "pinyin": "néng",
+          "hskLevel": 1,
+          "meaningPt": "poder / conseguir",
+          "partOfSpeech": "verbo modal",
+          "compoundLogicPt": "Expressa capacidade ou possibilidade ('conseguir/poder')."
+        },
+        {
+          "id": "ch2-s13-t6",
+          "hanzi": "用",
+          "pinyin": "yòng",
+          "hskLevel": 1,
+          "meaningPt": "usar",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Utilizar um objeto ou ferramenta."
+        },
+        {
+          "id": "ch2-s13-t7",
+          "hanzi": "了",
+          "pinyin": "le",
+          "hskLevel": 1,
+          "meaningPt": "partícula de conclusão / mudança",
+          "partOfSpeech": "partícula aspectual",
+          "compoundLogicPt": "Após verbo indica ação concluída; no fim da frase indica mudança de situação."
+        },
+        {
+          "id": "ch2-s13-t8",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s13-t9",
+          "hanzi": "她",
+          "pinyin": "tā",
+          "hskLevel": 1,
+          "meaningPt": "ela",
+          "partOfSpeech": "pronome pessoal",
+          "compoundLogicPt": "Radical de mulher (女) + 也 → pronome feminino de 3ª pessoa."
+        },
+        {
+          "id": "ch2-s13-t10",
+          "hanzi": "只",
+          "pinyin": "zhī",
+          "hskLevel": 1,
+          "meaningPt": "classificador (aves/animais) / apenas",
+          "partOfSpeech": "classificador / advérbio",
+          "compoundLogicPt": "Usado para pássaros e mãos, ou significa 'apenas'."
+        },
+        {
+          "id": "ch2-s13-t11",
+          "hanzi": "能",
+          "pinyin": "néng",
+          "hskLevel": 1,
+          "meaningPt": "poder / conseguir",
+          "partOfSpeech": "verbo modal",
+          "compoundLogicPt": "Expressa capacidade ou possibilidade ('conseguir/poder')."
+        },
+        {
+          "id": "ch2-s13-t12",
+          "hanzi": "走",
+          "pinyin": "zǒu",
+          "hskLevel": 1,
+          "meaningPt": "andar / caminhar / ir embora",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Ato de caminhar a pé."
+        },
+        {
+          "id": "ch2-s13-t13",
+          "hanzi": "下去",
+          "pinyin": "xiàqù",
+          "hskLevel": 1,
+          "meaningPt": "continuar / para baixo",
+          "partOfSpeech": "complemento",
+          "compoundLogicPt": "下 (abaixo) + 去 (ir) → continuidade de uma ação."
+        },
+        {
+          "id": "ch2-s13-t14",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s14",
+      "zhText": "她走出去，关上了门。",
+      "pinyinText": "Tā zǒu chūqù, guān shàng le mén.",
+      "translationPt": "Ela sai e fecha a porta.",
+      "literalPt": "Ela andar sair, fechou porta.",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s14-t0",
+          "hanzi": "她",
+          "pinyin": "tā",
+          "hskLevel": 1,
+          "meaningPt": "ela",
+          "partOfSpeech": "pronome pessoal",
+          "compoundLogicPt": "Radical de mulher (女) + 也 → pronome feminino de 3ª pessoa."
+        },
+        {
+          "id": "ch2-s14-t1",
+          "hanzi": "走",
+          "pinyin": "zǒu",
+          "hskLevel": 1,
+          "meaningPt": "andar / caminhar / ir embora",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Ato de caminhar a pé."
+        },
+        {
+          "id": "ch2-s14-t2",
+          "hanzi": "出去",
+          "pinyin": "chūqù",
+          "hskLevel": 1,
+          "meaningPt": "sair (para lá)",
+          "partOfSpeech": "verbo direcional",
+          "compoundLogicPt": "出 (sair) + 去 (ir)."
+        },
+        {
+          "id": "ch2-s14-t3",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s14-t4",
+          "hanzi": "关上",
+          "pinyin": "guānshàng",
+          "hskLevel": 1,
+          "meaningPt": "fechar",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "关 (fechar) + 上."
+        },
+        {
+          "id": "ch2-s14-t5",
+          "hanzi": "了",
+          "pinyin": "le",
+          "hskLevel": 1,
+          "meaningPt": "partícula de conclusão / mudança",
+          "partOfSpeech": "partícula aspectual",
+          "compoundLogicPt": "Após verbo indica ação concluída; no fim da frase indica mudança de situação."
+        },
+        {
+          "id": "ch2-s14-t6",
+          "hanzi": "门",
+          "pinyin": "mén",
+          "hskLevel": 1,
+          "meaningPt": "porta",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Pictograma de uma porta de duas folhas."
+        },
+        {
+          "id": "ch2-s14-t7",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s15",
+      "zhText": "楼里很黑，小美走得很慢。",
+      "pinyinText": "Lóu lǐ hěn hēi, Xiǎoměi zǒu de hěn màn.",
+      "translationPt": "Dentro do prédio está muito escuro, e Xiaomei anda bem devagar.",
+      "literalPt": "Prédio dentro muito escuro, Xiaomei anda (grau) muito devagar.",
+      "grammarNotes": [
+        {
+          "pattern": "Verbo + 得 + Adjetivo",
+          "explanationPt": "A partícula 得 (de) introduz o complemento de grau que descreve como a ação é realizada.",
+          "hskLevel": 1
+        }
+      ],
+      "tokens": [
+        {
+          "id": "ch2-s15-t0",
+          "hanzi": "楼",
+          "pinyin": "lóu",
+          "hskLevel": 1,
+          "meaningPt": "prédio / andar",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Edifício de andares ou número do andar (三楼 = 3º andar)."
+        },
+        {
+          "id": "ch2-s15-t1",
+          "hanzi": "里",
+          "pinyin": "lǐ",
+          "hskLevel": 1,
+          "meaningPt": "dentro",
+          "partOfSpeech": "localizador",
+          "compoundLogicPt": "Indica interior ou posição interna após um substantivo."
+        },
+        {
+          "id": "ch2-s15-t2",
+          "hanzi": "很",
+          "pinyin": "hěn",
+          "hskLevel": 1,
+          "meaningPt": "muito (ligador de adjetivo)",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "Advérbio de grau obrigatório antes de adjetivos predicativos simples em chinês."
+        },
+        {
+          "id": "ch2-s15-t3",
+          "hanzi": "黑",
+          "pinyin": "hēi",
+          "hskLevel": 1,
+          "meaningPt": "escuro / preto",
+          "partOfSpeech": "adjetivo",
+          "compoundLogicPt": "Fogo/fuligem (灬) subindo → cor escura ou céu fechado antes da chuva."
+        },
+        {
+          "id": "ch2-s15-t4",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s15-t5",
+          "hanzi": "小美",
+          "pinyin": "Xiǎoměi",
+          "hskLevel": 1,
+          "meaningPt": "Xiaomei (amiga de Lin Ming)",
+          "partOfSpeech": "nome próprio",
+          "compoundLogicPt": "Formada por 小 (pequeno/carinhoso) + 美 (bela) → nome feminino carinhoso."
+        },
+        {
+          "id": "ch2-s15-t6",
+          "hanzi": "走",
+          "pinyin": "zǒu",
+          "hskLevel": 1,
+          "meaningPt": "andar / caminhar / ir embora",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Ato de caminhar a pé."
+        },
+        {
+          "id": "ch2-s15-t7",
+          "hanzi": "得",
+          "pinyin": "de",
+          "hskLevel": 1,
+          "meaningPt": "partícula de grau/modo",
+          "partOfSpeech": "partícula estrutural",
+          "compoundLogicPt": "Polifônico: após verbo liga o complemento de grau (来得很早); como 'precisar' lê-se děi."
+        },
+        {
+          "id": "ch2-s15-t8",
+          "hanzi": "很",
+          "pinyin": "hěn",
+          "hskLevel": 1,
+          "meaningPt": "muito (ligador de adjetivo)",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "Advérbio de grau obrigatório antes de adjetivos predicativos simples em chinês."
+        },
+        {
+          "id": "ch2-s15-t9",
+          "hanzi": "慢",
+          "pinyin": "màn",
+          "hskLevel": 2,
+          "meaningPt": "devagar / lento",
+          "partOfSpeech": "adjetivo",
+          "compoundLogicPt": "Radical de coração (忄) + 曼 → ritmo calmo e lento."
+        },
+        {
+          "id": "ch2-s15-t10",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s16",
+      "zhText": "她的手很冷，也不敢多看。",
+      "pinyinText": "Tā de shǒu hěn lěng, yě bù gǎn duō kàn.",
+      "translationPt": "Suas mãos estão muito frias, e ela também não ousa olhar muito ao redor.",
+      "literalPt": "Dela mão muito fria, também não ousar muito olhar.",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s16-t0",
+          "hanzi": "她",
+          "pinyin": "tā",
+          "hskLevel": 1,
+          "meaningPt": "ela",
+          "partOfSpeech": "pronome pessoal",
+          "compoundLogicPt": "Radical de mulher (女) + 也 → pronome feminino de 3ª pessoa."
+        },
+        {
+          "id": "ch2-s16-t1",
+          "hanzi": "的",
+          "pinyin": "de",
+          "hskLevel": 1,
+          "meaningPt": "de (partícula possessiva/descritiva)",
+          "partOfSpeech": "partícula estrutural",
+          "compoundLogicPt": "Liga modificadores (adjetivos, possuidores) ao substantivo que vem depois."
+        },
+        {
+          "id": "ch2-s16-t2",
+          "hanzi": "手",
+          "pinyin": "shǒu",
+          "hskLevel": 1,
+          "meaningPt": "mão",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Pictograma dos dedos abertos de uma mão."
+        },
+        {
+          "id": "ch2-s16-t3",
+          "hanzi": "很",
+          "pinyin": "hěn",
+          "hskLevel": 1,
+          "meaningPt": "muito (ligador de adjetivo)",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "Advérbio de grau obrigatório antes de adjetivos predicativos simples em chinês."
+        },
+        {
+          "id": "ch2-s16-t4",
+          "hanzi": "冷",
+          "pinyin": "lěng",
+          "hskLevel": 1,
+          "meaningPt": "frio",
+          "partOfSpeech": "adjetivo",
+          "compoundLogicPt": "Radical de gelo (冫) + fonético 令 → sensação de frio."
+        },
+        {
+          "id": "ch2-s16-t5",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s16-t6",
+          "hanzi": "也",
+          "pinyin": "yě",
+          "hskLevel": 1,
+          "meaningPt": "também",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "Vem sempre antes do verbo ou adjetivo (nunca no fim da frase)."
+        },
+        {
+          "id": "ch2-s16-t7",
+          "hanzi": "不",
+          "pinyin": "bù",
+          "hskLevel": 1,
+          "meaningPt": "não",
+          "partOfSpeech": "advérbio de negação",
+          "compoundLogicPt": "Negação geral para presente, futuro, hábitos e adjetivos. Antes de 4º tom lê-se bú."
+        },
+        {
+          "id": "ch2-s16-t8",
+          "hanzi": "敢",
+          "pinyin": "gǎn",
+          "hskLevel": 2,
+          "meaningPt": "ousar / ter coragem de",
+          "partOfSpeech": "verbo modal",
+          "compoundLogicPt": "Ter coragem ou ousadia (不敢相信 = não ousar/conseguir acreditar)."
+        },
+        {
+          "id": "ch2-s16-t9",
+          "hanzi": "多",
+          "pinyin": "duō",
+          "hskLevel": 1,
+          "meaningPt": "muito(s)",
+          "partOfSpeech": "adjetivo",
+          "compoundLogicPt": "Duas partes empilhadas (夕 + 夕) → grande quantidade."
+        },
+        {
+          "id": "ch2-s16-t10",
+          "hanzi": "看",
+          "pinyin": "kàn",
+          "hskLevel": 1,
+          "meaningPt": "olhar / ver / ler",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Mão (手) sobre olho (目) fazendo sombra para enxergar melhor → olhar/ler."
+        },
+        {
+          "id": "ch2-s16-t11",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s17",
+      "zhText": "走到三楼时，她停下来听了听。",
+      "pinyinText": "Zǒu dào sān lóu shí, tā tíng xiàlái tīng le tīng.",
+      "translationPt": "Ao chegar ao terceiro andar, ela para para escutar.",
+      "literalPt": "Andar até três andar momento, ela parar para-baixo ouviu-ouviu.",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s17-t0",
+          "hanzi": "走到",
+          "pinyin": "zǒudào",
+          "hskLevel": 1,
+          "meaningPt": "caminhar até",
+          "partOfSpeech": "verbo + complemento",
+          "compoundLogicPt": "走 (andar) + 到 (chegar a) → andar até determinado ponto."
+        },
+        {
+          "id": "ch2-s17-t1",
+          "hanzi": "三",
+          "pinyin": "sān",
+          "hskLevel": 1,
+          "meaningPt": "três",
+          "partOfSpeech": "numeral",
+          "compoundLogicPt": "Três traços horizontais representando o número 3."
+        },
+        {
+          "id": "ch2-s17-t2",
+          "hanzi": "楼",
+          "pinyin": "lóu",
+          "hskLevel": 1,
+          "meaningPt": "prédio / andar",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Edifício de andares ou número do andar (三楼 = 3º andar)."
+        },
+        {
+          "id": "ch2-s17-t3",
+          "hanzi": "时",
+          "pinyin": "shí",
+          "hskLevel": 1,
+          "meaningPt": "quando / na hora de",
+          "partOfSpeech": "substantivo de tempo",
+          "compoundLogicPt": "Forma concisa de 的时候 ('ao fazer...')."
+        },
+        {
+          "id": "ch2-s17-t4",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s17-t5",
+          "hanzi": "她",
+          "pinyin": "tā",
+          "hskLevel": 1,
+          "meaningPt": "ela",
+          "partOfSpeech": "pronome pessoal",
+          "compoundLogicPt": "Radical de mulher (女) + 也 → pronome feminino de 3ª pessoa."
+        },
+        {
+          "id": "ch2-s17-t6",
+          "hanzi": "停",
+          "pinyin": "tíng",
+          "hskLevel": 2,
+          "meaningPt": "parar",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Pessoa (亻) descansando num pavilhão (亭) → parar."
+        },
+        {
+          "id": "ch2-s17-t7",
+          "hanzi": "下来",
+          "pinyin": "xiàlái",
+          "hskLevel": 1,
+          "meaningPt": "descer / para baixo",
+          "partOfSpeech": "verbo / complemento",
+          "compoundLogicPt": "下 (descer) + 来 (vir)."
+        },
+        {
+          "id": "ch2-s17-t8",
+          "hanzi": "听",
+          "pinyin": "tīng",
+          "hskLevel": 1,
+          "meaningPt": "ouvir / escutar",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Escutar atentamente sons ou palavras."
+        },
+        {
+          "id": "ch2-s17-t9",
+          "hanzi": "了",
+          "pinyin": "le",
+          "hskLevel": 1,
+          "meaningPt": "partícula de conclusão / mudança",
+          "partOfSpeech": "partícula aspectual",
+          "compoundLogicPt": "Após verbo indica ação concluída; no fim da frase indica mudança de situação."
+        },
+        {
+          "id": "ch2-s17-t10",
+          "hanzi": "听",
+          "pinyin": "tīng",
+          "hskLevel": 1,
+          "meaningPt": "ouvir / escutar",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Escutar atentamente sons ou palavras."
+        },
+        {
+          "id": "ch2-s17-t11",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s18",
+      "zhText": "楼里没有声音，她什么也没听见。",
+      "pinyinText": "Lóu lǐ méiyǒu shēngyīn, tā shénme yě méi tīngjiàn.",
+      "translationPt": "Não há nenhum som no prédio; ela não ouve nada.",
+      "literalPt": "Prédio dentro não-tem som, ela o-quê também não ouviu.",
+      "grammarNotes": [
+        {
+          "pattern": "什么 + 也/都 + 没 + Verbo",
+          "explanationPt": "Estrutura enfática para negação total ('não ouviu absolutamente nada').",
+          "hskLevel": 1
+        }
+      ],
+      "tokens": [
+        {
+          "id": "ch2-s18-t0",
+          "hanzi": "楼",
+          "pinyin": "lóu",
+          "hskLevel": 1,
+          "meaningPt": "prédio / andar",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Edifício de andares ou número do andar (三楼 = 3º andar)."
+        },
+        {
+          "id": "ch2-s18-t1",
+          "hanzi": "里",
+          "pinyin": "lǐ",
+          "hskLevel": 1,
+          "meaningPt": "dentro",
+          "partOfSpeech": "localizador",
+          "compoundLogicPt": "Indica interior ou posição interna após um substantivo."
+        },
+        {
+          "id": "ch2-s18-t2",
+          "hanzi": "没有",
+          "pinyin": "méiyǒu",
+          "hskLevel": 1,
+          "meaningPt": "não / não ter / não (no passado)",
+          "partOfSpeech": "negação",
+          "compoundLogicPt": "没 (negar existência/ação) + 有 (ter) → nega posse e ações passadas."
+        },
+        {
+          "id": "ch2-s18-t3",
+          "hanzi": "声音",
+          "pinyin": "shēngyīn",
+          "hskLevel": 2,
+          "meaningPt": "som / voz / ruído",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "声 (som) + 音 (tom/nota) → qualquer som ouvido."
+        },
+        {
+          "id": "ch2-s18-t4",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s18-t5",
+          "hanzi": "她",
+          "pinyin": "tā",
+          "hskLevel": 1,
+          "meaningPt": "ela",
+          "partOfSpeech": "pronome pessoal",
+          "compoundLogicPt": "Radical de mulher (女) + 也 → pronome feminino de 3ª pessoa."
+        },
+        {
+          "id": "ch2-s18-t6",
+          "hanzi": "什么",
+          "pinyin": "shénme",
+          "hskLevel": 1,
+          "meaningPt": "o quê / qual",
+          "partOfSpeech": "pronome interrogativo",
+          "compoundLogicPt": "Pronome interrogativo básico do Mandarim para perguntar 'o quê?'."
+        },
+        {
+          "id": "ch2-s18-t7",
+          "hanzi": "也",
+          "pinyin": "yě",
+          "hskLevel": 1,
+          "meaningPt": "também",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "Vem sempre antes do verbo ou adjetivo (nunca no fim da frase)."
+        },
+        {
+          "id": "ch2-s18-t8",
+          "hanzi": "没",
+          "pinyin": "méi",
+          "hskLevel": 1,
+          "meaningPt": "não (passado)",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "Forma curta de 没有."
+        },
+        {
+          "id": "ch2-s18-t9",
+          "hanzi": "听见",
+          "pinyin": "tīngjiàn",
+          "hskLevel": 1,
+          "meaningPt": "ouvir (perceber um som)",
+          "partOfSpeech": "verbo + complemento",
+          "compoundLogicPt": "听 (escutar) + 见 (perceber) → captar um som."
+        },
+        {
+          "id": "ch2-s18-t10",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s19",
+      "zhText": "小美又走下楼，很快到了一楼。",
+      "pinyinText": "Xiǎoměi yòu zǒu xià lóu, hěn kuài dào le yì lóu.",
+      "translationPt": "Xiaomei volta a descer as escadas e logo chega ao primeiro andar.",
+      "literalPt": "Xiaomei novamente andar descer andar, muito rápido chegou um andar.",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s19-t0",
+          "hanzi": "小美",
+          "pinyin": "Xiǎoměi",
+          "hskLevel": 1,
+          "meaningPt": "Xiaomei (amiga de Lin Ming)",
+          "partOfSpeech": "nome próprio",
+          "compoundLogicPt": "Formada por 小 (pequeno/carinhoso) + 美 (bela) → nome feminino carinhoso."
+        },
+        {
+          "id": "ch2-s19-t1",
+          "hanzi": "又",
+          "pinyin": "yòu",
+          "hskLevel": 1,
+          "meaningPt": "novamente / de novo (passado)",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "Indica repetição de uma ação que já aconteceu novamente."
+        },
+        {
+          "id": "ch2-s19-t2",
+          "hanzi": "走",
+          "pinyin": "zǒu",
+          "hskLevel": 1,
+          "meaningPt": "andar / caminhar / ir embora",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Ato de caminhar a pé."
+        },
+        {
+          "id": "ch2-s19-t3",
+          "hanzi": "下楼",
+          "pinyin": "xiàlóu",
+          "hskLevel": 1,
+          "meaningPt": "descer as escadas / descer de andar",
+          "partOfSpeech": "verbo separável",
+          "compoundLogicPt": "下 (descer) + 楼 (prédio/andar) → ir para um andar inferior."
+        },
+        {
+          "id": "ch2-s19-t4",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s19-t5",
+          "hanzi": "很快",
+          "pinyin": "hěn kuài",
+          "hskLevel": 1,
+          "meaningPt": "logo / rapidamente",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "很 (muito) + 快 (rápido)."
+        },
+        {
+          "id": "ch2-s19-t6",
+          "hanzi": "到",
+          "pinyin": "dào",
+          "hskLevel": 1,
+          "meaningPt": "até / chegar",
+          "partOfSpeech": "verbo / preposição",
+          "compoundLogicPt": "Indica limite temporal ou chegada a um destino."
+        },
+        {
+          "id": "ch2-s19-t7",
+          "hanzi": "了",
+          "pinyin": "le",
+          "hskLevel": 1,
+          "meaningPt": "partícula de conclusão / mudança",
+          "partOfSpeech": "partícula aspectual",
+          "compoundLogicPt": "Após verbo indica ação concluída; no fim da frase indica mudança de situação."
+        },
+        {
+          "id": "ch2-s19-t8",
+          "hanzi": "一",
+          "pinyin": "yì",
+          "hskLevel": 1,
+          "meaningPt": "assim que / logo que",
+          "partOfSpeech": "advérbio / numeral",
+          "compoundLogicPt": "Antes de um verbo (一下雨), indica 'assim que começa a chover'."
+        },
+        {
+          "id": "ch2-s19-t9",
+          "hanzi": "楼",
+          "pinyin": "lóu",
+          "hskLevel": 1,
+          "meaningPt": "prédio / andar",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Edifício de andares ou número do andar (三楼 = 3º andar)."
+        },
+        {
+          "id": "ch2-s19-t10",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s20",
+      "zhText": "一楼的房间很黑，门前没有人。",
+      "pinyinText": "Yì lóu de fángjiān hěn hēi, mén qián méiyǒu rén.",
+      "translationPt": "A sala do primeiro andar está muito escura, e não há ninguém diante da porta.",
+      "literalPt": "Um andar de quarto muito escuro, porta frente não-tem pessoa.",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s20-t0",
+          "hanzi": "一",
+          "pinyin": "yì",
+          "hskLevel": 1,
+          "meaningPt": "assim que / logo que",
+          "partOfSpeech": "advérbio / numeral",
+          "compoundLogicPt": "Antes de um verbo (一下雨), indica 'assim que começa a chover'."
+        },
+        {
+          "id": "ch2-s20-t1",
+          "hanzi": "楼",
+          "pinyin": "lóu",
+          "hskLevel": 1,
+          "meaningPt": "prédio / andar",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Edifício de andares ou número do andar (三楼 = 3º andar)."
+        },
+        {
+          "id": "ch2-s20-t2",
+          "hanzi": "的",
+          "pinyin": "de",
+          "hskLevel": 1,
+          "meaningPt": "de (partícula possessiva/descritiva)",
+          "partOfSpeech": "partícula estrutural",
+          "compoundLogicPt": "Liga modificadores (adjetivos, possuidores) ao substantivo que vem depois."
+        },
+        {
+          "id": "ch2-s20-t3",
+          "hanzi": "房间",
+          "pinyin": "fángjiān",
+          "hskLevel": 2,
+          "meaningPt": "quarto / cômodo",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "房 (casa/aposento) + 间 (espaço interno) → quarto."
+        },
+        {
+          "id": "ch2-s20-t4",
+          "hanzi": "很",
+          "pinyin": "hěn",
+          "hskLevel": 1,
+          "meaningPt": "muito (ligador de adjetivo)",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "Advérbio de grau obrigatório antes de adjetivos predicativos simples em chinês."
+        },
+        {
+          "id": "ch2-s20-t5",
+          "hanzi": "黑",
+          "pinyin": "hēi",
+          "hskLevel": 1,
+          "meaningPt": "escuro / preto",
+          "partOfSpeech": "adjetivo",
+          "compoundLogicPt": "Fogo/fuligem (灬) subindo → cor escura ou céu fechado antes da chuva."
+        },
+        {
+          "id": "ch2-s20-t6",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s20-t7",
+          "hanzi": "门",
+          "pinyin": "mén",
+          "hskLevel": 1,
+          "meaningPt": "porta",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Pictograma de uma porta de duas folhas."
+        },
+        {
+          "id": "ch2-s20-t8",
+          "hanzi": "前",
+          "pinyin": "qián",
+          "hskLevel": 1,
+          "meaningPt": "antes / diante de",
+          "partOfSpeech": "localizador",
+          "compoundLogicPt": "Posição frontal ou anterior."
+        },
+        {
+          "id": "ch2-s20-t9",
+          "hanzi": "没有",
+          "pinyin": "méiyǒu",
+          "hskLevel": 1,
+          "meaningPt": "não / não ter / não (no passado)",
+          "partOfSpeech": "negação",
+          "compoundLogicPt": "没 (negar existência/ação) + 有 (ter) → nega posse e ações passadas."
+        },
+        {
+          "id": "ch2-s20-t10",
+          "hanzi": "人",
+          "pinyin": "rén",
+          "hskLevel": 1,
+          "meaningPt": "pessoa / gente",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Pictograma de uma pessoa caminhando de perfil."
+        },
+        {
+          "id": "ch2-s20-t11",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s21",
+      "zhText": "她走到门前，想开门，但是门打不开。",
+      "pinyinText": "Tā zǒu dào mén qián, xiǎng kāi mén, dànshì mén dǎ bù kāi.",
+      "translationPt": "Ela vai até a porta e tenta abri-la, mas a porta não abre.",
+      "literalPt": "Ela andar até porta frente, querer abrir porta, mas porta abrir-não-consegue.",
+      "grammarNotes": [
+        {
+          "pattern": "打不开",
+          "explanationPt": "Complemento potencial negativo: indica incapacidade de abrir (por estar trancada ou emperrada).",
+          "hskLevel": 2
+        }
+      ],
+      "tokens": [
+        {
+          "id": "ch2-s21-t0",
+          "hanzi": "她",
+          "pinyin": "tā",
+          "hskLevel": 1,
+          "meaningPt": "ela",
+          "partOfSpeech": "pronome pessoal",
+          "compoundLogicPt": "Radical de mulher (女) + 也 → pronome feminino de 3ª pessoa."
+        },
+        {
+          "id": "ch2-s21-t1",
+          "hanzi": "走",
+          "pinyin": "zǒu",
+          "hskLevel": 1,
+          "meaningPt": "andar / caminhar / ir embora",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Ato de caminhar a pé."
+        },
+        {
+          "id": "ch2-s21-t2",
+          "hanzi": "到",
+          "pinyin": "dào",
+          "hskLevel": 1,
+          "meaningPt": "até / chegar",
+          "partOfSpeech": "verbo / preposição",
+          "compoundLogicPt": "Indica limite temporal ou chegada a um destino."
+        },
+        {
+          "id": "ch2-s21-t3",
+          "hanzi": "门",
+          "pinyin": "mén",
+          "hskLevel": 1,
+          "meaningPt": "porta",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Pictograma de uma porta de duas folhas."
+        },
+        {
+          "id": "ch2-s21-t4",
+          "hanzi": "前",
+          "pinyin": "qián",
+          "hskLevel": 1,
+          "meaningPt": "antes / diante de",
+          "partOfSpeech": "localizador",
+          "compoundLogicPt": "Posição frontal ou anterior."
+        },
+        {
+          "id": "ch2-s21-t5",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s21-t6",
+          "hanzi": "想",
+          "pinyin": "xiǎng",
+          "hskLevel": 1,
+          "meaningPt": "querer / pensar",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "相 (imagem mental) sobre 心 (coração/mente) → pensar ou desejar."
+        },
+        {
+          "id": "ch2-s21-t7",
+          "hanzi": "开",
+          "pinyin": "kāi",
+          "hskLevel": 1,
+          "meaningPt": "abrir",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Originalmente duas mãos abrindo uma tranca → abrir."
+        },
+        {
+          "id": "ch2-s21-t8",
+          "hanzi": "门",
+          "pinyin": "mén",
+          "hskLevel": 1,
+          "meaningPt": "porta",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Pictograma de uma porta de duas folhas."
+        },
+        {
+          "id": "ch2-s21-t9",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s21-t10",
+          "hanzi": "但是",
+          "pinyin": "dànshì",
+          "hskLevel": 1,
+          "meaningPt": "mas / porém",
+          "partOfSpeech": "conjunção",
+          "compoundLogicPt": "但 (porém) + 是 (ser) → conjunção adversativa padrão."
+        },
+        {
+          "id": "ch2-s21-t11",
+          "hanzi": "门",
+          "pinyin": "mén",
+          "hskLevel": 1,
+          "meaningPt": "porta",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Pictograma de uma porta de duas folhas."
+        },
+        {
+          "id": "ch2-s21-t12",
+          "hanzi": "打",
+          "pinyin": "dǎ",
+          "hskLevel": 1,
+          "meaningPt": "bater / lutar",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Radical de mão (扌) + 丁 → golpear ou combater."
+        },
+        {
+          "id": "ch2-s21-t13",
+          "hanzi": "不",
+          "pinyin": "bù",
+          "hskLevel": 1,
+          "meaningPt": "não",
+          "partOfSpeech": "advérbio de negação",
+          "compoundLogicPt": "Negação geral para presente, futuro, hábitos e adjetivos. Antes de 4º tom lê-se bú."
+        },
+        {
+          "id": "ch2-s21-t14",
+          "hanzi": "开",
+          "pinyin": "kāi",
+          "hskLevel": 1,
+          "meaningPt": "abrir",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Originalmente duas mãos abrindo uma tranca → abrir."
+        },
+        {
+          "id": "ch2-s21-t15",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s22",
+      "zhText": "门关着，她进不去。",
+      "pinyinText": "Mén guān zhe, tā jìn bú qù.",
+      "translationPt": "A porta está fechada; ela não consegue entrar.",
+      "literalPt": "Porta fechar (estado), ela entrar-não-consegue.",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s22-t0",
+          "hanzi": "门",
+          "pinyin": "mén",
+          "hskLevel": 1,
+          "meaningPt": "porta",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Pictograma de uma porta de duas folhas."
+        },
+        {
+          "id": "ch2-s22-t1",
+          "hanzi": "关着",
+          "pinyin": "guānzhe",
+          "hskLevel": 1,
+          "meaningPt": "fechado(a)",
+          "partOfSpeech": "verbo + aspecto",
+          "compoundLogicPt": "关 (fechar) + 着 (estado contínuo)."
+        },
+        {
+          "id": "ch2-s22-t2",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s22-t3",
+          "hanzi": "她",
+          "pinyin": "tā",
+          "hskLevel": 1,
+          "meaningPt": "ela",
+          "partOfSpeech": "pronome pessoal",
+          "compoundLogicPt": "Radical de mulher (女) + 也 → pronome feminino de 3ª pessoa."
+        },
+        {
+          "id": "ch2-s22-t4",
+          "hanzi": "进",
+          "pinyin": "jìn",
+          "hskLevel": 1,
+          "meaningPt": "entrar",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Mover-se para dentro."
+        },
+        {
+          "id": "ch2-s22-t5",
+          "hanzi": "不",
+          "pinyin": "bù",
+          "hskLevel": 1,
+          "meaningPt": "não",
+          "partOfSpeech": "advérbio de negação",
+          "compoundLogicPt": "Negação geral para presente, futuro, hábitos e adjetivos. Antes de 4º tom lê-se bú."
+        },
+        {
+          "id": "ch2-s22-t6",
+          "hanzi": "去",
+          "pinyin": "qù",
+          "hskLevel": 1,
+          "meaningPt": "ir",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Verbo de deslocamento afastando-se do ponto de referência."
+        },
+        {
+          "id": "ch2-s22-t7",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s23",
+      "zhText": "小美往门边看了看，看见窗户开了一点。",
+      "pinyinText": "Xiǎoměi wǎng mén biān kàn le kàn, kànjiàn chuānghu kāi le yìdiǎn.",
+      "translationPt": "Xiaomei olha ao lado da porta e vê que a janela está um pouco aberta.",
+      "literalPt": "Xiaomei em-direção porta lado olhou-olhou, viu janela abriu um-pouco.",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s23-t0",
+          "hanzi": "小美",
+          "pinyin": "Xiǎoměi",
+          "hskLevel": 1,
+          "meaningPt": "Xiaomei (amiga de Lin Ming)",
+          "partOfSpeech": "nome próprio",
+          "compoundLogicPt": "Formada por 小 (pequeno/carinhoso) + 美 (bela) → nome feminino carinhoso."
+        },
+        {
+          "id": "ch2-s23-t1",
+          "hanzi": "往",
+          "pinyin": "wǎng",
+          "hskLevel": 2,
+          "meaningPt": "em direção a / rumo a",
+          "partOfSpeech": "preposição",
+          "compoundLogicPt": "Indica direção do movimento (往前走 = andar para frente)."
+        },
+        {
+          "id": "ch2-s23-t2",
+          "hanzi": "门",
+          "pinyin": "mén",
+          "hskLevel": 1,
+          "meaningPt": "porta",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Pictograma de uma porta de duas folhas."
+        },
+        {
+          "id": "ch2-s23-t3",
+          "hanzi": "边",
+          "pinyin": "biān",
+          "hskLevel": 1,
+          "meaningPt": "borda / lado / margem",
+          "partOfSpeech": "substantivo de posição",
+          "compoundLogicPt": "Extremidade ou proximidade."
+        },
+        {
+          "id": "ch2-s23-t4",
+          "hanzi": "看",
+          "pinyin": "kàn",
+          "hskLevel": 1,
+          "meaningPt": "olhar / ver / ler",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Mão (手) sobre olho (目) fazendo sombra para enxergar melhor → olhar/ler."
+        },
+        {
+          "id": "ch2-s23-t5",
+          "hanzi": "了",
+          "pinyin": "le",
+          "hskLevel": 1,
+          "meaningPt": "partícula de conclusão / mudança",
+          "partOfSpeech": "partícula aspectual",
+          "compoundLogicPt": "Após verbo indica ação concluída; no fim da frase indica mudança de situação."
+        },
+        {
+          "id": "ch2-s23-t6",
+          "hanzi": "看",
+          "pinyin": "kàn",
+          "hskLevel": 1,
+          "meaningPt": "olhar / ver / ler",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Mão (手) sobre olho (目) fazendo sombra para enxergar melhor → olhar/ler."
+        },
+        {
+          "id": "ch2-s23-t7",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s23-t8",
+          "hanzi": "看见",
+          "pinyin": "kànjiàn",
+          "hskLevel": 1,
+          "meaningPt": "ver / avistar",
+          "partOfSpeech": "verbo + complemento",
+          "compoundLogicPt": "看 (olhar) + 见 (enxergar) → ver algo claramente."
+        },
+        {
+          "id": "ch2-s23-t9",
+          "hanzi": "窗户",
+          "pinyin": "chuānghu",
+          "hskLevel": 2,
+          "meaningPt": "janela",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "窗 (janela) + 户 (abertura)."
+        },
+        {
+          "id": "ch2-s23-t10",
+          "hanzi": "开",
+          "pinyin": "kāi",
+          "hskLevel": 1,
+          "meaningPt": "abrir",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Originalmente duas mãos abrindo uma tranca → abrir."
+        },
+        {
+          "id": "ch2-s23-t11",
+          "hanzi": "了",
+          "pinyin": "le",
+          "hskLevel": 1,
+          "meaningPt": "partícula de conclusão / mudança",
+          "partOfSpeech": "partícula aspectual",
+          "compoundLogicPt": "Após verbo indica ação concluída; no fim da frase indica mudança de situação."
+        },
+        {
+          "id": "ch2-s23-t12",
+          "hanzi": "一点",
+          "pinyin": "yìdiǎn",
+          "hskLevel": 1,
+          "meaningPt": "um pouco",
+          "partOfSpeech": "locução",
+          "compoundLogicPt": "一 (um) + 点 (pouco) → pequena quantidade."
+        },
+        {
+          "id": "ch2-s23-t13",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s24",
+      "zhText": "她觉得有点不对，手也很冷。",
+      "pinyinText": "Tā juéde yǒudiǎn bú duì, shǒu yě hěn lěng.",
+      "translationPt": "Ela sente que algo está errado, e suas mãos também estão geladas.",
+      "literalPt": "Ela acha um-pouco não certo, mão também muito fria.",
+      "grammarNotes": [
+        {
+          "pattern": "觉得 (juéde)",
+          "explanationPt": "Verbo de percepção/opinião ('achar / sentir').",
+          "hskLevel": 1
+        }
+      ],
+      "tokens": [
+        {
+          "id": "ch2-s24-t0",
+          "hanzi": "她",
+          "pinyin": "tā",
+          "hskLevel": 1,
+          "meaningPt": "ela",
+          "partOfSpeech": "pronome pessoal",
+          "compoundLogicPt": "Radical de mulher (女) + 也 → pronome feminino de 3ª pessoa."
+        },
+        {
+          "id": "ch2-s24-t1",
+          "hanzi": "觉得",
+          "pinyin": "juéde",
+          "hskLevel": 1,
+          "meaningPt": "achar / sentir",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "觉 (sentir/perceber, aqui lido jué) + 得 (partícula de) → ter a sensação ou opinião de."
+        },
+        {
+          "id": "ch2-s24-t2",
+          "hanzi": "有点",
+          "pinyin": "yǒudiǎn",
+          "hskLevel": 2,
+          "meaningPt": "um pouco (algo incômodo)",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "有 (ter) + 点 (um pontinho) → usado antes de adjetivos como cansado ou frio."
+        },
+        {
+          "id": "ch2-s24-t3",
+          "hanzi": "不",
+          "pinyin": "bù",
+          "hskLevel": 1,
+          "meaningPt": "não",
+          "partOfSpeech": "advérbio de negação",
+          "compoundLogicPt": "Negação geral para presente, futuro, hábitos e adjetivos. Antes de 4º tom lê-se bú."
+        },
+        {
+          "id": "ch2-s24-t4",
+          "hanzi": "对",
+          "pinyin": "duì",
+          "hskLevel": 1,
+          "meaningPt": "certo / isso mesmo",
+          "partOfSpeech": "adjetivo",
+          "compoundLogicPt": "Confirma que algo está correto."
+        },
+        {
+          "id": "ch2-s24-t5",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s24-t6",
+          "hanzi": "手",
+          "pinyin": "shǒu",
+          "hskLevel": 1,
+          "meaningPt": "mão",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Pictograma dos dedos abertos de uma mão."
+        },
+        {
+          "id": "ch2-s24-t7",
+          "hanzi": "也",
+          "pinyin": "yě",
+          "hskLevel": 1,
+          "meaningPt": "também",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "Vem sempre antes do verbo ou adjetivo (nunca no fim da frase)."
+        },
+        {
+          "id": "ch2-s24-t8",
+          "hanzi": "很",
+          "pinyin": "hěn",
+          "hskLevel": 1,
+          "meaningPt": "muito (ligador de adjetivo)",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "Advérbio de grau obrigatório antes de adjetivos predicativos simples em chinês."
+        },
+        {
+          "id": "ch2-s24-t9",
+          "hanzi": "冷",
+          "pinyin": "lěng",
+          "hskLevel": 1,
+          "meaningPt": "frio",
+          "partOfSpeech": "adjetivo",
+          "compoundLogicPt": "Radical de gelo (冫) + fonético 令 → sensação de frio."
+        },
+        {
+          "id": "ch2-s24-t10",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s25",
+      "zhText": "她打开手机的灯，手机快没有电了。",
+      "pinyinText": "Tā dǎkāi shǒujī de dēng, shǒujī kuài méiyǒu diàn le.",
+      "translationPt": "Ela liga a lanterna do celular; o celular já está quase sem bateria.",
+      "literalPt": "Ela abrir celular de luz, celular logo não-tem eletricidade.",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s25-t0",
+          "hanzi": "她",
+          "pinyin": "tā",
+          "hskLevel": 1,
+          "meaningPt": "ela",
+          "partOfSpeech": "pronome pessoal",
+          "compoundLogicPt": "Radical de mulher (女) + 也 → pronome feminino de 3ª pessoa."
+        },
+        {
+          "id": "ch2-s25-t1",
+          "hanzi": "打开",
+          "pinyin": "dǎkāi",
+          "hskLevel": 1,
+          "meaningPt": "abrir / ligar",
+          "partOfSpeech": "verbo composto",
+          "compoundLogicPt": "打 (bater/acionar com a mão) + 开 (abrir) → abrir um livro ou ligar um computador."
+        },
+        {
+          "id": "ch2-s25-t2",
+          "hanzi": "手机",
+          "pinyin": "shǒujī",
+          "hskLevel": 1,
+          "meaningPt": "celular",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "手 (mão) + 机 (aparelho) → aparelho de mão, celular."
+        },
+        {
+          "id": "ch2-s25-t3",
+          "hanzi": "的",
+          "pinyin": "de",
+          "hskLevel": 1,
+          "meaningPt": "de (partícula possessiva/descritiva)",
+          "partOfSpeech": "partícula estrutural",
+          "compoundLogicPt": "Liga modificadores (adjetivos, possuidores) ao substantivo que vem depois."
+        },
+        {
+          "id": "ch2-s25-t4",
+          "hanzi": "灯",
+          "pinyin": "dēng",
+          "hskLevel": 2,
+          "meaningPt": "luz / lâmpada / lanterna",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Radical de fogo (火) + fonético 丁 → fonte de luz."
+        },
+        {
+          "id": "ch2-s25-t5",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s25-t6",
+          "hanzi": "手机",
+          "pinyin": "shǒujī",
+          "hskLevel": 1,
+          "meaningPt": "celular",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "手 (mão) + 机 (aparelho) → aparelho de mão, celular."
+        },
+        {
+          "id": "ch2-s25-t7",
+          "hanzi": "快",
+          "pinyin": "kuài",
+          "hskLevel": 1,
+          "meaningPt": "rápido",
+          "partOfSpeech": "adjetivo / advérbio",
+          "compoundLogicPt": "Radical de coração (忄) + 夬 → rápido ou alegre."
+        },
+        {
+          "id": "ch2-s25-t8",
+          "hanzi": "没有",
+          "pinyin": "méiyǒu",
+          "hskLevel": 1,
+          "meaningPt": "não / não ter / não (no passado)",
+          "partOfSpeech": "negação",
+          "compoundLogicPt": "没 (negar existência/ação) + 有 (ter) → nega posse e ações passadas."
+        },
+        {
+          "id": "ch2-s25-t9",
+          "hanzi": "电",
+          "pinyin": "diàn",
+          "hskLevel": 1,
+          "meaningPt": "eletricidade / bateria",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Energia elétrica; carga de bateria (没电 = sem bateria)."
+        },
+        {
+          "id": "ch2-s25-t10",
+          "hanzi": "了",
+          "pinyin": "le",
+          "hskLevel": 1,
+          "meaningPt": "partícula de conclusão / mudança",
+          "partOfSpeech": "partícula aspectual",
+          "compoundLogicPt": "Após verbo indica ação concluída; no fim da frase indica mudança de situação."
+        },
+        {
+          "id": "ch2-s25-t11",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s26",
+      "zhText": "她用手机看里面，看见一张桌子。",
+      "pinyinText": "Tā yòng shǒujī kàn lǐmiàn, kànjiàn yì zhāng zhuōzi.",
+      "translationPt": "Ela usa o celular para iluminar lá dentro e vê uma mesa.",
+      "literalPt": "Ela usar celular olhar dentro, ver uma (cl.) mesa.",
+      "grammarNotes": [
+        {
+          "pattern": "Classificador 张 (zhāng)",
+          "explanationPt": "Classificador usado para objetos com superfície plana, como 桌子 (mesa).",
+          "hskLevel": 2
+        }
+      ],
+      "tokens": [
+        {
+          "id": "ch2-s26-t0",
+          "hanzi": "她",
+          "pinyin": "tā",
+          "hskLevel": 1,
+          "meaningPt": "ela",
+          "partOfSpeech": "pronome pessoal",
+          "compoundLogicPt": "Radical de mulher (女) + 也 → pronome feminino de 3ª pessoa."
+        },
+        {
+          "id": "ch2-s26-t1",
+          "hanzi": "用",
+          "pinyin": "yòng",
+          "hskLevel": 1,
+          "meaningPt": "usar",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Utilizar um objeto ou ferramenta."
+        },
+        {
+          "id": "ch2-s26-t2",
+          "hanzi": "手机",
+          "pinyin": "shǒujī",
+          "hskLevel": 1,
+          "meaningPt": "celular",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "手 (mão) + 机 (aparelho) → aparelho de mão, celular."
+        },
+        {
+          "id": "ch2-s26-t3",
+          "hanzi": "看",
+          "pinyin": "kàn",
+          "hskLevel": 1,
+          "meaningPt": "olhar / ver / ler",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Mão (手) sobre olho (目) fazendo sombra para enxergar melhor → olhar/ler."
+        },
+        {
+          "id": "ch2-s26-t4",
+          "hanzi": "里面",
+          "pinyin": "lǐmiàn",
+          "hskLevel": 1,
+          "meaningPt": "lado de dentro / dentro",
+          "partOfSpeech": "substantivo de lugar",
+          "compoundLogicPt": "里 (dentro) + 面 (lado/superfície) → o interior de um espaço."
+        },
+        {
+          "id": "ch2-s26-t5",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s26-t6",
+          "hanzi": "看见",
+          "pinyin": "kànjiàn",
+          "hskLevel": 1,
+          "meaningPt": "ver / avistar",
+          "partOfSpeech": "verbo + complemento",
+          "compoundLogicPt": "看 (olhar) + 见 (enxergar) → ver algo claramente."
+        },
+        {
+          "id": "ch2-s26-t7",
+          "hanzi": "一",
+          "pinyin": "yì",
+          "hskLevel": 1,
+          "meaningPt": "assim que / logo que",
+          "partOfSpeech": "advérbio / numeral",
+          "compoundLogicPt": "Antes de um verbo (一下雨), indica 'assim que começa a chover'."
+        },
+        {
+          "id": "ch2-s26-t8",
+          "hanzi": "张",
+          "pinyin": "zhāng",
+          "hskLevel": 2,
+          "meaningPt": "classificador (mesas/rostos/papéis)",
+          "partOfSpeech": "classificador",
+          "compoundLogicPt": "Para superfícies planas como mesas, folhas e rostos."
+        },
+        {
+          "id": "ch2-s26-t9",
+          "hanzi": "桌子",
+          "pinyin": "zhuōzi",
+          "hskLevel": 1,
+          "meaningPt": "mesa",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "桌 (mesa) + 子 (sufixo nominal neutro) → mesa."
+        },
+        {
+          "id": "ch2-s26-t10",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s27",
+      "zhText": "以前，蓝色的钥匙一直在桌子上。",
+      "pinyinText": "Yǐqián, lánsè de yàoshi yìzhí zài zhuōzi shàng.",
+      "translationPt": "Antes, a chave azul ficava sempre em cima da mesa.",
+      "literalPt": "Antes, azul de chave sempre em mesa em-cima.",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s27-t0",
+          "hanzi": "以前",
+          "pinyin": "yǐqián",
+          "hskLevel": 1,
+          "meaningPt": "antes / antigamente",
+          "partOfSpeech": "substantivo de tempo",
+          "compoundLogicPt": "以 + 前 (antes) → no passado."
+        },
+        {
+          "id": "ch2-s27-t1",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s27-t2",
+          "hanzi": "蓝色",
+          "pinyin": "lánsè",
+          "hskLevel": 2,
+          "meaningPt": "azul (cor)",
+          "partOfSpeech": "substantivo / adjetivo",
+          "compoundLogicPt": "蓝 (azul) + 色 (cor)."
+        },
+        {
+          "id": "ch2-s27-t3",
+          "hanzi": "的",
+          "pinyin": "de",
+          "hskLevel": 1,
+          "meaningPt": "de (partícula possessiva/descritiva)",
+          "partOfSpeech": "partícula estrutural",
+          "compoundLogicPt": "Liga modificadores (adjetivos, possuidores) ao substantivo que vem depois."
+        },
+        {
+          "id": "ch2-s27-t4",
+          "hanzi": "钥匙",
+          "pinyin": "yàoshi",
+          "hskLevel": 2,
+          "meaningPt": "chave",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "钥 (tranca/chave metálica) + 匙 (peça/colher) → objeto para abrir portas."
+        },
+        {
+          "id": "ch2-s27-t5",
+          "hanzi": "一直",
+          "pinyin": "yìzhí",
+          "hskLevel": 2,
+          "meaningPt": "sem parar / o tempo todo",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "一 (um) + 直 (reto/contínuo) → continuidade ininterrupta."
+        },
+        {
+          "id": "ch2-s27-t6",
+          "hanzi": "在",
+          "pinyin": "zài",
+          "hskLevel": 1,
+          "meaningPt": "em / estar em",
+          "partOfSpeech": "preposição / verbo",
+          "compoundLogicPt": "Marca localização antes do verbo principal (regra STPVO)."
+        },
+        {
+          "id": "ch2-s27-t7",
+          "hanzi": "桌子",
+          "pinyin": "zhuōzi",
+          "hskLevel": 1,
+          "meaningPt": "mesa",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "桌 (mesa) + 子 (sufixo nominal neutro) → mesa."
+        },
+        {
+          "id": "ch2-s27-t8",
+          "hanzi": "上",
+          "pinyin": "shàng",
+          "hskLevel": 1,
+          "meaningPt": "em cima / sobre",
+          "partOfSpeech": "localizador",
+          "compoundLogicPt": "Traço indicando acima de uma linha base → sobre."
+        },
+        {
+          "id": "ch2-s27-t9",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s28",
+      "zhText": "但是现在，钥匙不在桌子上！",
+      "pinyinText": "Dànshì xiànzài, yàoshi bú zài zhuōzi shàng!",
+      "translationPt": "Mas agora, a chave não está em cima da mesa!",
+      "literalPt": "Mas agora, chave não estar mesa em-cima!",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s28-t0",
+          "hanzi": "但是",
+          "pinyin": "dànshì",
+          "hskLevel": 1,
+          "meaningPt": "mas / porém",
+          "partOfSpeech": "conjunção",
+          "compoundLogicPt": "但 (porém) + 是 (ser) → conjunção adversativa padrão."
+        },
+        {
+          "id": "ch2-s28-t1",
+          "hanzi": "现在",
+          "pinyin": "xiànzài",
+          "hskLevel": 1,
+          "meaningPt": "agora",
+          "partOfSpeech": "substantivo de tempo",
+          "compoundLogicPt": "现 (presente/aparecer) + 在 (estar em) → o momento presente = agora."
+        },
+        {
+          "id": "ch2-s28-t2",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s28-t3",
+          "hanzi": "钥匙",
+          "pinyin": "yàoshi",
+          "hskLevel": 2,
+          "meaningPt": "chave",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "钥 (tranca/chave metálica) + 匙 (peça/colher) → objeto para abrir portas."
+        },
+        {
+          "id": "ch2-s28-t4",
+          "hanzi": "不",
+          "pinyin": "bù",
+          "hskLevel": 1,
+          "meaningPt": "não",
+          "partOfSpeech": "advérbio de negação",
+          "compoundLogicPt": "Negação geral para presente, futuro, hábitos e adjetivos. Antes de 4º tom lê-se bú."
+        },
+        {
+          "id": "ch2-s28-t5",
+          "hanzi": "在",
+          "pinyin": "zài",
+          "hskLevel": 1,
+          "meaningPt": "em / estar em",
+          "partOfSpeech": "preposição / verbo",
+          "compoundLogicPt": "Marca localização antes do verbo principal (regra STPVO)."
+        },
+        {
+          "id": "ch2-s28-t6",
+          "hanzi": "桌子",
+          "pinyin": "zhuōzi",
+          "hskLevel": 1,
+          "meaningPt": "mesa",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "桌 (mesa) + 子 (sufixo nominal neutro) → mesa."
+        },
+        {
+          "id": "ch2-s28-t7",
+          "hanzi": "上",
+          "pinyin": "shàng",
+          "hskLevel": 1,
+          "meaningPt": "em cima / sobre",
+          "partOfSpeech": "localizador",
+          "compoundLogicPt": "Traço indicando acima de uma linha base → sobre."
+        },
+        {
+          "id": "ch2-s28-t8",
+          "hanzi": "！",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s29",
+      "zhText": "没有钥匙，谁都不能上去。",
+      "pinyinText": "Méiyǒu yàoshi, shéi dōu bù néng shàngqù.",
+      "translationPt": "Sem a chave, ninguém consegue subir.",
+      "literalPt": "Não-ter chave, quem todos não poder subir.",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s29-t0",
+          "hanzi": "没有",
+          "pinyin": "méiyǒu",
+          "hskLevel": 1,
+          "meaningPt": "não / não ter / não (no passado)",
+          "partOfSpeech": "negação",
+          "compoundLogicPt": "没 (negar existência/ação) + 有 (ter) → nega posse e ações passadas."
+        },
+        {
+          "id": "ch2-s29-t1",
+          "hanzi": "钥匙",
+          "pinyin": "yàoshi",
+          "hskLevel": 2,
+          "meaningPt": "chave",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "钥 (tranca/chave metálica) + 匙 (peça/colher) → objeto para abrir portas."
+        },
+        {
+          "id": "ch2-s29-t2",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s29-t3",
+          "hanzi": "谁",
+          "pinyin": "shéi",
+          "hskLevel": 1,
+          "meaningPt": "quem",
+          "partOfSpeech": "pronome interrogativo",
+          "compoundLogicPt": "Pronome interrogativo para pessoas ('quem?')."
+        },
+        {
+          "id": "ch2-s29-t4",
+          "hanzi": "都",
+          "pinyin": "dōu",
+          "hskLevel": 1,
+          "meaningPt": "todos / sempre (reforço com 每)",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "Usado obrigatoriamente com 每 (每天都...) para indicar totalidade."
+        },
+        {
+          "id": "ch2-s29-t5",
+          "hanzi": "不",
+          "pinyin": "bù",
+          "hskLevel": 1,
+          "meaningPt": "não",
+          "partOfSpeech": "advérbio de negação",
+          "compoundLogicPt": "Negação geral para presente, futuro, hábitos e adjetivos. Antes de 4º tom lê-se bú."
+        },
+        {
+          "id": "ch2-s29-t6",
+          "hanzi": "能",
+          "pinyin": "néng",
+          "hskLevel": 1,
+          "meaningPt": "poder / conseguir",
+          "partOfSpeech": "verbo modal",
+          "compoundLogicPt": "Expressa capacidade ou possibilidade ('conseguir/poder')."
+        },
+        {
+          "id": "ch2-s29-t7",
+          "hanzi": "上去",
+          "pinyin": "shàngqù",
+          "hskLevel": 1,
+          "meaningPt": "subir",
+          "partOfSpeech": "verbo / complemento",
+          "compoundLogicPt": "上 (subir) + 去 (ir)."
+        },
+        {
+          "id": "ch2-s29-t8",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s30",
+      "zhText": "钥匙不见了，是谁拿的？",
+      "pinyinText": "Yàoshi bújiàn le, shì shéi ná de?",
+      "translationPt": "A chave sumiu; quem foi que pegou?",
+      "literalPt": "Chave não-ver, é quem pegou (foco)?",
+      "grammarNotes": [
+        {
+          "pattern": "是……的 (是谁拿的？)",
+          "explanationPt": "Estrutura de foco para perguntar ou enfatizar quem realizou uma ação passada.",
+          "hskLevel": 2
+        }
+      ],
+      "tokens": [
+        {
+          "id": "ch2-s30-t0",
+          "hanzi": "钥匙",
+          "pinyin": "yàoshi",
+          "hskLevel": 2,
+          "meaningPt": "chave",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "钥 (tranca/chave metálica) + 匙 (peça/colher) → objeto para abrir portas."
+        },
+        {
+          "id": "ch2-s30-t1",
+          "hanzi": "不见",
+          "pinyin": "bújiàn",
+          "hskLevel": 1,
+          "meaningPt": "não ver / sumir",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "不 (não) + 见 (ver)."
+        },
+        {
+          "id": "ch2-s30-t2",
+          "hanzi": "了",
+          "pinyin": "le",
+          "hskLevel": 1,
+          "meaningPt": "partícula de conclusão / mudança",
+          "partOfSpeech": "partícula aspectual",
+          "compoundLogicPt": "Após verbo indica ação concluída; no fim da frase indica mudança de situação."
+        },
+        {
+          "id": "ch2-s30-t3",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s30-t4",
+          "hanzi": "是",
+          "pinyin": "shì",
+          "hskLevel": 1,
+          "meaningPt": "ser / é",
+          "partOfSpeech": "verbo de ligação",
+          "compoundLogicPt": "Conecta sujeito a substantivos ou expressa concordância ('é')."
+        },
+        {
+          "id": "ch2-s30-t5",
+          "hanzi": "谁",
+          "pinyin": "shéi",
+          "hskLevel": 1,
+          "meaningPt": "quem",
+          "partOfSpeech": "pronome interrogativo",
+          "compoundLogicPt": "Pronome interrogativo para pessoas ('quem?')."
+        },
+        {
+          "id": "ch2-s30-t6",
+          "hanzi": "拿",
+          "pinyin": "ná",
+          "hskLevel": 2,
+          "meaningPt": "segurar / pegar",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "合 (juntar) sobre 手 (mão) → fechar a mão para segurar algo."
+        },
+        {
+          "id": "ch2-s30-t7",
+          "hanzi": "的",
+          "pinyin": "de",
+          "hskLevel": 1,
+          "meaningPt": "de (partícula possessiva/descritiva)",
+          "partOfSpeech": "partícula estrutural",
+          "compoundLogicPt": "Liga modificadores (adjetivos, possuidores) ao substantivo que vem depois."
+        },
+        {
+          "id": "ch2-s30-t8",
+          "hanzi": "？",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s31",
+      "zhText": "这时候，她听见上面有很大的关门声！",
+      "pinyinText": "Zhè shíhou, tā tīngjiàn shàngmian yǒu hěn dà de guānmén shēng!",
+      "translationPt": "Nesse momento, ela ouve um barulho muito alto de porta batendo lá em cima!",
+      "literalPt": "Esse momento, ela ouve em-cima ter muito grande de fechar-porta som!",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s31-t0",
+          "hanzi": "这",
+          "pinyin": "zhè",
+          "hskLevel": 1,
+          "meaningPt": "este / esta / isto",
+          "partOfSpeech": "pronome demonstrativo",
+          "compoundLogicPt": "Demonstrativo de proximidade ('este/esta')."
+        },
+        {
+          "id": "ch2-s31-t1",
+          "hanzi": "时候",
+          "pinyin": "shíhou",
+          "hskLevel": 1,
+          "meaningPt": "momento / quando",
+          "partOfSpeech": "substantivo de tempo",
+          "compoundLogicPt": "时 (tempo) + 候 (momento)."
+        },
+        {
+          "id": "ch2-s31-t2",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s31-t3",
+          "hanzi": "她",
+          "pinyin": "tā",
+          "hskLevel": 1,
+          "meaningPt": "ela",
+          "partOfSpeech": "pronome pessoal",
+          "compoundLogicPt": "Radical de mulher (女) + 也 → pronome feminino de 3ª pessoa."
+        },
+        {
+          "id": "ch2-s31-t4",
+          "hanzi": "听见",
+          "pinyin": "tīngjiàn",
+          "hskLevel": 1,
+          "meaningPt": "ouvir (perceber um som)",
+          "partOfSpeech": "verbo + complemento",
+          "compoundLogicPt": "听 (escutar) + 见 (perceber) → captar um som."
+        },
+        {
+          "id": "ch2-s31-t5",
+          "hanzi": "上面",
+          "pinyin": "shàngmiàn",
+          "hskLevel": 1,
+          "meaningPt": "em cima / sobre",
+          "partOfSpeech": "substantivo de lugar",
+          "compoundLogicPt": "上 (acima) + 面 (superfície) → em cima de algo."
+        },
+        {
+          "id": "ch2-s31-t6",
+          "hanzi": "有",
+          "pinyin": "yǒu",
+          "hskLevel": 1,
+          "meaningPt": "ter / haver",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Indica posse ('ter') ou existência ('haver'). Sua negação é sempre 没有."
+        },
+        {
+          "id": "ch2-s31-t7",
+          "hanzi": "很",
+          "pinyin": "hěn",
+          "hskLevel": 1,
+          "meaningPt": "muito (ligador de adjetivo)",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "Advérbio de grau obrigatório antes de adjetivos predicativos simples em chinês."
+        },
+        {
+          "id": "ch2-s31-t8",
+          "hanzi": "大",
+          "pinyin": "dà",
+          "hskLevel": 1,
+          "meaningPt": "grande / forte (chuva/vento)",
+          "partOfSpeech": "adjetivo",
+          "compoundLogicPt": "Pictograma de uma pessoa de braços abertos → grande ou intenso."
+        },
+        {
+          "id": "ch2-s31-t9",
+          "hanzi": "的",
+          "pinyin": "de",
+          "hskLevel": 1,
+          "meaningPt": "de (partícula possessiva/descritiva)",
+          "partOfSpeech": "partícula estrutural",
+          "compoundLogicPt": "Liga modificadores (adjetivos, possuidores) ao substantivo que vem depois."
+        },
+        {
+          "id": "ch2-s31-t10",
+          "hanzi": "关门",
+          "pinyin": "guānmén",
+          "hskLevel": 1,
+          "meaningPt": "fechar a porta",
+          "partOfSpeech": "verbo separável",
+          "compoundLogicPt": "关 (fechar) + 门 (porta)."
+        },
+        {
+          "id": "ch2-s31-t11",
+          "hanzi": "声",
+          "pinyin": "shēng",
+          "hskLevel": 2,
+          "meaningPt": "som / voz",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Unidade sonora ou ruído."
+        },
+        {
+          "id": "ch2-s31-t12",
+          "hanzi": "！",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s32",
+      "zhText": "是楼顶的门吗？",
+      "pinyinText": "Shì lóudǐng de mén ma?",
+      "translationPt": "Será a porta do terraço?",
+      "literalPt": "É terraço de porta (pergunta)?",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s32-t0",
+          "hanzi": "是",
+          "pinyin": "shì",
+          "hskLevel": 1,
+          "meaningPt": "ser / é",
+          "partOfSpeech": "verbo de ligação",
+          "compoundLogicPt": "Conecta sujeito a substantivos ou expressa concordância ('é')."
+        },
+        {
+          "id": "ch2-s32-t1",
+          "hanzi": "楼顶",
+          "pinyin": "lóudǐng",
+          "hskLevel": 2,
+          "meaningPt": "telhado / terraço do prédio",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "楼 (prédio/andar) + 顶 (topo) → a parte mais alta do edifício."
+        },
+        {
+          "id": "ch2-s32-t2",
+          "hanzi": "的",
+          "pinyin": "de",
+          "hskLevel": 1,
+          "meaningPt": "de (partícula possessiva/descritiva)",
+          "partOfSpeech": "partícula estrutural",
+          "compoundLogicPt": "Liga modificadores (adjetivos, possuidores) ao substantivo que vem depois."
+        },
+        {
+          "id": "ch2-s32-t3",
+          "hanzi": "门",
+          "pinyin": "mén",
+          "hskLevel": 1,
+          "meaningPt": "porta",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Pictograma de uma porta de duas folhas."
+        },
+        {
+          "id": "ch2-s32-t4",
+          "hanzi": "吗",
+          "pinyin": "ma",
+          "hskLevel": 1,
+          "meaningPt": "partícula interrogativa (sim/não)",
+          "partOfSpeech": "partícula modal",
+          "compoundLogicPt": "Transforma qualquer afirmação em pergunta de sim ou não no fim da frase."
+        },
+        {
+          "id": "ch2-s32-t5",
+          "hanzi": "？",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s33",
+      "zhText": "那个人早拿了钥匙，现在上去了！",
+      "pinyinText": "Nàge rén zǎo ná le yàoshi, xiànzài shàngqù le!",
+      "translationPt": "Aquela pessoa pegou a chave mais cedo e agora subiu!",
+      "literalPt": "Aquele pessoa cedo pegou chave, agora subiu!",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s33-t0",
+          "hanzi": "那",
+          "pinyin": "nà",
+          "hskLevel": 1,
+          "meaningPt": "aquele / aquela / então",
+          "partOfSpeech": "pronome demonstrativo",
+          "compoundLogicPt": "Demonstrativo de distância ('aquele/aquela') ou conector coloquial ('então')."
+        },
+        {
+          "id": "ch2-s33-t1",
+          "hanzi": "个",
+          "pinyin": "gè",
+          "hskLevel": 1,
+          "meaningPt": "classificador geral",
+          "partOfSpeech": "classificador",
+          "compoundLogicPt": "Classificador universal para pessoas e objetos."
+        },
+        {
+          "id": "ch2-s33-t2",
+          "hanzi": "人",
+          "pinyin": "rén",
+          "hskLevel": 1,
+          "meaningPt": "pessoa / gente",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Pictograma de uma pessoa caminhando de perfil."
+        },
+        {
+          "id": "ch2-s33-t3",
+          "hanzi": "早",
+          "pinyin": "zǎo",
+          "hskLevel": 1,
+          "meaningPt": "cedo",
+          "partOfSpeech": "adjetivo",
+          "compoundLogicPt": "O sol (日) nascendo sobre a linha do horizonte → cedo."
+        },
+        {
+          "id": "ch2-s33-t4",
+          "hanzi": "拿",
+          "pinyin": "ná",
+          "hskLevel": 2,
+          "meaningPt": "segurar / pegar",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "合 (juntar) sobre 手 (mão) → fechar a mão para segurar algo."
+        },
+        {
+          "id": "ch2-s33-t5",
+          "hanzi": "了",
+          "pinyin": "le",
+          "hskLevel": 1,
+          "meaningPt": "partícula de conclusão / mudança",
+          "partOfSpeech": "partícula aspectual",
+          "compoundLogicPt": "Após verbo indica ação concluída; no fim da frase indica mudança de situação."
+        },
+        {
+          "id": "ch2-s33-t6",
+          "hanzi": "钥匙",
+          "pinyin": "yàoshi",
+          "hskLevel": 2,
+          "meaningPt": "chave",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "钥 (tranca/chave metálica) + 匙 (peça/colher) → objeto para abrir portas."
+        },
+        {
+          "id": "ch2-s33-t7",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s33-t8",
+          "hanzi": "现在",
+          "pinyin": "xiànzài",
+          "hskLevel": 1,
+          "meaningPt": "agora",
+          "partOfSpeech": "substantivo de tempo",
+          "compoundLogicPt": "现 (presente/aparecer) + 在 (estar em) → o momento presente = agora."
+        },
+        {
+          "id": "ch2-s33-t9",
+          "hanzi": "上去",
+          "pinyin": "shàngqù",
+          "hskLevel": 1,
+          "meaningPt": "subir",
+          "partOfSpeech": "verbo / complemento",
+          "compoundLogicPt": "上 (subir) + 去 (ir)."
+        },
+        {
+          "id": "ch2-s33-t10",
+          "hanzi": "了",
+          "pinyin": "le",
+          "hskLevel": 1,
+          "meaningPt": "partícula de conclusão / mudança",
+          "partOfSpeech": "partícula aspectual",
+          "compoundLogicPt": "Após verbo indica ação concluída; no fim da frase indica mudança de situação."
+        },
+        {
+          "id": "ch2-s33-t11",
+          "hanzi": "！",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s34",
+      "zhText": "他在六楼听见我开门，等我下来才上去！",
+      "pinyinText": "Tā zài liù lóu tīngjiàn wǒ kāi mén, děng wǒ xiàlái cái shàngqù!",
+      "translationPt": "Ele me ouviu abrir a porta no sexto andar e esperou eu descer para só então subir!",
+      "literalPt": "Ele em seis andar ouviu eu abrir porta, esperar eu descer só-então subir!",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s34-t0",
+          "hanzi": "他",
+          "pinyin": "tā",
+          "hskLevel": 1,
+          "meaningPt": "ele",
+          "partOfSpeech": "pronome pessoal",
+          "compoundLogicPt": "Radical de pessoa (亻) + 也 → pronome masculino de 3ª pessoa."
+        },
+        {
+          "id": "ch2-s34-t1",
+          "hanzi": "在",
+          "pinyin": "zài",
+          "hskLevel": 1,
+          "meaningPt": "em / estar em",
+          "partOfSpeech": "preposição / verbo",
+          "compoundLogicPt": "Marca localização antes do verbo principal (regra STPVO)."
+        },
+        {
+          "id": "ch2-s34-t2",
+          "hanzi": "六",
+          "pinyin": "liù",
+          "hskLevel": 1,
+          "meaningPt": "seis (6)",
+          "partOfSpeech": "numeral",
+          "compoundLogicPt": "Algarismo 6 em chinês."
+        },
+        {
+          "id": "ch2-s34-t3",
+          "hanzi": "楼",
+          "pinyin": "lóu",
+          "hskLevel": 1,
+          "meaningPt": "prédio / andar",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Edifício de andares ou número do andar (三楼 = 3º andar)."
+        },
+        {
+          "id": "ch2-s34-t4",
+          "hanzi": "听见",
+          "pinyin": "tīngjiàn",
+          "hskLevel": 1,
+          "meaningPt": "ouvir (perceber um som)",
+          "partOfSpeech": "verbo + complemento",
+          "compoundLogicPt": "听 (escutar) + 见 (perceber) → captar um som."
+        },
+        {
+          "id": "ch2-s34-t5",
+          "hanzi": "我",
+          "pinyin": "wǒ",
+          "hskLevel": 1,
+          "meaningPt": "eu",
+          "partOfSpeech": "pronome pessoal",
+          "compoundLogicPt": "Pronome de 1ª pessoa do singular ('eu')."
+        },
+        {
+          "id": "ch2-s34-t6",
+          "hanzi": "开",
+          "pinyin": "kāi",
+          "hskLevel": 1,
+          "meaningPt": "abrir",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Originalmente duas mãos abrindo uma tranca → abrir."
+        },
+        {
+          "id": "ch2-s34-t7",
+          "hanzi": "门",
+          "pinyin": "mén",
+          "hskLevel": 1,
+          "meaningPt": "porta",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Pictograma de uma porta de duas folhas."
+        },
+        {
+          "id": "ch2-s34-t8",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s34-t9",
+          "hanzi": "等",
+          "pinyin": "děng",
+          "hskLevel": 1,
+          "meaningPt": "esperar",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Aguardar um tempo ou pessoa."
+        },
+        {
+          "id": "ch2-s34-t10",
+          "hanzi": "我",
+          "pinyin": "wǒ",
+          "hskLevel": 1,
+          "meaningPt": "eu",
+          "partOfSpeech": "pronome pessoal",
+          "compoundLogicPt": "Pronome de 1ª pessoa do singular ('eu')."
+        },
+        {
+          "id": "ch2-s34-t11",
+          "hanzi": "下来",
+          "pinyin": "xiàlái",
+          "hskLevel": 1,
+          "meaningPt": "descer / para baixo",
+          "partOfSpeech": "verbo / complemento",
+          "compoundLogicPt": "下 (descer) + 来 (vir)."
+        },
+        {
+          "id": "ch2-s34-t12",
+          "hanzi": "才",
+          "pinyin": "cái",
+          "hskLevel": 2,
+          "meaningPt": "só então / é que (ênfase)",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "Enfatiza que algo é verdadeiramente aquilo (这才是勇气 = isso sim é coragem)."
+        },
+        {
+          "id": "ch2-s34-t13",
+          "hanzi": "上去",
+          "pinyin": "shàngqù",
+          "hskLevel": 1,
+          "meaningPt": "subir",
+          "partOfSpeech": "verbo / complemento",
+          "compoundLogicPt": "上 (subir) + 去 (ir)."
+        },
+        {
+          "id": "ch2-s34-t14",
+          "hanzi": "！",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s35",
+      "zhText": "她在六楼听见的，就是那个人吗？",
+      "pinyinText": "Tā zài liù lóu tīngjiàn de, jiùshì nàge rén ma?",
+      "translationPt": "Quem ela ouviu no sexto andar era exatamente aquela pessoa?",
+      "literalPt": "Ela em seis andar ouviu de, exatamente aquele pessoa (pergunta)?",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s35-t0",
+          "hanzi": "她",
+          "pinyin": "tā",
+          "hskLevel": 1,
+          "meaningPt": "ela",
+          "partOfSpeech": "pronome pessoal",
+          "compoundLogicPt": "Radical de mulher (女) + 也 → pronome feminino de 3ª pessoa."
+        },
+        {
+          "id": "ch2-s35-t1",
+          "hanzi": "在",
+          "pinyin": "zài",
+          "hskLevel": 1,
+          "meaningPt": "em / estar em",
+          "partOfSpeech": "preposição / verbo",
+          "compoundLogicPt": "Marca localização antes do verbo principal (regra STPVO)."
+        },
+        {
+          "id": "ch2-s35-t2",
+          "hanzi": "六",
+          "pinyin": "liù",
+          "hskLevel": 1,
+          "meaningPt": "seis (6)",
+          "partOfSpeech": "numeral",
+          "compoundLogicPt": "Algarismo 6 em chinês."
+        },
+        {
+          "id": "ch2-s35-t3",
+          "hanzi": "楼",
+          "pinyin": "lóu",
+          "hskLevel": 1,
+          "meaningPt": "prédio / andar",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Edifício de andares ou número do andar (三楼 = 3º andar)."
+        },
+        {
+          "id": "ch2-s35-t4",
+          "hanzi": "听见",
+          "pinyin": "tīngjiàn",
+          "hskLevel": 1,
+          "meaningPt": "ouvir (perceber um som)",
+          "partOfSpeech": "verbo + complemento",
+          "compoundLogicPt": "听 (escutar) + 见 (perceber) → captar um som."
+        },
+        {
+          "id": "ch2-s35-t5",
+          "hanzi": "的",
+          "pinyin": "de",
+          "hskLevel": 1,
+          "meaningPt": "de (partícula possessiva/descritiva)",
+          "partOfSpeech": "partícula estrutural",
+          "compoundLogicPt": "Liga modificadores (adjetivos, possuidores) ao substantivo que vem depois."
+        },
+        {
+          "id": "ch2-s35-t6",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s35-t7",
+          "hanzi": "就是",
+          "pinyin": "jiùshì",
+          "hskLevel": 1,
+          "meaningPt": "é justamente / exatamente",
+          "partOfSpeech": "advérbio + verbo",
+          "compoundLogicPt": "就 (exatamente/logo) + 是 (ser) → enfatiza equivalência."
+        },
+        {
+          "id": "ch2-s35-t8",
+          "hanzi": "那",
+          "pinyin": "nà",
+          "hskLevel": 1,
+          "meaningPt": "aquele / aquela / então",
+          "partOfSpeech": "pronome demonstrativo",
+          "compoundLogicPt": "Demonstrativo de distância ('aquele/aquela') ou conector coloquial ('então')."
+        },
+        {
+          "id": "ch2-s35-t9",
+          "hanzi": "个",
+          "pinyin": "gè",
+          "hskLevel": 1,
+          "meaningPt": "classificador geral",
+          "partOfSpeech": "classificador",
+          "compoundLogicPt": "Classificador universal para pessoas e objetos."
+        },
+        {
+          "id": "ch2-s35-t10",
+          "hanzi": "人",
+          "pinyin": "rén",
+          "hskLevel": 1,
+          "meaningPt": "pessoa / gente",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Pictograma de uma pessoa caminhando de perfil."
+        },
+        {
+          "id": "ch2-s35-t11",
+          "hanzi": "吗",
+          "pinyin": "ma",
+          "hskLevel": 1,
+          "meaningPt": "partícula interrogativa (sim/não)",
+          "partOfSpeech": "partícula modal",
+          "compoundLogicPt": "Transforma qualquer afirmação em pergunta de sim ou não no fim da frase."
+        },
+        {
+          "id": "ch2-s35-t12",
+          "hanzi": "？",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s36",
+      "zhText": "她想给警察打电话，但是手机没有电了。",
+      "pinyinText": "Tā xiǎng gěi jǐngchá dǎ diànhuà, dànshì shǒujī méiyǒu diàn le.",
+      "translationPt": "Ela quer ligar para a polícia, mas o celular ficou sem bateria.",
+      "literalPt": "Ela querer para polícia bater telefone, mas celular não-tem eletricidade.",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s36-t0",
+          "hanzi": "她",
+          "pinyin": "tā",
+          "hskLevel": 1,
+          "meaningPt": "ela",
+          "partOfSpeech": "pronome pessoal",
+          "compoundLogicPt": "Radical de mulher (女) + 也 → pronome feminino de 3ª pessoa."
+        },
+        {
+          "id": "ch2-s36-t1",
+          "hanzi": "想",
+          "pinyin": "xiǎng",
+          "hskLevel": 1,
+          "meaningPt": "querer / pensar",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "相 (imagem mental) sobre 心 (coração/mente) → pensar ou desejar."
+        },
+        {
+          "id": "ch2-s36-t2",
+          "hanzi": "给",
+          "pinyin": "gěi",
+          "hskLevel": 1,
+          "meaningPt": "dar / entregar / para",
+          "partOfSpeech": "verbo / preposição",
+          "compoundLogicPt": "Entregar algo a alguém."
+        },
+        {
+          "id": "ch2-s36-t3",
+          "hanzi": "警察",
+          "pinyin": "jǐngchá",
+          "hskLevel": 2,
+          "meaningPt": "policial / polícia",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "警 (alertar/vigiar) + 察 (investigar/observar) → agente que vigia e protege."
+        },
+        {
+          "id": "ch2-s36-t4",
+          "hanzi": "打",
+          "pinyin": "dǎ",
+          "hskLevel": 1,
+          "meaningPt": "bater / lutar",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Radical de mão (扌) + 丁 → golpear ou combater."
+        },
+        {
+          "id": "ch2-s36-t5",
+          "hanzi": "电话",
+          "pinyin": "diànhuà",
+          "hskLevel": 1,
+          "meaningPt": "telefone / ligação",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "电 (eletricidade) + 话 (fala) → fala elétrica, telefone."
+        },
+        {
+          "id": "ch2-s36-t6",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s36-t7",
+          "hanzi": "但是",
+          "pinyin": "dànshì",
+          "hskLevel": 1,
+          "meaningPt": "mas / porém",
+          "partOfSpeech": "conjunção",
+          "compoundLogicPt": "但 (porém) + 是 (ser) → conjunção adversativa padrão."
+        },
+        {
+          "id": "ch2-s36-t8",
+          "hanzi": "手机",
+          "pinyin": "shǒujī",
+          "hskLevel": 1,
+          "meaningPt": "celular",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "手 (mão) + 机 (aparelho) → aparelho de mão, celular."
+        },
+        {
+          "id": "ch2-s36-t9",
+          "hanzi": "没有",
+          "pinyin": "méiyǒu",
+          "hskLevel": 1,
+          "meaningPt": "não / não ter / não (no passado)",
+          "partOfSpeech": "negação",
+          "compoundLogicPt": "没 (negar existência/ação) + 有 (ter) → nega posse e ações passadas."
+        },
+        {
+          "id": "ch2-s36-t10",
+          "hanzi": "电",
+          "pinyin": "diàn",
+          "hskLevel": 1,
+          "meaningPt": "eletricidade / bateria",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Energia elétrica; carga de bateria (没电 = sem bateria)."
+        },
+        {
+          "id": "ch2-s36-t11",
+          "hanzi": "了",
+          "pinyin": "le",
+          "hskLevel": 1,
+          "meaningPt": "partícula de conclusão / mudança",
+          "partOfSpeech": "partícula aspectual",
+          "compoundLogicPt": "Após verbo indica ação concluída; no fim da frase indica mudança de situação."
+        },
+        {
+          "id": "ch2-s36-t12",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    },
+    {
+      "id": "ch2-s37",
+      "zhText": "外面很晚，街上没有人，她不知道要不要上去。",
+      "pinyinText": "Wàimiàn hěn wǎn, jiē shàng méiyǒu rén, tā bù zhīdào yào bú yào shàngqù.",
+      "translationPt": "Lá fora já é muito tarde e não há ninguém na rua; ela não sabe se deve subir ou não.",
+      "literalPt": "Lado-de-fora muito tarde, rua em-cima não-tem pessoa, ela não saber querer-não-querer subir.",
+      "grammarNotes": [],
+      "tokens": [
+        {
+          "id": "ch2-s37-t0",
+          "hanzi": "外面",
+          "pinyin": "wàimiàn",
+          "hskLevel": 1,
+          "meaningPt": "lado de fora",
+          "partOfSpeech": "substantivo de lugar",
+          "compoundLogicPt": "外 (fora) + 面 (lado)."
+        },
+        {
+          "id": "ch2-s37-t1",
+          "hanzi": "很",
+          "pinyin": "hěn",
+          "hskLevel": 1,
+          "meaningPt": "muito (ligador de adjetivo)",
+          "partOfSpeech": "advérbio",
+          "compoundLogicPt": "Advérbio de grau obrigatório antes de adjetivos predicativos simples em chinês."
+        },
+        {
+          "id": "ch2-s37-t2",
+          "hanzi": "晚",
+          "pinyin": "wǎn",
+          "hskLevel": 1,
+          "meaningPt": "noite / tarde",
+          "partOfSpeech": "substantivo / adjetivo",
+          "compoundLogicPt": "Período da noite ou horário avançado."
+        },
+        {
+          "id": "ch2-s37-t3",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s37-t4",
+          "hanzi": "街",
+          "pinyin": "jiē",
+          "hskLevel": 1,
+          "meaningPt": "rua",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Via urbana."
+        },
+        {
+          "id": "ch2-s37-t5",
+          "hanzi": "上",
+          "pinyin": "shàng",
+          "hskLevel": 1,
+          "meaningPt": "em cima / sobre",
+          "partOfSpeech": "localizador",
+          "compoundLogicPt": "Traço indicando acima de uma linha base → sobre."
+        },
+        {
+          "id": "ch2-s37-t6",
+          "hanzi": "没有",
+          "pinyin": "méiyǒu",
+          "hskLevel": 1,
+          "meaningPt": "não / não ter / não (no passado)",
+          "partOfSpeech": "negação",
+          "compoundLogicPt": "没 (negar existência/ação) + 有 (ter) → nega posse e ações passadas."
+        },
+        {
+          "id": "ch2-s37-t7",
+          "hanzi": "人",
+          "pinyin": "rén",
+          "hskLevel": 1,
+          "meaningPt": "pessoa / gente",
+          "partOfSpeech": "substantivo",
+          "compoundLogicPt": "Pictograma de uma pessoa caminhando de perfil."
+        },
+        {
+          "id": "ch2-s37-t8",
+          "hanzi": "，",
+          "isPunctuation": true
+        },
+        {
+          "id": "ch2-s37-t9",
+          "hanzi": "她",
+          "pinyin": "tā",
+          "hskLevel": 1,
+          "meaningPt": "ela",
+          "partOfSpeech": "pronome pessoal",
+          "compoundLogicPt": "Radical de mulher (女) + 也 → pronome feminino de 3ª pessoa."
+        },
+        {
+          "id": "ch2-s37-t10",
+          "hanzi": "不",
+          "pinyin": "bù",
+          "hskLevel": 1,
+          "meaningPt": "não",
+          "partOfSpeech": "advérbio de negação",
+          "compoundLogicPt": "Negação geral para presente, futuro, hábitos e adjetivos. Antes de 4º tom lê-se bú."
+        },
+        {
+          "id": "ch2-s37-t11",
+          "hanzi": "知道",
+          "pinyin": "zhīdào",
+          "hskLevel": 1,
+          "meaningPt": "saber / conhecer",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "知 (conhecer) + 道 (caminho/princípio) → saber."
+        },
+        {
+          "id": "ch2-s37-t12",
+          "hanzi": "要",
+          "pinyin": "yào",
+          "hskLevel": 1,
+          "meaningPt": "querer / pedir / vai",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Expressa desejo, intenção futura ou pedido em restaurantes."
+        },
+        {
+          "id": "ch2-s37-t13",
+          "hanzi": "不",
+          "pinyin": "bù",
+          "hskLevel": 1,
+          "meaningPt": "não",
+          "partOfSpeech": "advérbio de negação",
+          "compoundLogicPt": "Negação geral para presente, futuro, hábitos e adjetivos. Antes de 4º tom lê-se bú."
+        },
+        {
+          "id": "ch2-s37-t14",
+          "hanzi": "要",
+          "pinyin": "yào",
+          "hskLevel": 1,
+          "meaningPt": "querer / pedir / vai",
+          "partOfSpeech": "verbo",
+          "compoundLogicPt": "Expressa desejo, intenção futura ou pedido em restaurantes."
+        },
+        {
+          "id": "ch2-s37-t15",
+          "hanzi": "上去",
+          "pinyin": "shàngqù",
+          "hskLevel": 1,
+          "meaningPt": "subir",
+          "partOfSpeech": "verbo / complemento",
+          "compoundLogicPt": "上 (subir) + 去 (ir)."
+        },
+        {
+          "id": "ch2-s37-t16",
+          "hanzi": "。",
+          "isPunctuation": true
+        }
+      ]
+    }
+  ],
+  "comprehensionQuiz": [
+    {
+      "id": "q1",
+      "type": "listening",
+      "audioSentenceId": "ch2-s13",
+      "promptPt": "Ouça o trecho. Por que Xiaomei desce as escadas a pé?",
+      "hintPt": "十点以后电梯不能用了，小美只能走下去。",
+      "options": [
+        {
+          "id": "a",
+          "labelPt": "Porque o elevador está em reforma há três meses."
+        },
+        {
+          "id": "b",
+          "labelPt": "Porque depois das 22h o elevador não pode ser usado."
+        },
+        {
+          "id": "c",
+          "labelPt": "Porque Lao Wang trancou o elevador antes de viajar."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanationPt": "O áudio diz '十点以后电梯不能用了' (depois das dez horas o elevador não pode ser usado), por isso ela só pode descer a pé."
+    },
+    {
+      "id": "q2",
+      "type": "comprehension",
+      "audioSentenceId": "ch2-s11",
+      "promptZh": "小美为什么没有马上给警察打电话？",
+      "promptPinyin": "Xiǎoměi wèishénme méiyǒu mǎshàng gěi jǐngchá dǎ diànhuà?",
+      "promptPt": "Por que Xiaomei não ligou para a polícia imediatamente ao ouvir passos?",
+      "options": [
+        {
+          "id": "a",
+          "labelPt": "Porque ainda não sabia quem era — podia ser um cachorro ou Lao Wang voltando."
+        },
+        {
+          "id": "b",
+          "labelPt": "Porque o celular dela já tinha ficado sem bateria no sexto andar."
+        },
+        {
+          "id": "c",
+          "labelPt": "Porque Lao Wang pediu para ela não ligar para ninguém."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanationPt": "Em ch2-s10 e ch2-s11, ela pensa que pode ser um cachorro ou Lao Wang que voltou, e como ainda não sabe quem é, decide conferir o primeiro andar antes."
+    },
+    {
+      "id": "q3",
+      "type": "cloze",
+      "audioSentenceId": "ch2-s31",
+      "targetVocab": "听见",
+      "promptZh": "这时候，她____上面有很大的关门声！",
+      "promptPinyin": "Zhè shíhou, tā ____ shàngmian yǒu hěn dà de guānmén shēng!",
+      "promptPt": "Complete a frase com a palavra correta:",
+      "options": [
+        {
+          "id": "a",
+          "labelPt": "听见 (tīngjiàn)"
+        },
+        {
+          "id": "b",
+          "labelPt": "看见 (kànjiàn)"
+        },
+        {
+          "id": "c",
+          "labelPt": "上去 (shàngqù)"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanationPt": "听见 (tīngjiàn) significa 'ouvir', combinando com 很大的关门声 (um barulho muito alto de porta batendo)."
+    }
+  ]
+}

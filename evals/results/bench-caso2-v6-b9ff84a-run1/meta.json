@@ -1,0 +1,54 @@
+{
+  "version": "v6",
+  "run": 1,
+  "firstPass": {
+    "file": "evals\\results\\bench-caso2-v6-b9ff84a-run1\\chapter.draft.txt",
+    "slug": "bench-caso2-v6-run1",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": false,
+    "warningsCount": 7,
+    "sentenceCount": 36,
+    "totalHanzi": 529,
+    "distribution": [
+      { "level": 1, "count": 285, "percentage": 73.1 },
+      { "level": 2, "count": 95, "percentage": 24.4 },
+      { "level": 3, "count": 1, "percentage": 0.3 },
+      { "level": 6, "count": 9, "percentage": 2.3 }
+    ],
+    "targetReport": ["门:7", "听见:4", "上去:3"],
+    "reviewReport": ["楼:19", "房间:6"],
+    "warnings": [
+      "Caracteres: 529 (meta HSK 1.5: 350-500)",
+      "Frases > 18 hanzi: s2(19), s4(23), s5(21), s8(25), s10(20), s12(21), s28(22), s34(20)",
+      "Palavra-alvo \"听见\" apareceu 4x (mínimo 5)",
+      "Palavra-alvo \"上去\" apareceu 3x (mínimo 5)",
+      "HSK 1: 73.1% (meta ≥ 88%)",
+      "HSK 2: 24.4% (meta ≤ 12%)",
+      "HSK 3+: 2.6% (meta ≤ 0%)"
+    ]
+  },
+  "finalDraftCheck": {
+    "file": "evals\\results\\bench-caso2-v6-b9ff84a-run1\\chapter.draft.txt",
+    "slug": "bench-caso2-v6-run1",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": true,
+    "warningsCount": 0,
+    "sentenceCount": 36,
+    "totalHanzi": 443,
+    "distribution": [
+      { "level": 1, "count": 301, "percentage": 88.5 },
+      { "level": 2, "count": 39, "percentage": 11.5 }
+    ],
+    "targetReport": ["门:8", "听见:5", "上去:5"],
+    "reviewReport": ["楼:16", "房间:3"],
+    "aboveLevel": [],
+    "unknownWords": [],
+    "warnings": []
+  },
+  "coherenceFixes": "1) Corrigida a linha do tempo do antagonista: em vez de descer do 6º andar ao 1º andar sem cruzar com Xiaomei na única escada, o invasor pegou a chave azul antes das 22h15, ficou no 6º andar e subiu ao terraço enquanto Xiaomei descia. 2) Corrigida contradição no 6º andar: alterado de 'apenas um apartamento vazio' para 'dois apartamentos, um vazio há 3 meses', permitindo que Xiaomei more lá e abra/feche sua porta. 3) Antecipada a bateria fraca do celular antes de ela tentar ligar para a polícia. 4) Plantada no início a regra acústica da porta grande do terraço batendo com o vento, e justificada a dedução de não ser o zelador (ele tem a chave da porta, não entraria pela janela). 5) Desfecho coerente: Xiaomei não ousa subir sozinha e sai rápido para buscar ajuda.",
+  "grammarFixes": "1) Substituídos calques/translationese: '自己的门' -> '门', '听了一听' -> '听了听', '叫警察' -> '给警察打电话', '拿了它' -> '拿了钥匙', '没有电梯' (para regra horária) -> '十点以后电梯就不开了', '现在上去吗？还是...' -> eliminado '吗' antes de alternativa e ajustado desfecho para '不敢上去'. 2) Corrigido aspecto em s20 ('门关了' -> '门关着'). 3) Corrigida polifonia/discurso direto em s25 ('她想：不是王先生！'). 4) Ajustada ordem causal em s13 ('因为要少用电，十点以后电梯就不开了') e reduzido excesso de pares 虽然……但是…… / 因为……所以…… seguidos."
+}

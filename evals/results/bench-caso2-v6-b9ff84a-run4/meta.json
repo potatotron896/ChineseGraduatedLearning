@@ -1,0 +1,168 @@
+{
+  "version": "v6",
+  "run": 4,
+  "firstPass": {
+    "file": "evals\\results\\bench-caso2-v6-b9ff84a-run4\\chapter.draft.txt",
+    "slug": "bench-caso2-v6-run4",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": false,
+    "warningsCount": 5,
+    "sentenceCount": 37,
+    "totalHanzi": 486,
+    "distribution": [
+      {
+        "level": 1,
+        "count": 272,
+        "percentage": 79.5
+      },
+      {
+        "level": 2,
+        "count": 64,
+        "percentage": 18.7
+      },
+      {
+        "level": 6,
+        "count": 6,
+        "percentage": 1.8
+      }
+    ],
+    "targetReport": [
+      "门:9",
+      "听见:5",
+      "上去:4"
+    ],
+    "reviewReport": [
+      "楼:17",
+      "房间:6"
+    ],
+    "aboveLevel": [
+      "钥匙(HSK2)×7",
+      "房间(HSK2)×6",
+      "叔叔(HSK?)×5",
+      "楼顶(HSK2)×4",
+      "把(HSK2)×3",
+      "蓝(HSK2)×3",
+      "往(HSK2)×3",
+      "刚才(HSK2)×2",
+      "放(HSK2)×2",
+      "马上(HSK2)×2",
+      "警察(HSK2)×2",
+      "安静(HSK2)×2",
+      "试(HSK2)×2",
+      "拿(HSK2)×2",
+      "只有(HSK2)×1",
+      "才(HSK2)×1",
+      "或者(HSK?)×1",
+      "因为(HSK2)×1",
+      "所以(HSK2)×1",
+      "电梯(HSK2)×1",
+      "慢(HSK2)×1",
+      "有点(HSK2)×1",
+      "怕(HSK2)×1",
+      "停(HSK2)×1",
+      "继续(HSK2)×1",
+      "锁着(HSK2)×1",
+      "旁边(HSK2)×1",
+      "窗户(HSK2)×1",
+      "心跳(HSK2)×1",
+      "灯(HSK2)×1",
+      "张(HSK2)×1",
+      "乱(HSK2)×1",
+      "一直(HSK2)×1",
+      "声音(HSK2)×1",
+      "重重(HSK2)×1",
+      "抬起(HSK2)×1",
+      "头(HSK2)×1",
+      "脚步声(HSK2)×1",
+      "突然(HSK2)×1"
+    ],
+    "unknownWords": [
+      {
+        "word": "十五分",
+        "count": 1
+      },
+      {
+        "word": "六楼",
+        "count": 4
+      },
+      {
+        "word": "三个",
+        "count": 1
+      },
+      {
+        "word": "叔叔",
+        "count": 5
+      },
+      {
+        "word": "外地",
+        "count": 1
+      },
+      {
+        "word": "一楼",
+        "count": 3
+      },
+      {
+        "word": "猫",
+        "count": 1
+      },
+      {
+        "word": "或者",
+        "count": 1
+      },
+      {
+        "word": "三楼",
+        "count": 1
+      },
+      {
+        "word": "楼里",
+        "count": 1
+      }
+    ],
+    "warnings": [
+      "Frases > 18 hanzi: s3(19), s9(19)",
+      "Palavra-alvo \"上去\" apareceu 4x (mínimo 5)",
+      "HSK 1: 79.5% (meta ≥ 88%)",
+      "HSK 2: 18.7% (meta ≤ 12%)",
+      "HSK 3+: 1.8% (meta ≤ 0%)"
+    ]
+  },
+  "finalDraftCheck": {
+    "file": "evals\\results\\bench-caso2-v6-b9ff84a-run4\\chapter.draft.txt",
+    "slug": "bench-caso2-v6-run4",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": true,
+    "warningsCount": 0,
+    "sentenceCount": 37,
+    "totalHanzi": 472,
+    "distribution": [
+      {
+        "level": 1,
+        "count": 321,
+        "percentage": 88.9
+      },
+      {
+        "level": 2,
+        "count": 40,
+        "percentage": 11.1
+      }
+    ],
+    "targetReport": [
+      "门:12",
+      "听见:5",
+      "上去:5"
+    ],
+    "reviewReport": [
+      "楼:16",
+      "房间:4"
+    ],
+    "aboveLevel": [],
+    "unknownWords": [],
+    "warnings": []
+  },
+  "coherenceFixes": "1) Resolved timeline/path contradiction by clarifying that the intruder took the key earlier, heard Xiaomei open her door on the 6th floor, and waited until she went downstairs before going up to the terrace (s33-s34). 2) Fixed impossible identification of the terrace door from 5 floors below: Xiaomei hears a loud door-slamming sound from above and deduces it is the terrace door because the blue key is missing (s31-s32). 3) Foreshadowed the dead phone battery when Xiaomei turns on the flashlight in s25 (手机快没有电了) before it dies in s36. 4) Grounded the final dilemma on the 1st floor by noting it is late and the street outside is empty (s37).",
+  "grammarFixes": "Applied native reviewer fixes (initial score 3.5/5): changed 那个房间 to 另一个 (s3); 蓝钥匙 to 蓝色的钥匙 (s7); removed invalid locative after 上去 (s8); replaced 或者 with 还是 in alternative question (s10); replaced translationese 叫警察 with 给警察打电话 (s11, s36) and 没有电梯 with 电梯不能用了 (s13); fixed action order to 走出去，关上了门 (s14); changed 门前面 to 门前 (s20), 看看门旁边 to 往门边看了看 (s23), 觉得不对 to 觉得有点不对 (s24), 没有钥匙 to 钥匙不在桌子上 (s28), 是谁拿了 to 是谁拿的 (s30), and 黑黑的楼里 to clean HSK 1.5 phrasing; adjusted HSK 1/2 vocabulary balance and used WORD_LEXICON entries (老王, 那里, 十 五) for 0 warnings."
+}

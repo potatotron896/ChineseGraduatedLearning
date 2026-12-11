@@ -1,0 +1,379 @@
+{
+  "id": "ch-2",
+  "chapterNumber": 2,
+  "titleZh": "不见的蓝钥匙",
+  "titlePinyin": "Bújiàn de lán yàoshi",
+  "titlePt": "A Chave Azul Desaparecida",
+  "summaryPt": "Às 22h15, Xiaomei ouve passos fora de seu quarto no 6º andar. Sem o telefone do zelador e sem elevador após as 22h, ela desce a pé até o 1º andar, encontra a janela do escritório entreaberta, percebe que a chave azul sumiu e ouve a porta do terraço bater lá em cima.",
+  "pedagogicalStep": 1.5,
+  "targetHsk": 1,
+  "targetWords": ["门", "听见", "上去"],
+  "reviewWords": ["楼", "房间"],
+  "sentences": [
+    {
+      "id": "ch2-s1",
+      "zhText": "现在是晚上十点十五分。",
+      "pinyinText": "Xiànzài shì wǎnshang shí diǎn shíwǔ fēn.",
+      "translationPt": "Agora são dez e quinze da noite.",
+      "literalPt": "Agora é noite dez horas quinze minutos.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s2",
+      "zhText": "小美在六楼的房间里，听见外面有人走路。",
+      "pinyinText": "Xiǎoměi zài liù lóu de fángjiān lǐ, tīngjiàn wàimiàn yǒu rén zǒulù.",
+      "translationPt": "Xiaomei está no quarto do sexto andar e ouve alguém andando lá fora.",
+      "literalPt": "Xiaomei em seis andar de quarto dentro, ouve fora ter pessoa andar.",
+      "grammarNotes": [
+        {
+          "pattern": "听见 + 有人 + Verbo",
+          "explanationPt": "听见 (ouvir/perceber um som) seguido de 有人 + ação indica o que foi escutado.",
+          "hskLevel": 1
+        }
+      ]
+    },
+    {
+      "id": "ch2-s3",
+      "zhText": "她起来，走到门边。",
+      "pinyinText": "Tā qǐlái, zǒu dào mén biān.",
+      "translationPt": "Ela se levanta e vai até a porta.",
+      "literalPt": "Ela levantar, andar chegar porta lado.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s4",
+      "zhText": "她打开门往外看，外面黑黑的，一个人也没有。",
+      "pinyinText": "Tā dǎkāi mén wǎng wài kàn, wàimiàn hēihēi de, yí gè rén yě méiyǒu.",
+      "translationPt": "Ela abre a porta e olha para fora; está tudo escuro e não há ninguém.",
+      "literalPt": "Ela abrir porta direção fora olhar, fora escuro-escuro, uma pessoa também não-tem.",
+      "grammarNotes": [
+        {
+          "pattern": "往 + Direção + Verbo",
+          "explanationPt": "A preposição 往 indica a direção do movimento ou do olhar, como em 往外看 (olhar para fora).",
+          "hskLevel": 2
+        }
+      ]
+    },
+    {
+      "id": "ch2-s5",
+      "zhText": "小美觉得不太对。",
+      "pinyinText": "Xiǎoměi juéde bú tài duì.",
+      "translationPt": "Xiaomei acha que algo não está certo.",
+      "literalPt": "Xiaomei achar não muito certo.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s6",
+      "zhText": "六楼那个房间三个月没人住了。",
+      "pinyinText": "Liù lóu nàge fángjiān sān gè yuè méi rén zhù le.",
+      "translationPt": "Aquele apartamento do sexto andar está vazio há três meses.",
+      "literalPt": "Seis andar aquele quarto três meses não-tem pessoa morar.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s7",
+      "zhText": "她问：“有人吗？是王先生吗？”",
+      "pinyinText": "Tā wèn: “Yǒu rén ma? Shì Wáng xiānsheng ma?”",
+      "translationPt": "Ela pergunta: “Tem alguém aí? É o Sr. Wang?”",
+      "literalPt": "Ela perguntar: “Tem pessoa? É Wang senhor?”",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s8",
+      "zhText": "没有人回答。",
+      "pinyinText": "Méiyǒu rén huídá.",
+      "translationPt": "Ninguém responde.",
+      "literalPt": "Não-tem pessoa responder.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s9",
+      "zhText": "她没有王先生的电话。",
+      "pinyinText": "Tā méiyǒu Wáng xiānsheng de diànhuà.",
+      "translationPt": "Ela não tem o telefone do Sr. Wang.",
+      "literalPt": "Ela não-tem Wang senhor de telefone.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s10",
+      "zhText": "她还不知道是谁，没给警察打电话。",
+      "pinyinText": "Tā hái bù zhīdào shì shéi, méi gěi jǐngchá dǎ diànhuà.",
+      "translationPt": "Como ainda não sabe quem é, não ligou para a polícia.",
+      "literalPt": "Ela ainda não saber é quem, não para polícia fazer ligação.",
+      "grammarNotes": [
+        {
+          "pattern": "给 + Pessoa + 打电话",
+          "explanationPt": "Estrutura padrão para dizer 'ligar para alguém' em mandarim.",
+          "hskLevel": 1
+        }
+      ]
+    },
+    {
+      "id": "ch2-s11",
+      "zhText": "她想：“王先生回来了吗？我去一楼看看吧。”",
+      "pinyinText": "Tā xiǎng: “Wáng xiānsheng huílái le ma? Wǒ qù yī lóu kànkan ba.”",
+      "translationPt": "Ela pensa: “Será que o Sr. Wang voltou? Vou ao primeiro andar dar uma olhada.”",
+      "literalPt": "Ela pensar: “Wang senhor voltou? Eu ir um andar olhar-olhar.”",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s12",
+      "zhText": "王先生不在家，蓝钥匙放在一楼房间里。",
+      "pinyinText": "Wáng xiānsheng bú zài jiā, lán yàoshi fàng zài yī lóu fángjiān lǐ.",
+      "translationPt": "Quando o Sr. Wang não está, a chave azul fica no quarto do térreo.",
+      "literalPt": "Wang senhor não estar casa, azul chave colocar em um andar quarto dentro.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s13",
+      "zhText": "只有那把蓝钥匙能开楼顶的门。",
+      "pinyinText": "Zhǐyǒu nà bǎ lán yàoshi néng kāi lóudǐng de mén.",
+      "translationPt": "Só aquela chave azul consegue abrir a porta do terraço.",
+      "literalPt": "Só aquela (classificador) azul chave poder abrir terraço de porta.",
+      "grammarNotes": [
+        {
+          "pattern": "Classificador 把 (bǎ) para chaves",
+          "explanationPt": "Usa-se 把 como classificador para objetos com cabo ou que se segura na mão, como chaves (一把钥匙).",
+          "hskLevel": 2
+        }
+      ]
+    },
+    {
+      "id": "ch2-s14",
+      "zhText": "这楼很老，晚上十点以后电梯就停了。",
+      "pinyinText": "Zhè lóu hěn lǎo, wǎnshang shí diǎn yǐhòu diàntī jiù tíng le.",
+      "translationPt": "O prédio é muito antigo; depois das dez da noite o elevador para de funcionar.",
+      "literalPt": "Este prédio muito velho, noite dez horas depois elevador então parar.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s15",
+      "zhText": "电梯停了，她走下去。",
+      "pinyinText": "Diàntī tíng le, tā zǒu xiàqù.",
+      "translationPt": "O elevador parou, então ela desce a pé.",
+      "literalPt": "Elevador parou, ela andar descer.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s16",
+      "zhText": "楼里很黑，她一步一步走下去。",
+      "pinyinText": "Lóu lǐ hěn hēi, tā yí bù yí bù zǒu xiàqù.",
+      "translationPt": "Está muito escuro no prédio, e ela desce passo a passo.",
+      "literalPt": "Prédio dentro muito escuro, ela um passo um passo andar descer.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s17",
+      "zhText": "到了四楼，她听见楼上有人往上走。",
+      "pinyinText": "Dào le sì lóu, tā tīngjiàn lóushàng yǒu rén wǎng shàng zǒu.",
+      "translationPt": "Ao chegar ao quarto andar, ela ouve alguém subindo lá em cima.",
+      "literalPt": "Chegou quatro andar, ela ouve andar-de-cima ter pessoa direção cima andar.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s18",
+      "zhText": "她停下来听了听，什么也没听见。",
+      "pinyinText": "Tā tíng xiàlái tīng le tīng, shénme yě méi tīngjiàn.",
+      "translationPt": "Ela para e escuta um pouco, mas não ouve mais nada.",
+      "literalPt": "Ela parar descer ouviu-ouviu, o-quê também não ouviu.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s19",
+      "zhText": "小美到了一楼，一个人也没有。",
+      "pinyinText": "Xiǎoměi dào le yī lóu, yí gè rén yě méiyǒu.",
+      "translationPt": "Xiaomei chega ao primeiro andar e não há ninguém.",
+      "literalPt": "Xiaomei chegou um andar, uma pessoa também não-tem.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s20",
+      "zhText": "王先生的房间门关着，里面没开灯。",
+      "pinyinText": "Wáng xiānsheng de fángjiān mén guān zhe, lǐmiàn méi kāi dēng.",
+      "translationPt": "A porta do quarto do Sr. Wang está fechada e não há luz acesa lá dentro.",
+      "literalPt": "Wang senhor de quarto porta fechar (estado), dentro não abrir luz.",
+      "grammarNotes": [
+        {
+          "pattern": "Verbo + 着 (关着)",
+          "explanationPt": "A partícula 着 indica estado contínuo resultante: 门关着 (a porta está fechada).",
+          "hskLevel": 2
+        }
+      ]
+    },
+    {
+      "id": "ch2-s21",
+      "zhText": "门边的窗户开了一点，外面的风进来，很冷。",
+      "pinyinText": "Mén biān de chuānghu kāi le yìdiǎn, wàimiàn de fēng jìnlái, hěn lěng.",
+      "translationPt": "A janela ao lado da porta está um pouco aberta; o vento de fora entra e faz frio.",
+      "literalPt": "Porta lado de janela abriu um-pouco, fora de vento entrar, muito frio.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s22",
+      "zhText": "小美拿出手机，看见手机快没电了。",
+      "pinyinText": "Xiǎoměi ná chū shǒujī, kànjiàn shǒujī kuài méi diàn le.",
+      "translationPt": "Xiaomei pega o celular e vê que ele está quase sem bateria.",
+      "literalPt": "Xiaomei pegar sair celular, ver celular logo não-tem eletricidade.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s23",
+      "zhText": "她打开手机，往房间里看。",
+      "pinyinText": "Tā dǎkāi shǒujī, wǎng fángjiān lǐ kàn.",
+      "translationPt": "Ela acende a tela do celular e olha para dentro do quarto.",
+      "literalPt": "Ela abrir celular, direção quarto dentro olhar.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s24",
+      "zhText": "桌子上什么也没有，蓝钥匙不见了！",
+      "pinyinText": "Zhuōzi shàng shénme yě méiyǒu, lán yàoshi bújiàn le!",
+      "translationPt": "Não há nada em cima da mesa — a chave azul sumiu!",
+      "literalPt": "Mesa sobre o-quê também não-tem, azul chave desapareceu!",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s25",
+      "zhText": "“怎么会不见了？”她心里一紧。",
+      "pinyinText": "“Zěnme huì bújiàn le?” Tā xīnlǐ yì jǐn.",
+      "translationPt": "“Como pode ter sumido?” Seu coração aperta.",
+      "literalPt": "“Como poder desapareceu?” Ela coração-dentro um apertar.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s26",
+      "zhText": "就在这时候，她听见楼上有很大一声。",
+      "pinyinText": "Jiù zài zhè shíhou, tā tīngjiàn lóushàng yǒu hěn dà yì shēng.",
+      "translationPt": "Nesse exato momento, ela ouve um som muito alto lá em cima.",
+      "literalPt": "Logo em este momento, ela ouve andar-de-cima ter muito grande um som.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s27",
+      "zhText": "她听见楼顶的门关上了！",
+      "pinyinText": "Tā tīngjiàn lóudǐng de mén guān shàng le!",
+      "translationPt": "Ela ouve a porta do terraço bater!",
+      "literalPt": "Ela ouve terraço de porta fechar-cima!",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s28",
+      "zhText": "小美往上看。",
+      "pinyinText": "Xiǎoměi wǎng shàng kàn.",
+      "translationPt": "Xiaomei olha para cima.",
+      "literalPt": "Xiaomei direção cima olhar.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s29",
+      "zhText": "有人拿了蓝钥匙，等她下来才上去！",
+      "pinyinText": "Yǒu rén ná le lán yàoshi, děng tā xiàlái cái shàngqù!",
+      "translationPt": "Alguém pegou a chave azul e esperou ela descer para subir!",
+      "literalPt": "Ter pessoa pegou azul chave, esperar ela descer só-então subir!",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s30",
+      "zhText": "那个人是刚才上去的吗？",
+      "pinyinText": "Nàge rén shì gāngcái shàngqù de ma?",
+      "translationPt": "Aquela pessoa subiu agora há pouco?",
+      "literalPt": "Aquela pessoa é agora-há-pouco subir?",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s31",
+      "zhText": "他上去了吗？",
+      "pinyinText": "Tā shàngqù le ma?",
+      "translationPt": "Ele já subiu?",
+      "literalPt": "Ele subiu?",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s32",
+      "zhText": "她想给警察打电话，但是手机没电了。",
+      "pinyinText": "Tā xiǎng gěi jǐngchá dǎ diànhuà, dànshì shǒujī méi diàn le.",
+      "translationPt": "Ela quer ligar para a polícia, mas o celular ficou sem bateria.",
+      "literalPt": "Ela querer para polícia fazer ligação, mas celular não-tem eletricidade.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s33",
+      "zhText": "一楼别的房间都黑黑的，大家都睡了。",
+      "pinyinText": "Yī lóu bié de fángjiān dōu hēihēi de, dàjiā dōu shuì le.",
+      "translationPt": "Os outros quartos do primeiro andar estão todos escuros; todos já estão dormindo.",
+      "literalPt": "Um andar outros quartos todos escuro-escuro, todos já dormiram.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s34",
+      "zhText": "外面很黑，路上也没有人。",
+      "pinyinText": "Wàimiàn hěn hēi, lù shàng yě méiyǒu rén.",
+      "translationPt": "Lá fora está muito escuro e não há ninguém na rua.",
+      "literalPt": "Fora muito escuro, rua sobre também não-tem pessoa.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s35",
+      "zhText": "楼上的人拿着钥匙上去了，她不敢上去。",
+      "pinyinText": "Lóushàng de rén ná zhe yàoshi shàngqù le, tā bù gǎn shàngqù.",
+      "translationPt": "A pessoa lá em cima subiu com a chave; ela não ousa subir.",
+      "literalPt": "Andar-de-cima de pessoa segurando chave subiu, ela não ousar subir.",
+      "grammarNotes": []
+    },
+    {
+      "id": "ch2-s36",
+      "zhText": "小美看着楼上，不知道是出去找人，还是回房间关门。",
+      "pinyinText": "Xiǎoměi kàn zhe lóushàng, bù zhīdào shì chūqù zhǎo rén, háishi huí fángjiān guān mén.",
+      "translationPt": "Xiaomei olha para cima, sem saber se sai para procurar ajuda ou se volta para o quarto e tranca a porta.",
+      "literalPt": "Xiaomei olhando andar-de-cima, não saber é sair procurar pessoa, ou voltar quarto fechar porta.",
+      "grammarNotes": []
+    }
+  ],
+  "comprehensionQuiz": [
+    {
+      "id": "q1",
+      "type": "listening",
+      "audioSentenceId": "ch2-s14",
+      "promptPt": "Ouça o trecho. Por que Xiaomei não usa o elevador para descer ao térreo?",
+      "hintPt": "这楼很老，晚上十点以后电梯就停了。",
+      "options": [
+        { "id": "a", "labelPt": "Porque o elevador está quebrado há três meses." },
+        { "id": "b", "labelPt": "Porque depois das 22h o elevador para de funcionar." },
+        { "id": "c", "labelPt": "Porque ela prefere descer pelas escadas para ouvir melhor." }
+      ],
+      "correctOptionId": "b",
+      "explanationPt": "O texto informa que o prédio é antigo e, depois das 22h, o elevador para (晚上十点以后电梯就停了), por isso ela desce a pé."
+    },
+    {
+      "id": "q2",
+      "type": "comprehension",
+      "audioSentenceId": "ch2-s10",
+      "promptZh": "小美为什么没给警察打电话？",
+      "promptPinyin": "Xiǎoměi wèishénme méi gěi jǐngchá dǎ diànhuà?",
+      "promptPt": "Por que Xiaomei não ligou para a polícia quando ouviu os passos no 6º andar?",
+      "options": [
+        { "id": "a", "labelPt": "Porque o celular dela já estava totalmente sem bateria." },
+        { "id": "b", "labelPt": "Porque ela ainda não sabia quem era e decidiu checar o 1º andar primeiro." },
+        { "id": "c", "labelPt": "Porque o Sr. Wang pediu para ela não ligar para ninguém." }
+      ],
+      "correctOptionId": "b",
+      "explanationPt": "No início (ch2-s10 e ch2-s11), ela ainda não sabe quem está lá fora e quer descer ao 1º andar para ver se o Sr. Wang voltou."
+    },
+    {
+      "id": "q3",
+      "type": "cloze",
+      "audioSentenceId": "ch2-s27",
+      "targetVocab": "听见",
+      "promptZh": "她____楼顶的门关上了！",
+      "promptPinyin": "Tā ____ lóudǐng de mén guān shàng le!",
+      "promptPt": "Complete a frase com a palavra correta:",
+      "options": [
+        { "id": "a", "labelPt": "听见 (tīngjiàn)" },
+        { "id": "b", "labelPt": "看见 (kànjiàn)" },
+        { "id": "c", "labelPt": "上去 (shàngqù)" }
+      ],
+      "correctOptionId": "a",
+      "explanationPt": "听见 (tīngjiàn) significa 'ouvir / escutar', combinando com o som da porta do terraço fechando (楼顶的门关上了)."
+    }
+  ]
+}

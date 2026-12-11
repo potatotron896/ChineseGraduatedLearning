@@ -1,0 +1,86 @@
+{
+  "version": "v7",
+  "run": 3,
+  "firstPass": {
+    "file": "evals\\results\\bench-caso2-v7-2f9cd90-run3\\chapter.draft.txt",
+    "slug": "bench-caso2-v7-run3",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": false,
+    "warningsCount": 6,
+    "sentenceCount": 35,
+    "totalHanzi": 514,
+    "distribution": [
+      { "level": 1, "count": 255, "percentage": 74.3 },
+      { "level": 2, "count": 80, "percentage": 23.3 },
+      { "level": 3, "count": 1, "percentage": 0.3 },
+      { "level": 6, "count": 7, "percentage": 2 }
+    ],
+    "targetReport": ["门:9", "听见:5", "上去:4"],
+    "reviewReport": ["楼:15", "房间:8"],
+    "aboveLevel": [
+      "房间(HSK2)×8", "王叔叔(HSK?)×7", "钥匙(HSK2)×5", "楼顶(HSK2)×4", "蓝(HSK2)×4",
+      "声音(HSK2)×3", "窗户(HSK2)×3", "拿(HSK2)×3", "突然(HSK2)×2", "只有(HSK2)×2",
+      "已经(HSK2)×2", "站在(HSK2)×2", "有点(HSK2)×2", "警察(HSK2)×2", "把(HSK2)×2",
+      "一步(HSK2)×2", "灯(HSK2)×2", "往(HSK2)×2", "层(HSK2)×1", "另(HSK2)×1",
+      "停(HSK2)×1", "仔细(HSK2)×1", "虽然(HSK2)×1", "怕(HSK2)×1", "安静(HSK2)×1",
+      "因为(HSK2)×1", "所以(HSK2)×1", "放(HSK2)×1", "决定(HSK2)×1", "急(HSK2)×1",
+      "忘(HSK2)×1", "带(HSK2)×1", "电梯(HSK2)×1", "只能(HSK2)×1", "慢慢(HSK2)×1",
+      "往下(HSK?)×1", "旁边(HSK2)×1", "发现(HSK2)×1", "平时(HSK2)×1", "清楚(HSK3)×1",
+      "空空的(HSK2)×1", "重重(HSK2)×1", "马上(HSK2)×1", "抬头(HSK2)×1", "刚才(HSK2)×1",
+      "声(HSK2)×1", "如果(HSK2)×1", "为什么(HSK2)×1", "可是(HSK2)×1"
+    ],
+    "unknownWords": [
+      { "word": "十五分", "count": 1 },
+      { "word": "六楼", "count": 4 },
+      { "word": "三个", "count": 1 },
+      { "word": "猫", "count": 1 },
+      { "word": "王叔叔", "count": 7 },
+      { "word": "外地", "count": 1 },
+      { "word": "一楼", "count": 2 },
+      { "word": "往下", "count": 1 }
+    ],
+    "warnings": [
+      "Caracteres: 514 (meta HSK 1.5: 350-500)",
+      "Frases > 18 hanzi: s3(23), s11(23), s12(20), s15(20)",
+      "Palavra-alvo \"上去\" apareceu 4x (mínimo 5)",
+      "HSK 1: 74.3% (meta ≥ 88%)",
+      "HSK 2: 23.3% (meta ≤ 12%)",
+      "HSK 3+: 2.3% (meta ≤ 0%)"
+    ]
+  },
+  "finalDraftCheck": {
+    "file": "evals\\results\\bench-caso2-v7-2f9cd90-run3\\chapter.draft.txt",
+    "slug": "bench-caso2-v7-run3",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": false,
+    "warningsCount": 3,
+    "sentenceCount": 33,
+    "totalHanzi": 392,
+    "distribution": [
+      { "level": 1, "count": 250, "percentage": 84.7 },
+      { "level": 2, "count": 45, "percentage": 15.3 }
+    ],
+    "targetReport": ["门:9", "听见:3", "上去:5"],
+    "reviewReport": ["楼:10", "房间:4"],
+    "aboveLevel": [
+      "钥匙(HSK2)×5", "房间(HSK2)×4", "声音(HSK2)×4", "蓝(HSK2)×4", "往(HSK2)×3",
+      "警察(HSK2)×2", "灯(HSK2)×2", "窗户(HSK2)×2", "楼顶(HSK2)×2", "虽然(HSK2)×1",
+      "有点(HSK2)×1", "怕(HSK2)×1", "因为(HSK2)×1", "电梯(HSK2)×1", "停(HSK2)×1",
+      "只能(HSK2)×1", "只有(HSK2)×1", "把(HSK2)×1", "突然(HSK2)×1", "传来(HSK2)×1",
+      "好像(HSK2)×1", "抬头(HSK2)×1", "拿(HSK2)×1", "刚才(HSK2)×1", "自己(HSK2)×1",
+      "静(HSK2)×1"
+    ],
+    "unknownWords": [],
+    "warnings": [
+      "Palavra-alvo \"听见\" apareceu 3x (mínimo 5)",
+      "HSK 1: 84.7% (meta ≥ 88%)",
+      "HSK 2: 15.3% (meta ≤ 12%)"
+    ]
+  },
+  "evalGateAttempts": 3,
+  "evalGatePass": false
+}

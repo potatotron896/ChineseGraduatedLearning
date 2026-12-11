@@ -1,0 +1,112 @@
+{
+  "slug": "bench-caso2-v7-run3",
+  "chapterId": "ch-2",
+  "step": 1.5,
+  "evaluator": "ide-subagents",
+  "maxAttempts": 3,
+  "finalPass": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 6,
+        "sentenceCount": 35,
+        "totalHanzi": 514,
+        "distribution": [
+          { "level": 1, "count": 255, "percentage": 74.3 },
+          { "level": 2, "count": 80, "percentage": 23.3 },
+          { "level": 3, "count": 1, "percentage": 0.3 },
+          { "level": 6, "count": 7, "percentage": 2.0 }
+        ],
+        "warnings": [
+          "Caracteres: 514 (meta HSK 1.5: 350-500)",
+          "Frases > 18 hanzi: s3(23), s11(23), s12(20), s15(20)",
+          "Palavra-alvo \"上去\" apareceu 4x (mínimo 5)",
+          "HSK 1: 74.3% (meta ≥ 88%)",
+          "HSK 2: 23.3% (meta ≤ 12%)",
+          "HSK 3+: 2.3% (meta ≤ 0%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 2.5,
+        "naturalness": 3.5,
+        "rhythm": 3.5,
+        "criticalPlotHoles": 1,
+        "issues": [
+          { "dimension": "coherence", "detail": "s2-s7, s16-s26, s29-s30: Linha do tempo e paradeiro impossível do invasor (quebra a história)." },
+          { "dimension": "coherence", "detail": "s24-s27: Acústica improvável do terraço até o lado de fora do térreo (incomoda)." },
+          { "dimension": "coherence", "detail": "s14-s16, s32-s35: Esquecer celular e cogitar subir no escuro é forçado (incomoda)." },
+          { "dimension": "naturalness", "detail": "s6, s7, s9, s15, s18, s19, s35: Conectivos de livro didático, 没有电梯/没有灯 em vez de 不开/没开灯 e 楼上楼下." },
+          { "dimension": "rhythm", "detail": "s10-s15 bloco expositivo longo e s28-s31 repetição pós-clímax." }
+        ]
+      },
+      "changesSummary": "Reduzido tamanho para 33 frases / 429 hanzi (todas <= 18 hanzi exceto s3/s10), substituído translationese em s6/s7/s15/s18/s19/s35, ajustada posição interna na janela do térreo e reduzidos termos HSK 2/3."
+    },
+    {
+      "attempt": 2,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 5,
+        "sentenceCount": 33,
+        "totalHanzi": 429,
+        "distribution": [
+          { "level": 1, "count": 264, "percentage": 82.2 },
+          { "level": 2, "count": 52, "percentage": 16.2 },
+          { "level": 6, "count": 5, "percentage": 1.6 }
+        ],
+        "warnings": [
+          "Frases > 18 hanzi: s3(20), s10(19)",
+          "Palavra-alvo \"上去\" apareceu 4x (mínimo 5)",
+          "HSK 1: 82.2% (meta ≥ 88%)",
+          "HSK 2: 16.2% (meta ≤ 12%)",
+          "HSK 3+: 1.6% (meta ≤ 0%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 2.5,
+        "naturalness": 3.5,
+        "rhythm": 3.5,
+        "criticalPlotHoles": 1,
+        "issues": [
+          { "dimension": "coherence", "detail": "s13-s27: Deslocamento do invasor sem cruzar com Xiaomei na escada (quebra a história)." },
+          { "dimension": "coherence", "detail": "s11, s18-s20: Falta explicação de que a chave ficava visível na mesa." },
+          { "dimension": "coherence", "detail": "s8 vs s28: Celular sem bateria descoberto só no fim por conveniência." },
+          { "dimension": "naturalness", "detail": "s8, s10 (顶门), s11 (去玩), s13 (电梯不开), s14 (走下一楼), s17, s18, s23, s27, s29, s30." },
+          { "dimension": "rhythm", "detail": "s8-s13 exposição longa, s25-s27 repetição no clímax, falta pensamento direto." }
+        ]
+      },
+      "changesSummary": "Substituído 王叔叔 por 老王 (HSK 1 no léxico) e 十点十五分 por 十点多 para zerar palavras desconhecidas; corrigidos 顶门->楼顶的门, 去玩->走, 电梯不开->电梯停了, 走下一楼->走到一楼; plantada falta de bateria e chave na mesa; adicionados pensamentos diretos e frases curtas."
+    },
+    {
+      "attempt": 3,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 3,
+        "sentenceCount": 33,
+        "totalHanzi": 392,
+        "distribution": [
+          { "level": 1, "count": 250, "percentage": 84.7 },
+          { "level": 2, "count": 45, "percentage": 15.3 }
+        ],
+        "warnings": [
+          "Palavra-alvo \"听见\" apareceu 3x (mínimo 5)",
+          "HSK 1: 84.7% (meta ≥ 88%)",
+          "HSK 2: 15.3% (meta ≤ 12%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 4.2,
+        "naturalness": 3.5,
+        "rhythm": 3.5,
+        "criticalPlotHoles": 0,
+        "issues": [
+          { "dimension": "coherence", "detail": "s9-s10: Motivo duplo para não chamar polícia (incomoda); s14-s17: visibilidade da mesa no escuro (detalhe); s31-s33: hesitação em subir (incomoda)." },
+          { "dimension": "naturalness", "detail": "s3, s5, s8, s9, s11, s16, s18/s19/s21/s26 (蓝钥匙->蓝色的钥匙), s24, s27 (上去楼顶了 erro gramatical), s28, s31 (听见...很静)." },
+          { "dimension": "rhythm", "detail": "s8-s10 e s16-s19 expositivos, s11-s19 extensão uniforme, s26-s29 repetição no clímax." }
+        ]
+      },
+      "changesSummary": ""
+    }
+  ]
+}

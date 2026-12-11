@@ -1,0 +1,54 @@
+{
+  "version": "v7",
+  "run": 4,
+  "firstPass": {
+    "file": "evals\\results\\bench-caso2-v7-2f9cd90-run4\\chapter.draft.txt",
+    "slug": "bench-caso2-v7-run4",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": false,
+    "warningsCount": 5,
+    "sentenceCount": 38,
+    "totalHanzi": 497,
+    "distribution": [
+      { "level": 1, "count": 260, "percentage": 78.8 },
+      { "level": 2, "count": 61, "percentage": 18.5 },
+      { "level": 3, "count": 1, "percentage": 0.3 },
+      { "level": 6, "count": 8, "percentage": 2.4 }
+    ],
+    "targetReport": ["门:10", "听见:5", "上去:4"],
+    "reviewReport": ["楼:16", "房间:5"],
+    "warnings": [
+      "Frases > 18 hanzi: s5(20)",
+      "Palavra-alvo \"上去\" apareceu 4x (mínimo 5)",
+      "HSK 1: 78.8% (meta ≥ 88%)",
+      "HSK 2: 18.5% (meta ≤ 12%)",
+      "HSK 3+: 2.7% (meta ≤ 0%)"
+    ]
+  },
+  "finalDraftCheck": {
+    "file": "evals\\results\\bench-caso2-v7-2f9cd90-run4\\chapter.draft.txt",
+    "slug": "bench-caso2-v7-run4",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": false,
+    "warningsCount": 3,
+    "sentenceCount": 34,
+    "totalHanzi": 397,
+    "distribution": [
+      { "level": 1, "count": 275, "percentage": 85.7 },
+      { "level": 2, "count": 46, "percentage": 14.3 }
+    ],
+    "targetReport": ["门:10", "听见:4", "上去:5"],
+    "reviewReport": ["楼:13", "房间:4"],
+    "warnings": [
+      "Palavra-alvo \"听见\" apareceu 4x (mínimo 5)",
+      "HSK 1: 85.7% (meta ≥ 88%)",
+      "HSK 2: 14.3% (meta ≤ 12%)"
+    ]
+  },
+  "evalGateAttempts": 3,
+  "evalGatePass": false
+}

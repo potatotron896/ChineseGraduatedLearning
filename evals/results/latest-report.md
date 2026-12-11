@@ -1,6 +1,6 @@
 # Relatório de Evals — WenDu (文读)
 
-> Atualizado em: 2026-12-11T00:14:47.641Z
+> Atualizado em: 2026-12-11T00:49:27.916Z
 
 ## 1. Resumo Determinístico (Última Rodada)
 
@@ -380,6 +380,16 @@
 | `bench-caso2-v4-8307d9f` | `ch-bench` | **3.38/5** | 3 | 3.5 | 3.5 | 3.5 | ⚠️ | ide-agent | 2026-12-10 |
 | `bench-caso2-v6-b9ff84a` | `ch-bench` | **4.25/5** | 4.5 | 4.5 | 3.5 | 4.5 | ⚠️ | ide-agent | 2026-12-10 |
 | `bench-caso2-v1-9881a58` | `ch-bench` | **3.25/5** | 3.5 | 4 | 1 | 4.5 | ⚠️ | ide-agent | 2026-12-10 |
+| `bench-caso2-v6-run1` | `ch-2` | **4.38/5** | 4.5 | 4.5 | 4 | 4.5 | ✅ | ide-blind-judge | 2026-12-11 |
+| `bench-caso2-v6-run2` | `ch-2` | **4.5/5** | 4.5 | 4.5 | 4.5 | 4.5 | ✅ | ide-blind-judge | 2026-12-11 |
+| `bench-caso2-v6-run3` | `ch-2` | **4.63/5** | 4.5 | 4.5 | 4.5 | 5 | ✅ | ide-blind-judge | 2026-12-11 |
+| `bench-caso2-v6-run4` | `ch-2` | **4.42/5** | 4.2 | 4.5 | 4.5 | 4.5 | ✅ | ide-blind-judge | 2026-12-11 |
+| `bench-caso2-v6-run5` | `ch-2` | **4.5/5** | 4.5 | 4.5 | 4.5 | 4.5 | ✅ | ide-blind-judge | 2026-12-11 |
+| `bench-caso2-v7-run1` | `ch-2` | **4.38/5** | 4.5 | 4 | 4.5 | 4.5 | ✅ | ide-blind-judge | 2026-12-11 |
+| `bench-caso2-v7-run2` | `ch-2` | **4.5/5** | 4.5 | 4.5 | 4.5 | 4.5 | ✅ | ide-blind-judge | 2026-12-11 |
+| `bench-caso2-v7-run3` | `ch-2` | **4.38/5** | 4 | 4.5 | 4.5 | 4.5 | ✅ | ide-blind-judge | 2026-12-11 |
+| `bench-caso2-v7-run4` | `ch-2` | **4.25/5** | 4 | 4.5 | 4 | 4.5 | ✅ | ide-blind-judge | 2026-12-11 |
+| `bench-caso2-v7-run5` | `ch-2` | **4.38/5** | 4.5 | 4.5 | 4.5 | 4 | ✅ | ide-blind-judge | 2026-12-11 |
 
 ### Observações qualitativas — `bench-caso2-v4-8307d9f` / `ch-bench`
 - **[naturalness]** s10/s18/s20/s31: translationese do PT ('不想有人听见', '用手机看', '她的手很冷，看着那个开着的窗户' com troca de sujeito, '心里有点冷').
@@ -405,6 +415,11 @@
 | História | Capítulo | Degrau | Tentativas | HSK/Det | Coerência | Mandarim | Ritmo | Média | Status | Data |
 |---|---|---|---:|---|---:|---:|---:|---:|---|---|
 | `bench-caso2-v7-2f9cd90` | `ch-bench` | HSK 1.5 | 3/3 | ⚠️ (4w) | 3.2 | 4.2 | 4.4 | **3.93/5** | ⚠️ | 2026-12-11 |
+| `bench-caso2-v7-run1` | `ch-2` | HSK 1.5 | 3/3 | ⚠️ (3w) | 2 | 3.8 | 3.6 | **3.13/5** | ⚠️ | 2026-12-11 |
+| `bench-caso2-v7-run2` | `ch-2` | HSK 1.5 | 3/3 | ⚠️ (3w) | 2.5 | 3.8 | 3.9 | **3.4/5** | ⚠️ | 2026-12-11 |
+| `bench-caso2-v7-run3` | `ch-2` | HSK 1.5 | 3/3 | ⚠️ (3w) | 4.2 | 3.5 | 3.5 | **3.73/5** | ⚠️ | 2026-12-11 |
+| `bench-caso2-v7-run4` | `ch-2` | HSK 1.5 | 3/3 | ⚠️ (3w) | 2.5 | 3.5 | 3.5 | **3.17/5** | ⚠️ | 2026-12-11 |
+| `bench-caso2-v7-run5` | `ch-2` | HSK 1.5 | 3/3 | ⚠️ (3w) | 2 | 3.5 | 3.5 | **3/5** | ⚠️ | 2026-12-11 |
 
 ## 6. Histórico Recente (Determinístico)
 

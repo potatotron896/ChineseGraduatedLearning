@@ -1,0 +1,159 @@
+{
+  "version": "v6",
+  "run": 3,
+  "firstPass": {
+    "file": "evals\\results\\bench-caso2-v6-b9ff84a-run3\\chapter.draft.txt",
+    "slug": "bench-caso2-v6-run3",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": false,
+    "warningsCount": 4,
+    "sentenceCount": 35,
+    "totalHanzi": 494,
+    "distribution": [
+      {
+        "level": 1,
+        "count": 267,
+        "percentage": 77.8
+      },
+      {
+        "level": 2,
+        "count": 70,
+        "percentage": 20.4
+      },
+      {
+        "level": 6,
+        "count": 6,
+        "percentage": 1.7
+      }
+    ],
+    "targetReport": [
+      "门:7",
+      "听见:5",
+      "上去:6"
+    ],
+    "reviewReport": [
+      "楼:15",
+      "房间:3"
+    ],
+    "aboveLevel": [
+      "王叔叔(HSK?)×5",
+      "钥匙(HSK2)×5",
+      "房间(HSK2)×3",
+      "楼顶(HSK2)×3",
+      "声音(HSK2)×3",
+      "刚才(HSK2)×2",
+      "可是(HSK2)×2",
+      "已经(HSK2)×2",
+      "蓝(HSK2)×2",
+      "因为(HSK2)×2",
+      "所以(HSK2)×2",
+      "警察(HSK2)×2",
+      "电梯(HSK2)×2",
+      "有点(HSK2)×2",
+      "灯(HSK2)×2",
+      "窗户(HSK2)×2",
+      "往(HSK2)×2",
+      "从(HSK2)×2",
+      "拿(HSK2)×2",
+      "如果(HSK2)×2",
+      "旧(HSK2)×1",
+      "只有(HSK2)×1",
+      "空(HSK2)×1",
+      "慢慢(HSK2)×1",
+      "奇怪(HSK2)×1",
+      "旅游(HSK?)×1",
+      "马上(HSK2)×1",
+      "安静(HSK2)×1",
+      "慢(HSK2)×1",
+      "自己(HSK2)×1",
+      "怕(HSK2)×1",
+      "旁边(HSK2)×1",
+      "风(HSK2)×1",
+      "吹(HSK2)×1",
+      "原来(HSK2)×1",
+      "放着(HSK2)×1",
+      "把(HSK2)×1",
+      "虽然(HSK2)×1",
+      "好像(HSK2)×1",
+      "突然(HSK2)×1",
+      "站在(HSK2)×1",
+      "停(HSK2)×1",
+      "着(HSK2)×1",
+      "楼梯(HSK2)×1",
+      "响(HSK2)×1",
+      "声(HSK2)×1",
+      "决定(HSK2)×1"
+    ],
+    "unknownWords": [
+      {
+        "word": "十五",
+        "count": 1
+      },
+      {
+        "word": "王叔叔",
+        "count": 5
+      },
+      {
+        "word": "旅游",
+        "count": 1
+      },
+      {
+        "word": "看一看",
+        "count": 1
+      },
+      {
+        "word": "楼里",
+        "count": 1
+      },
+      {
+        "word": "拿走",
+        "count": 1
+      }
+    ],
+    "warnings": [
+      "Frases > 18 hanzi: s4(20), s5(22), s35(19)",
+      "HSK 1: 77.8% (meta ≥ 88%)",
+      "HSK 2: 20.4% (meta ≤ 12%)",
+      "HSK 3+: 1.7% (meta ≤ 0%)"
+    ]
+  },
+  "finalDraftCheck": {
+    "file": "evals\\results\\bench-caso2-v6-b9ff84a-run3\\chapter.draft.txt",
+    "slug": "bench-caso2-v6-run3",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": true,
+    "warningsCount": 0,
+    "sentenceCount": 36,
+    "totalHanzi": 442,
+    "distribution": [
+      {
+        "level": 1,
+        "count": 287,
+        "percentage": 88.6
+      },
+      {
+        "level": 2,
+        "count": 37,
+        "percentage": 11.4
+      }
+    ],
+    "targetReport": [
+      "门:9",
+      "听见:5",
+      "上去:5"
+    ],
+    "reviewReport": [
+      "楼:16",
+      "房间:3"
+    ],
+    "aboveLevel": [],
+    "unknownWords": [],
+    "warnings": []
+  },
+  "coherenceFixes": "1) Corrigido furo da linha do tempo na escada: o invasor já havia pego a chave antes e estava no 6º andar quando Xiaomei abriu a porta, subindo para o terraço só depois que ela desceu. 2) Justificado por que Xiaomei sobe de volta em vez de esperar ou sair no térreo: o térreo está escuro e sem ninguém por perto, e a porta dela no 6º andar ainda não está bem fechada. 3) Plantada a bateria fraca do celular antes (s18) de ele desligar (s30). 4) Ajustada a percepção do som do 1º andar: ela ouve um barulho alto de porta fechando lá em cima e deduz pela chave sumida que ele foi para o terraço.",
+  "grammarFixes": "1) Corrigido classificador de prédio (removido '个' antes de '楼'). 2) Explicitada a referência de '楼顶的门' na s5. 3) Substituído o decalque '电梯不工作' por '没有电梯' / '电梯停了'. 4) Removido excesso de conectivos didáticos ('因为……所以……', '虽然……但是……') em favor de deduções e encadeamento naturais. 5) Conectada a sensação física de frio nas mãos ao medo ('小美很怕，手都冷了'). 6) Substituído '王叔叔' por '老王' (presente em WORD_LEXICON como HSK 1) e aparado vocabulário HSK 2 excedente para atingir ≥ 88% HSK 1 e 0% HSK 3+."
+}

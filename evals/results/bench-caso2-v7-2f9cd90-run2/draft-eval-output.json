@@ -1,0 +1,110 @@
+{
+  "slug": "bench-caso2-v7-run2",
+  "chapterId": "ch-2",
+  "step": 1.5,
+  "evaluator": "ide-subagents",
+  "maxAttempts": 3,
+  "finalPass": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 5,
+        "sentenceCount": 38,
+        "totalHanzi": 478,
+        "distribution": [
+          { "level": 1, "count": 256, "percentage": 77.6 },
+          { "level": 2, "count": 67, "percentage": 20.3 },
+          { "level": 6, "count": 7, "percentage": 2.1 }
+        ],
+        "warnings": [
+          "Frases > 18 hanzi: s5(22), s6(20)",
+          "Palavra-alvo \"听见\" apareceu 4x (mínimo 5)",
+          "HSK 1: 77.6% (meta ≥ 88%)",
+          "HSK 2: 20.3% (meta ≤ 12%)",
+          "HSK 3+: 2.1% (meta ≤ 0%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 2.5,
+        "naturalness": 3.2,
+        "rhythm": 3.5,
+        "criticalPlotHoles": 2,
+        "issues": [
+          { "dimension": "coherence", "detail": "s34, s36, s38: protagonista no 1º andar com invasor no prédio não tem justificativa para não sair pela porta da rua ou pedir ajuda." },
+          { "dimension": "coherence", "detail": "s35 vs s15, s24: celular descarrega subitamente sem aviso prévio de bateria baixa." },
+          { "dimension": "coherence", "detail": "s21 vs s6: chama 王叔叔 mesmo sabendo que ele está viajando." },
+          { "dimension": "coherence", "detail": "s28-s29, s37: ouvir passos do 6º andar/terraço estando no 1º andar é implausível." },
+          { "dimension": "naturalness", "detail": "s3, s5, s6, s8, s10, s11, s14, s18, s19, s23, s26, s31, s35, s36, s37, s38: translationese (电梯不开, 叫警察, 开着一点儿), erro de 也/吗+还是 e s5/s6 acima de 18 hanzi." },
+          { "dimension": "rhythm", "detail": "s12-s18 lento/expositivo; s30-s33 esfria o clímax explicando o óbvio." }
+        ]
+      },
+      "changesSummary": "Substituído 王叔叔 por 王先生, 旅游 por 去北京, 猫 por 小狗; separadas palavras com espaços; plantada bateria fraca em s16; justificado portão fechado em s35; corrigidos 电梯停了, 给警察打电话, 门前 e frases >18 hanzi."
+    },
+    {
+      "attempt": 2,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 3,
+        "sentenceCount": 39,
+        "totalHanzi": 461,
+        "distribution": [
+          { "level": 1, "count": 316, "percentage": 86.8 },
+          { "level": 2, "count": 48, "percentage": 13.2 }
+        ],
+        "warnings": [
+          "Palavra-alvo \"听见\" apareceu 4x (mínimo 5)",
+          "HSK 1: 86.8% (meta ≥ 88%)",
+          "HSK 2: 13.2% (meta ≤ 12%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 2.5,
+        "naturalness": 3.5,
+        "rhythm": 3.8,
+        "criticalPlotHoles": 2,
+        "issues": [
+          { "dimension": "coherence", "detail": "s4, s15, s18-s19, s30-s33: contradição cronológica — alguém estava no 6º andar às 22h15, mas s32 diz que pegou a chave no 1º andar agora há pouco e já subiu sem cruzar na escada." },
+          { "dimension": "coherence", "detail": "s34-s39: protagonista no térreo não bate na porta de nenhum vizinho antes de cogitar subir sozinha." },
+          { "dimension": "coherence", "detail": "s35: regra do portão principal trancado introduzida sem aviso prévio." },
+          { "dimension": "naturalness", "detail": "s2-s7, s11-s12, s18-s20, s24-s26, s30, s32, s38-s39: 蓝钥匙 sem 的, 这个老楼, 听见自己在走路, 房间门前." },
+          { "dimension": "rhythm", "detail": "s1-s8 acumula exposição antes da ação; repetição de 这时/现在." }
+        ]
+      },
+      "changesSummary": "Corrigida cronologia (chave levada antes das 22h); adicionada chuva forte fora e tentativa de chamar vizinhos em s34-s35; justificada subida pela porta do 6º andar mal fechada; antecipada ação na abertura (s4-s9); corrigidos 蓝色的钥匙, 往里面看, 黑黑的楼梯."
+    },
+    {
+      "attempt": 3,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 3,
+        "sentenceCount": 39,
+        "totalHanzi": 469,
+        "distribution": [
+          { "level": 1, "count": 318, "percentage": 86.4 },
+          { "level": 2, "count": 50, "percentage": 13.6 }
+        ],
+        "warnings": [
+          "Palavra-alvo \"听见\" apareceu 4x (mínimo 5)",
+          "HSK 1: 86.4% (meta ≥ 88%)",
+          "HSK 2: 13.6% (meta ≤ 12%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 2.5,
+        "naturalness": 3.8,
+        "rhythm": 3.9,
+        "criticalPlotHoles": 2,
+        "issues": [
+          { "dimension": "coherence", "detail": "s8-s13 e s15: sai de casa sabendo da bateria baixa sem ligar a descida à suspeita do terraço." },
+          { "dimension": "coherence", "detail": "s37: afirma que a porta do 6º andar ficou mal fechada sem ter mostrado isso quando ela saiu." },
+          { "dimension": "coherence", "detail": "s34: apenas chama no corredor durante chuva forte em vez de bater nas portas dos vizinhos." },
+          { "dimension": "naturalness", "detail": "s3, s5, s10, s11, s16, s22, s23, s25, s33, s34, s36: 每天 na mesa (usar 平时), 没人说话 (usar 没人回答), 听见外面的雨 (usar 雨声)." },
+          { "dimension": "rhythm", "detail": "s1-s3 e s10-s12 expositivos; s31-s32 apressados após o clímax." }
+        ]
+      },
+      "changesSummary": ""
+    }
+  ]
+}

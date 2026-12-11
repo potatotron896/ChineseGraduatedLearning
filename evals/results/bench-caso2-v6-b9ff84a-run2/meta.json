@@ -1,0 +1,80 @@
+{
+  "version": "v6",
+  "run": 2,
+  "firstPass": {
+    "file": "evals\\results\\bench-caso2-v6-b9ff84a-run2\\chapter.draft.txt",
+    "slug": "bench-caso2-v6-run2",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": false,
+    "warningsCount": 6,
+    "sentenceCount": 37,
+    "totalHanzi": 529,
+    "distribution": [
+      { "level": 1, "count": 236, "percentage": 69.8 },
+      { "level": 2, "count": 93, "percentage": 27.5 },
+      { "level": 3, "count": 2, "percentage": 0.6 },
+      { "level": 6, "count": 7, "percentage": 2.1 }
+    ],
+    "targetReport": ["门:8", "听见:3", "上去:5"],
+    "reviewReport": ["楼:20", "房间:6"],
+    "aboveLevel": [
+      "王叔叔(HSK?)×7", "房间(HSK2)×6", "楼顶(HSK2)×6", "着(HSK2)×4", "钥匙(HSK2)×4",
+      "只有(HSK2)×3", "蓝(HSK2)×3", "声音(HSK2)×3", "从(HSK2)×2", "好像(HSK2)×2",
+      "有点(HSK2)×2", "所以(HSK2)×2", "警察(HSK2)×2", "电梯(HSK2)×2", "楼梯(HSK2)×2",
+      "旁边(HSK2)×2", "敲(HSK2)×2", "窗户(HSK2)×2", "为什么(HSK2)×2", "把(HSK2)×2",
+      "突然(HSK2)×1", "另(HSK2)×1", "已经(HSK2)×1", "站(HSK2)×1", "认真(HSK2)×1",
+      "脚步(HSK2)×1", "声(HSK2)×1", "一直(HSK2)×1", "虽然(HSK2)×1", "怕(HSK2)×1",
+      "走廊(HSK3)×1", "清楚(HSK3)×1", "因为(HSK2)×1", "马上(HSK2)×1", "旧(HSK2)×1",
+      "只能(HSK2)×1", "慢慢(HSK2)×1", "安静(HSK2)×1", "小心(HSK2)×1", "紧张(HSK2)×1",
+      "奇怪(HSK2)×1", "拿出(HSK2)×1", "往(HSK2)×1", "空空的(HSK2)×1", "平时(HSK2)×1",
+      "总是(HSK2)×1", "放(HSK2)×1", "一声(HSK2)×1", "传来(HSK2)×1", "像(HSK2)×1",
+      "心跳(HSK2)×1", "刚(HSK2)×1", "才(HSK2)×1", "拿(HSK2)×1", "别(HSK2)×1",
+      "可是(HSK2)×1", "到底(HSK2)×1", "如果(HSK2)×1", "自己(HSK2)×1", "危险(HSK2)×1",
+      "拿起(HSK2)×1", "应该(HSK2)×1"
+    ],
+    "unknownWords": [
+      { "word": "十五分", "count": 1 },
+      { "word": "六楼", "count": 4 },
+      { "word": "三个", "count": 1 },
+      { "word": "王叔叔", "count": 7 },
+      { "word": "外地", "count": 1 },
+      { "word": "猫", "count": 2 },
+      { "word": "可能是", "count": 2 },
+      { "word": "打电话", "count": 1 },
+      { "word": "一楼", "count": 3 },
+      { "word": "要不要", "count": 1 }
+    ],
+    "warnings": [
+      "Caracteres: 529 (meta HSK 1.5: 350-500)",
+      "Frases > 18 hanzi: s3(22), s7(22)",
+      "Palavra-alvo \"听见\" apareceu 3x (mínimo 5)",
+      "HSK 1: 69.8% (meta ≥ 88%)",
+      "HSK 2: 27.5% (meta ≤ 12%)",
+      "HSK 3+: 2.7% (meta ≤ 0%)"
+    ]
+  },
+  "finalDraftCheck": {
+    "file": "evals\\results\\bench-caso2-v6-b9ff84a-run2\\chapter.draft.txt",
+    "slug": "bench-caso2-v6-run2",
+    "chapter": 2,
+    "step": 1.5,
+    "specLabel": "HSK 1.5",
+    "pass": true,
+    "warningsCount": 0,
+    "sentenceCount": 34,
+    "totalHanzi": 407,
+    "distribution": [
+      { "level": 1, "count": 273, "percentage": 88.3 },
+      { "level": 2, "count": 36, "percentage": 11.7 }
+    ],
+    "targetReport": ["门:10", "听见:5", "上去:5"],
+    "reviewReport": ["楼:15", "房间:5"],
+    "aboveLevel": [],
+    "unknownWords": [],
+    "warnings": []
+  },
+  "coherenceFixes": "1) Removed contradictory cat hypothesis after hearing human footsteps and seeing empty hallway; 2) Clarified Xiaomei checks 1st floor first because she thinks Tio/Sr. Wang might be back and has no phone number for him; 3) Added explicit phone flashlight action (打开手机的灯) before looking inside the dark room; 4) Replaced '听见那个人想上去' (cannot hear intention) with '听见那个人走上去了'; 5) Replaced omniscient certainty from the 1st floor with realistic deduction ('晚上楼里很安静... 是不是楼顶的门关上了？') and removed contradictory '他怎么上去了？' in favor of '他上去做什么？'; 6) Ended with Xiaomei deciding not to go up alone and calling the police.",
+  "grammarFixes": "1) Fixed 门外面 -> 门外 and removed personification of 脚步声; 2) Added 的 to color modifier (蓝色的钥匙); 3) Fixed elevator phrasing (晚上十点以后不能坐电梯); 4) Fixed 敲门 response (里面没人，也没有声音); 5) Removed ungrammatical *上去楼顶 and *一声很大的声音; 6) Fixed STPVO word order (她现在不想叫警察 instead of 不想现在叫警察); 7) Replaced incomplete 六楼就有两个房间 with 六楼只有两个房间, artificial 心里很怕 with 很怕, and 小美不上去 with 小美没有上去; 8) Replaced HSK 3/unknown words (走廊, 清楚, 外地, 叔叔) with HSK 1 equivalents (门外, 很快就没了, 去看朋友了, 王先生) to hit 88.3% HSK 1 / 11.7% HSK 2 / 0% HSK 3+."
+}

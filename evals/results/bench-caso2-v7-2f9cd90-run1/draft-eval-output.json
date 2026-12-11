@@ -1,0 +1,118 @@
+{
+  "slug": "bench-caso2-v7-run1",
+  "chapterId": "ch-2",
+  "step": 1.5,
+  "evaluator": "ide-subagents",
+  "maxAttempts": 3,
+  "finalPass": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 7,
+        "sentenceCount": 36,
+        "totalHanzi": 504,
+        "distribution": [
+          { "level": 1, "count": 282, "percentage": 76.2 },
+          { "level": 2, "count": 81, "percentage": 21.9 },
+          { "level": 6, "count": 7, "percentage": 1.9 }
+        ],
+        "warnings": [
+          "Caracteres: 504 (meta HSK 1.5: 350-500)",
+          "Frases > 18 hanzi: s2(19), s14(20), s27(19), s36(23)",
+          "Palavra-alvo \"听见\" apareceu 4x (mínimo 5)",
+          "Palavra-alvo \"上去\" apareceu 3x (mínimo 5)",
+          "HSK 1: 76.2% (meta ≥ 88%)",
+          "HSK 2: 21.9% (meta ≤ 12%)",
+          "HSK 3+: 1.9% (meta ≤ 0%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 3.0,
+        "naturalness": 3.0,
+        "rhythm": 3.5,
+        "criticalPlotHoles": 0,
+        "issues": [
+          { "dimension": "coherence", "detail": "s11–s15: falta nexo causal explícito para descer ao 1º andar." },
+          { "dimension": "coherence", "detail": "s2, s20, s30–s33: cronologia do antagonista forçada entre o 6º andar e o terraço." },
+          { "dimension": "coherence", "detail": "s26, s35: celular descarregar sem preparação prévia no texto." },
+          { "dimension": "coherence", "detail": "s35–s36: dilema de subir 6 andares no escuro contra a própria segurança." },
+          { "dimension": "naturalness", "detail": "s10, s35: 叫警察 é translationese; usar 给警察打电话." },
+          { "dimension": "naturalness", "detail": "s15, s34: 下去一楼 e 上去楼顶 são agramaticais com objeto direto de lugar." },
+          { "dimension": "naturalness", "detail": "s17, s24, s25, s28, s33: 没有电梯, 开着一点, 晚上的风, 凉了下来 e posição de 刚才 soam literais." },
+          { "dimension": "rhythm", "detail": "s9–s18: exposição excessiva e conectivos pesados quebram a tensão." }
+        ]
+      },
+      "changesSummary": "Corrigida gramática de 下去/上去 e 叫警察, reduzidas palavras HSK 2/desconhecidas, adicionada preparação da bateria do celular e ajustada a linha temporal do invasor na escada."
+    },
+    {
+      "attempt": 2,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 5,
+        "sentenceCount": 38,
+        "totalHanzi": 480,
+        "distribution": [
+          { "level": 1, "count": 313, "percentage": 86.2 },
+          { "level": 2, "count": 50, "percentage": 13.8 }
+        ],
+        "warnings": [
+          "Frases > 18 hanzi: s38(20)",
+          "Palavra-alvo \"听见\" apareceu 3x (mínimo 5)",
+          "Palavra-alvo \"上去\" apareceu 3x (mínimo 5)",
+          "HSK 1: 86.2% (meta ≥ 88%)",
+          "HSK 2: 13.8% (meta ≤ 12%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 3.0,
+        "naturalness": 3.5,
+        "rhythm": 3.8,
+        "criticalPlotHoles": 0,
+        "issues": [
+          { "dimension": "coherence", "detail": "s2, s20, s32, s34: cronologia do invasor ainda soa forçada ao afirmar que pegou a chave há pouco." },
+          { "dimension": "coherence", "detail": "s6, s22, s38: falta mostrar que vizinhos do 1º andar dormem e ajustar dilema final." },
+          { "dimension": "naturalness", "detail": "s27: 她用手机的亮看房间里 é erro grave (亮 não é substantivo)." },
+          { "dimension": "naturalness", "detail": "s5, s10, s18, s20, s23, s25, s26, s31: ajustes menores de colocação e conectivos." },
+          { "dimension": "rhythm", "detail": "s9–s15: bloco expositivo ainda longo; s24–s29 repete sujeito 她." }
+        ]
+      },
+      "changesSummary": "Corrigido s27 (手机的亮 -> 打开手机), ajustada cronologia do invasor, adicionados vizinhos dormindo no 1º andar, elevadas ocorrências de 听见 e 上去 para 5x e reduzidas palavras HSK 2."
+    },
+    {
+      "attempt": 3,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 3,
+        "sentenceCount": 36,
+        "totalHanzi": 445,
+        "distribution": [
+          { "level": 1, "count": 297, "percentage": 85.8 },
+          { "level": 2, "count": 49, "percentage": 14.2 }
+        ],
+        "warnings": [
+          "Frases > 18 hanzi: s36(21)",
+          "HSK 1: 85.8% (meta ≥ 88%)",
+          "HSK 2: 14.2% (meta ≤ 12%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 2.0,
+        "naturalness": 3.8,
+        "rhythm": 3.6,
+        "criticalPlotHoles": 2,
+        "issues": [
+          { "dimension": "coherence", "detail": "s2, s14, s17, s27, s29: linha temporal/espacial impossível do antagonista entre 6º andar, escada e 1º andar." },
+          { "dimension": "coherence", "detail": "s2, s6: contradição com a bíblia sobre haver apenas um apartamento no 6º andar." },
+          { "dimension": "coherence", "detail": "s19, s26–s27: som da porta do terraço ouvido do 1º andar sem preparação." },
+          { "dimension": "coherence", "detail": "s10, s22, s32: bateria do celular acaba justo na hora de ligar." },
+          { "dimension": "coherence", "detail": "s33, s36: ignora bater na porta de um vizinho no 1º andar." },
+          { "dimension": "naturalness", "detail": "s10, s12, s13, s15, s21, s22, s23, s26, s35: pequenos ajustes de conectivos e repetições." },
+          { "dimension": "rhythm", "detail": "s12–s15 expositivo e s30–s31 redundante após s29." }
+        ]
+      },
+      "changesSummary": ""
+    }
+  ]
+}
