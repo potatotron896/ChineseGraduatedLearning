@@ -1,5 +1,30 @@
 import type { GrammarNote, StoryChapter, StorySentence } from "../../types/story";
-import { tokenize, type TokenSpec } from "../word-lexicon";
+import { tokenize, type StoryLexicon, type TokenSpec } from "../word-lexicon";
+
+const STORY_LEXICON: StoryLexicon = {
+  "陈安": { meaningPt: "Chen An (protagonista)" },
+  "王明": { meaningPt: "Wang Ming (amigo de Chen An)" },
+  "小安": {
+    meaningPt: "Xiao An (apelido carinhoso de Chen An)",
+    compoundLogicPt: "小 (pequeno/carinhoso) + 安 (paz, do nome 陈安) → forma afetuosa usada pela família.",
+  },
+  "林雨": {
+    meaningPt: "Lin Yu (protetora misteriosa)",
+    compoundLogicPt: "Sobrenome 林 (bosque) + nome 雨 (chuva) → nome da mulher misteriosa que surge na noite chuvosa.",
+  },
+  "零号": {
+    meaningPt: "Zero / Unidade Zero",
+    compoundLogicPt: "零 (zero) + 号 (número/código) → designação do caçador vindo de 2099.",
+  },
+  "天脑": {
+    meaningPt: "Tiannao ('Cérebro do Céu')",
+    compoundLogicPt: "天 (céu) + 脑 (cérebro) → nome do supercomputador/IA que domina o futuro.",
+  },
+  "2099年": {
+    meaningPt: "ano de 2099",
+    compoundLogicPt: "2099 + 年 (ano) → o ano distópico do futuro de onde vêm Lin Yu e Zero.",
+  },
+};
 
 function makeSentence(
   id: string,
@@ -19,7 +44,7 @@ function makeSentence(
     ...(grammarNotes ? { grammarNotes } : {}),
     startMs: 0,
     endMs: 0,
-    tokens: tokenize(id, tokens),
+    tokens: tokenize(id, tokens, STORY_LEXICON),
   };
 }
 

@@ -1,5 +1,13 @@
 import type { GrammarNote, StoryChapter, StorySentence } from "../../types/story";
-import { tokenize, type TokenSpec } from "../word-lexicon";
+import { tokenize, type StoryLexicon, type TokenSpec } from "../word-lexicon";
+
+const STORY_LEXICON: StoryLexicon = {
+  "保罗": { meaningPt: "Paul (chaveiro / técnico de portas)" },
+  "萨拉": { meaningPt: "Sarah (vizinha do sexto andar)" },
+  "玛丽": { meaningPt: "Mary (vizinha idosa do terceiro andar)" },
+  "彼得": { meaningPt: "Peter (funcionário da Umbrella)" },
+  "杰克": { meaningPt: "Jack (sobrevivente da lojinha)" },
+};
 
 function makeSentence(
   id: string,
@@ -19,7 +27,7 @@ function makeSentence(
     ...(grammarNotes ? { grammarNotes } : {}),
     startMs: 0,
     endMs: 0,
-    tokens: tokenize(id, tokens),
+    tokens: tokenize(id, tokens, STORY_LEXICON),
   };
 }
 

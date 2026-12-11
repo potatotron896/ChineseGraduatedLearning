@@ -1,5 +1,15 @@
 import type { StoryChapter } from "../../types/story";
-import { tokenize } from "../word-lexicon";
+import { tokenize as baseTokenize, type StoryLexicon, type TokenSpec } from "../word-lexicon";
+
+const STORY_LEXICON: StoryLexicon = {
+  "保罗": { meaningPt: "Paul (chaveiro / técnico de portas)" },
+  "萨拉": { meaningPt: "Sarah (vizinha do sexto andar)" },
+  "玛丽": { meaningPt: "Mary (vizinha idosa do terceiro andar)" },
+  "彼得": { meaningPt: "Peter (funcionário da Umbrella)" },
+  "杰克": { meaningPt: "Jack (sobrevivente da lojinha)" },
+};
+
+const tokenize = (id: string, specs: TokenSpec[]) => baseTokenize(id, specs, STORY_LEXICON);
 
 export const SEXTO_ANDAR_PART1: StoryChapter[] = [
     // =========================================================================

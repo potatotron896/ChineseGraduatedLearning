@@ -32,7 +32,7 @@ export const WORD_LEXICON: Record<string, LexiconEntry> = {
   "林明": {
     pinyin: "Lín Míng",
     hskLevel: 1,
-    meaningPt: "Lin Ming (protagonista)",
+    meaningPt: "Lin Ming (nome próprio)",
     partOfSpeech: "nome próprio",
     compoundLogicPt: "Sobrenome 林 (Lín, 'bosque') + nome 明 (Míng, 'brilhante/claro').",
     charPinyins: ["Lín", "Míng"],
@@ -42,7 +42,7 @@ export const WORD_LEXICON: Record<string, LexiconEntry> = {
   "小美": {
     pinyin: "Xiǎoměi",
     hskLevel: 1,
-    meaningPt: "Xiaomei (amiga de Lin Ming)",
+    meaningPt: "Xiaomei (nome próprio)",
     partOfSpeech: "nome próprio",
     compoundLogicPt: "Formada por 小 (pequeno/carinhoso) + 美 (bela) → nome feminino carinhoso.",
     charPinyins: ["Xiǎo", "měi"],
@@ -1879,7 +1879,7 @@ export const WORD_LEXICON: Record<string, LexiconEntry> = {
   "李云": {
     pinyin: "Lǐ Yún",
     hskLevel: 1,
-    meaningPt: "Li Yun (protagonista)",
+    meaningPt: "Li Yun (nome próprio)",
     partOfSpeech: "nome próprio",
     compoundLogicPt: "Sobrenome 李 (Lǐ, ameixeira) + nome 云 (Yún, nuvem).",
     charPinyins: ["Lǐ", "Yún"],
@@ -3775,6 +3775,7 @@ export const WORD_LEXICON: Record<string, LexiconEntry> = {
 };
 
 export type TokenSpec = string | { hanzi: string; override?: Partial<StoryToken> };
+export type StoryLexicon = Record<string, Partial<LexiconEntry>>;
 
 function e(
   pinyin: string,
@@ -4123,7 +4124,7 @@ Object.assign(WORD_LEXICON, {
   "林岚": {
     pinyin: "Lín Lán",
     hskLevel: 1,
-    meaningPt: "Lin Lan (protagonista)",
+    meaningPt: "Lin Lan (nome próprio)",
     partOfSpeech: "nome próprio",
     compoundLogicPt: "Sobrenome 林 (bosque) + 岚 (névoa da montanha) → nome feminino forte e poético.",
     charPinyins: ["Lín", "Lán"],
@@ -4133,9 +4134,9 @@ Object.assign(WORD_LEXICON, {
   "陈飞": {
     pinyin: "Chén Fēi",
     hskLevel: 1,
-    meaningPt: "Chen Fei (amigo de infância)",
+    meaningPt: "Chen Fei (nome próprio)",
     partOfSpeech: "nome próprio",
-    compoundLogicPt: "Sobrenome 陈 (Chen) + 飞 (voar) → simboliza o desejo de voar além das muralhas.",
+    compoundLogicPt: "Sobrenome 陈 (Chen) + 飞 (voar).",
     charPinyins: ["Chén", "Fēi"],
     charHsks: [1, 2],
     charMeanings: ["sobrenome Chen", "voar"],
@@ -4736,9 +4737,9 @@ Object.assign(WORD_LEXICON, {
   "陈风": {
     pinyin: "Chén Fēng",
     hskLevel: 1,
-    meaningPt: "Chen Feng (protagonista)",
+    meaningPt: "Chen Feng (nome próprio)",
     partOfSpeech: "nome próprio",
-    compoundLogicPt: "Sobrenome 陈 (Chén) + 风 (Fēng, 'vento') → simboliza alguém que vive correndo como o vento.",
+    compoundLogicPt: "Sobrenome 陈 (Chén) + 风 (Fēng, 'vento').",
     charPinyins: ["Chén", "Fēng"],
     charHsks: [1, 2],
     charMeanings: ["Chen (sobrenome)", "vento"],
@@ -4880,7 +4881,7 @@ Object.assign(WORD_LEXICON, {
   "陈安": {
     pinyin: "Chén Ān",
     hskLevel: 1,
-    meaningPt: "Chen An (protagonista)",
+    meaningPt: "Chen An (nome próprio)",
     partOfSpeech: "nome próprio",
     compoundLogicPt: "Sobrenome 陈 (Chén) + nome 安 (Ān, 'paz/segurança').",
     charPinyins: ["Chén", "Ān"],
@@ -4890,7 +4891,7 @@ Object.assign(WORD_LEXICON, {
   "周明": {
     pinyin: "Zhōu Míng",
     hskLevel: 1,
-    meaningPt: "Zhou Ming (motorista)",
+    meaningPt: "Zhou Ming (nome próprio)",
     partOfSpeech: "nome próprio",
     compoundLogicPt: "Sobrenome 周 (Zhōu) + nome 明 (Míng, 'brilhante/claro').",
     charPinyins: ["Zhōu", "Míng"],
@@ -4959,8 +4960,8 @@ Object.assign(WORD_LEXICON, {
   "这儿": e("zhèr", 1, "aqui", "pronome de lugar", "Forma coloquial de 这里 ('aqui')."),
   "翻": e("fān", 2, "virar", "verbo", "Virar um objeto para o outro lado."),
   "行": e("háng", 2, "linha (de texto)", "classificador", "Classificador para linhas escritas (一行字)."),
-  "王明": e("Wáng Míng", 1, "Wang Ming (amigo de Chen An)", "nome próprio", "Sobrenome 王 (Wáng) + nome 明 (Míng, 'brilhante/claro')."),
-  "小安": e("Xiǎo Ān", 1, "Xiao An (apelido carinhoso de Chen An)", "nome próprio", "小 (pequeno/carinhoso) + 安 (paz, do nome 陈安) → forma afetuosa usada pela família."),
+  "王明": e("Wáng Míng", 1, "Wang Ming (nome próprio)", "nome próprio", "Sobrenome 王 (Wáng) + nome 明 (Míng, 'brilhante/claro')."),
+  "小安": e("Xiǎo Ān", 1, "Xiao An (apelido carinhoso)", "nome próprio", "小 (pequeno/carinhoso) + 安 (paz) → apelido afetuoso."),
   "哥哥": e("gēge", 1, "irmão mais velho", "substantivo", "Reduplicação de 哥 (irmão mais velho) → termo familiar afetuoso."),
   "警察": e("jǐngchá", 2, "policial / polícia", "substantivo", "警 (alertar/vigiar) + 察 (investigar/observar) → agente que vigia e protege."),
   "两点半": e("liǎng diǎn bàn", 1, "duas e meia (2h30)", "expressão de tempo", "两 (dois) + 点 (hora) + 半 (meia) → 2h30."),
@@ -4974,7 +4975,7 @@ Object.assign(WORD_LEXICON, {
   "钟": e("zhōng", 1, "relógio / hora em ponto", "substantivo", "Radical 钅 (metal) + 中 (meio/fonético) → sino de metal, depois relógio (两点钟 = duas horas em ponto)."),
   "西街": e("Xī jiē", 1, "Rua Oeste", "nome próprio (rua)", "西 (oeste) + 街 (rua) → Rua Oeste."),
   "五号": e("wǔ hào", 1, "número 5", "numeral + marcador", "五 (cinco) + 号 (número de endereço) → número 5."),
-  "白妈妈": e("Bái māma", 1, "Mãe Bai (mãe de Bai Xue)", "nome próprio", "Sobrenome 白 (Bái) + 妈妈 (mãe) → forma respeitosa e afetuosa para a mãe de Bai Xue."),
+  "白妈妈": e("Bái māma", 1, "Sra. Bai / Mãe Bai", "nome próprio", "Sobrenome 白 (Bái) + 妈妈 (mãe) → forma respeitosa e afetuosa de chamar uma mãe de sobrenome Bai."),
   "生日": e("shēngrì", 2, "aniversário", "substantivo", "生 (nascer) + 日 (dia) → o dia do nascimento, aniversário."),
   "小姐": e("xiǎojiě", 1, "senhorita", "substantivo", "小 (pequena/jovem) + 姐 (irmã mais velha) → tratamento educado 'senhorita'."),
   "上车": e("shàngchē", 1, "entrar no carro / embarcar", "verbo separável", "上 (subir/entrar) + 车 (carro/veículo) → entrar em um carro ou táxi."),
@@ -4999,13 +5000,13 @@ Object.assign(WORD_LEXICON, {
   "过": e("guò", 1, "passar / comemorar", "verbo", "Passar (tempo) ou celebrar uma data especial (过生日 = comemorar aniversário)."),
   "哭": e("kū", 2, "chorar", "verbo", "Derramar lágrimas; chorar."),
   "晚": e("wǎn", 1, "noite / tarde", "substantivo / adjetivo", "Período da noite ou horário avançado."),
-  "周": e("Zhōu", 1, "Zhou (sobrenome)", "nome próprio", "Sobrenome tradicional chinês 周 (Zhōu), usado aqui para se referir ao motorista Zhou Ming."),
+  "周": e("Zhōu", 1, "Zhou (sobrenome)", "nome próprio", "Sobrenome tradicional chinês 周 (Zhōu)."),
 
   // Vocabulário de "O Homem que Veio do Amanhã" (明天来的人)
-  "林雨": e("Lín Yǔ", 1, "Lin Yu (protetora misteriosa)", "nome próprio", "Sobrenome 林 (bosque) + nome 雨 (chuva) → nome da mulher misteriosa que surge na noite chuvosa."),
-  "零号": e("Líng Hào", 1, "Zero / Unidade Zero", "nome próprio", "零 (zero) + 号 (número/código) → designação do caçador vindo de 2099."),
-  "天脑": e("Tiānnǎo", 1, "Tiannao ('Cérebro do Céu')", "nome próprio", "天 (céu) + 脑 (cérebro) → nome do supercomputador/IA que domina o futuro."),
-  "2099年": e("èr líng jiǔ jiǔ nián", 1, "ano de 2099", "expressão de tempo", "2099 + 年 (ano) → o ano distópico do futuro de onde vêm Lin Yu e Zero."),
+  "林雨": e("Lín Yǔ", 1, "Lin Yu (nome próprio)", "nome próprio", "Sobrenome 林 (bosque) + nome 雨 (chuva)."),
+  "零号": e("Líng Hào", 1, "Número Zero / Código Zero", "nome próprio", "零 (zero) + 号 (número/código)."),
+  "天脑": e("Tiānnǎo", 1, "Tiannao ('Cérebro do Céu')", "nome próprio", "天 (céu) + 脑 (cérebro)."),
+  "2099年": e("èr líng jiǔ jiǔ nián", 1, "ano de 2099", "expressão de tempo", "2099 + 年 (ano) → o ano de 2099."),
   "二十五": e("èrshíwǔ", 1, "vinte e cinco", "numeral", "二十 (vinte) + 五 (cinco) → vinte e cinco."),
   "三十": e("sānshí", 1, "trinta", "numeral", "三 (três) + 十 (dez) → trinta."),
   "岁": e("suì", 1, "anos de idade", "classificador", "Unidade de contagem para idade de pessoas (二十五岁 = 25 anos)."),
@@ -5118,9 +5119,9 @@ Object.assign(WORD_LEXICON, {
 
   // Vocabulário da história "Noite de Chuva em Raccoon City" (Resident Evil)
   "浣熊市": e("Huànxióng Shì", 1, "Raccoon City", "nome próprio (cidade)", "浣熊 (guaxinim) + 市 (cidade) → nome oficial de Raccoon City em Mandarim."),
-  "里昂": e("Lǐ'áng", 1, "Leon (policial novato)", "nome próprio", "Transcrição fonética oficial do nome Leon em Mandarim."),
-  "克莱尔": e("Kèlái'ěr", 1, "Claire", "nome próprio", "Transcrição fonética oficial do nome Claire em Mandarim."),
-  "马文": e("Mǎwén", 1, "Marvin (policial veterano)", "nome próprio", "Transcrição fonética do nome Marvin em Mandarim."),
+  "里昂": e("Lǐ'áng", 1, "Leon (nome próprio)", "nome próprio", "Transcrição fonética oficial do nome Leon em Mandarim."),
+  "克莱尔": e("Kèlái'ěr", 1, "Claire (nome próprio)", "nome próprio", "Transcrição fonética oficial do nome Claire em Mandarim."),
+  "马文": e("Mǎwén", 1, "Marvin (nome próprio)", "nome próprio", "Transcrição fonética do nome Marvin em Mandarim."),
   "九月": e("jiǔyuè", 1, "setembro", "substantivo de tempo", "九 (nove) + 月 (mês) → o nono mês do ano, setembro."),
   "九": e("jiǔ", 1, "nove", "numeral", "Algarismo 9 em chinês."),
   "没人": e("méi rén", 1, "ninguém / não há ninguém", "expressão verbal", "没 (não haver) + 人 (pessoa) → ausência total de pessoas."),
@@ -5153,10 +5154,10 @@ Object.assign(WORD_LEXICON, {
   "管": e("guǎn", 2, "cuidar de / importar-se com", "verbo", "Dar atenção ou cuidar de alguém (别管我 = não se preocupe comigo)."),
   "烧": e("shāo", 2, "queimar / incendiar", "verbo", "Arder em fogo ou incendiar algo."),
   // Vocabulário da história: A Última Chave do Sexto Andar (Raccoon City)
-  "保罗": e("Bǎoluó", 1, "Paul (chaveiro / técnico de portas)", "nome próprio", "Transcrição fonética padrão do nome Paul em Mandarim."),
-  "萨拉": e("Sàlā", 1, "Sarah (vizinha do sexto andar)", "nome próprio", "Transcrição fonética padrão do nome Sarah em Mandarim."),
-  "玛丽": e("Mǎlì", 1, "Mary (vizinha idosa do terceiro andar)", "nome próprio", "Transcrição fonética padrão do nome Mary em Mandarim."),
-  "彼得": e("Bǐdé", 1, "Peter (funcionário da Umbrella)", "nome próprio", "Transcrição fonética padrão do nome Peter em Mandarim."),
+  "保罗": e("Bǎoluó", 1, "Paul (nome próprio)", "nome próprio", "Transcrição fonética padrão do nome Paul em Mandarim."),
+  "萨拉": e("Sàlā", 1, "Sarah (nome próprio)", "nome próprio", "Transcrição fonética padrão do nome Sarah em Mandarim."),
+  "玛丽": e("Mǎlì", 1, "Mary (nome próprio)", "nome próprio", "Transcrição fonética padrão do nome Mary em Mandarim."),
+  "彼得": e("Bǐdé", 1, "Peter (nome próprio)", "nome próprio", "Transcrição fonética padrão do nome Peter em Mandarim."),
   "楼顶": e("lóudǐng", 2, "telhado / terraço do prédio", "substantivo", "楼 (prédio/andar) + 顶 (topo) → a parte mais alta do edifício."),
   "邻居": e("línjū", 2, "vizinho(a)", "substantivo", "邻 (próximo) + 居 (morar) → pessoa que mora perto ou no mesmo prédio."),
   "奶奶": e("nǎinai", 1, "avó / senhora idosa", "substantivo", "Reduplicação carinhosa de 奶 usada para avó ou senhoras mais velhas."),
@@ -5233,16 +5234,16 @@ Object.assign(WORD_LEXICON, {
   "变成": e("biànchéng", 2, "transformar-se em / virar", "verbo com complemento", "变 (mudar) + 成 (tornar-se) → transformar-se completamente em outra coisa."),
 
   // Vocabulário da história "Quem Está Lá Fora" (Universo O Exterminador do Futuro - HSK 1)
-  "大卫": e("Dàwèi", 1, "David (pai)", "nome próprio", "Transcrição fonética padrão de David em Mandarim: 大 (grande) + 卫 (proteger/guardar)."),
-  "安娜": e("Ānnà", 1, "Anna (mãe)", "nome próprio", "Transcrição fonética padrão de Anna em Mandarim: 安 (paz/segurança) + 娜 (graciosa)."),
-  "米娅": e("Mǐyà", 1, "Mia (filha)", "nome próprio", "Transcrição fonética padrão de Mia em Mandarim: 米 (mǐ) + 娅 (yà)."),
-  "小黑": e("Xiǎohēi", 1, "Xiaohei (cachorro da família)", "nome próprio", "Formada por 小 (pequeno/carinhoso) + 黑 (preto) → apelido muito comum para cães pretos na China."),
+  "大卫": e("Dàwèi", 1, "David (nome próprio)", "nome próprio", "Transcrição fonética padrão de David em Mandarim: 大 (grande) + 卫 (proteger/guardar)."),
+  "安娜": e("Ānnà", 1, "Anna (nome próprio)", "nome próprio", "Transcrição fonética padrão de Anna em Mandarim: 安 (paz/segurança) + 娜 (graciosa)."),
+  "米娅": e("Mǐyà", 1, "Mia (nome próprio)", "nome próprio", "Transcrição fonética padrão de Mia em Mandarim: 米 (mǐ) + 娅 (yà)."),
+  "小黑": e("Xiǎohēi", 1, "Xiaohei (apelido / nome próprio)", "nome próprio", "Formada por 小 (pequeno/carinhoso) + 黑 (preto) → apelido carinhoso comum para cães pretos ou personagens."),
   "家人": e("jiārén", 1, "família / familiares", "substantivo", "Formada por 家 (casa/lar) + 人 (pessoas) → as pessoas da família."),
   "女儿": e("nǚ'ér", 1, "filha", "substantivo", "Formada por 女 (mulher/feminino) + 儿 (filho/criança) → filha."),
   "二零二九年": e("èr líng èr jiǔ nián", 1, "ano de 2029", "substantivo de tempo", "Em Mandarim, anos são lidos dígito por dígito seguidos de 年 (ano): 二 (2) 零 (0) 二 (2) 九 (9) 年."),
   "十点": e("shí diǎn", 1, "dez horas", "substantivo de tempo", "Formada por 十 (dez) + 点 (hora em ponto) → 10 horas."),
   "关灯": e("guāndēng", 1, "apagar a luz", "verbo separável", "Formada por 关 (fechar/desligar) + 灯 (lâmpada/luz) → apagar a luz."),
-  "汤姆": e("Tāngmǔ", 1, "Tom (amigo da família)", "nome próprio", "Transcrição fonética padrão de Tom em Mandarim: 汤 (tāng) + 姆 (mǔ)."),
+  "汤姆": e("Tāngmǔ", 1, "Tom (nome próprio)", "nome próprio", "Transcrição fonética padrão de Tom em Mandarim: 汤 (tāng) + 姆 (mǔ)."),
   "两天": e("liǎng tiān", 1, "dois dias", "expressão de tempo", "Formada por 两 (dois, antes de medida) + 天 (dia) → dois dias."),
   "车里": e("chē lǐ", 1, "dentro do carro", "substantivo de lugar", "Formada por 车 (carro) + 里 (dentro) → interior do carro."),
   "小门": e("xiǎomén", 1, "porta pequena / portinha", "substantivo", "Formada por 小 (pequena) + 门 (porta) → porta pequena ou saída lateral/dos fundos."),
@@ -5250,11 +5251,15 @@ Object.assign(WORD_LEXICON, {
   "老王": e("Lǎo Wáng", 1, "Velho Wang / Sr. Wang (tratamento familiar)", "nome próprio", "Formada por 老 (velho/respeitoso) + 王 (sobrenome Wang) → forma cotidiana e afetuosa de chamar um colega ou conhecido mais velho de sobrenome Wang."),
   "线": e("xiàn", 2, "fio / cabo / linha", "substantivo", "Radical 纟 (seda/fio) à esquerda + fonético 戋 (jiān) à direita → fio, cabo elétrico ou linha."),
   // Vocabulário adicional da continuação de "A Última Chave do Sexto Andar" (HSK 1.5)
-  "杰克": e("Jiékè", 1, "Jack (sobrevivente da lojinha)", "nome próprio", "Transcrição fonética padrão de Jack em Mandarim: 杰 (jié, notável/herói) + 克 (kè, superar)."),
+  "杰克": e("Jiékè", 1, "Jack (nome próprio)", "nome próprio", "Transcrição fonética padrão de Jack em Mandarim: 杰 (jié, notável/herói) + 克 (kè, superar)."),
   "火车站": e("huǒchēzhàn", 1, "estação de trem", "substantivo", "Formada por 火车 (trem, 'carro de fogo') + 站 (estação/parada) → estação de trem."),
 });
 
-export function tokenize(sentenceId: string, specs: TokenSpec[]): StoryToken[] {
+export function tokenize(
+  sentenceId: string,
+  specs: TokenSpec[],
+  storyLexicon?: StoryLexicon
+): StoryToken[] {
   return specs.map((spec, idx) => {
     const id = `${sentenceId}-t${idx + 1}`;
     const hanzi = typeof spec === "string" ? spec : spec.hanzi;
@@ -5264,20 +5269,33 @@ export function tokenize(sentenceId: string, specs: TokenSpec[]): StoryToken[] {
       return { id, hanzi, isPunctuation: true };
     }
 
-    const entry = WORD_LEXICON[hanzi];
-    if (!entry) {
+    const baseEntry = WORD_LEXICON[hanzi];
+    const storyEntry = storyLexicon?.[hanzi];
+    if (!baseEntry && !storyEntry) {
       throw new Error(`Missing WORD_LEXICON entry for token "${hanzi}" in sentence "${sentenceId}"`);
     }
+
+    const effectiveEntry: LexiconEntry = {
+      pinyin: override?.pinyin ?? storyEntry?.pinyin ?? baseEntry?.pinyin ?? "",
+      hskLevel: override?.hskLevel ?? storyEntry?.hskLevel ?? baseEntry?.hskLevel ?? 1,
+      meaningPt: override?.meaningPt ?? storyEntry?.meaningPt ?? baseEntry?.meaningPt ?? "",
+      partOfSpeech: override?.partOfSpeech ?? storyEntry?.partOfSpeech ?? baseEntry?.partOfSpeech ?? "",
+      compoundLogicPt:
+        override?.compoundLogicPt ?? storyEntry?.compoundLogicPt ?? baseEntry?.compoundLogicPt ?? "",
+      charPinyins: storyEntry?.charPinyins ?? baseEntry?.charPinyins,
+      charHsks: storyEntry?.charHsks ?? baseEntry?.charHsks,
+      charMeanings: storyEntry?.charMeanings ?? baseEntry?.charMeanings,
+    };
 
     return {
       id,
       hanzi,
-      pinyin: entry.pinyin,
-      hskLevel: entry.hskLevel,
-      meaningPt: entry.meaningPt,
-      partOfSpeech: entry.partOfSpeech,
-      compoundLogicPt: entry.compoundLogicPt,
-      characters: buildChars(hanzi, entry),
+      pinyin: effectiveEntry.pinyin,
+      hskLevel: effectiveEntry.hskLevel,
+      meaningPt: effectiveEntry.meaningPt,
+      partOfSpeech: effectiveEntry.partOfSpeech,
+      compoundLogicPt: effectiveEntry.compoundLogicPt,
+      characters: buildChars(hanzi, effectiveEntry),
       ...override,
     };
   });

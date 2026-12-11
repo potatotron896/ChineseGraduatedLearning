@@ -134,7 +134,8 @@ export default function ReviewPage() {
 
   const currentCard = queue[0] || null;
 
-  // Resolve content from WORD_LEXICON first, fallback to card.snapshot / savedVocabulary
+  // Prefer saved story context (snapshot / savedVocabulary) so story overrides aren't lost,
+  // falling back to WORD_LEXICON for generic entries.
   const cardContent = useMemo(() => {
     if (!currentCard) return null;
     const lex = WORD_LEXICON[currentCard.hanzi];
@@ -142,11 +143,11 @@ export default function ReviewPage() {
     const saved = profile.savedVocabulary[currentCard.hanzi];
     return {
       hanzi: currentCard.hanzi,
-      pinyin: lex?.pinyin || snap?.pinyin || saved?.pinyin || "",
-      meaningPt: lex?.meaningPt || snap?.meaningPt || saved?.meaningPt || "",
+      pinyin: snap?.pinyin || saved?.pinyin || lex?.pinyin || "",
+      meaningPt: snap?.meaningPt || saved?.meaningPt || lex?.meaningPt || "",
       compoundLogicPt:
-        lex?.compoundLogicPt || snap?.compoundLogicPt || saved?.compoundLogicPt || "",
-      hskLevel: (lex?.hskLevel || snap?.hskLevel || saved?.hskLevel || 1) as HskLevel,
+        snap?.compoundLogicPt || saved?.compoundLogicPt || lex?.compoundLogicPt || "",
+      hskLevel: (snap?.hskLevel || saved?.hskLevel || lex?.hskLevel || 1) as HskLevel,
       storyTitlePt: snap?.storyTitlePt || saved?.storyTitlePt || "",
       exampleSentenceZh: currentCard.exampleSentenceZh || saved?.exampleSentenceZh || null,
       exampleSentencePt: currentCard.exampleSentencePt || saved?.exampleSentencePt || null,
