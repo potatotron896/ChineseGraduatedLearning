@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import type { EnemyArchetype, ItemCategory, RoomDef, RoomProp, WeaponId } from "@/types/minigame";
-import { getSurfaceTexture, getSignTexture } from "./ps1-textures";
+import { getSurfaceTexture, getSignTexture, getCenterRugTexture } from "./ps1-textures";
 import { loadPs1GltfAsset, loadPs1GltfCharacter, type GltfCharacterInstance } from "./ps1-gltf";
 
 export interface ArticulatedRig {
@@ -507,18 +507,148 @@ export function createRoomAtmosphereDetails(room: RoomDef): THREE.Group {
     details.add(sheet);
   }
 
-  // Rainy night windows on west wall when weather === "rain"
-  if (room.weather === "rain") {
-    const winFrame = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.4, 2.2), darkTrimMat);
-    winFrame.position.set(-hw + 0.04, 1.9, -0.4);
+  // Rainy night windows on west wall with real outdoor diorama (trees, skyline, streetlamp, rain)
+  if (room.weather === "rain" && d >= 4) {
+    const winZ = -0.4;
+    const winW = 2.2;
+    const winBot = 1.1;
+    const winTop = 2.5;
+    const winH = winTop - winBot;
+    const winCenterY = (winBot + winTop) / 2;
+
+    // Window frame & mullions
+    const sill = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.08, winW + 0.16), darkTrimMat);
+    sill.position.set(-hw + 0.02, winBot, winZ);
+    const header = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.08, winW + 0.16), darkTrimMat);
+    header.position.set(-hw + 0.02, winTop, winZ);
+    const jambL = new THREE.Mesh(new THREE.BoxGeometry(0.12, winH, 0.08), darkTrimMat);
+    jambL.position.set(-hw + 0.02, winCenterY, winZ - winW / 2);
+    const jambR = jambL.clone();
+    jambR.position.z = winZ + winW / 2;
+    const mullionV = new THREE.Mesh(new THREE.BoxGeometry(0.06, winH, 0.05), darkTrimMat);
+    mullionV.position.set(-hw + 0.01, winCenterY, winZ);
+    const mullionH = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.05, winW), darkTrimMat);
+    mullionH.position.set(-hw + 0.01, winCenterY + 0.05, winZ);
+    details.add(sill, header, jambL, jambR, mullionV, mullionH);
+
+    // Translucent glass pane
     const glass = new THREE.Mesh(
-      new THREE.PlaneGeometry(2.0, 1.2),
-      new THREE.MeshBasicMaterial({ color: 0x182a3e })
+      new THREE.PlaneGeometry(winW - 0.06, winH - 0.06),
+      new THREE.MeshBasicMaterial({
+        color: 0x203a52,
+        transparent: true,
+        opacity: 0.28,
+        side: THREE.DoubleSide,
+      })
     );
     glass.rotation.y = Math.PI / 2;
-    glass.position.set(-hw + 0.09, 1.9, -0.4);
-    details.add(winFrame, glass);
+    glass.position.set(-hw, winCenterY, winZ);
+    details.add(glass);
+
+    // Outdoor night diorama behind west wall
+    const diorama = new THREE.Group();
+    const skyBack = new THREE.Mesh(
+      new THREE.PlaneGeometry(14, 7),
+      new THREE.MeshBasicMaterial({ color: 0x070d16 })
+    );
+    skyBack.rotation.y = Math.PI / 2;
+    skyBack.position.set(-hw - 8.5, 2.8, winZ);
+    const extGround = new THREE.Mesh(
+      new THREE.PlaneGeometry(9, 14),
+      new THREE.MeshLambertMaterial({ color: 0x101816 })
+    );
+    extGround.rotation.x = -Math.PI / 2;
+    extGround.position.set(-hw - 4.5, -0.02, winZ);
+    diorama.add(skyBack, extGround);
+
+    // Distant building silhouettes with lit windows
+    const bldgMat = new THREE.MeshBasicMaterial({ color: 0x0e1520 });
+    const litWinMat = new THREE.MeshBasicMaterial({ color: 0xd8b860 });
+    const bldgConfigs = [
+      { z: winZ - 3.2, bw: 2.8, bh: 5.5 },
+      { z: winZ + 2.6, bw: 3.2, bh: 6.2 },
+    ];
+    for (const bc of bldgConfigs) {
+      const bldg = new THREE.Mesh(new THREE.BoxGeometry(1.5, bc.bh, bc.bw), bldgMat);
+      bldg.position.set(-hw - 7.2, bc.bh / 2, bc.z);
+      diorama.add(bldg);
+      const lit = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.36), litWinMat);
+      lit.rotation.y = Math.PI / 2;
+      lit.position.set(-hw - 6.44, 2.6, bc.z + 0.3);
+      diorama.add(lit);
+    }
+
+    // Streetlamp outside window
+    const lampPost = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.055, 3.2, 6), darkTrimMat);
+    lampPost.position.set(-hw - 3.6, 1.6, winZ + 1.5);
+    const lampBulb = new THREE.Mesh(
+      new THREE.SphereGeometry(0.12, 6, 6),
+      new THREE.MeshBasicMaterial({ color: 0xffe090 })
+    );
+    lampBulb.position.set(-hw - 3.45, 3.15, winZ + 1.5);
+    diorama.add(lampPost, lampBulb);
+
+    // Outdoor trees (.glb with instant low-poly fallback)
+    const treeFallback = new THREE.Group();
+    const trunk = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.12, 0.2, 2.8, 6),
+      new THREE.MeshLambertMaterial({ color: 0x241e1a })
+    );
+    trunk.position.set(-hw - 2.6, 1.4, winZ - 1.1);
+    const crown = new THREE.Mesh(
+      new THREE.DodecahedronGeometry(0.85, 0),
+      new THREE.MeshLambertMaterial({ color: 0x162218 })
+    );
+    crown.position.set(-hw - 2.6, 2.7, winZ - 1.1);
+    treeFallback.add(trunk, crown);
+    diorama.add(treeFallback);
+
+    void loadPs1GltfAsset("/models/minigames/props/dead_tree.glb", 3.5).then((tree) => {
+      if (!tree) return;
+      treeFallback.visible = false;
+      const t1 = tree.clone();
+      t1.position.set(-hw - 2.6, 0, winZ - 1.0);
+      const t2 = tree.clone();
+      t2.position.set(-hw - 4.4, 0, winZ + 0.8);
+      t2.rotation.y = 1.7;
+      t2.scale.multiplyScalar(0.85);
+      diorama.add(t1, t2);
+    });
+
+    details.add(diorama);
   }
+
+  // Central ornate floor rug for larger rooms (e.g., R.P.D. lobby, bookstore)
+  if (w >= 6 && d >= 6 && (room.theme === "police_station" || room.theme === "bookstore")) {
+    const rugW = Math.min(3.4, w * 0.36);
+    const rugD = Math.min(3.4, d * 0.36);
+    const rug = new THREE.Mesh(
+      new THREE.PlaneGeometry(rugW, rugD),
+      new THREE.MeshLambertMaterial({ map: getCenterRugTexture(room.theme) })
+    );
+    rug.rotation.x = -Math.PI / 2;
+    rug.position.set(0, 0.005, 0);
+    details.add(rug);
+  }
+
+  // Wall dressing: framed picture on north/east wall & fire extinguisher near corner
+  const frameMat = new THREE.MeshLambertMaterial({ color: 0x3b2a1e });
+  const picMat = new THREE.MeshLambertMaterial({ color: 0x627068 });
+  const picFrame = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.58, 0.76), frameMat);
+  picFrame.position.set(hw - 0.02, 1.85, -hd * 0.35);
+  const picCanvas = new THREE.Mesh(new THREE.PlaneGeometry(0.64, 0.46), picMat);
+  picCanvas.rotation.y = -Math.PI / 2;
+  picCanvas.position.set(hw - 0.045, 1.85, -hd * 0.35);
+  details.add(picFrame, picCanvas);
+
+  const extTank = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.075, 0.075, 0.44, 6),
+    new THREE.MeshLambertMaterial({ color: 0xa01e1e })
+  );
+  extTank.position.set(hw - 0.14, 0.95, hd - 0.55);
+  const extNozzle = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.08, 0.08), darkTrimMat);
+  extNozzle.position.set(hw - 0.14, 1.2, hd - 0.55);
+  details.add(extTank, extNozzle);
 
   return details;
 }
@@ -552,6 +682,21 @@ export function createPropMesh(prop: RoomProp): THREE.Group {
   group.position.set(prop.pos.x, prop.pos.y, prop.pos.z);
   group.rotation.y = prop.yaw ?? 0;
 
+  const effectiveModelUrl =
+    prop.modelUrl ??
+    (prop.preset === "vending_machine" ? "/models/minigames/props/vending_machine.glb" : undefined);
+
+  if (effectiveModelUrl) {
+    const targetLen = Math.max(prop.size.w, prop.size.h, prop.size.d);
+    void loadPs1GltfAsset(effectiveModelUrl, targetLen).then((loaded) => {
+      if (!loaded) return;
+      group.clear();
+      const box = new THREE.Box3().setFromObject(loaded);
+      loaded.position.y -= box.min.y;
+      group.add(loaded);
+    });
+  }
+
   const { w, h, d } = prop.size;
   const woodTex = getSurfaceTexture("wood");
   const metalTex = getSurfaceTexture("metal");
@@ -574,119 +719,290 @@ export function createPropMesh(prop: RoomProp): THREE.Group {
             ? 0x8a2424
             : 0xffffff,
   });
+  const darkTrim = new THREE.MeshLambertMaterial({ color: 0x1c2026 });
+  const beigeMat = new THREE.MeshLambertMaterial({ color: 0xb8b09c });
+  const darkPlastic = new THREE.MeshLambertMaterial({ color: 0x2a2e34 });
+
+  const addDeskFrame = (deskW: number, deskH: number, deskD: number, withDrawers: boolean) => {
+    const topThickness = 0.055;
+    const top = new THREE.Mesh(new THREE.BoxGeometry(deskW, topThickness, deskD), mat);
+    top.position.y = deskH - topThickness / 2;
+    group.add(top);
+
+    const legH = deskH - topThickness;
+    const legGeo = new THREE.BoxGeometry(0.055, legH, 0.055);
+    for (const sx of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        const leg = new THREE.Mesh(legGeo, darkTrim);
+        leg.position.set(sx * (deskW / 2 - 0.05), legH / 2, sz * (deskD / 2 - 0.05));
+        group.add(leg);
+      }
+    }
+
+    // Back modesty panel
+    const backPanel = new THREE.Mesh(
+      new THREE.BoxGeometry(deskW - 0.12, legH * 0.6, 0.025),
+      mat
+    );
+    backPanel.position.set(0, deskH - topThickness - legH * 0.3, -deskD / 2 + 0.06);
+    group.add(backPanel);
+
+    if (withDrawers) {
+      const pedW = Math.min(0.42, deskW * 0.28);
+      const ped = new THREE.Mesh(new THREE.BoxGeometry(pedW, legH * 0.86, deskD - 0.1), mat);
+      ped.position.set(deskW / 2 - pedW / 2 - 0.04, legH * 0.43 + 0.04, 0);
+      group.add(ped);
+      for (let i = 0; i < 3; i++) {
+        const handle = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.018, 0.02), darkTrim);
+        handle.position.set(
+          deskW / 2 - pedW / 2 - 0.04,
+          0.22 + i * (legH * 0.25),
+          (deskD - 0.1) / 2 + 0.012
+        );
+        group.add(handle);
+      }
+    }
+  };
 
   if (prop.preset === "chair_fallen") {
-    const seat = new THREE.Mesh(new THREE.BoxGeometry(w, 0.08, d), mat);
-    seat.position.y = 0.24;
-    seat.rotation.z = 1.15;
-    group.add(seat);
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.05, 0.42), mat);
+    seat.position.set(0, 0.22, 0);
+    seat.rotation.z = 1.25;
+    const back = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.42, 0.05), mat);
+    back.position.set(-0.22, 0.34, -0.18);
+    back.rotation.z = 1.25;
+    group.add(seat, back);
+    for (const sx of [-0.18, 0.18]) {
+      for (const sz of [-0.17, 0.17]) {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.38, 0.035), darkTrim);
+        leg.position.set(0.18, 0.2 + sx * 0.4, sz);
+        leg.rotation.z = 1.25;
+        group.add(leg);
+      }
+    }
     return group;
   }
 
-  const mainMesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-  mainMesh.position.y = h / 2;
-  group.add(mainMesh);
+  if (prop.preset === "pillar") {
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(w, 0.22, d), darkTrim);
+    plinth.position.y = 0.11;
+    const shaft = new THREE.Mesh(
+      new THREE.CylinderGeometry(Math.min(w, d) * 0.38, Math.min(w, d) * 0.42, h - 0.4, 8),
+      mat
+    );
+    shaft.position.y = h / 2;
+    const capital = new THREE.Mesh(new THREE.BoxGeometry(w * 0.96, 0.18, d * 0.96), darkTrim);
+    capital.position.y = h - 0.09;
+    group.add(plinth, shaft, capital);
+    return group;
+  }
 
-  if (prop.preset === "locker") {
-    const slitMat = new THREE.MeshBasicMaterial({ color: 0x101418 });
-    for (let i = 0; i < 3; i++) {
-      const slit = new THREE.Mesh(new THREE.BoxGeometry(w * 0.55, 0.04, 0.02), slitMat);
-      slit.position.set(0, h * 0.72 + i * 0.08, d / 2 + 0.012);
-      group.add(slit);
-    }
-  } else if (prop.preset === "radio_table") {
-    const radioBox = new THREE.Mesh(
-      new THREE.BoxGeometry(0.42, 0.22, 0.26),
-      new THREE.MeshLambertMaterial({ color: 0x262a2e })
-    );
-    radioBox.position.set(0, h + 0.11, 0);
-    group.add(radioBox);
-    const led = new THREE.Mesh(
-      new THREE.BoxGeometry(0.05, 0.05, 0.02),
-      new THREE.MeshBasicMaterial({ color: 0x38e070 })
-    );
-    led.position.set(0.12, h + 0.12, 0.135);
-    group.add(led);
-  } else if (prop.preset === "desk" || prop.preset === "monitor_desk") {
-    // 90s beige CRT + keyboard + papers + desk lamp
-    const beigeMat = new THREE.MeshLambertMaterial({ color: 0xb8b09c });
-    const darkPlastic = new THREE.MeshLambertMaterial({ color: 0x2a2e34 });
-    const crt = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.36, 0.38), beigeMat);
-    crt.position.set(-w * 0.2, h + 0.18, -d * 0.1);
+  if (prop.preset === "desk" || prop.preset === "monitor_desk") {
+    addDeskFrame(w, h, d, true);
+
+    // Tapered 90s CRT monitor (front bezel + tapered rear tube)
+    const crtFront = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.34, 0.18), beigeMat);
+    crtFront.position.set(-w * 0.18, h + 0.2, -d * 0.08);
+    const crtBack = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.2, 0.24, 4), beigeMat);
+    crtBack.rotation.x = Math.PI / 2;
+    crtBack.rotation.z = Math.PI / 4;
+    crtBack.position.set(-w * 0.18, h + 0.2, -d * 0.08 - 0.2);
+    const crtStand = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.04, 0.22), beigeMat);
+    crtStand.position.set(-w * 0.18, h + 0.02, -d * 0.08);
     const screen = new THREE.Mesh(
       new THREE.PlaneGeometry(0.32, 0.23),
       new THREE.MeshBasicMaterial({ color: prop.preset === "monitor_desk" ? 0x20a858 : 0x18382c })
     );
-    screen.position.set(-w * 0.2, h + 0.19, -d * 0.1 + 0.195);
-    const keyboard = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.03, 0.15), beigeMat);
-    keyboard.position.set(-w * 0.2, h + 0.015, d * 0.22);
+    screen.position.set(-w * 0.18, h + 0.2, -d * 0.08 + 0.095);
+
+    const keyboard = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.025, 0.15), beigeMat);
+    keyboard.position.set(-w * 0.18, h + 0.015, d * 0.22);
+    keyboard.rotation.x = 0.08;
+
     const paperStack = new THREE.Mesh(
       new THREE.BoxGeometry(0.24, 0.04, 0.3),
       new THREE.MeshLambertMaterial({ color: 0xd8d2c2 })
     );
-    paperStack.position.set(w * 0.22, h + 0.02, 0.05);
+    paperStack.position.set(w * 0.18, h + 0.02, 0.05);
     paperStack.rotation.y = 0.2;
+
+    const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.035, 0.08, 6), beigeMat);
+    mug.position.set(w * 0.04, h + 0.04, d * 0.18);
+
     const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.03, 6), darkPlastic);
     lampBase.position.set(w * 0.32, h + 0.015, -d * 0.22);
-    const lampStem = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.32, 0.03), darkPlastic);
+    const lampStem = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.32, 0.028), darkPlastic);
     lampStem.position.set(w * 0.32, h + 0.18, -d * 0.22);
-    const lampHead = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.06, 0.08), darkPlastic);
+    const lampHead = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.11, 6), darkPlastic);
     lampHead.position.set(w * 0.27, h + 0.34, -d * 0.22);
-    group.add(crt, screen, keyboard, paperStack, lampBase, lampStem, lampHead);
-  } else if (prop.preset === "shelf" || prop.preset === "cabinet") {
-    // Stacked 90s binders / books / archive boxes
-    const colors = [0x8c2d2d, 0x2e4a70, 0x3b6844, 0xb89648, 0x484440];
-    for (let row = 0; row < 2; row++) {
-      const yRow = h * (row === 0 ? 0.35 : 0.72);
-      for (let b = 0; b < 4; b++) {
-        const book = new THREE.Mesh(
-          new THREE.BoxGeometry(0.08, 0.22, d * 0.68),
-          new THREE.MeshLambertMaterial({ color: colors[(row * 4 + b) % colors.length] })
-        );
-        book.position.set(-w * 0.28 + b * 0.14, yRow, d * 0.14);
-        group.add(book);
+    lampHead.rotation.z = 0.55;
+
+    group.add(
+      crtFront,
+      crtBack,
+      crtStand,
+      screen,
+      keyboard,
+      paperStack,
+      mug,
+      lampBase,
+      lampStem,
+      lampHead
+    );
+
+    // Optional tucked office chair (.glb) in front of the desk
+    void loadPs1GltfAsset("/models/minigames/props/office_chair.glb", 0.92).then((chair) => {
+      if (!chair) return;
+      chair.position.set(-w * 0.16, 0, d * 0.42);
+      chair.rotation.y = Math.PI + 0.22;
+      group.add(chair);
+    });
+  } else if (prop.preset === "radio_table") {
+    addDeskFrame(w, h, d, false);
+    const radioBox = new THREE.Mesh(
+      new THREE.BoxGeometry(0.46, 0.22, 0.26),
+      new THREE.MeshLambertMaterial({ color: 0x262a2e })
+    );
+    radioBox.position.set(0, h + 0.11, 0);
+    const dial = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.24, 0.07),
+      new THREE.MeshBasicMaterial({ color: 0xd8a848 })
+    );
+    dial.position.set(-0.06, h + 0.14, 0.132);
+    const led = new THREE.Mesh(
+      new THREE.BoxGeometry(0.04, 0.04, 0.02),
+      new THREE.MeshBasicMaterial({ color: 0x38e070 })
+    );
+    led.position.set(0.14, h + 0.13, 0.132);
+    const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.012, 0.38, 5), darkTrim);
+    antenna.position.set(0.18, h + 0.36, -0.06);
+    antenna.rotation.z = -0.15;
+    group.add(radioBox, dial, led, antenna);
+  } else if (prop.preset === "shelf") {
+    // Open shelving unit (side uprights, back slats, 4 shelves)
+    const sideGeo = new THREE.BoxGeometry(0.045, h, d);
+    const sideL = new THREE.Mesh(sideGeo, mat);
+    sideL.position.set(-w / 2 + 0.0225, h / 2, 0);
+    const sideR = new THREE.Mesh(sideGeo, mat);
+    sideR.position.set(w / 2 - 0.0225, h / 2, 0);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(w - 0.06, h - 0.08, 0.025), darkTrim);
+    back.position.set(0, h / 2, -d / 2 + 0.02);
+    group.add(sideL, sideR, back);
+
+    const shelfGeo = new THREE.BoxGeometry(w - 0.05, 0.035, d - 0.02);
+    const bookColors = [0x8c2d2d, 0x2e4a70, 0x3b6844, 0xb89648, 0x484440];
+    for (let s = 0; s < 4; s++) {
+      const yS = 0.08 + s * ((h - 0.14) / 3);
+      const plank = new THREE.Mesh(shelfGeo, mat);
+      plank.position.set(0, yS, 0);
+      group.add(plank);
+
+      if (s < 3) {
+        for (let b = 0; b < 5; b++) {
+          const bh = 0.2 + ((s + b) % 3) * 0.04;
+          const book = new THREE.Mesh(
+            new THREE.BoxGeometry(0.065, bh, d * 0.65),
+            new THREE.MeshLambertMaterial({ color: bookColors[(s * 5 + b) % bookColors.length] })
+          );
+          book.position.set(-w * 0.32 + b * (w * 0.15), yS + bh / 2 + 0.018, 0.02);
+          if (b === 4) book.rotation.z = 0.16;
+          group.add(book);
+        }
       }
     }
-  } else if (prop.preset === "server_rack") {
-    const faceMat = new THREE.MeshLambertMaterial({ color: 0x1a1e24 });
-    const ledGreen = new THREE.MeshBasicMaterial({ color: 0x30e060 });
-    const ledRed = new THREE.MeshBasicMaterial({ color: 0xff3838 });
-    for (let u = 0; u < 5; u++) {
-      const yU = h * 0.18 + u * (h * 0.16);
-      const unit = new THREE.Mesh(new THREE.BoxGeometry(w * 0.86, h * 0.11, 0.03), faceMat);
-      unit.position.set(0, yU, d / 2 + 0.01);
-      const led = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.03, 0.02), u % 2 === 0 ? ledGreen : ledRed);
-      led.position.set(w * 0.3, yU, d / 2 + 0.025);
-      group.add(unit, led);
-    }
-  } else if (prop.preset === "vending_machine") {
-    const panel = new THREE.Mesh(
-      new THREE.PlaneGeometry(w * 0.72, h * 0.56),
-      new THREE.MeshBasicMaterial({ color: 0xd0e8f8 })
+  } else if (prop.preset === "generator") {
+    const skid = new THREE.Mesh(new THREE.BoxGeometry(w, 0.1, d), darkTrim);
+    skid.position.y = 0.05;
+    const engine = new THREE.Mesh(new THREE.BoxGeometry(w * 0.88, h * 0.62, d * 0.82), mat);
+    engine.position.y = 0.1 + h * 0.31;
+    const tank = new THREE.Mesh(
+      new THREE.CylinderGeometry(d * 0.24, d * 0.24, w * 0.72, 8),
+      darkTrim
     );
-    panel.position.set(0, h * 0.62, d / 2 + 0.015);
-    const chute = new THREE.Mesh(
-      new THREE.BoxGeometry(w * 0.64, h * 0.16, 0.04),
-      new THREE.MeshLambertMaterial({ color: 0x14161a })
+    tank.rotation.z = Math.PI / 2;
+    tank.position.set(-w * 0.06, h * 0.82, 0);
+    const exhaust = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.055, h * 0.42, 6), darkPlastic);
+    exhaust.position.set(w * 0.34, h * 0.86, -d * 0.2);
+    const gauge = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.06, 0.06, 0.03, 8),
+      new THREE.MeshBasicMaterial({ color: 0xe8d088 })
     );
-    chute.position.set(0, h * 0.18, d / 2 + 0.015);
-    group.add(panel, chute);
-  } else if (prop.preset === "poster_board") {
-    const cork = new THREE.Mesh(
-      new THREE.BoxGeometry(w * 0.9, h * 0.84, 0.03),
-      new THREE.MeshLambertMaterial({ color: 0x9c7850 })
-    );
-    cork.position.set(0, h / 2, d / 2 + 0.012);
-    group.add(cork);
-    const noteColors = [0xe8e2d0, 0xd8c890, 0x98b4cc];
-    for (let i = 0; i < 3; i++) {
-      const note = new THREE.Mesh(
-        new THREE.PlaneGeometry(w * 0.22, h * 0.28),
-        new THREE.MeshLambertMaterial({ color: noteColors[i] })
+    gauge.rotation.x = Math.PI / 2;
+    gauge.position.set(w * 0.2, h * 0.55, d * 0.42);
+    group.add(skid, engine, tank, exhaust, gauge);
+  } else {
+    // cabinet, locker, crate, counter, server_rack, vending_machine, poster_board
+    const mainMesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    mainMesh.position.y = h / 2;
+    group.add(mainMesh);
+
+    if (prop.preset === "locker") {
+      const slitMat = new THREE.MeshBasicMaterial({ color: 0x101418 });
+      for (let i = 0; i < 3; i++) {
+        const slit = new THREE.Mesh(new THREE.BoxGeometry(w * 0.55, 0.04, 0.02), slitMat);
+        slit.position.set(0, h * 0.72 + i * 0.08, d / 2 + 0.012);
+        group.add(slit);
+      }
+      const handle = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.14, 0.03), darkTrim);
+      handle.position.set(w * 0.32, h * 0.52, d / 2 + 0.015);
+      group.add(handle);
+    } else if (prop.preset === "cabinet") {
+      for (let i = 0; i < 4; i++) {
+        const yD = h * 0.16 + i * (h * 0.22);
+        const drawer = new THREE.Mesh(new THREE.BoxGeometry(w * 0.84, h * 0.17, 0.025), darkTrim);
+        drawer.position.set(0, yD, d / 2 + 0.012);
+        const pull = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.025, 0.025), beigeMat);
+        pull.position.set(0, yD, d / 2 + 0.028);
+        group.add(drawer, pull);
+      }
+    } else if (prop.preset === "counter") {
+      const overhang = new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, 0.06, d + 0.1), darkTrim);
+      overhang.position.y = h - 0.03;
+      group.add(overhang);
+    } else if (prop.preset === "server_rack") {
+      const faceMat = new THREE.MeshLambertMaterial({ color: 0x1a1e24 });
+      const ledGreen = new THREE.MeshBasicMaterial({ color: 0x30e060 });
+      const ledRed = new THREE.MeshBasicMaterial({ color: 0xff3838 });
+      for (let u = 0; u < 5; u++) {
+        const yU = h * 0.18 + u * (h * 0.16);
+        const unit = new THREE.Mesh(new THREE.BoxGeometry(w * 0.86, h * 0.11, 0.03), faceMat);
+        unit.position.set(0, yU, d / 2 + 0.01);
+        const led = new THREE.Mesh(
+          new THREE.BoxGeometry(0.04, 0.03, 0.02),
+          u % 2 === 0 ? ledGreen : ledRed
+        );
+        led.position.set(w * 0.3, yU, d / 2 + 0.025);
+        group.add(unit, led);
+      }
+    } else if (prop.preset === "vending_machine") {
+      const panel = new THREE.Mesh(
+        new THREE.PlaneGeometry(w * 0.72, h * 0.56),
+        new THREE.MeshBasicMaterial({ color: 0xd0e8f8 })
       );
-      note.position.set((i - 1) * w * 0.26, h * 0.52 + (i === 1 ? 0.06 : -0.04), d / 2 + 0.03);
-      note.rotation.z = (i - 1) * 0.08;
-      group.add(note);
+      panel.position.set(0, h * 0.62, d / 2 + 0.015);
+      const chute = new THREE.Mesh(
+        new THREE.BoxGeometry(w * 0.64, h * 0.16, 0.04),
+        new THREE.MeshLambertMaterial({ color: 0x14161a })
+      );
+      chute.position.set(0, h * 0.18, d / 2 + 0.015);
+      group.add(panel, chute);
+    } else if (prop.preset === "poster_board") {
+      const cork = new THREE.Mesh(
+        new THREE.BoxGeometry(w * 0.9, h * 0.84, 0.03),
+        new THREE.MeshLambertMaterial({ color: 0x9c7850 })
+      );
+      cork.position.set(0, h / 2, d / 2 + 0.012);
+      group.add(cork);
+      const noteColors = [0xe8e2d0, 0xd8c890, 0x98b4cc];
+      for (let i = 0; i < 3; i++) {
+        const note = new THREE.Mesh(
+          new THREE.PlaneGeometry(w * 0.22, h * 0.28),
+          new THREE.MeshLambertMaterial({ color: noteColors[i] })
+        );
+        note.position.set((i - 1) * w * 0.26, h * 0.52 + (i === 1 ? 0.06 : -0.04), d / 2 + 0.03);
+        note.rotation.z = (i - 1) * 0.08;
+        group.add(note);
+      }
     }
   }
 

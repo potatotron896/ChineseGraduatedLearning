@@ -184,36 +184,93 @@ function createPixelCanvas(w = 64, h = 64) {
   return { fillRect, noise, toTexture };
 }
 
+function sculptGeometry(geo, fn) {
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const y = pos.getY(i);
+    const z = pos.getZ(i);
+    const [nx, ny, nz] = fn(x, y, z);
+    pos.setXYZ(i, nx, ny, nz);
+  }
+  pos.needsUpdate = true;
+  geo.computeVertexNormals();
+  return geo;
+}
+
 function makeProtagonistFaceTex() {
-  const c = createPixelCanvas(64, 64);
-  c.fillRect(0, 0, 64, 64, 0xd8b090);
-  // Jaw / chin shading
-  c.fillRect(0, 44, 64, 20, 0xc09474);
-  // Cheekbone / nose bridge
-  c.fillRect(29, 28, 6, 14, 0xc89e7e);
-  c.fillRect(28, 40, 8, 3, 0xa87c60);
+  const w = 128;
+  const h = 128;
+  const c = createPixelCanvas(w, h);
+  // Base skin + hairline + neck shading
+  c.fillRect(0, 0, w, h, 0xd4a886);
+  // Hair back/top coverage on wrap-around sphere (u < 0.28 or u > 0.72, top v < 36)
+  c.fillRect(0, 0, w, 34, 0x442818);
+  c.fillRect(0, 34, 34, 94, 0x442818);
+  c.fillRect(94, 34, 34, 94, 0x442818);
+  // Subtle jaw & neck shadow
+  c.fillRect(34, 92, 60, 36, 0xb68666);
+  c.fillRect(38, 84, 52, 10, 0xc29272);
+  // Cheekbone & temple shading
+  c.fillRect(34, 54, 10, 26, 0xc09070);
+  c.fillRect(84, 54, 10, 26, 0xc09070);
   // Eyebrows
-  c.fillRect(13, 21, 13, 4, 0x3e2618);
-  c.fillRect(38, 21, 13, 4, 0x3e2618);
-  // Eye sockets & eyes
-  c.fillRect(15, 27, 10, 7, 0xe8e4dc);
-  c.fillRect(39, 27, 10, 7, 0xe8e4dc);
-  c.fillRect(18, 28, 5, 5, 0x1c2638);
-  c.fillRect(41, 28, 5, 5, 0x1c2638);
-  // Mouth
-  c.fillRect(24, 49, 16, 3, 0x8e5c4a);
-  c.noise(6, 42);
+  c.fillRect(45, 49, 14, 3, 0x361e12);
+  c.fillRect(69, 49, 14, 3, 0x361e12);
+  // Eye sockets shadow
+  c.fillRect(46, 54, 12, 7, 0xb08062);
+  c.fillRect(70, 54, 12, 7, 0xb08062);
+  // Eyes (sclera + iris + pupil + eyelid)
+  c.fillRect(47, 56, 10, 4, 0xeae6de);
+  c.fillRect(71, 56, 10, 4, 0xeae6de);
+  c.fillRect(50, 56, 4, 4, 0x2a4468);
+  c.fillRect(74, 56, 4, 4, 0x2a4468);
+  c.fillRect(51, 57, 2, 2, 0x10141c);
+  c.fillRect(75, 57, 2, 2, 0x10141c);
+  c.fillRect(47, 55, 10, 1, 0x4a2e20);
+  c.fillRect(71, 55, 10, 1, 0x4a2e20);
+  // Nose bridge & nostrils shadow
+  c.fillRect(62, 56, 4, 14, 0xc69878);
+  c.fillRect(60, 69, 8, 3, 0x9e6e52);
+  // Lips / mouth
+  c.fillRect(56, 78, 16, 2, 0x965e4c);
+  c.fillRect(58, 80, 12, 2, 0xb27a66);
+  c.noise(5, 42);
   return c.toTexture();
 }
 
 function makeTacticalJacketTex() {
-  const c = createPixelCanvas(64, 64);
-  c.fillRect(0, 0, 64, 64, 0x263f66);
-  // Seams & tactical pockets
-  c.fillRect(30, 0, 4, 64, 0x1a2c48);
-  c.fillRect(8, 38, 16, 14, 0x1e3354);
-  c.fillRect(40, 38, 16, 14, 0x1e3354);
-  c.noise(8, 101);
+  const w = 128;
+  const h = 128;
+  const c = createPixelCanvas(w, h);
+  c.fillRect(0, 0, w, h, 0x243d64);
+  // Vertical seam & center zipper
+  c.fillRect(62, 0, 4, h, 0x16243c);
+  c.fillRect(63, 0, 2, h, 0x4c5a70);
+  // Subtle chest shading & folds
+  c.fillRect(0, 0, w, 14, 0x1c3050);
+  c.fillRect(0, 104, w, 24, 0x1a2c48);
+  // Chest pockets
+  c.fillRect(24, 56, 24, 22, 0x1c3254);
+  c.fillRect(80, 56, 24, 22, 0x1c3254);
+  c.fillRect(24, 56, 24, 3, 0x2e4c78);
+  c.fillRect(80, 56, 24, 3, 0x2e4c78);
+  // R.P.D. style shoulder/chest badge accent
+  c.fillRect(84, 30, 14, 10, 0xc8a444);
+  c.fillRect(86, 32, 10, 6, 0x22385c);
+  c.noise(7, 101);
+  return c.toTexture();
+}
+
+function makePantsTex() {
+  const w = 64;
+  const h = 64;
+  const c = createPixelCanvas(w, h);
+  c.fillRect(0, 0, w, h, 0x202632);
+  c.fillRect(10, 20, 16, 18, 0x1a202a);
+  c.fillRect(38, 20, 16, 18, 0x1a202a);
+  c.fillRect(0, 52, w, 12, 0x161a22);
+  c.noise(6, 202);
   return c.toTexture();
 }
 
@@ -257,8 +314,8 @@ function makeZombieClothTex() {
 // ---------------------------------------------------------------------------
 // Keyframe Track Helpers
 // ---------------------------------------------------------------------------
-function eulerQuat(x, y, z) {
-  return new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z, "XYZ"));
+function eulerQuat(x, y, z, order = "YXZ") {
+  return new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z, order));
 }
 
 function quatTrack(nodeName, times, eulers) {
@@ -279,7 +336,7 @@ function posTrack(nodeName, times, positions) {
 }
 
 // ---------------------------------------------------------------------------
-// 1. Build Protagonist (90s Tactical Rookie)
+// 1. Build Protagonist (Sculpted PS1/PS2 Tactical Rookie)
 // ---------------------------------------------------------------------------
 function buildProtagonist() {
   const root = new THREE.Group();
@@ -290,36 +347,52 @@ function buildProtagonist() {
     roughness: 0.85,
     metalness: 0.05,
   });
-  const vestMat = new THREE.MeshStandardMaterial({ color: 0x1a202c, roughness: 0.8, metalness: 0.1 });
-  const pantsMat = new THREE.MeshStandardMaterial({ color: 0x222630, roughness: 0.9, metalness: 0.05 });
-  const skinMat = new THREE.MeshStandardMaterial({ color: 0xd8b090, roughness: 0.85 });
+  const vestMat = new THREE.MeshStandardMaterial({ color: 0x1a202c, roughness: 0.78, metalness: 0.12 });
+  const pantsMat = new THREE.MeshStandardMaterial({ map: makePantsTex(), roughness: 0.9, metalness: 0.04 });
+  const skinMat = new THREE.MeshStandardMaterial({ color: 0xd4a886, roughness: 0.85 });
   const faceMat = new THREE.MeshStandardMaterial({ map: makeProtagonistFaceTex(), roughness: 0.85 });
-  const hairMat = new THREE.MeshStandardMaterial({ color: 0x54321c, roughness: 0.9 });
-  const bootMat = new THREE.MeshStandardMaterial({ color: 0x14151a, roughness: 0.75, metalness: 0.1 });
-  const packMat = new THREE.MeshStandardMaterial({ color: 0x2d323b, roughness: 0.85 });
-  const buckleMat = new THREE.MeshStandardMaterial({ color: 0x8a94a0, roughness: 0.5, metalness: 0.4 });
+  const hairMat = new THREE.MeshStandardMaterial({ color: 0x442818, roughness: 0.9 });
+  const bootMat = new THREE.MeshStandardMaterial({ color: 0x14151a, roughness: 0.72, metalness: 0.12 });
+  const packMat = new THREE.MeshStandardMaterial({ color: 0x2b303a, roughness: 0.85 });
+  const buckleMat = new THREE.MeshStandardMaterial({ color: 0x9aa4b0, roughness: 0.45, metalness: 0.5 });
 
-  // Pelvis
+  // Pelvis (sculpted hip/waist cylinder)
   const pelvis = new THREE.Group();
   pelvis.name = "pelvis";
   pelvis.position.set(0, 0.88, 0);
   root.add(pelvis);
 
-  const pelvisMesh = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.14, 0.22), pantsMat);
+  const pelvisGeo = sculptGeometry(new THREE.CylinderGeometry(0.165, 0.175, 0.18, 10, 2), (x, y, z) => [
+    x * 1.06,
+    y,
+    z * 0.7,
+  ]);
+  const pelvisMesh = new THREE.Mesh(pelvisGeo, pantsMat);
   pelvisMesh.position.y = -0.02;
   pelvis.add(pelvisMesh);
 
-  const belt = new THREE.Mesh(new THREE.BoxGeometry(0.39, 0.06, 0.24), bootMat);
-  belt.position.y = 0.04;
+  const beltGeo = sculptGeometry(new THREE.CylinderGeometry(0.175, 0.178, 0.055, 12, 1), (x, y, z) => [
+    x * 1.08,
+    y,
+    z * 0.72,
+  ]);
+  const belt = new THREE.Mesh(beltGeo, bootMat);
+  belt.position.y = 0.045;
   pelvis.add(belt);
 
-  const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.05, 0.03), buckleMat);
-  buckle.position.set(0, 0.04, 0.125);
+  const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.048, 0.025), buckleMat);
+  buckle.position.set(0, 0.045, 0.128);
   pelvis.add(buckle);
 
-  // Holster on right hip
-  const holster = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.16, 0.11), bootMat);
-  holster.position.set(0.21, -0.05, 0.02);
+  // Drop-leg holster on right hip
+  const holsterGeo = sculptGeometry(new THREE.CylinderGeometry(0.04, 0.028, 0.17, 6, 1), (x, y, z) => [
+    x * 0.85,
+    y,
+    z * 1.35,
+  ]);
+  const holster = new THREE.Mesh(holsterGeo, bootMat);
+  holster.position.set(0.195, -0.08, 0.02);
+  holster.rotation.z = -0.08;
   pelvis.add(holster);
 
   // Torso
@@ -328,65 +401,124 @@ function buildProtagonist() {
   torso.position.set(0, 0.05, 0);
   pelvis.add(torso);
 
-  // Tapered chest (6-sided PS1 silhouette)
-  const chest = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.18, 0.48, 6), jacketMat);
-  chest.scale.set(1.05, 1, 0.68);
+  // Sculpted anatomical torso (broad shoulders, chest fullness, tapered waist)
+  const chestGeo = sculptGeometry(new THREE.CylinderGeometry(0.21, 0.16, 0.5, 12, 5), (x, y, z) => {
+    const t = (y + 0.25) / 0.5; // 0 = waist, 1 = shoulders
+    const shoulderSpread = t > 0.65 ? 1 + (t - 0.65) * 0.45 : 1;
+    const chestBulge = z > 0 && t > 0.35 && t < 0.88 ? 1.18 : 1.0;
+    const backTaper = z < 0 ? 0.92 : 1.0;
+    return [x * 1.05 * shoulderSpread, y, z * 0.66 * chestBulge * backTaper];
+  });
+  chestGeo.rotateY(Math.PI); // Center front seam/badge at +Z
+  const chest = new THREE.Mesh(chestGeo, jacketMat);
   chest.position.y = 0.25;
   torso.add(chest);
 
-  // Tactical vest
-  const vest = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.34, 0.25), vestMat);
+  // Sculpted tactical vest (follows torso contour)
+  const vestGeo = sculptGeometry(new THREE.CylinderGeometry(0.215, 0.175, 0.34, 12, 3), (x, y, z) => {
+    const t = (y + 0.17) / 0.34;
+    const chestBulge = z > 0 && t > 0.25 ? 1.18 : 1.02;
+    return [x * 1.02, y, z * 0.68 * chestBulge];
+  });
+  const vest = new THREE.Mesh(vestGeo, vestMat);
   vest.position.y = 0.27;
   torso.add(vest);
 
-  // Shoulder pads
+  // Rounded tactical shoulder pads
   for (const sx of [-1, 1]) {
-    const pad = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.08, 0.22), vestMat);
-    pad.position.set(sx * 0.21, 0.45, 0);
+    const padGeo = sculptGeometry(new THREE.SphereGeometry(0.085, 8, 6), (x, y, z) => [
+      x * 0.95,
+      y * 0.55,
+      z * 1.25,
+    ]);
+    const pad = new THREE.Mesh(padGeo, vestMat);
+    pad.position.set(sx * 0.215, 0.455, 0);
+    pad.rotation.z = -sx * 0.25;
     torso.add(pad);
   }
 
-  // Collar
-  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 0.08, 6), jacketMat);
-  collar.position.y = 0.51;
-  torso.add(collar);
+  // Neck & jacket collar
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.068, 0.12, 8), skinMat);
+  neck.position.y = 0.52;
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.105, 0.065, 10), jacketMat);
+  collar.position.y = 0.495;
+  torso.add(neck, collar);
 
-  // Tactical backpack
-  const backpack = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.32, 0.13), packMat);
-  backpack.position.set(0, 0.27, -0.17);
+  // Sculpted tactical backpack / pouch
+  const packGeo = sculptGeometry(new THREE.SphereGeometry(0.145, 8, 6), (x, y, z) => [
+    x * 0.95,
+    y * 1.15,
+    z * 0.52,
+  ]);
+  const backpack = new THREE.Mesh(packGeo, packMat);
+  backpack.position.set(0, 0.28, -0.155);
   torso.add(backpack);
 
-  // Head
+  // Head (sculpted sphere with jawline, chin, nose bridge, brow)
   const head = new THREE.Group();
   head.name = "head";
-  head.position.set(0, 0.55, 0);
+  head.position.set(0, 0.56, 0);
   torso.add(head);
 
-  const headMats = [skinMat, skinMat, hairMat, skinMat, faceMat, skinMat];
-  const skull = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.24, 0.22), headMats);
+  const cleanHeadGeo = new THREE.SphereGeometry(0.115, 14, 10);
+  cleanHeadGeo.rotateY(-Math.PI / 2);
+  sculptGeometry(cleanHeadGeo, (x, y, z) => {
+    let sx = x * 0.85;
+    const sy = y * 1.14;
+    let sz = z * 0.96;
+    if (y < -0.01 && z > 0) {
+      const jawFactor = Math.max(0.6, 1 + (y + 0.01) * 2.8);
+      sx *= jawFactor;
+      sz += 0.014 * (-y / 0.115);
+    }
+    if (z > 0.075 && Math.abs(x) < 0.026 && y > -0.038 && y < 0.032) {
+      sz += 0.024 * (1 - Math.abs(x) / 0.026);
+    }
+    return [sx, sy, sz];
+  });
+  const skull = new THREE.Mesh(cleanHeadGeo, faceMat);
   skull.position.y = 0.12;
   head.add(skull);
 
-  const hairTop = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.09, 0.24), hairMat);
-  hairTop.position.set(0, 0.22, -0.01);
-  const hairBack = new THREE.Mesh(new THREE.BoxGeometry(0.23, 0.16, 0.07), hairMat);
-  hairBack.position.set(0, 0.14, -0.11);
-  const bangL = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.06, 0.05), hairMat);
-  bangL.position.set(-0.06, 0.2, 0.11);
-  bangL.rotation.z = 0.18;
-  const bangR = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.06, 0.05), hairMat);
-  bangR.position.set(0.06, 0.2, 0.11);
-  bangR.rotation.z = -0.18;
-  head.add(hairTop, hairBack, bangL, bangR);
+  // Sculpted Leon-style parted hair strands (curved tapered bangs, not bricks)
+  const hairCapGeo = sculptGeometry(new THREE.SphereGeometry(0.12, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.56), (x, y, z) => [
+    x * 0.88,
+    y * 1.12,
+    z * 0.98,
+  ]);
+  const hairCap = new THREE.Mesh(hairCapGeo, hairMat);
+  hairCap.position.set(0, 0.13, -0.006);
+  head.add(hairCap);
 
-  // Arms
+  const bangLGeo = sculptGeometry(new THREE.ConeGeometry(0.042, 0.12, 5), (x, y, z) => [
+    x * 1.25,
+    y,
+    z * 0.45,
+  ]);
+  const bangL = new THREE.Mesh(bangLGeo, hairMat);
+  bangL.position.set(-0.045, 0.195, 0.088);
+  bangL.rotation.set(0.32, 0.25, 2.75);
+  const bangR = new THREE.Mesh(bangLGeo, hairMat);
+  bangR.position.set(0.045, 0.195, 0.088);
+  bangR.rotation.set(0.32, -0.25, -2.75);
+  head.add(bangL, bangR);
+
+  // Arms (smooth 8-sided tapered sleeves + spherical shoulder/elbow joints + sculpted hand)
   const makeArm = (side) => {
     const sx = side === "l" ? -1 : 1;
     const arm = new THREE.Group();
     arm.name = `arm_${side}`;
-    arm.position.set(sx * 0.26, 0.44, 0);
+    arm.position.set(sx * 0.245, 0.435, 0);
 
-    const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.055, 0.25, 6), jacketMat);
+    const shoulderJoint = new THREE.Mesh(new THREE.SphereGeometry(0.064, 8, 6), jacketMat);
+    arm.add(shoulderJoint);
+
+    const upperGeo = sculptGeometry(new THREE.CylinderGeometry(0.062, 0.052, 0.25, 8, 2), (x, y, z) => [
+      x,
+      y,
+      z * 0.95,
+    ]);
+    const upper = new THREE.Mesh(upperGeo, jacketMat);
     upper.position.y = -0.12;
     arm.add(upper);
 
@@ -395,18 +527,34 @@ function buildProtagonist() {
     forearm.position.set(0, -0.24, 0);
     arm.add(forearm);
 
-    const lower = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.045, 0.22, 6), jacketMat);
+    const elbowJoint = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), jacketMat);
+    forearm.add(elbowJoint);
+
+    const lowerGeo = sculptGeometry(new THREE.CylinderGeometry(0.052, 0.04, 0.22, 8, 2), (x, y, z) => [
+      x,
+      y,
+      z * 0.92,
+    ]);
+    const lower = new THREE.Mesh(lowerGeo, jacketMat);
     lower.position.y = -0.11;
     forearm.add(lower);
 
-    const glove = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.09, 0.085), bootMat);
-    glove.position.y = -0.24;
+    // Sculpted gloved hand (rounded palm + thumb)
+    const palmGeo = sculptGeometry(new THREE.SphereGeometry(0.046, 8, 6), (x, y, z) => [
+      x * 0.72,
+      y * 1.15,
+      z * 0.95,
+    ]);
+    const glove = new THREE.Mesh(palmGeo, bootMat);
+    glove.position.set(0, -0.245, 0.01);
     forearm.add(glove);
 
     if (side === "r") {
       const socket = new THREE.Group();
       socket.name = "weapon_socket";
       socket.position.set(0, -0.24, 0.05);
+      // Weapon meshes point along +Z in local space; rotate +90deg on X so barrel points along forearm (-Y) when idle and straight forward (+Z) when arm aims (-90deg X).
+      socket.rotation.x = Math.PI / 2;
       forearm.add(socket);
     }
     torso.add(arm);
@@ -416,19 +564,32 @@ function buildProtagonist() {
   makeArm("l");
   makeArm("r");
 
-  // Legs
+  // Legs (anatomical thigh + knee joint + calf bulge + real boot silhouette)
   const makeLeg = (side) => {
     const sx = side === "l" ? -1 : 1;
     const leg = new THREE.Group();
     leg.name = `leg_${side}`;
     leg.position.set(sx * 0.1, -0.04, 0);
 
-    const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.072, 0.42, 6), pantsMat);
+    const hipJoint = new THREE.Mesh(new THREE.SphereGeometry(0.082, 8, 6), pantsMat);
+    leg.add(hipJoint);
+
+    const thighGeo = sculptGeometry(new THREE.CylinderGeometry(0.085, 0.066, 0.42, 8, 3), (x, y, z) => [
+      x * 0.95,
+      y,
+      z * 1.05,
+    ]);
+    const thigh = new THREE.Mesh(thighGeo, pantsMat);
     thigh.position.y = -0.21;
     leg.add(thigh);
 
-    const kneePad = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.09, 0.05), vestMat);
-    kneePad.position.set(0, -0.4, 0.06);
+    const kneePadGeo = sculptGeometry(new THREE.SphereGeometry(0.058, 8, 6), (x, y, z) => [
+      x * 0.9,
+      y * 0.85,
+      z * 0.55,
+    ]);
+    const kneePad = new THREE.Mesh(kneePadGeo, vestMat);
+    kneePad.position.set(0, -0.405, 0.045);
     leg.add(kneePad);
 
     const shin = new THREE.Group();
@@ -436,13 +597,29 @@ function buildProtagonist() {
     shin.position.set(0, -0.42, 0);
     leg.add(shin);
 
-    const calf = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.058, 0.3, 6), pantsMat);
-    calf.position.y = -0.15;
+    const kneeJoint = new THREE.Mesh(new THREE.SphereGeometry(0.062, 8, 6), pantsMat);
+    shin.add(kneeJoint);
+
+    // Calf with muscle bulge
+    const calfGeo = sculptGeometry(new THREE.CylinderGeometry(0.065, 0.048, 0.28, 8, 3), (x, y, z) => {
+      const calfBulge = y > -0.04 && y < 0.08 && z < 0 ? 1.25 : 1.0;
+      return [x, y, z * calfBulge];
+    });
+    const calf = new THREE.Mesh(calfGeo, pantsMat);
+    calf.position.y = -0.14;
     shin.add(calf);
 
-    const boot = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.14, 0.21), bootMat);
-    boot.position.set(0, -0.35, 0.03);
-    shin.add(boot);
+    // Real boot silhouette: ankle shaft + sloped foot + rounded toe
+    const bootShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.054, 0.05, 0.14, 8), bootMat);
+    bootShaft.position.y = -0.32;
+    const bootFootGeo = sculptGeometry(new THREE.SphereGeometry(0.072, 8, 6), (x, y, z) => [
+      x * 0.82,
+      y < 0 ? y * 0.35 : y * 0.72,
+      z * 1.65,
+    ]);
+    const bootFoot = new THREE.Mesh(bootFootGeo, bootMat);
+    bootFoot.position.set(0, -0.39, 0.048);
+    shin.add(bootShaft, bootFoot);
 
     pelvis.add(leg);
   };
@@ -487,17 +664,90 @@ function buildProtagonist() {
       quatTrack("forearm_r", [0, 0.8], [[-0.25, 0, 0], [-0.25, 0, 0]]),
     ]),
 
-    // Aim (1.0s)
+    // Aim (1.0s - default / pistol)
     new THREE.AnimationClip("aim", 1.0, [
       posTrack("pelvis", [0, 0.5, 1.0], [[0, 0.87, 0], [0, 0.875, 0], [0, 0.87, 0]]),
-      quatTrack("torso", [0, 0.5, 1.0], [[0.03, 0.16, 0], [0.04, 0.16, 0], [0.03, 0.16, 0]]),
-      quatTrack("head", [0, 1.0], [[0, -0.14, 0], [0, -0.14, 0]]),
-      quatTrack("arm_r", [0, 0.5, 1.0], [[-1.48, -0.12, -0.04], [-1.5, -0.12, -0.04], [-1.48, -0.12, -0.04]]),
-      quatTrack("forearm_r", [0, 1.0], [[-0.08, 0, 0], [-0.08, 0, 0]]),
-      quatTrack("arm_l", [0, 1.0], [[-1.15, 0.42, 0.12], [-1.15, 0.42, 0.12]]),
-      quatTrack("forearm_l", [0, 1.0], [[-0.55, 0, 0], [-0.55, 0, 0]]),
+      quatTrack("torso", [0, 0.5, 1.0], [[0.02, 0.12, 0], [0.03, 0.12, 0], [0.02, 0.12, 0]]),
+      quatTrack("head", [0, 1.0], [[0, -0.1, 0], [0, -0.1, 0]]),
+      quatTrack("arm_r", [0, 0.5, 1.0], [[-1.52, -0.18, 0], [-1.54, -0.18, 0], [-1.52, -0.18, 0]]),
+      quatTrack("forearm_r", [0, 1.0], [[-0.05, 0, 0], [-0.05, 0, 0]]),
+      quatTrack("arm_l", [0, 1.0], [[-1.25, 0.52, 0], [-1.25, 0.52, 0]]),
+      quatTrack("forearm_l", [0, 1.0], [[-0.38, 0.18, 0], [-0.38, 0.18, 0]]),
       quatTrack("leg_l", [0, 1.0], [[-0.14, 0, 0.05], [-0.14, 0, 0.05]]),
       quatTrack("leg_r", [0, 1.0], [[0.16, 0, -0.05], [0.16, 0, -0.05]]),
+    ]),
+
+    // Aim Pistol (1.0s)
+    new THREE.AnimationClip("aim_pistol", 1.0, [
+      posTrack("pelvis", [0, 0.5, 1.0], [[0, 0.87, 0], [0, 0.875, 0], [0, 0.87, 0]]),
+      quatTrack("torso", [0, 0.5, 1.0], [[0.02, 0.12, 0], [0.03, 0.12, 0], [0.02, 0.12, 0]]),
+      quatTrack("head", [0, 1.0], [[0, -0.1, 0], [0, -0.1, 0]]),
+      quatTrack("arm_r", [0, 0.5, 1.0], [[-1.52, -0.18, 0], [-1.54, -0.18, 0], [-1.52, -0.18, 0]]),
+      quatTrack("forearm_r", [0, 1.0], [[-0.05, 0, 0], [-0.05, 0, 0]]),
+      quatTrack("arm_l", [0, 1.0], [[-1.25, 0.52, 0], [-1.25, 0.52, 0]]),
+      quatTrack("forearm_l", [0, 1.0], [[-0.38, 0.18, 0], [-0.38, 0.18, 0]]),
+      quatTrack("leg_l", [0, 1.0], [[-0.14, 0, 0.05], [-0.14, 0, 0.05]]),
+      quatTrack("leg_r", [0, 1.0], [[0.16, 0, -0.05], [0.16, 0, -0.05]]),
+    ]),
+
+    // Idle Shotgun (2.4s - two-handed low ready across waist)
+    new THREE.AnimationClip("idle_shotgun", 2.4, [
+      posTrack("pelvis", [0, 1.2, 2.4], [[0, 0.88, 0], [0, 0.892, 0], [0, 0.88, 0]]),
+      quatTrack("torso", [0, 1.2, 2.4], [[0.02, 0.15, 0], [0.0, 0.17, 0], [0.02, 0.15, 0]]),
+      quatTrack("head", [0, 1.2, 2.4], [[0, -0.12, 0], [0.03, -0.06, 0], [0, -0.12, 0]]),
+      quatTrack("arm_r", [0, 1.2, 2.4], [[-0.35, -0.12, -0.12], [-0.38, -0.12, -0.12], [-0.35, -0.12, -0.12]]),
+      quatTrack("forearm_r", [0, 1.2, 2.4], [[-0.82, 0.25, 0], [-0.78, 0.25, 0], [-0.82, 0.25, 0]]),
+      quatTrack("arm_l", [0, 1.2, 2.4], [[-0.78, 0.62, 0.08], [-0.82, 0.62, 0.08], [-0.78, 0.62, 0.08]]),
+      quatTrack("forearm_l", [0, 1.2, 2.4], [[-0.55, 0.1, 0], [-0.52, 0.1, 0], [-0.55, 0.1, 0]]),
+    ]),
+
+    // Walk Shotgun (0.8s - two-handed cradle while moving)
+    new THREE.AnimationClip("walk_shotgun", 0.8, [
+      posTrack("pelvis", [0, 0.2, 0.4, 0.6, 0.8], [
+        [0, 0.88, 0], [0, 0.905, 0], [0, 0.88, 0], [0, 0.905, 0], [0, 0.88, 0],
+      ]),
+      quatTrack("torso", [0, 0.4, 0.8], [[0.06, 0.18, 0], [0.08, 0.22, 0], [0.06, 0.18, 0]]),
+      quatTrack("head", [0, 0.8], [[0, -0.16, 0], [0, -0.16, 0]]),
+      quatTrack("leg_l", [0, 0.2, 0.4, 0.6, 0.8], [
+        [-0.42, 0, 0], [0, 0, 0], [0.4, 0, 0], [0.1, 0, 0], [-0.42, 0, 0],
+      ]),
+      quatTrack("shin_l", [0, 0.2, 0.4, 0.6, 0.8], [
+        [0.15, 0, 0], [0.05, 0, 0], [0.35, 0, 0], [0.55, 0, 0], [0.15, 0, 0],
+      ]),
+      quatTrack("leg_r", [0, 0.2, 0.4, 0.6, 0.8], [
+        [0.4, 0, 0], [0.1, 0, 0], [-0.42, 0, 0], [0, 0, 0], [0.4, 0, 0],
+      ]),
+      quatTrack("shin_r", [0, 0.2, 0.4, 0.6, 0.8], [
+        [0.35, 0, 0], [0.55, 0, 0], [0.15, 0, 0], [0.05, 0, 0], [0.35, 0, 0],
+      ]),
+      quatTrack("arm_r", [0, 0.4, 0.8], [[-0.4, -0.12, -0.12], [-0.45, -0.12, -0.12], [-0.4, -0.12, -0.12]]),
+      quatTrack("forearm_r", [0, 0.8], [[-0.8, 0.25, 0], [-0.8, 0.25, 0]]),
+      quatTrack("arm_l", [0, 0.4, 0.8], [[-0.82, 0.62, 0.08], [-0.86, 0.62, 0.08], [-0.82, 0.62, 0.08]]),
+      quatTrack("forearm_l", [0, 0.8], [[-0.55, 0.1, 0], [-0.55, 0.1, 0]]),
+    ]),
+
+    // Aim Shotgun (1.0s - shoulder-braced two-handed pump stance)
+    new THREE.AnimationClip("aim_shotgun", 1.0, [
+      posTrack("pelvis", [0, 0.5, 1.0], [[0, 0.86, 0], [0, 0.865, 0], [0, 0.86, 0]]),
+      quatTrack("torso", [0, 0.5, 1.0], [[0.04, 0.28, 0], [0.05, 0.28, 0], [0.04, 0.28, 0]]),
+      quatTrack("head", [0, 1.0], [[0.02, -0.24, 0], [0.02, -0.24, 0]]),
+      quatTrack("arm_r", [0, 0.5, 1.0], [[-0.95, -0.28, -0.12], [-0.97, -0.28, -0.12], [-0.95, -0.28, -0.12]]),
+      quatTrack("forearm_r", [0, 1.0], [[-0.62, 0.0, 0], [-0.62, 0.0, 0]]),
+      quatTrack("arm_l", [0, 0.5, 1.0], [[-1.32, 0.58, 0.06], [-1.34, 0.58, 0.06], [-1.32, 0.58, 0.06]]),
+      quatTrack("forearm_l", [0, 1.0], [[-0.25, 0.08, 0], [-0.25, 0.08, 0]]),
+      quatTrack("leg_l", [0, 1.0], [[-0.2, 0, 0.06], [-0.2, 0, 0.06]]),
+      quatTrack("leg_r", [0, 1.0], [[0.22, 0, -0.06], [0.22, 0, -0.06]]),
+    ]),
+
+    // Aim Knife (0.8s - close-quarters slash guard)
+    new THREE.AnimationClip("aim_knife", 0.8, [
+      posTrack("pelvis", [0, 0.4, 0.8], [[0, 0.86, 0], [0, 0.87, 0], [0, 0.86, 0]]),
+      quatTrack("torso", [0, 0.4, 0.8], [[0.06, 0.2, 0], [0.08, 0.22, 0], [0.06, 0.2, 0]]),
+      quatTrack("head", [0, 0.8], [[0, -0.18, 0], [0, -0.18, 0]]),
+      quatTrack("arm_r", [0, 0.4, 0.8], [[-0.85, -0.1, -0.18], [-0.95, -0.1, -0.18], [-0.85, -0.1, -0.18]]),
+      quatTrack("forearm_r", [0, 0.8], [[-0.72, 0.15, 0], [-0.72, 0.15, 0]]),
+      quatTrack("arm_l", [0, 0.8], [[0.22, 0, 0.22], [0.22, 0, 0.22]]),
+      quatTrack("forearm_l", [0, 0.8], [[-0.5, 0, 0], [-0.5, 0, 0]]),
     ]),
 
     // Stagger (0.45s)
@@ -702,6 +952,253 @@ function buildInfectedWalker() {
 }
 
 // ---------------------------------------------------------------------------
+// 3. Build PS1 Prop GLBs (office_chair, dead_tree, statue_bust)
+// ---------------------------------------------------------------------------
+function buildOfficeChair() {
+  const root = new THREE.Group();
+  root.name = "office_chair_root";
+  const metalMat = new THREE.MeshStandardMaterial({ color: 0x22262c, roughness: 0.5, metalness: 0.4 });
+  const fabricMat = new THREE.MeshStandardMaterial({ color: 0x2b323c, roughness: 0.9 });
+  const wheelMat = new THREE.MeshStandardMaterial({ color: 0x121418, roughness: 0.8 });
+
+  // 5-star caster base
+  for (let i = 0; i < 5; i++) {
+    const angle = (i / 5) * Math.PI * 2;
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.03, 0.26), metalMat);
+    arm.position.set(Math.sin(angle) * 0.13, 0.05, Math.cos(angle) * 0.13);
+    arm.rotation.y = angle;
+    const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.025, 6), wheelMat);
+    wheel.rotation.z = Math.PI / 2;
+    wheel.position.set(Math.sin(angle) * 0.24, 0.025, Math.cos(angle) * 0.24);
+    root.add(arm, wheel);
+  }
+
+  // Gas lift cylinder
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.032, 0.38, 6), metalMat);
+  stem.position.y = 0.25;
+  root.add(stem);
+
+  // Padded seat
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.07, 0.42), fabricMat);
+  seat.position.y = 0.46;
+  root.add(seat);
+
+  // Armrests
+  for (const sx of [-1, 1]) {
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.18, 0.04), metalMat);
+    post.position.set(sx * 0.22, 0.56, 0.0);
+    const pad = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.03, 0.24), wheelMat);
+    pad.position.set(sx * 0.22, 0.65, 0.02);
+    root.add(post, pad);
+  }
+
+  // Backrest spine + cushion
+  const spine = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.36, 0.03), metalMat);
+  spine.position.set(0, 0.62, -0.21);
+  spine.rotation.x = -0.14;
+  const back = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.06), fabricMat);
+  back.position.set(0, 0.74, -0.2);
+  back.rotation.x = -0.14;
+  root.add(spine, back);
+
+  return { scene: root, animations: [] };
+}
+
+function buildDeadTree() {
+  const root = new THREE.Group();
+  root.name = "dead_tree_root";
+  const barkMat = new THREE.MeshStandardMaterial({ color: 0x26201c, roughness: 0.95 });
+  const twigMat = new THREE.MeshStandardMaterial({ color: 0x1e241c, roughness: 0.9 });
+
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.26, 2.2, 6), barkMat);
+  trunk.position.y = 1.1;
+  trunk.rotation.z = 0.04;
+  root.add(trunk);
+
+  const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.14, 1.5, 6), barkMat);
+  upper.position.set(0.12, 2.75, 0.05);
+  upper.rotation.z = -0.16;
+  root.add(upper);
+
+  const branches = [
+    { pos: [-0.35, 2.2, 0.1], rot: [0.2, 0, 0.75], len: 1.1 },
+    { pos: [0.42, 2.55, -0.15], rot: [-0.25, 0.3, -0.8], len: 1.05 },
+    { pos: [0.05, 3.1, 0.32], rot: [0.7, 0, 0.1], len: 0.9 },
+    { pos: [-0.25, 3.0, -0.28], rot: [-0.6, 0, 0.45], len: 0.85 },
+  ];
+  for (const b of branches) {
+    const br = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.065, b.len, 5), barkMat);
+    br.position.set(b.pos[0], b.pos[1], b.pos[2]);
+    br.rotation.set(b.rot[0], b.rot[1], b.rot[2]);
+    root.add(br);
+
+    const foliage = new THREE.Mesh(new THREE.DodecahedronGeometry(0.32, 0), twigMat);
+    foliage.scale.set(1.2, 0.7, 1.2);
+    foliage.position.set(b.pos[0] * 1.45, b.pos[1] + 0.25, b.pos[2] * 1.45);
+    root.add(foliage);
+  }
+
+  return { scene: root, animations: [] };
+}
+
+function decodePngToDataTexture(pngPath) {
+  const buf = fs.readFileSync(pngPath);
+  let offset = 8;
+  let width = 0;
+  let height = 0;
+  let colorType = 2;
+  const idatChunks = [];
+  while (offset < buf.length) {
+    const len = buf.readUInt32BE(offset);
+    const type = buf.toString("ascii", offset + 4, offset + 8);
+    const data = buf.subarray(offset + 8, offset + 8 + len);
+    if (type === "IHDR") {
+      width = data.readUInt32BE(0);
+      height = data.readUInt32BE(4);
+      colorType = data[9];
+    } else if (type === "IDAT") {
+      idatChunks.push(data);
+    } else if (type === "IEND") {
+      break;
+    }
+    offset += 12 + len;
+  }
+  const bpp = colorType === 6 ? 4 : 3;
+  const raw = zlib.inflateSync(Buffer.concat(idatChunks));
+  const stride = width * bpp;
+  const rgba = new Uint8Array(width * height * 4);
+  const paeth = (a, b, c) => {
+    const p = a + b - c;
+    const pa = Math.abs(p - a);
+    const pb = Math.abs(p - b);
+    const pc = Math.abs(p - c);
+    return pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+  };
+  const recon = new Uint8Array(height * stride);
+  for (let y = 0; y < height; y++) {
+    const filter = raw[y * (stride + 1)];
+    const rowIn = y * (stride + 1) + 1;
+    const rowOut = y * stride;
+    for (let x = 0; x < stride; x++) {
+      const val = raw[rowIn + x];
+      const a = x >= bpp ? recon[rowOut + x - bpp] : 0;
+      const b = y > 0 ? recon[rowOut - stride + x] : 0;
+      const c = y > 0 && x >= bpp ? recon[rowOut - stride + x - bpp] : 0;
+      let out = val;
+      if (filter === 1) out = (val + a) & 0xff;
+      else if (filter === 2) out = (val + b) & 0xff;
+      else if (filter === 3) out = (val + ((a + b) >> 1)) & 0xff;
+      else if (filter === 4) out = (val + paeth(a, b, c)) & 0xff;
+      recon[rowOut + x] = out;
+    }
+    for (let px = 0; px < width; px++) {
+      const sIdx = rowOut + px * bpp;
+      const dIdx = (y * width + px) * 4;
+      rgba[dIdx] = recon[sIdx];
+      rgba[dIdx + 1] = recon[sIdx + 1];
+      rgba[dIdx + 2] = recon[sIdx + 2];
+      rgba[dIdx + 3] = bpp === 4 ? recon[sIdx + 3] : 255;
+    }
+  }
+  const tex = new THREE.DataTexture(rgba, width, height, THREE.RGBAFormat);
+  tex.magFilter = THREE.NearestFilter;
+  tex.minFilter = THREE.NearestFilter;
+  tex.generateMipmaps = false;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.flipY = false;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function buildVendingMachine() {
+  const root = new THREE.Group();
+  root.name = "vending_machine_root";
+
+  const frontTexPath = path.resolve("public/models/minigames/textures/vending_front_ps1.png");
+  const frontTex = decodePngToDataTexture(frontTexPath);
+
+  // Side/back weathered burgundy metal with subtle baked AO at bottom
+  const sideC = createPixelCanvas(64, 64);
+  sideC.fillRect(0, 0, 64, 64, 0x522020);
+  sideC.fillRect(0, 0, 64, 6, 0x3c1818);
+  sideC.fillRect(0, 52, 64, 12, 0x2c1212);
+  sideC.fillRect(6, 44, 52, 4, 0x381616);
+  sideC.noise(10, 555);
+  const sideTex = sideC.toTexture();
+
+  const bodyMat = new THREE.MeshStandardMaterial({
+    map: sideTex,
+    roughness: 0.92,
+    metalness: 0.05,
+  });
+  const frontMat = new THREE.MeshStandardMaterial({
+    map: frontTex,
+    roughness: 0.9,
+    metalness: 0.04,
+  });
+  const darkMetal = new THREE.MeshStandardMaterial({
+    color: 0x1e1c1e,
+    roughness: 0.88,
+    metalness: 0.12,
+  });
+
+  // 4 leveling feet (y = 0..0.04)
+  for (const sx of [-0.46, 0.46]) {
+    for (const sz of [-0.32, 0.32]) {
+      const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.04, 0.04, 6), darkMetal);
+      foot.position.set(sx, 0.02, sz);
+      root.add(foot);
+    }
+  }
+
+  // Main cabinet body (1.10 x 1.96 x 0.80)
+  const cabinet = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.96, 0.8), bodyMat);
+  cabinet.position.y = 1.02;
+  root.add(cabinet);
+
+  // Outer door bezel trim (gives real 3D silhouette from side angles)
+  const trimTop = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.05, 0.04), darkMetal);
+  trimTop.position.set(0, 1.985, 0.405);
+  const trimBot = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.05, 0.04), darkMetal);
+  trimBot.position.set(0, 0.055, 0.405);
+  root.add(trimTop, trimBot);
+
+  // Photo-textured front panel (mapped directly onto 128x128 RGB555 Bayer PNG)
+  const frontPanel = new THREE.Mesh(new THREE.PlaneGeometry(1.08, 1.92), frontMat);
+  frontPanel.position.set(0, 1.02, 0.404);
+  root.add(frontPanel);
+
+  // Subtle 3D recess frame around pickup chute at bottom-center
+  const chuteLip = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.035, 0.04), darkMetal);
+  chuteLip.position.set(-0.04, 0.32, 0.415);
+  root.add(chuteLip);
+
+  return { scene: root, animations: [] };
+}
+
+function buildStatueBust() {
+  const root = new THREE.Group();
+  root.name = "statue_bust_root";
+  const stoneMat = new THREE.MeshStandardMaterial({ color: 0x7c807c, roughness: 0.9 });
+  const darkStone = new THREE.MeshStandardMaterial({ color: 0x545854, roughness: 0.95 });
+
+  const plinth = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.22, 0.68), darkStone);
+  plinth.position.y = 0.11;
+  const col = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 0.95, 8), stoneMat);
+  col.position.y = 0.695;
+  const cap = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.12, 0.56), darkStone);
+  cap.position.y = 1.23;
+  const bustTorso = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.14, 0.38, 6), stoneMat);
+  bustTorso.scale.set(1.1, 1, 0.7);
+  bustTorso.position.y = 1.48;
+  const bustHead = new THREE.Mesh(new THREE.DodecahedronGeometry(0.14, 0), stoneMat);
+  bustHead.position.y = 1.78;
+  root.add(plinth, col, cap, bustTorso, bustHead);
+
+  return { scene: root, animations: [] };
+}
+
+// ---------------------------------------------------------------------------
 // Export Helper
 // ---------------------------------------------------------------------------
 async function exportGlb(scene, animations, outPath) {
@@ -728,6 +1225,18 @@ async function main() {
 
   const walker = buildInfectedWalker();
   await exportGlb(walker.scene, walker.animations, path.join(outDir, "infected_walker.glb"));
+
+  const chair = buildOfficeChair();
+  await exportGlb(chair.scene, chair.animations, path.join(outDir, "props/office_chair.glb"));
+
+  const tree = buildDeadTree();
+  await exportGlb(tree.scene, tree.animations, path.join(outDir, "props/dead_tree.glb"));
+
+  const statue = buildStatueBust();
+  await exportGlb(statue.scene, statue.animations, path.join(outDir, "props/statue_bust.glb"));
+
+  const vending = buildVendingMachine();
+  await exportGlb(vending.scene, vending.animations, path.join(outDir, "props/vending_machine.glb"));
 }
 
 main().catch((err) => {

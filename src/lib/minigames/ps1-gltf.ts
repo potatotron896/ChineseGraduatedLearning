@@ -129,9 +129,10 @@ export async function loadPs1GltfAsset(url: string, targetLength: number): Promi
   return cloned;
 }
 
-export function playGltfClip(inst: GltfCharacterInstance, name: string): void {
+export function playGltfClip(inst: GltfCharacterInstance, name: string, fallbackName?: string): void {
   if (!inst.mixer) return;
-  const key = name.toLowerCase();
+  const primary = name.toLowerCase();
+  const key = inst.actions[primary] ? primary : fallbackName?.toLowerCase() ?? primary;
   if (inst.activeAction === key) return;
   const next = inst.actions[key];
   if (!next) return;

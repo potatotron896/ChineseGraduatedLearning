@@ -209,6 +209,7 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
     groanTimer: 4.0,
     stepTimer: 0,
     walkCycle: 0,
+    isMoving: false,
     elapsedSeconds: 0,
     hintsUsed: 0,
     deaths: 0,
@@ -603,13 +604,49 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
       const southWall = new THREE.Mesh(new THREE.PlaneGeometry(w, h), wallNS);
       southWall.position.set(0, h / 2, d / 2);
       southWall.rotation.y = Math.PI;
-      const westWall = new THREE.Mesh(new THREE.PlaneGeometry(d, h), wallEW);
-      westWall.position.set(-w / 2, h / 2, 0);
-      westWall.rotation.y = Math.PI / 2;
+      if (room.weather === "rain" && d >= 4) {
+        // Real window cutout on west wall (-w/2, z=-0.4, width=2.2, y=1.1..2.5)
+        const winZ = -0.4;
+        const winW = 2.2;
+        const winBot = 1.1;
+        const winTop = 2.5;
+        const leftZMin = -d / 2;
+        const leftZMax = winZ - winW / 2;
+        const rightZMin = winZ + winW / 2;
+        const rightZMax = d / 2;
+
+        if (leftZMax > leftZMin) {
+          const wLeft = new THREE.Mesh(new THREE.PlaneGeometry(leftZMax - leftZMin, h), wallEW);
+          wLeft.position.set(-w / 2, h / 2, (leftZMin + leftZMax) / 2);
+          wLeft.rotation.y = Math.PI / 2;
+          roomGroup.add(wLeft);
+        }
+        if (rightZMax > rightZMin) {
+          const wRight = new THREE.Mesh(new THREE.PlaneGeometry(rightZMax - rightZMin, h), wallEW);
+          wRight.position.set(-w / 2, h / 2, (rightZMin + rightZMax) / 2);
+          wRight.rotation.y = Math.PI / 2;
+          roomGroup.add(wRight);
+        }
+        const wBelow = new THREE.Mesh(new THREE.PlaneGeometry(winW, winBot), wallEW);
+        wBelow.position.set(-w / 2, winBot / 2, winZ);
+        wBelow.rotation.y = Math.PI / 2;
+        roomGroup.add(wBelow);
+        if (h > winTop) {
+          const wAbove = new THREE.Mesh(new THREE.PlaneGeometry(winW, h - winTop), wallEW);
+          wAbove.position.set(-w / 2, winTop + (h - winTop) / 2, winZ);
+          wAbove.rotation.y = Math.PI / 2;
+          roomGroup.add(wAbove);
+        }
+      } else {
+        const westWall = new THREE.Mesh(new THREE.PlaneGeometry(d, h), wallEW);
+        westWall.position.set(-w / 2, h / 2, 0);
+        westWall.rotation.y = Math.PI / 2;
+        roomGroup.add(westWall);
+      }
       const eastWall = new THREE.Mesh(new THREE.PlaneGeometry(d, h), wallEW);
       eastWall.position.set(w / 2, h / 2, 0);
       eastWall.rotation.y = -Math.PI / 2;
-      roomGroup.add(northWall, southWall, westWall, eastWall);
+      roomGroup.add(northWall, southWall, eastWall);
 
       // Props & Atmospheric Room Details (pillars, baseboards, pipes, puddles, rain windows, dust)
       roomGroup.add(createRoomAtmosphereDetails(room));
@@ -1320,15 +1357,20 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
           }
 
           const next = resolveCollision(room, s.playerX + vx * dt, s.playerZ + vz * dt, 0.32);
+          const movedDist = Math.hypot(next.x - s.playerX, next.z - s.playerZ);
           s.playerX = next.x;
           s.playerZ = next.z;
-          s.walkCycle += dt * (snap.run ? 11 : 7);
-          s.stepTimer -= dt;
-          if (s.stepTimer <= 0) {
-            audio.playSfx("step");
-            s.stepTimer = snap.run ? 0.28 : 0.42;
+          s.isMoving = movedDist > 0.0005;
+          if (s.isMoving) {
+            s.walkCycle += dt * (snap.run ? 11 : 7);
+            s.stepTimer -= dt;
+            if (s.stepTimer <= 0) {
+              audio.playSfx("step");
+              s.stepTimer = snap.run ? 0.28 : 0.42;
+            }
           }
         } else {
+          s.isMoving = false;
           s.holdingMoveAcrossCut = false;
         }
 
@@ -1515,21 +1557,28 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
       playerRig.root.rotation.y = s.playerYaw;
       if (playerRig.gltfInstance?.mixer) {
         playerRig.gltfInstance.mixer.update(dt);
+        const baseState = s.isAiming ? "aim" : s.isMoving ? "walk" : "idle";
         playGltfClip(
           playerRig.gltfInstance,
-          s.isAiming ? "aim" : Math.abs(s.walkCycle) > 0.01 ? "walk" : "idle"
+          `${baseState}_${s.equippedWeapon}`,
+          baseState
         );
       }
       if (s.isAiming) {
         playerRig.armR.rotation.x = -Math.PI / 2;
         playerRig.legL.rotation.x = 0;
         playerRig.legR.rotation.x = 0;
-      } else {
+      } else if (s.isMoving) {
         const swing = Math.sin(s.walkCycle) * 0.5;
         playerRig.legL.rotation.x = swing;
         playerRig.legR.rotation.x = -swing;
         playerRig.armL.rotation.x = -swing * 0.6;
         playerRig.armR.rotation.x = swing * 0.6;
+      } else {
+        playerRig.legL.rotation.x = 0;
+        playerRig.legR.rotation.x = 0;
+        playerRig.armL.rotation.x = 0;
+        playerRig.armR.rotation.x = 0;
       }
 
       if (playerRig.muzzleFlash) {

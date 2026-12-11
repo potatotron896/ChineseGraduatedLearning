@@ -51,20 +51,24 @@ Referência visual de textura procedural: [../assets/ps1-texture-sample.png](../
 
 ---
 
-## 4. Ambientação Anos 90 e Props Compostos Reutilizáveis
+## 4. Ambientação Anos 90, Realismo Low-Poly e Props Compostos
 
-Todos os episódios compartilham a **estética dos anos 90**: monitores CRT, teclados bege, fitas cassete, rádios analógicos, telefones com fio, luminárias de mesa e iluminação fluorescente. Isso unifica a biblioteca de assets e justifica naturalmente a leitura de placas e papéis físicos.
+Todos os episódios compartilham a **estética dos anos 90**: monitores CRT afunilados, teclados bege, rádios analógicos, telefones com fio, luminárias de mesa, lambris de madeira e iluminação fluorescente. Isso unifica a biblioteca de assets e justifica naturalmente a leitura de placas e papéis físicos.
 
-- **Paredes, piso e teto:** gerados automaticamente a partir de `room.size` + `room.theme` (`police_station`, `old_apartment`, `hospital`, `bookstore`), com pilares de canto, rodapés, tubulação no teto e detalhes atmosféricos.
-- **Props compostos (`room.props`):** cada `preset` instancia um conjunto rico dentro da **mesma AABB única de colisão** (mantendo a validação do `check-minigame` simples):
-  - `desk` / `monitor_desk`: tampo, pés, monitor CRT com tela fosforescente, teclado, pilha de papéis e luminária.
-  - `radio_table`: mesa com rádio analógico, botões e LED de status.
-  - `shelf` / `cabinet`: estante/armário com prateleiras, pastas, livros ou caixas empilhadas.
-  - `locker`: armário metálico com frestas de ventilação e puxadores.
-  - `server_rack`: rack anos 90 com módulos horizontais e LEDs piscantes.
-  - `vending_machine`: máquina de refrigerante iluminada com visor e saída inferior.
-  - `poster_board`: mural de cortiça com avisos/fotos presos na parede.
-  - `crate`, `generator`, `counter`, `pillar`, `chair_fallen`: volumes de apoio e cobertura.
+### Técnicas de Realismo Leve (Estilo MGS1 / RE2 / Silent Hill)
+Para criar cenários densos e realistas mantendo `≤ 8.000` triângulos e `≤ 60` draw calls por sala:
+- **Photo-Texturing PS1 (`64×64` / `128×128` / `256×256`):** 80% do realismo vem da textura, não da malha. Use fotos reais (ou imagens geradas em *orthographic front view, flat lighting*) com **Sharpen → Resize → Quantização 15-bit RGB555 + Dithering Bayer sutil**, aplicadas em malhas simples com `Closest`/`NearestFilter`, **sem Normal Map** e com **Roughness alto**.
+- **Texturas arquitetônicas ricas:** paredes com lambris inferiores, frisos divisórios, umidade perto do rodapé e rejunte/desgaste; pisos com ladrilho/madeira e tapete/brasão central em salas amplas.
+- **Sombras de contato & Ambient Occlusion (AO):** usar *Vertex Colors* ou planos de sombra de contato embaixo dos móveis (`2` triângulos) e escurecimento nos cantos/rodapés para que nenhum objeto pareça "flutuando".
+- **Props sem blocos maciços:** a colisão continua sendo a AABB única do `RoomProp`, mas o visual deve ter **vãos reais** (pernas de mesa, prateleiras abertas, cadeiras encaixadas, pilares com base/fuste octogonal/capitel, geradores com tanque cilíndrico). Para props e personagens detalhados, siga a skill **`create-ps1-assets`**.
+- **Wall Dressing & Assimetria:** preencher trechos livres de parede/chão por tema (`police_station`, `hospital`, `bookstore`, `old_apartment`) com quadros emoldurados, extintores, canos, dutos, papéis espalhados e manchas.
+- **Exterior visível pelas janelas (`weather: "rain"`):** abrir recorte real na parede da janela com moldura, travessas, vidro translúcido e **diorama externo noturno** (árvores `dead_tree.glb`, silhuetas de prédios com janelas acesas, poste de rua e chuva).
+
+- **Props compostos (`room.props`):**
+  - `desk` / `monitor_desk`: tampo fino, 4 pernas, gaveteiro, CRT afunilado, teclado, caneca, luminária e cadeira `.glb`.
+  - `radio_table`: mesa aberta com rádio analógico, dial, antena e LED de status.
+  - `shelf` / `cabinet`: estante aberta com 4 prateleiras e livros inclinados / armário com gavetas e puxadores.
+  - `locker`, `server_rack`, `vending_machine`, `poster_board`, `crate`, `generator`, `counter`, `pillar`, `chair_fallen`.
 - **Portas:** moldura + folha + maçaneta + placa opcional em cima/ao lado. Ao interagir, dispara a **transição clássica de porta** (tela preta curta `~0.8 s` + som de maçaneta/dobradiça + troca de sala).
 
 ---

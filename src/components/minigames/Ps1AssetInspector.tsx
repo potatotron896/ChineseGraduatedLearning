@@ -56,6 +56,38 @@ const BUILTIN_GLBS: GlbEntry[] = [
     targetHeight: 1.72,
     fallbackKind: "zombie",
   },
+  {
+    id: "office_chair",
+    label: "Prop GLB: Cadeira de Escritório",
+    subtitle: "props/office_chair.glb · 0.92 m",
+    url: "/models/minigames/props/office_chair.glb",
+    targetHeight: 0.92,
+    fallbackKind: "player",
+  },
+  {
+    id: "dead_tree",
+    label: "Prop GLB: Árvore Externa",
+    subtitle: "props/dead_tree.glb · 3.4 m",
+    url: "/models/minigames/props/dead_tree.glb",
+    targetHeight: 3.4,
+    fallbackKind: "player",
+  },
+  {
+    id: "statue_bust",
+    label: "Prop GLB: Estátua / Busto R.P.D.",
+    subtitle: "props/statue_bust.glb · 1.9 m",
+    url: "/models/minigames/props/statue_bust.glb",
+    targetHeight: 1.9,
+    fallbackKind: "player",
+  },
+  {
+    id: "vending_machine_glb",
+    label: "Prop GLB: Máquina de Refrigerante (Photo-Textured)",
+    subtitle: "props/vending_machine.glb · 2.0 m · 128×128 RGB555",
+    url: "/models/minigames/props/vending_machine.glb",
+    targetHeight: 2.0,
+    fallbackKind: "player",
+  },
 ];
 
 interface PropCatalogItem {
@@ -609,6 +641,14 @@ export function Ps1AssetInspector() {
     t.gltfInst.weaponSocket.clear();
     if (socketWeapon !== "none") {
       t.gltfInst.weaponSocket.add(createWeaponMesh(socketWeapon));
+      // Auto-preview weapon-specific clip if available (e.g. aim_shotgun, idle_shotgun)
+      const base = activeClip.split("_")[0] || "idle";
+      const candidate = `${base}_${socketWeapon}`;
+      if (t.gltfInst.actions[candidate]) {
+        setActiveClip(candidate);
+      } else if (t.gltfInst.actions[base]) {
+        setActiveClip(base);
+      }
     }
   }, [socketWeapon, tab]);
 

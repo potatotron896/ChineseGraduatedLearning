@@ -66,25 +66,47 @@ export function getSurfaceTexture(
       let b = 82;
 
       if (kind === "wall") {
-        const damp = y > 48 ? -20 : 0;
-        const stripe = y >= 50 && y <= 53;
+        const damp = y > 54 ? -18 : 0;
+        const molding = y >= 41 && y <= 43;
+        const lowerPanel = y > 43;
+        const panelSeam = lowerPanel && x % 16 === 0;
         if (theme === "police_station") {
-          r = (stripe ? 56 : 86) + n + damp;
-          g = (stripe ? 64 : 92) + n + damp;
-          b = (stripe ? 76 : 96) + n + damp;
+          if (molding) {
+            r = 52 + n;
+            g = 42 + n;
+            b = 34 + n;
+          } else if (lowerPanel) {
+            r = (panelSeam ? 42 : 66) + n + damp;
+            g = (panelSeam ? 34 : 52) + n + damp;
+            b = (panelSeam ? 28 : 42) + n + damp;
+          } else {
+            r = 90 + n;
+            g = 96 + n;
+            b = 98 + n;
+          }
         } else if (theme === "hospital") {
           const grout = x % 16 === 0 || y % 16 === 0;
           r = (grout ? 44 : 118) + n + damp;
           g = (grout ? 52 : 128) + n + damp;
           b = (grout ? 48 : 116) + n + damp;
         } else if (theme === "bookstore") {
-          r = 104 + n + damp;
-          g = 84 + n + damp;
-          b = 64 + n + damp;
+          if (molding) {
+            r = 68 + n;
+            g = 48 + n;
+            b = 30 + n;
+          } else if (lowerPanel) {
+            r = (panelSeam ? 54 : 84) + n + damp;
+            g = (panelSeam ? 38 : 60) + n + damp;
+            b = (panelSeam ? 24 : 40) + n + damp;
+          } else {
+            r = 108 + n;
+            g = 88 + n;
+            b = 68 + n;
+          }
         } else {
-          r = 92 + n + damp;
-          g = 90 + n + damp;
-          b = 82 + n + damp;
+          r = (molding ? 58 : 92) + n + damp;
+          g = (molding ? 54 : 90) + n + damp;
+          b = (molding ? 48 : 82) + n + damp;
         }
       } else if (kind === "floor") {
         const tile = (Math.floor(x / 16) + Math.floor(y / 16)) % 2 === 0;
@@ -145,6 +167,52 @@ export function getSurfaceTexture(
 
   ctx.putImageData(img, 0, 0);
   const tex = makeCanvasTexture(canvas, repeatX, repeatY, false);
+  textureCache.set(key, tex);
+  return tex;
+}
+
+/**
+ * 64x64 ornate PS1 floor rug / emblem texture.
+ */
+export function getCenterRugTexture(theme: RoomTheme): THREE.CanvasTexture {
+  const key = `rug:${theme}`;
+  const cached = textureCache.get(key);
+  if (cached) return cached;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 64;
+  canvas.height = 64;
+  const ctx = canvas.getContext("2d")!;
+
+  const baseColor =
+    theme === "police_station" ? "#263650" : theme === "bookstore" ? "#5a2222" : "#38342e";
+  const borderColor =
+    theme === "police_station" ? "#b89644" : theme === "bookstore" ? "#c8a050" : "#787060";
+
+  ctx.fillStyle = baseColor;
+  ctx.fillRect(0, 0, 64, 64);
+
+  ctx.strokeStyle = borderColor;
+  ctx.lineWidth = 3;
+  ctx.strokeRect(3, 3, 58, 58);
+  ctx.lineWidth = 1;
+  ctx.strokeRect(8, 8, 48, 48);
+
+  ctx.fillStyle = borderColor;
+  ctx.beginPath();
+  ctx.moveTo(32, 16);
+  ctx.lineTo(48, 32);
+  ctx.lineTo(32, 48);
+  ctx.lineTo(16, 32);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = baseColor;
+  ctx.beginPath();
+  ctx.arc(32, 32, 8, 0, Math.PI * 2);
+  ctx.fill();
+
+  const tex = makeCanvasTexture(canvas, 1, 1);
   textureCache.set(key, tex);
   return tex;
 }

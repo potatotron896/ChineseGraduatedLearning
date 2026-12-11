@@ -116,7 +116,7 @@ Referências oficiais (leia antes de projetar ou codar):
 ## Etapa 8: Arte procedural (sem Blender)
 
 - Texturas procedurais em `<canvas>` com 3 faixas de resolução: `64×64` para materiais sem texto, `128×128` para detalhes médios e **`256×128` / `256×256`** para placas e painéis com caracteres (garantindo legibilidade de Hanzi denso). Placas e bilhetes também abrem em close-up HTML/DOM ao interagir.
-- Salas e móveis: `BoxGeometry`/`CylinderGeometry` amarrados às caixas de colisão.
+- Salas e móveis: props compostos com vãos reais (sem blocos maciços) amarrados às caixas de colisão + sombras de contato e diorama externo atrás das janelas. Para criar/refinar props ou `.glb`, use a skill `create-ps1-assets` e valide no `/jogos/inspetor`.
 - Jogador e inimigos: bonecos low-poly articulados (grupos hierárquicos) animados por código (andar, mirar, recuar, cair).
 - Render em baixa resolução (≈`480×270`) com `image-rendering: pixelated`, neblina curta e granulado.
 - Catálogos aceitam `modelUrl?: string` para `.glb` futuro, sem mudar o gameloop.
