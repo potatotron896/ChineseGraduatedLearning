@@ -41,3 +41,12 @@ Nunca use `个` quando existe um classificador específico de HSK 1–3:
 
 O `pinyinText` de cada frase e o `pinyin` do token devem refletir a leitura contextual correta. Use `override` no token quando o léxico tiver outra leitura (ver `tokens-and-etymology.md`).
 
+## 6. Proibição de compostos inventados e termos vagos ("gambiarras de HSK")
+Nunca crie palavras ou expressões juntando hanzi de HSK 1–2 ao pé da letra para driblar o limite de vocabulário do `check-story.mjs`:
+- ❌ `*电房间` / `*电脑房间` → ✅ `电脑房` / `房间`
+- ❌ `*大电` / `*总电键` / `*高电危险` → termos técnicos inexistentes ou errados em chinês (`高压危险`, `总开关`). Se a palavra real for acima do degrau, **mude a cena** (ou use `@theme` dentro do limite de 3%).
+- ❌ `*小地方` / `*黑地方` para peças ou componentes, `*蓝东西` / `*修电脑的东西` para objetos já nomeados (`蓝卡`, `工具`).
+- ❌ `*大工作` (`重要的工作` / `大事`), `*黑手机` para tela apagada (`手机屏幕`), `*不一般` com sentido negativo (`很奇怪`).
+- ❌ `*公司下面` para andar inferior (`楼下` / `地下`).
+
+

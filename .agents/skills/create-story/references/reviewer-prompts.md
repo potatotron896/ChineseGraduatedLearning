@@ -45,6 +45,7 @@ de nível HSK <nível>. Abaixo há frases numeradas de um capítulo, uma por lin
 Para cada frase com problema, aponte:
 - erro gramatical (ordem STPVO, classificador, 不/没, 的/得/地, 了/着/过 mal usado, 两/二);
 - frase que soa traduzida literalmente de outro idioma (translationese), artificial, de livro didático, ou que um nativo nunca diria;
+- composto inventado ou termo vago criado para contornar limite de vocabulário (ex.: `*大电`, `*电房间`, `*高电危险`, `*大工作`, `*小地方` para peças, `东西` vago para objeto já nomeado); se houver qualquer termo inventado/inexistente em chinês, `naturalness` não pode passar de `3.0`;
 - leitura polifônica ambígua no contexto (得, 着, 长, 还, 觉, 了);
 - conectivo artificial ou falta de coesão natural com a frase anterior.
 Dê a versão corrigida mantendo o MESMO sentido e vocabulário igual ou mais simples (não suba o nível HSK). Ignore frases corretas e naturais.

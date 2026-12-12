@@ -5253,6 +5253,11 @@ Object.assign(WORD_LEXICON, {
   // Vocabulário adicional da continuação de "A Última Chave do Sexto Andar" (HSK 1.5)
   "杰克": e("Jiékè", 1, "Jack (nome próprio)", "nome próprio", "Transcrição fonética padrão de Jack em Mandarim: 杰 (jié, notável/herói) + 克 (kè, superar)."),
   "火车站": e("huǒchēzhàn", 1, "estação de trem", "substantivo", "Formada por 火车 (trem, 'carro de fogo') + 站 (estação/parada) → estação de trem."),
+  "铁丝": e("tiěsī", 4, "arame / fio de ferro", "substantivo", "Formada por 铁 (ferro) + 丝 (fio/filamento) → fio fino de metal usado para abrir fechaduras antigas."),
+  "只好": e("zhǐhǎo", 2, "não ter outra escolha senão / ter de", "advérbio", "Formada por 只 (apenas) + 好 (bom/possível) → só restar essa opção."),
+  "想到": e("xiǎngdào", 1, "lembrar de / ocorrer à mente", "verbo + complemento", "Formada por 想 (pensar) + 到 (alcançar) → conseguir pensar em algo ou lembrar."),
+  "没什么": e("méi shénme", 1, "não é nada / não há problema", "expressão", "Formada por 没 (não ter) + 什么 (o quê/nada) → 'não é nada demais'."),
+  "要不要": e("yào bu yào", 1, "quer ou não quer? / gostaria?", "estrutura A-不-A", "Pergunta direta com 要 (querer) + 不 + 要."),
 });
 
 export function tokenize(

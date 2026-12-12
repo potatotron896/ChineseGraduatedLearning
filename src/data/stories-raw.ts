@@ -4,11 +4,8 @@ import { STORY_CHA_DA_MANHA } from "./stories/cha-da-manha-em-pequim";
 import { STORY_GATO_LIVRARIA } from "./stories/o-gato-da-livraria-antiga";
 import { STORY_MONTANHA_VAZIA } from "./stories/a-montanha-vazia-e-a-coragem";
 import { STORY_LIBERDADE_MURALHAS } from "./stories/a-liberdade-alem-das-muralhas";
-import { STORY_LOJA_TEMPO } from "./stories/a-loja-que-comprava-tempo";
 import { STORY_LIGACAO_DUAS_MANHA } from "./stories/a-ligacao-das-duas-da-manha";
 import { STORY_PASSAGEIRO_NAO_EXISTE } from "./stories/o-passageiro-que-nao-existe";
-import { STORY_HOMEM_DO_AMANHA } from "./stories/o-homem-que-veio-do-amanha";
-import { STORY_RACCOON_CITY } from "./stories/noite-de-chuva-em-raccoon-city";
 import { STORY_SEXTO_ANDAR_RACCOON } from "./stories/a-ultima-chave-do-sexto-andar";
 import { STORY_QUEM_ESTA_LA_FORA } from "./stories/quem-esta-la-fora";
 
@@ -386,11 +383,8 @@ export const RAW_STORIES: Omit<Story, "hskDistribution" | "totalWords" | "totalU
   },
   STORY_MONTANHA_VAZIA,
   STORY_LIBERDADE_MURALHAS,
-  STORY_LOJA_TEMPO,
   STORY_LIGACAO_DUAS_MANHA,
   STORY_PASSAGEIRO_NAO_EXISTE,
-  STORY_HOMEM_DO_AMANHA,
-  STORY_RACCOON_CITY,
   STORY_SEXTO_ANDAR_RACCOON,
   STORY_QUEM_ESTA_LA_FORA,
 ];

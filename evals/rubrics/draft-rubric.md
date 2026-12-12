@@ -11,8 +11,8 @@ Todos os resultados finais das rodadas são registrados em `evals/results/histor
 Execute as validações **em fases sequenciais** (uma por vez, sem competir entre si):
 
 1. **Etapa 3 — Juiz A (Coerência Narrativa, `coherence`):** subagente `research` lendo `bible.md`, resumos anteriores, rascunho em chinês e tradução PT rápida. Repita até zerar furos críticos (`criticalPlotHoles: 0` e `coherence ≥ 4.0`).
-2. **Etapa 4 — Juiz B (Qualidade do Mandarim, `naturalness`):** subagente `research` lendo **apenas o texto em chinês** (sem tradução em português), para detectar *translationese* real. Repita até `naturalness ≥ 4.0`.
-3. **Etapa 5 — Grader Determinístico (Script):** `node scripts/check-story.mjs --draft=<arquivo> --json` — valida **% de cada HSK**, contagem de frases/hanzi, limite por frase, palavras-alvo (`@target`) e revisão (`@review`) até **0 avisos** (`pass: true`).
+2. **Etapa 4 — Juiz B (Qualidade do Mandarim, `naturalness`):** subagente `research` lendo **apenas o texto em chinês** (sem tradução em português), para detectar *translationese* real. Repita até **`naturalness ≥ 4.5`** e **`0` erros gramaticais**.
+3. **Etapa 5 — Grader Determinístico (Script):** `node scripts/check-story.mjs --draft=<arquivo> --json` — valida **% de cada HSK**, contagem de frases/hanzi, limite por frase, palavras-alvo (`@target`) e revisão (`@review`) até **0 avisos** (`pass: true`), **sem nunca sacrificar a correção gramatical** (se precisar de folga em HSK 1, dilua com frases curtas naturais em vez de cortar partículas).
 4. **Revalidação pós-HSK (se a Etapa 5 alterou frases):** rode uma checagem rápida com Juiz A e Juiz B nas frases modificadas para garantir que os ajustes de HSK não criaram furos nem *translationese*.
 
 ---
@@ -22,7 +22,7 @@ Execute as validações **em fases sequenciais** (uma por vez, sem competir entr
 O rascunho é **APROVADO** quando **todos** os critérios abaixo passam:
 
 - **Coerência (`coherence`):** nota **≥ 4.0/5.0** e **0 furos críticos** (`criticalPlotHoles: 0`).
-- **Qualidade do Mandarim (`naturalness`):** nota **≥ 4.0/5.0**.
+- **Qualidade do Mandarim (`naturalness`):** nota **≥ 4.5/5.0**, **0 erros gramaticais** e **0 termos inventados**. (Precedência: correção gramatical e naturalidade > % de HSK.)
 - **Determinístico (`hskCompliance`):** `0` avisos no `check-story.mjs --draft` (`pass: true`).
 
 ---

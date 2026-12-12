@@ -10,9 +10,9 @@ Use esta skill sempre que o usuário pedir para **criar, continuar, traduzir, ex
 ## Princípios inegociáveis
 
 1. **A história tem que fazer sentido.** Nenhum personagem age contra a própria lógica, e nenhuma cena contradiz as regras do mundo ou os capítulos anteriores. Um furo de enredo é pior que um erro de gramática.
-2. **Gramática nativa primeiro, matemática HSK depois.** Escreva como um nativo e só depois ajuste o vocabulário. Nunca traduza do português palavra por palavra (*translationese*).
+2. **Gramática nativa e 100% correta primeiro, matemática HSK depois.** Escreva como um nativo e só depois ajuste o vocabulário. **A correção gramatical e a naturalidade têm prioridade absoluta sobre a % de HSK:** nunca mutile uma frase cortando partículas obrigatórias (`着`, `了`, `把`, `就`, `该`) ou criando *translationese* só para ganhar décimos na porcentagem. Se faltar margem de HSK 1, dilua com frases curtas naturais do nível; nunca sacrifique a gramática.
 3. **Uma variável por vez.** Ou sobe a gramática, ou sobe o vocabulário, nunca os dois juntos (ver degraus).
-4. **Se a justificativa não cabe no vocabulário do nível, mude o enredo.** Nunca corte o motivo de uma ação só porque as palavras são difíceis.
+4. **Se a justificativa não cabe no vocabulário do nível, mude o enredo.** Nunca corte o motivo de uma ação só porque as palavras são difíceis, e **nunca invente compostos literais ou termos vagos** (ex.: `*大电`, `*电房间`, `*小地方` para peças) para driblar o `check-story.mjs` — se não existe em mandarim natural do degrau, adapte a cena ou use `@theme` (até 3%).
 5. **Ninguém revisa o próprio texto sozinho.** Coerência e naturalidade são validadas em fases separadas por subagentes independentes (com isolamento anti-viés).
 6. **Os números vêm do script.** Porcentagens de HSK, contagens e limites saem do `check-story.mjs` e do `build-story.mjs`, nunca de estimativa "de cabeça".
 
@@ -83,7 +83,7 @@ Leia `evals/rubrics/draft-rubric.md` e `references/reviewer-prompts.md` §1. Use
 
 ### Etapa 4: Revisão gramatical e naturalidade (você + Juiz B — revisor nativo)
 1. Faça você mesmo a auditoria de `grammar-checklist.md`.
-2. Rode `invoke_subagent` (`research`) com `references/reviewer-prompts.md` §2 passando **só o chinês** (sem tradução, para evitar viés do português). Aplique as correções mantendo o sentido e o enredo já validados na Etapa 3 até obter **`naturalness ≥ 4.0`**.
+2. Rode `invoke_subagent` (`research`) com `references/reviewer-prompts.md` §2 passando **só o chinês** (sem tradução, para evitar viés do português). Aplique as correções mantendo o sentido e o enredo já validados na Etapa 3 até obter **`naturalness ≥ 4.5`** e **`0 erros gramaticais`**.
 
 ### Etapa 5: Checagem de vocabulário e tamanho ⏸
 Rode o script determinístico no rascunho:
@@ -91,10 +91,10 @@ Rode o script determinístico no rascunho:
 node scripts/check-story.mjs --draft=content/stories/<slug>/ch-<n>.draft.txt --json
 ```
 (Use também sem `--json` ou com `--verbose` para inspecionar `⬆️ Acima do nível`, `🆕 Fora do WORD_LEXICON` e `📚 Já introduzidas antes`.)
-Ajuste o texto até sair **0 avisos (`pass: true`)** dentro das metas do degrau.
+Ajuste o texto até sair **0 avisos (`pass: true`)** dentro das metas do degrau — **sem nunca sacrificar a correção gramatical** para bater a porcentagem (se faltar folga em HSK 1, adicione frases curtas naturais em HSK 1 em vez de cortar partículas gramaticais).
 
 > [!WARNING]
-> Mudou frases para bater a meta de HSK ou tamanho? **Revalide as frases alteradas** com Juiz A (§1) e Juiz B (§2) antes de fechar o rascunho. Trocar uma palavra pode reintroduzir furo de coerência ou *translationese*.
+> Mudou frases para bater a meta de HSK ou tamanho? **Revalide obrigatoriamente** as frases alteradas com Juiz A (§1) e o **capítulo inteiro** com Juiz B (§2, exigindo `naturalness ≥ 4.5` e `0 erros gramaticais`) antes de registrar no histórico e fechar o rascunho. Simplificar vocabulário na Etapa 5 é a principal fonte de *translationese* e compostos artificiais.
 
 **Registro obrigatório no histórico:**
 Salve o JSON da validação em `evals/results/draft-eval-output.json` (seguindo `evals/rubrics/draft-rubric.md`) e execute:
@@ -132,4 +132,4 @@ O build gera o áudio, os timestamps e preenche o áudio do quiz. Corrija qualqu
 ```
 
 ## Edição de histórias existentes
-Para mudanças pontuais, pule as Etapas 1–2. Ainda assim, **toda frase alterada** passa pelas Etapas 3–5 (coerência contra a bíblia → mandarim → % HSK) e a história é revalidada com `check-story.mjs --slug` e `build-story.mjs --slug`. Histórias antigas sem `pedagogicalStep` são validadas pelo `targetRule` (modo legado). Ao reescrever uma delas, adicione `pedagogicalStep`.
+Para mudanças pontuais, pule as Etapas 1–2. Ainda assim, **toda frase alterada** passa pelas Etapas 3–5 (coerência contra a bíblia → mandarim → % HSK) e a história é revalidada com `check-story.mjs --slug` e `build-story.mjs --slug`. Histórias antigas sem `pedagogicalStep` são validadas pelo `targetRule` (modo legado); se não tiverem registro `draft-gate` em `history.jsonl`, rode uma auditoria do Juiz B no texto antes de editar. Ao reescrever uma delas, adicione `pedagogicalStep`.

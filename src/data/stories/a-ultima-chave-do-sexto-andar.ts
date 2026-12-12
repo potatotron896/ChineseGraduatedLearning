@@ -15,6 +15,7 @@ export const STORY_SEXTO_ANDAR_RACCOON: Omit<Story, "hskDistribution" | "totalWo
   category: "Mistério & Suspense",
   targetHsk: 1,
   pedagogicalStep: 1.5,
+  themeWords: ["铁丝"],
   targetRule: {
     descriptionPt: "Padrão HSK 1.5 (Ponte Gramatical): ≥ 88% HSK 1 · ≤ 12% HSK 2 · 0% HSK 3+",
     minBasePercentage: 88,
