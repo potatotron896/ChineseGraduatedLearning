@@ -1,6 +1,6 @@
 ---
 name: create-minigame
-description: Protocolo para projetar, criar, revisar e validar minijogos 3D de survival horror estilo PS1 / Resident Evil 1 ligados às histórias do WenDu (文读). Cobre avaliação de encaixe da história, gameloop, as 5 mecânicas core, combate com lock-on, grafo de salas, câmeras fixas, puzzles linguísticos, motor agnóstico de idioma, save game (só para capítulos longos), geração procedural de texturas/modelos e validação automática (sem soft-lock). Use quando o usuário pedir um jogo, minijogo, fase, episódio ou capítulo jogável para uma história.
+description: Protocolo para projetar, criar, revisar e validar minijogos 2.5D de survival horror estilo Resident Evil 2 (1998) / RE1 Remake (cenários pré-renderizados + personagens .glb) ligados às histórias do WenDu (文读). Cobre avaliação de encaixe da história, gameloop, as 5 mecânicas core, combate com lock-on, grafo de salas, câmeras fixas pré-renderizadas (integrado com create-re2-backdrop e create-ps1-assets), puzzles linguísticos, motor agnóstico de idioma, save game e validação automática (sem soft-lock). Use quando o usuário pedir um jogo, minijogo, fase, episódio ou capítulo jogável para uma história.
 ---
 
 # Skill: Minijogos PS1 por História (`create-minigame`)
@@ -100,6 +100,7 @@ Referências oficiais (leia antes de projetar ou codar):
 - [references/save-game.md](references/save-game.md): `GameSaveState`, `MinigameCompletion`, `PlayerMinigameProfile`, migração/retrocompatibilidade e Neon + `localStorage`.
 - [references/game-loop.md](references/game-loop.md): 3 atos + mistério, `GamePhase`, combate RE1 + balanceamento + `difficultyTier`, esconderijos em 1ª pessoa, `LanguageAdapter`, áudio híbrido e controles PC/Mobile/Xbox/PS5.
 - [references/dialogues.md](references/dialogues.md): `DialogueDef`, escolhas por compreensão e validação sem beco sem saída.
+- [references/puzzles-and-backtracking.md](references/puzzles-and-backtracking.md): arquétipos de puzzles estilo RE1/RE2 no idioma + reaproveitamento/evolução de salas já visitadas (atalhos, `requireFlag` e Cenário A/B).
 - [assets/ps1-texture-sample.png](assets/ps1-texture-sample.png): exemplo de textura-alvo.
 
 ## Etapa 6: Regras de level design
@@ -116,13 +117,16 @@ Referências oficiais (leia antes de projetar ou codar):
 - Episódio curto (5–10 min): `saveMode: "none"`. Não salva nada durante a partida; ao terminar, grava só conclusão, rank e recompensas.
 - Capítulo longo: `saveMode: "save-room"`. Um objeto `GameSaveState` (idioma-agnóstico) vai para o banco (Neon, via API em `src/app/api/`), com fallback em `localStorage` para visitantes. Conteúdo: `episodeId`, `language`, `savedAt`, `player` (sala, posição, yaw, hp, ammo, battery), `inventory`, `worldFlags` (itens coletados, portas abertas, puzzles resolvidos, inimigos derrotados, arquivos lidos, `customVars`) e `stats`. Ao carregar, restaure a sala e remova do cenário o que os flags marcam como feito.
 
-## Etapa 8: Arte procedural (sem Blender)
+## Etapa 8: Pipeline Visual 2.5D Pré-Renderizado RE2 (Blockout → Backdrops + `.glb`)
 
-- Texturas procedurais em `<canvas>` com 3 faixas de resolução: `64×64` para materiais sem texto, `128×128` para detalhes médios e **`256×128` / `256×256`** para placas e painéis com caracteres (garantindo legibilidade de Hanzi denso). Placas e bilhetes também abrem em close-up HTML/DOM ao interagir.
-- Salas e móveis: props compostos com vãos reais (sem blocos maciços) amarrados às caixas de colisão + sombras de contato e diorama externo atrás das janelas. Para criar/refinar props ou `.glb`, use a skill `create-ps1-assets` e valide no `/jogos/inspetor`.
-- Jogador e inimigos: bonecos low-poly articulados (grupos hierárquicos) animados por código (andar, mirar, recuar, cair).
-- Render em baixa resolução (≈`480×270`) com `image-rendering: pixelated`, neblina curta e granulado.
-- Catálogos aceitam `modelUrl?: string` para `.glb` futuro, sem mudar o gameloop.
+Em vez de depender de cubos procedurais como arte final, a engine opera no padrão **Resident Evil 2 / RE1 Remake (2.5D Pré-Renderizado)**:
+
+- **Fase A — Blockout Funcional (0 cotas de IA):** construa as salas (`size`, `props`, `doors`, `signs`, `cameras`) em `src/data/minigames/<slug>.ts`. Toda câmera sem `backdropUrl` renderiza automaticamente o blockout 3D com texturas base por tema, permitindo validar 100% do gameplay, leitura e `check-minigame.mjs` antes de gerar arte.
+- **Fase B — Cenários Pré-Renderizados (`create-re2-backdrop`, 1 câmera por vez):** use o painel **ESTÚDIO RE2 2.5D** em `/jogos/<slug>?debug=1` (`📸 Baixar Guia PNG`, `📋 Copiar Prompt RE2`, `Wireframe Colisão: ON`) e siga a skill **`create-re2-backdrop`** para gerar `backdropUrl` (e `backdropAltUrl` opcional para trovões/luzes piscando) em `public/backdrops/<slug>/`. Quando `backdropUrl` está presente, paredes/pisos/props viram **Depth Proxies invisíveis** (`colorWrite: false`, `depthWrite: true`) para oclusão automática + piso `ShadowMaterial` para sombra real dos pés.
+- **Fase C — Placas em Mandarim & Entidades 3D (`create-ps1-assets`):**
+  - Nunca deixe IA escrever Hanzi no fundo pré-renderizado; textos no mundo usam `RoomSign` (`256×128` com fonte escolar `LXGW WenKai` nítida) e modais `.wendu-reading-card`.
+  - Protagonista, inimigos e itens-chave são modelos `.glb` reais governados pela skill **`create-ps1-assets`** e catalogados em `public/models/minigames/CATALOG.md`.
+- **Transição Clássica de Porta RE2:** toda travessia de `RoomDoor` dispara a sequência 3D da porta abrindo na escuridão antes de carregar a próxima sala.
 
 ## Etapa 9: Validação (obrigatória)
 

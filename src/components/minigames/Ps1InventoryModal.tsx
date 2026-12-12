@@ -251,63 +251,61 @@ export function Ps1InventoryModal({
   return (
     <div className="ps1-ui-root ps1-inventory-bg fixed inset-0 z-40 flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
       <div className="w-full max-w-4xl">
-        {/* Top RE2-style Tab Bar: FILE | MAP | ITEM | EXIT */}
-        <div className="flex items-end justify-end gap-0.5 px-1">
-          {(["FILE", "MAP", "ITEM"] as InventoryTab[]).map((t) => (
-            <button
-              key={t}
-              type="button"
-              data-active={tab === t}
-              onClick={() => {
-                setTab(t);
-                onClearInspectedToken();
-              }}
-              className="ps1-tab px-4 sm:px-6 py-2 text-sm sm:text-base font-bold uppercase cursor-pointer"
-            >
-              {t}
-            </button>
-          ))}
+        {/* Top RE2 Remake Tab Bar: ITEM | MAP | FILE | EXIT */}
+        <div className="flex items-center justify-between border-b border-white/15 pb-1 mb-3 px-1">
+          <div className="flex items-center gap-2 sm:gap-5">
+            {(["ITEM", "MAP", "FILE"] as InventoryTab[]).map((t) => (
+              <button
+                key={t}
+                type="button"
+                data-active={tab === t}
+                onClick={() => {
+                  setTab(t);
+                  onClearInspectedToken();
+                }}
+                className="ps1-tab px-2 sm:px-3 py-2 text-xs sm:text-sm font-semibold uppercase cursor-pointer"
+              >
+                {t}
+              </button>
+            ))}
+          </div>
           <button
             type="button"
             onClick={onClose}
-            className="ps1-tab px-4 sm:px-6 py-2 text-sm sm:text-base font-bold uppercase text-red-200 hover:text-white cursor-pointer"
+            className="ps1-btn px-3 py-1.5 ps1-mono text-[11px] uppercase tracking-widest text-zinc-300 hover:text-white cursor-pointer"
           >
-            EXIT
+            Fechar [Esc]
           </button>
         </div>
 
         {/* Main Frame */}
-        <div className="ps1-frame p-2 sm:p-3 space-y-2.5">
+        <div className="ps1-frame p-3 sm:p-4 space-y-3">
           {tab === "ITEM" && (
             <>
-              {/* Top Strip: Portrait + Condition EKG + Equip + Flashlight */}
-              <div className="grid grid-cols-12 gap-2">
-                {/* Portrait */}
-                <div className="col-span-4 sm:col-span-2 ps1-frame-inset p-1.5 flex flex-col items-center justify-between">
-                  <span className="ps1-serif text-[11px] tracking-widest text-zinc-200 uppercase">
-                    SURVIVOR
+              {/* Top Strip: Location + Condition EKG + Equip + Flashlight */}
+              <div className="grid grid-cols-12 gap-2.5">
+                {/* Location / Survivor */}
+                <div className="col-span-4 sm:col-span-3 ps1-frame-inset p-2.5 flex flex-col justify-between">
+                  <span className="ps1-mono text-[10px] tracking-[0.2em] text-zinc-400 uppercase">
+                    LOCALIZAÇÃO
                   </span>
-                  <svg viewBox="0 0 48 48" className="h-12 w-12 my-0.5">
-                    <rect width="48" height="48" fill="#10172b" />
-                    <circle cx="24" cy="18" r="9" fill="#d6b49c" />
-                    <path d="M14,17 Q24,5 34,17 Q32,10 24,10 Q16,10 14,17 Z" fill="#271d18" />
-                    <rect x="19" y="17" width="3" height="2" fill="#18181b" />
-                    <rect x="26" y="17" width="3" height="2" fill="#18181b" />
-                    <path d="M10,48 L14,32 L34,32 L38,48 Z" fill="#1e3a5f" />
-                    <path d="M20,32 L24,40 L28,32" fill="#94a3b8" />
-                  </svg>
-                  <span className="ps1-zh text-xs text-emerald-300 truncate max-w-full">
-                    {currentRoom?.nameNative}
-                  </span>
+                  <div className="my-1">
+                    <div className="ps1-zh text-base sm:text-lg text-white truncate">
+                      {currentRoom?.nameNative}
+                    </div>
+                    <div className="ps1-body text-xs text-zinc-400 truncate">
+                      {currentRoom?.namePt}
+                    </div>
+                  </div>
                 </div>
 
                 {/* CONDITION EKG */}
-                <div className="col-span-8 sm:col-span-5 ps1-frame p-1.5 flex flex-col justify-between">
+                <div className="col-span-8 sm:col-span-4 ps1-frame-inset p-2 flex flex-col justify-between">
                   <div className="flex items-center justify-between px-1 pb-1">
-                    <span className="ps1-serif text-xs tracking-[0.18em] text-zinc-200 uppercase">
-                      CONDITION
+                    <span className="ps1-mono text-[10px] tracking-[0.2em] text-zinc-400 uppercase">
+                      CONDIÇÃO
                     </span>
-                    <span className="ps1-mono text-xs text-zinc-300">
+                    <span className="ps1-mono text-[11px] text-zinc-400">
                       HP {hp}/100
                     </span>
                   </div>
@@ -315,35 +313,35 @@ export function Ps1InventoryModal({
                 </div>
 
                 {/* EQUIP Weapon & Flashlight */}
-                <div className="col-span-12 sm:col-span-5 grid grid-cols-2 gap-2">
-                  <div className="ps1-frame p-1.5 flex flex-col justify-between">
-                    <span className="ps1-serif text-xs tracking-[0.15em] text-zinc-200 uppercase px-1">
-                      EQUIP
+                <div className="col-span-12 sm:col-span-5 grid grid-cols-2 gap-2.5">
+                  <div className="ps1-frame-inset p-2 flex flex-col justify-between">
+                    <span className="ps1-mono text-[10px] tracking-[0.2em] text-zinc-400 uppercase px-1">
+                      ARMA
                     </span>
-                    <div className="ps1-slot flex items-center justify-between px-2.5 py-2 mt-1">
+                    <div className="flex items-center justify-between px-1.5 py-1.5 mt-1">
                       <Ps1ItemIcon category="weapon" size="md" />
                       <div className="text-right">
-                        <div className="ps1-mono text-[11px] text-zinc-300">AMMO</div>
-                        <div className="ps1-mono text-xl font-bold text-[#60a5fa] leading-none">
+                        <div className="ps1-mono text-[10px] text-zinc-400">MUNIÇÃO</div>
+                        <div className="ps1-mono text-xl font-semibold text-white leading-none mt-0.5">
                           {ammo}
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  <div className="ps1-frame p-1.5 flex flex-col justify-between">
-                    <span className="ps1-serif text-xs tracking-[0.15em] text-zinc-200 uppercase px-1">
-                      LIGHT
+                  <div className="ps1-frame-inset p-2 flex flex-col justify-between">
+                    <span className="ps1-mono text-[10px] tracking-[0.2em] text-zinc-400 uppercase px-1">
+                      LANTERNA
                     </span>
-                    <div className="ps1-slot flex items-center justify-between px-2.5 py-2 mt-1">
+                    <div className="flex items-center justify-between px-1.5 py-1.5 mt-1">
                       <Ps1ItemIcon category="battery" size="md" />
                       <div className="text-right">
-                        <div className="ps1-mono text-[11px] text-zinc-300">
+                        <div className="ps1-mono text-[10px] text-zinc-400">
                           {flashlightOn ? "ON" : "OFF"}
                         </div>
                         <div
-                          className={`ps1-mono text-xl font-bold leading-none ${
-                            battery <= 20 ? "text-red-400" : "text-emerald-300"
+                          className={`ps1-mono text-xl font-semibold leading-none mt-0.5 ${
+                            battery <= 20 ? "text-red-400" : "text-emerald-400"
                           }`}
                         >
                           {battery}%
@@ -354,79 +352,78 @@ export function Ps1InventoryModal({
                 </div>
               </div>
 
-              {/* Main Body: Green Inspection Box + Bottom Prompt (Left) & 6-Slot Blue Grid (Right) */}
+              {/* Main Body: Dark Spotlight Inspection Box + Prompt (Left) & 6-Slot Grid (Right) */}
               <div className="grid grid-cols-12 gap-2.5">
-                {/* Left: Green Inspection Window + Action/Prompt Box */}
-                <div className="col-span-12 md:col-span-7 flex flex-col gap-2">
-                  <div className="ps1-inspect-green p-4 min-h-[176px] flex items-center gap-4">
+                {/* Left: Inspection Window + Action Box */}
+                <div className="col-span-12 md:col-span-7 flex flex-col gap-2.5">
+                  <div className="ps1-inspect-green p-5 min-h-[184px] flex items-center gap-5">
                     {selectedDef && selectedSlot ? (
                       <>
-                        <div className="ps1-frame-inset p-3 bg-black/40 shrink-0 flex items-center justify-center">
+                        <div className="ps1-frame-inset p-3.5 shrink-0 flex items-center justify-center">
                           <Ps1ItemIcon category={selectedDef.category} size="lg" />
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-baseline gap-2.5 flex-wrap">
-                            <span className="ps1-zh text-2xl sm:text-3xl font-bold text-[#4ade80]">
+                            <span className="ps1-zh text-2xl sm:text-3xl text-white">
                               {selectedDef.nameNative}
                             </span>
-                            <span className="ps1-mono text-sm font-bold text-cyan-300">
+                            <span className="ps1-mono text-xs font-semibold text-zinc-400">
                               ×{selectedSlot.quantity}
                             </span>
                           </div>
-                          <div className="ps1-body text-base sm:text-lg font-bold text-white mt-1">
+                          <div className="ps1-body text-base font-semibold text-emerald-300 mt-1">
                             {selectedDef.namePt}
                           </div>
-                          <p className="ps1-body text-sm sm:text-base text-zinc-100 mt-1.5 leading-relaxed">
+                          <p className="ps1-body text-sm text-zinc-300 mt-1.5 leading-relaxed">
                             {selectedDef.descriptionPt}
                           </p>
                         </div>
                       </>
                     ) : (
-                      <div className="w-full text-center space-y-2">
-                        <p className="ps1-body text-base text-emerald-200 font-medium">
+                      <div className="w-full text-center space-y-1.5">
+                        <p className="ps1-body text-sm text-zinc-300 font-medium">
                           Nenhum item selecionado.
                         </p>
-                        <p className="ps1-body text-sm text-zinc-300">
-                          Explore as salas para encontrar chaves, curas e pistas.
+                        <p className="ps1-body text-xs text-zinc-500">
+                          Selecione um slot ao lado para inspecionar ou usar.
                         </p>
                       </div>
                     )}
                   </div>
 
-                  {/* Bottom Classic RE Prompt Box */}
-                  <div className="ps1-frame p-3.5 min-h-[104px] flex flex-col justify-between">
+                  {/* Bottom Tactical Action Box */}
+                  <div className="ps1-frame-inset p-4 min-h-[100px] flex flex-col justify-between">
                     {selectedDef ? (
                       <>
-                        <p className="ps1-body text-base sm:text-lg text-zinc-100">
-                          O que fazer com{" "}
-                          <span className="text-[#4ade80] font-semibold">
+                        <p className="ps1-body text-sm text-zinc-300">
+                          Ação para{" "}
+                          <span className="text-white font-semibold">
                             {selectedDef.namePt}
                           </span>
-                          ?
                         </p>
-                        <div className="mt-2.5 flex flex-wrap items-center gap-3">
+                        <div className="mt-3 flex flex-wrap items-center gap-2.5">
                           <button
                             type="button"
                             onClick={() => onUseItem(selectedDef.id)}
-                            className="ps1-btn px-4 py-2 ps1-body text-sm sm:text-base font-semibold flex items-center gap-1.5 cursor-pointer"
+                            className="ps1-btn px-4 py-2 ps1-mono text-xs font-semibold uppercase tracking-wider text-emerald-300 cursor-pointer"
                           >
-                            <span className="text-[#4ade80] ps1-blink">▶</span> Usar / Equipar
+                            Usar / Equipar
                           </button>
                           <button
                             type="button"
                             onClick={onClose}
-                            className="ps1-btn px-4 py-2 ps1-body text-sm sm:text-base text-zinc-200 cursor-pointer"
+                            className="ps1-btn px-4 py-2 ps1-mono text-xs uppercase tracking-wider text-zinc-300 cursor-pointer"
                           >
-                            Voltar ao jogo
+                            Voltar
                           </button>
                         </div>
                       </>
                     ) : (
-                      <div className="space-y-1.5">
-                        <div className="ps1-mono text-xs text-emerald-300 uppercase tracking-wider">
+                      <div className="space-y-1">
+                        <div className="ps1-mono text-[10px] text-emerald-400 uppercase tracking-[0.2em]">
                           Objetivo Atual
                         </div>
-                        <p className="ps1-body text-sm sm:text-base text-zinc-100 leading-relaxed">
+                        <p className="ps1-body text-sm text-zinc-200 leading-relaxed">
                           {episode.goal.descriptionPt}
                         </p>
                       </div>
@@ -434,8 +431,8 @@ export function Ps1InventoryModal({
                   </div>
                 </div>
 
-                {/* Right: 6-Slot Classic Blue Grid */}
-                <div className="col-span-12 md:col-span-5 ps1-frame p-2.5 flex flex-col justify-between">
+                {/* Right: 6-Slot Tactical Grid */}
+                <div className="col-span-12 md:col-span-5 ps1-frame-inset p-3 flex flex-col justify-between">
                   <div className="grid grid-cols-2 gap-2">
                     {paddedSlots.map((slot, idx) => {
                       const def = slot
@@ -447,9 +444,9 @@ export function Ps1InventoryModal({
                         return (
                           <div
                             key={`empty-${idx}`}
-                            className="ps1-slot h-24 flex items-center justify-center opacity-55"
+                            className="ps1-slot h-24 flex items-center justify-center opacity-50"
                           >
-                            <span className="ps1-mono text-xs text-blue-300/35">
+                            <span className="ps1-mono text-[10px] tracking-widest text-zinc-600">
                               VAZIO
                             </span>
                           </div>
@@ -467,15 +464,15 @@ export function Ps1InventoryModal({
                         >
                           <div className="flex w-full items-start justify-between">
                             <Ps1ItemIcon category={def.category} size="md" />
-                            <span className="ps1-mono text-base font-bold text-[#60a5fa]">
+                            <span className="ps1-mono text-sm font-semibold text-zinc-300">
                               ×{slot.quantity}
                             </span>
                           </div>
                           <div className="w-full truncate leading-tight">
-                            <span className="ps1-zh text-sm font-bold text-white block truncate">
+                            <span className="ps1-zh text-sm text-white block truncate">
                               {def.nameNative}
                             </span>
-                            <span className="ps1-body text-xs text-zinc-200 block truncate">
+                            <span className="ps1-body text-[11px] text-zinc-400 block truncate">
                               {def.namePt}
                             </span>
                           </div>
@@ -484,11 +481,11 @@ export function Ps1InventoryModal({
                     })}
                   </div>
 
-                  <div className="mt-2.5 pt-2 border-t border-zinc-800/80 flex items-center justify-between gap-2 px-1">
-                    <span className="ps1-mono text-xs text-zinc-300 shrink-0">
+                  <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2 px-1">
+                    <span className="ps1-mono text-[11px] text-zinc-400 shrink-0">
                       SLOTS {inventory.length}/{totalSlots}
                     </span>
-                    <span className="ps1-body text-xs text-amber-300 truncate">
+                    <span className="ps1-body text-xs text-amber-300/90 truncate">
                       {episode.mysteryQuestionPt}
                     </span>
                   </div>
@@ -653,12 +650,12 @@ export function Ps1InventoryModal({
                   return (
                     <div
                       key={room.id}
-                      className={`p-3.5 border-2 transition-all ${
+                      className={`p-3.5 border rounded-[2px] transition-all ${
                         isCurrent
-                          ? "border-emerald-400 bg-emerald-950/60 shadow-[0_0_16px_rgba(74,222,128,0.22)]"
+                          ? "border-emerald-400/75 bg-emerald-950/30"
                           : isVisited
-                          ? "border-sky-500/60 bg-sky-950/30"
-                          : "border-zinc-800 bg-black/50 opacity-55"
+                          ? "border-white/15 bg-white/[0.03]"
+                          : "border-white/5 bg-black/40 opacity-50"
                       }`}
                     >
                       <div className="flex items-center justify-between">

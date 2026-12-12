@@ -146,16 +146,41 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
   const [profile, setProfile] = useState(() => loadPlayerMinigameProfile());
   const diff = useMemo(() => getDifficultyMultipliers(profile), [profile]);
   const [tankControls, setTankControls] = useState(false);
+  const [firstPerson, setFirstPerson] = useState(false);
+  const firstPersonRef = useRef(false);
+  const [showCollisionWire, setShowCollisionWire] = useState(false);
+  const showCollisionWireRef = useRef(false);
+  const [forceBlockout, setForceBlockout] = useState(false);
+  const forceBlockoutRef = useRef(false);
+  const [mouseSens, setMouseSens] = useState<0.65 | 1.0 | 1.45>(1.0);
+  const mouseSensRef = useRef(1.0);
+  const [pointerLocked, setPointerLocked] = useState(false);
   const [classicRes, setClassicRes] = useState(false);
   const [muted, setMuted] = useState(false);
   const [rumbleEnabled, setRumbleEnabled] = useState(true);
 
+  useEffect(() => {
+    firstPersonRef.current = firstPerson;
+  }, [firstPerson]);
+  useEffect(() => {
+    showCollisionWireRef.current = showCollisionWire;
+  }, [showCollisionWire]);
+  useEffect(() => {
+    forceBlockoutRef.current = forceBlockout;
+  }, [forceBlockout]);
+  useEffect(() => {
+    mouseSensRef.current = mouseSens;
+  }, [mouseSens]);
+
   // UI React state synced from simulation
-  const [phase, setPhase] = useState<GamePhase>("exploring");
-  const phaseRef = useRef<GamePhase>("exploring");
+  const [phase, setPhase] = useState<GamePhase>("intro");
+  const phaseRef = useRef<GamePhase>("intro");
   const setGamePhase = useCallback((next: GamePhase) => {
     phaseRef.current = next;
     setPhase(next);
+    if (next !== "exploring" && typeof document !== "undefined" && document.pointerLockElement) {
+      document.exitPointerLock?.();
+    }
   }, []);
 
   const [currentRoomId, setCurrentRoomId] = useState(episode.startRoomId);
@@ -187,6 +212,11 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
   const [activeDialogue, setActiveDialogue] = useState<{ def: DialogueDef; nodeId: string } | null>(null);
   const [inspectedToken, setInspectedToken] = useState<GameTextToken | null>(null);
   const [showTranslation, setShowTranslation] = useState(false);
+  const [aimHud, setAimHud] = useState<{
+    active: boolean;
+    posture: "high" | "mid" | "low";
+    focus: number;
+  }>({ active: false, posture: "mid", focus: 0 });
   const [victorySummary, setVictorySummary] = useState<{
     rank: MinigameRank;
     elapsed: number;
@@ -202,6 +232,7 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
     playerX: episode.startSpawn.x,
     playerZ: episode.startSpawn.z,
     playerYaw: episode.startSpawn.yaw,
+    playerPitch: 0,
     hp: 100,
     ammo: episode.startingAmmo,
     shotgunAmmo: 0,
@@ -211,6 +242,9 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
     battery: 100,
     flashlightOn: true,
     isAiming: false,
+    aimPosture: "mid" as "high" | "mid" | "low",
+    aimPostureCooldown: 0,
+    aimFocusTimer: 0,
     shootCooldown: 0,
     muzzleTimer: 0,
     lightningTimer: 7.0,
@@ -240,6 +274,7 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
     unlockedDoors: new Set<string>(),
     solvedPuzzles: new Set<string>(),
     defeatedEnemies: new Set<string>(),
+    defeatedEnemyPoses: new Map<string, { x: number; z: number; yaw: number }>(),
     readFiles: new Set<string>(),
     flags: new Set<string>(),
     encounteredWords: new Set<string>(),
@@ -301,6 +336,7 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
     docMeshes: Map<string, THREE.Group>;
     doorMeshes: Map<string, THREE.Mesh>;
     loadRoom: (roomId: string, spawn: { x: number; z: number; yaw: number }) => void;
+    exportCameraGuide: () => void;
   } | null>(null);
 
   const tankControlsRef = useRef(tankControls);
@@ -517,6 +553,7 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
     s.unlockedDoors.clear();
     s.solvedPuzzles.clear();
     s.defeatedEnemies.clear();
+    s.defeatedEnemyPoses.clear();
     s.readFiles.clear();
     s.flags.clear();
     s.encounteredWords.clear();
@@ -558,8 +595,8 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
   useEffect(() => {
     const ctx = sceneCtxRef.current;
     if (!ctx) return;
-    const w = classicRes ? 320 : 480;
-    const h = classicRes ? 180 : 270;
+    const w = classicRes ? 480 : 800;
+    const h = classicRes ? 270 : 450;
     ctx.renderer.setSize(w, h, false);
   }, [classicRes]);
 
@@ -574,19 +611,119 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
     inputRef.current = input;
     input.attach(canvas);
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
+    const onCanvasClick = () => {
+      if (phaseRef.current === "exploring" && firstPersonRef.current && document.pointerLockElement !== canvas) {
+        canvas.requestPointerLock?.();
+      }
+    };
+    const onMouseMove = (e: MouseEvent) => {
+      if (
+        document.pointerLockElement === canvas &&
+        phaseRef.current === "exploring" &&
+        firstPersonRef.current
+      ) {
+        const s = simRef.current;
+        const sens = 0.0022 * mouseSensRef.current;
+        s.playerYaw -= e.movementX * sens;
+        s.playerPitch = clamp(s.playerPitch - e.movementY * sens, -0.82, 0.82);
+      }
+    };
+    const onPointerLockChange = () => {
+      setPointerLocked(document.pointerLockElement === canvas);
+    };
+    canvas.addEventListener("click", onCanvasClick);
+    window.addEventListener("mousemove", onMouseMove);
+    document.addEventListener("pointerlockchange", onPointerLockChange);
+
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: false,
+      powerPreference: "high-performance",
+      preserveDrawingBuffer: isDebug,
+    });
     renderer.setPixelRatio(1);
-    renderer.setSize(classicRes ? 320 : 480, classicRes ? 180 : 270, false);
+    renderer.setSize(classicRes ? 480 : 800, classicRes ? 270 : 450, false);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(54, 16 / 9, 0.1, 35);
+    const camera = new THREE.PerspectiveCamera(54, 16 / 9, 0.1, 60);
+
+    // First-person weapon viewmodel attached to camera
+    const fpWeaponGroup = new THREE.Group();
+    const fpSlide = new THREE.Mesh(
+      new THREE.BoxGeometry(0.055, 0.065, 0.24),
+      new THREE.MeshLambertMaterial({ color: 0x2b303a })
+    );
+    const fpGrip = new THREE.Mesh(
+      new THREE.BoxGeometry(0.048, 0.11, 0.065),
+      new THREE.MeshLambertMaterial({ color: 0x1a1c22 })
+    );
+    fpGrip.position.set(0, -0.07, 0.07);
+    fpGrip.rotation.x = 0.22;
+    const fpFlash = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.045, 0),
+      new THREE.MeshBasicMaterial({ color: 0xffcc66 })
+    );
+    fpFlash.position.set(0, 0.01, -0.15);
+    fpFlash.visible = false;
+    fpWeaponGroup.add(fpSlide, fpGrip, fpFlash);
+    fpWeaponGroup.position.set(0.22, -0.2, -0.38);
+    camera.add(fpWeaponGroup);
+    scene.add(camera);
 
     const roomGroup = new THREE.Group();
     scene.add(roomGroup);
 
+    const spawnBloodPool = (bx: number, bz: number) => {
+      const pool = new THREE.Mesh(
+        new THREE.CircleGeometry(0.62, 14),
+        new THREE.MeshBasicMaterial({
+          color: 0x3b0709,
+          transparent: true,
+          opacity: 0.86,
+          depthWrite: false,
+        })
+      );
+      pool.rotation.x = -Math.PI / 2;
+      pool.position.set(bx, 0.015, bz);
+      pool.userData.keepVisibleIn25d = true;
+      roomGroup.add(pool);
+    };
+
     const playerRig = createPlayerRig(episode.playerModelUrl);
     setPlayerWeapon(playerRig, simRef.current.equippedWeapon);
+    playerRig.root.traverse((obj) => {
+      if ((obj as THREE.Mesh).isMesh) obj.castShadow = true;
+    });
     scene.add(playerRig.root);
+
+    // Directional shadow light for 2.5D pre-rendered contact shadows
+    const charDirLight = new THREE.DirectionalLight(0xffffff, 0.95);
+    charDirLight.position.set(2.5, 5.5, 2.0);
+    charDirLight.castShadow = true;
+    charDirLight.shadow.mapSize.width = 512;
+    charDirLight.shadow.mapSize.height = 512;
+    charDirLight.shadow.camera.near = 0.5;
+    charDirLight.shadow.camera.far = 22;
+    charDirLight.shadow.camera.left = -8;
+    charDirLight.shadow.camera.right = 8;
+    charDirLight.shadow.camera.top = 8;
+    charDirLight.shadow.camera.bottom = -8;
+    scene.add(charDirLight);
+
+    const backdropTexCache = new Map<string, THREE.Texture>();
+    const texLoader = new THREE.TextureLoader();
+    const getBackdropTexture = (url: string): THREE.Texture => {
+      const cached = backdropTexCache.get(url);
+      if (cached) return cached;
+      const tex = texLoader.load(url);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.minFilter = THREE.LinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      backdropTexCache.set(url, tex);
+      return tex;
+    };
 
     const flashlight = new THREE.SpotLight(0xfff4dc, 3.6, 11, Math.PI / 5.2, 0.45, 1.3);
     const flashlightTarget = new THREE.Object3D();
@@ -627,6 +764,11 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
     scene.add(hitBurst);
     let hitBurstTimer = 0;
     let dustPoints: THREE.Points | null = null;
+    let rainLines: THREE.LineSegments | null = null;
+    let shadowCatcherFloor: THREE.Mesh | null = null;
+    let debugZoneGroup: THREE.Group | null = null;
+    let debugCollisionGroup: THREE.Group | null = null;
+    let lastBackdropStateKey = "";
 
     const enemies: EnemyRuntime[] = [];
     const itemMeshes = new Map<string, THREE.Group>();
@@ -706,6 +848,8 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
       itemMeshes.clear();
       docMeshes.clear();
       doorMeshes.clear();
+      lastBackdropStateKey = "";
+      audio.setSaveRoom(Boolean(room.savePointPos));
 
       // Fog & Lighting
       const fogColor = new THREE.Color(room.lighting.fogColor ?? "#090d12");
@@ -713,14 +857,14 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
       scene.fog = new THREE.FogExp2(fogColor, room.lighting.fogDensity);
 
       if (ambientLight) scene.remove(ambientLight);
-      ambientLight = new THREE.AmbientLight(0xd8e4f0, room.lighting.ambient);
+      ambientLight = new THREE.AmbientLight(0xd8e4f0, Math.max(0.42, room.lighting.ambient * 1.65));
       scene.add(ambientLight);
 
       if (roomAccentLight) scene.remove(roomAccentLight);
       roomAccentLight = new THREE.PointLight(
         new THREE.Color(room.lighting.accentColor ?? "#4a6c90"),
-        1.1,
-        Math.max(room.size.w, room.size.d) * 1.1
+        1.75,
+        Math.max(room.size.w, room.size.d) * 1.35
       );
       roomAccentLight.position.set(0, room.size.h - 0.4, 0);
       scene.add(roomAccentLight);
@@ -728,15 +872,106 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
       const { w, d, h } = room.size;
       const isOutdoor = room.environment === "outdoor";
 
-      // Floor (always); Ceiling & 4 Walls (indoor rooms only)
+      // Floor (asphalt for outdoor, theme floor for indoor)
       const floor = new THREE.Mesh(
         new THREE.PlaneGeometry(w, d),
-        new THREE.MeshLambertMaterial({ map: getSurfaceTexture("floor", room.theme, w / 2, d / 2) })
+        new THREE.MeshLambertMaterial({
+          map: getSurfaceTexture(isOutdoor ? "asphalt" : "floor", room.theme, w / (isOutdoor ? 3 : 2), d / (isOutdoor ? 3 : 2)),
+        })
       );
       floor.rotation.x = -Math.PI / 2;
       roomGroup.add(floor);
 
-      if (!isOutdoor) {
+      // Save Point warm amber glow
+      if (room.isSaveRoom && room.savePointPos) {
+        const saveGlow = new THREE.PointLight(0xffb860, 1.35, 4.8);
+        saveGlow.position.set(room.savePointPos.x, 1.4, room.savePointPos.z);
+        roomGroup.add(saveGlow);
+      }
+
+      if (isOutdoor) {
+        // Outdoor perimeter fence + concrete curb, streetlamps, distant skyline & moon
+        const curbMat = new THREE.MeshLambertMaterial({ color: 0x3b4048 });
+        const railMat = new THREE.MeshLambertMaterial({ color: 0x22262e });
+        const postGeo = new THREE.BoxGeometry(0.12, 1.4, 0.12);
+        for (let x = -w / 2; x <= w / 2; x += 2.0) {
+          for (const zSide of [-d / 2, d / 2]) {
+            if (Math.abs(x) < 1.0) continue;
+            const post = new THREE.Mesh(postGeo, railMat);
+            post.position.set(x, 0.7, zSide);
+            roomGroup.add(post);
+          }
+        }
+        for (let z = -d / 2; z <= d / 2; z += 2.0) {
+          for (const xSide of [-w / 2, w / 2]) {
+            if (Math.abs(z) < 1.0) continue;
+            const post = new THREE.Mesh(postGeo, railMat);
+            post.position.set(xSide, 0.7, z);
+            roomGroup.add(post);
+          }
+        }
+        const railNS = new THREE.BoxGeometry(w, 0.08, 0.08);
+        const railEW = new THREE.BoxGeometry(0.08, 0.08, d);
+        for (const zSide of [-d / 2, d / 2]) {
+          const curb = new THREE.Mesh(new THREE.BoxGeometry(w, 0.2, 0.25), curbMat);
+          curb.position.set(0, 0.1, zSide);
+          const rail = new THREE.Mesh(railNS, railMat);
+          rail.position.set(0, 1.25, zSide);
+          roomGroup.add(curb, rail);
+        }
+        for (const xSide of [-w / 2, w / 2]) {
+          const curb = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.2, d), curbMat);
+          curb.position.set(xSide, 0.1, 0);
+          const rail = new THREE.Mesh(railEW, railMat);
+          rail.position.set(xSide, 1.25, 0);
+          roomGroup.add(curb, rail);
+        }
+
+        // Streetlamps at two opposite corners
+        const lampCoords = [
+          { x: -w / 2 + 0.7, z: -d / 2 + 0.7 },
+          { x: w / 2 - 0.7, z: d / 2 - 0.7 },
+        ];
+        for (const lc of lampCoords) {
+          const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 3.6, 6), railMat);
+          pole.position.set(lc.x, 1.8, lc.z);
+          const bulb = new THREE.Mesh(
+            new THREE.SphereGeometry(0.16, 8, 6),
+            new THREE.MeshBasicMaterial({ color: 0xffd28a })
+          );
+          bulb.position.set(lc.x, 3.65, lc.z);
+          const streetLight = new THREE.PointLight(0xffca7a, 1.9, 10.5);
+          streetLight.position.set(lc.x, 3.4, lc.z);
+          roomGroup.add(pole, bulb, streetLight);
+        }
+
+        // Distant skyline silhouettes & moon
+        const bldgMat = new THREE.MeshBasicMaterial({ color: 0x0b0f17 });
+        const winMat = new THREE.MeshBasicMaterial({ color: 0xd9a84e });
+        const skylineOffsets = [
+          { x: -16, z: -18, bw: 6, bh: 11, bd: 5 },
+          { x: -7, z: -20, bw: 7, bh: 15, bd: 6 },
+          { x: 5, z: -19, bw: 8, bh: 12, bd: 5 },
+          { x: 16, z: -17, bw: 6, bh: 14, bd: 6 },
+          { x: -18, z: 12, bw: 6, bh: 10, bd: 6 },
+          { x: 17, z: 14, bw: 7, bh: 13, bd: 6 },
+        ];
+        for (const b of skylineOffsets) {
+          const bldg = new THREE.Mesh(new THREE.BoxGeometry(b.bw, b.bh, b.bd), bldgMat);
+          bldg.position.set(b.x, b.bh / 2 - 0.5, b.z);
+          roomGroup.add(bldg);
+          const win = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.8), winMat);
+          win.position.set(b.x, b.bh * 0.6, b.z + (b.z < 0 ? b.bd / 2 + 0.05 : -b.bd / 2 - 0.05));
+          if (b.z > 0) win.rotation.y = Math.PI;
+          roomGroup.add(win);
+        }
+        const moon = new THREE.Mesh(
+          new THREE.SphereGeometry(1.4, 10, 10),
+          new THREE.MeshBasicMaterial({ color: 0xcbd8ea })
+        );
+        moon.position.set(-14, 16, -24);
+        roomGroup.add(moon);
+      } else {
         const ceiling = new THREE.Mesh(
           new THREE.PlaneGeometry(w, d),
           new THREE.MeshLambertMaterial({ map: getSurfaceTexture("ceiling", room.theme, w / 2, d / 2) })
@@ -800,8 +1035,48 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
 
       // Props & Atmospheric Room Details (pillars, baseboards, pipes, puddles, rain windows, dust)
       roomGroup.add(createRoomAtmosphereDetails(room));
+
+      // 2.5D Shadow Catcher Floor (receives character shadows over pre-rendered backdrops)
+      shadowCatcherFloor = new THREE.Mesh(
+        new THREE.PlaneGeometry(w, d),
+        new THREE.ShadowMaterial({ opacity: 0.46 })
+      );
+      shadowCatcherFloor.rotation.x = -Math.PI / 2;
+      shadowCatcherFloor.position.y = 0.008;
+      shadowCatcherFloor.receiveShadow = true;
+      shadowCatcherFloor.visible = false;
+      shadowCatcherFloor.userData.keepVisibleIn25d = true;
+      roomGroup.add(shadowCatcherFloor);
+
       dustPoints = createDustParticles(room);
+      dustPoints.userData.keepVisibleIn25d = true;
       roomGroup.add(dustPoints);
+
+      if (room.weather === "rain") {
+        const rainCount = 160;
+        const rainPos = new Float32Array(rainCount * 6);
+        for (let i = 0; i < rainCount; i++) {
+          const rx = (Math.random() - 0.5) * w;
+          const ry = Math.random() * h;
+          const rz = (Math.random() - 0.5) * d;
+          rainPos[i * 6] = rx;
+          rainPos[i * 6 + 1] = ry;
+          rainPos[i * 6 + 2] = rz;
+          rainPos[i * 6 + 3] = rx - 0.04;
+          rainPos[i * 6 + 4] = ry - 0.42;
+          rainPos[i * 6 + 5] = rz;
+        }
+        const rainGeo = new THREE.BufferGeometry();
+        rainGeo.setAttribute("position", new THREE.BufferAttribute(rainPos, 3));
+        rainLines = new THREE.LineSegments(
+          rainGeo,
+          new THREE.LineBasicMaterial({ color: 0x8fb4d8, transparent: true, opacity: 0.42 })
+        );
+        rainLines.userData.keepVisibleIn25d = true;
+        roomGroup.add(rainLines);
+      } else {
+        rainLines = null;
+      }
       for (const prop of room.props) {
         roomGroup.add(createPropMesh(prop));
       }
@@ -819,7 +1094,7 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
         roomGroup.add(sbMesh);
       }
 
-      // Signs (256x128 high-legibility Hanzi/native textures)
+      // Signs (256x128 high-legibility Hanzi/native textures — kept crisp in 2.5D!)
       for (const sign of room.signs) {
         const mesh = new THREE.Mesh(
           new THREE.PlaneGeometry(sign.width ?? 1.2, sign.height ?? 0.56),
@@ -827,6 +1102,7 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
         );
         mesh.position.set(sign.pos.x, sign.pos.y, sign.pos.z);
         mesh.rotation.y = sign.yaw;
+        mesh.userData.keepVisibleIn25d = true;
         roomGroup.add(mesh);
       }
 
@@ -850,6 +1126,7 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
         if (item.roomId !== room.id || s.collectedItems.has(item.id)) continue;
         const m = createItemMesh(item.category);
         m.position.set(item.pos.x, item.pos.y, item.pos.z);
+        m.userData.keepVisibleIn25d = true;
         roomGroup.add(m);
         itemMeshes.set(item.id, m);
       }
@@ -859,6 +1136,7 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
         if (doc.roomId !== room.id) continue;
         const m = createDocumentMesh(doc.isSecret);
         m.position.set(doc.pos.x, doc.pos.y, doc.pos.z);
+        m.userData.keepVisibleIn25d = true;
         roomGroup.add(m);
         docMeshes.set(doc.id, m);
       }
@@ -888,8 +1166,20 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
           modelUrl: enDef.modelUrl,
         });
         const isDead = s.defeatedEnemies.has(enDef.id);
-        rig.root.position.set(enDef.spawn.x, isDead ? 0.14 : 0, enDef.spawn.z);
-        if (isDead) rig.root.rotation.x = -Math.PI / 2;
+        const savedPose = isDead ? s.defeatedEnemyPoses.get(enDef.id) : undefined;
+        const ex = savedPose?.x ?? enDef.spawn.x;
+        const ez = savedPose?.z ?? enDef.spawn.z;
+        const eyaw = savedPose?.yaw ?? 0;
+        rig.root.position.set(ex, isDead ? 0.14 : 0, ez);
+        rig.root.rotation.y = eyaw;
+        if (isDead) {
+          rig.root.rotation.x = -Math.PI / 2;
+          spawnBloodPool(ex, ez);
+        }
+        rig.root.userData.keepVisibleIn25d = true;
+        rig.root.traverse((obj) => {
+          if ((obj as THREE.Mesh).isMesh) obj.castShadow = true;
+        });
         roomGroup.add(rig.root);
 
         enemies.push({
@@ -899,9 +1189,9 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
           maxHp: enDef.hp ?? defaults.hp,
           speed: (enDef.speed ?? defaults.speed) * diffRef.current.enemySpeedMult,
           damage: Math.round((enDef.damage ?? defaults.damage) * diffRef.current.enemyDamageMult),
-          x: enDef.spawn.x,
-          z: enDef.spawn.z,
-          yaw: 0,
+          x: ex,
+          z: ez,
+          yaw: eyaw,
           state: isDead ? "dead" : "idle",
           stateTimer: 0,
           attackCooldown: 0.65,
@@ -912,8 +1202,23 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
         });
       }
 
+      // Clone materials on static architecture/props once so 2.5D Depth Proxy colorWrite toggling never mutates shared materials
+      for (const child of roomGroup.children) {
+        if (child.userData.keepVisibleIn25d) continue;
+        child.traverse((obj) => {
+          const mesh = obj as THREE.Mesh;
+          if (mesh.isMesh && mesh.material) {
+            mesh.material = Array.isArray(mesh.material)
+              ? mesh.material.map((mt) => mt.clone())
+              : mesh.material.clone();
+          }
+        });
+      }
+
       // Debug overlays (?debug=1)
       if (isDebug) {
+        debugZoneGroup = new THREE.Group();
+        debugZoneGroup.userData.keepVisibleIn25d = true;
         const colors = [0x00ff88, 0x00aaff, 0xffaa00, 0xff44aa];
         room.cameras.forEach((c, idx) => {
           const zw = c.zone.maxX - c.zone.minX;
@@ -922,8 +1227,35 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
           const mat = new THREE.LineBasicMaterial({ color: colors[idx % colors.length] });
           const wire = new THREE.LineSegments(geo, mat);
           wire.position.set((c.zone.minX + c.zone.maxX) / 2, 0.03, (c.zone.minZ + c.zone.maxZ) / 2);
-          roomGroup.add(wire);
+          debugZoneGroup!.add(wire);
         });
+        roomGroup.add(debugZoneGroup);
+
+        debugCollisionGroup = new THREE.Group();
+        debugCollisionGroup.userData.keepVisibleIn25d = true;
+        debugCollisionGroup.visible = showCollisionWireRef.current;
+        const addWireBox = (bw: number, bh: number, bd: number, bx: number, by: number, bz: number, hex: number) => {
+          const wGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(bw, bh, bd));
+          const wMat = new THREE.LineBasicMaterial({ color: hex, depthTest: false, transparent: true, opacity: 0.9 });
+          const seg = new THREE.LineSegments(wGeo, wMat);
+          seg.position.set(bx, by + bh / 2, bz);
+          seg.renderOrder = 999;
+          debugCollisionGroup!.add(seg);
+        };
+        addWireBox(w, 0.02, d, 0, 0, 0, 0x38bdf8);
+        for (const pr of room.props) {
+          addWireBox(pr.size.w, pr.size.h, pr.size.d, pr.pos.x, pr.pos.y, pr.pos.z, pr.hidingSpot ? 0x60a5fa : 0x22d3ee);
+        }
+        for (const dr of room.doors) {
+          addWireBox(1.15, 2.2, 0.14, dr.pos.x, 0, dr.pos.z, 0x4ade80);
+        }
+        if (room.isSaveRoom && room.savePointPos) {
+          addWireBox(0.7, 0.9, 0.7, room.savePointPos.x, 0, room.savePointPos.z, 0xfacc15);
+        }
+        roomGroup.add(debugCollisionGroup);
+      } else {
+        debugZoneGroup = null;
+        debugCollisionGroup = null;
       }
 
       // Activate initial camera for spawn
@@ -937,6 +1269,109 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
         camera.updateProjectionMatrix();
         s.cutBasisYaw = Math.atan2(cam.target.x - cam.pos.x, cam.target.z - cam.pos.z);
       }
+    };
+
+    const syncBackdropAndDepthProxies = (room: RoomDef, camId: string, altLight: boolean) => {
+      const cam = room.cameras.find((c) => c.id === camId) ?? room.cameras[0];
+      const is25d = Boolean(!firstPersonRef.current && !forceBlockoutRef.current && cam?.backdropUrl);
+      const bgUrl = is25d && cam ? (altLight && cam.backdropAltUrl ? cam.backdropAltUrl : cam.backdropUrl!) : "";
+      const stateKey = `${room.id}:${cam?.id ?? ""}:${is25d ? "25d" : "3d"}:${bgUrl}`;
+      if (stateKey === lastBackdropStateKey) return;
+      lastBackdropStateKey = stateKey;
+
+      if (is25d && cam && bgUrl) {
+        scene.background = getBackdropTexture(bgUrl);
+        scene.fog = null;
+        if (shadowCatcherFloor) shadowCatcherFloor.visible = true;
+        if (ambientLight) ambientLight.color.set(cam.ambientCharacterTint ?? "#d8e4f0");
+        const ld = cam.characterLightDir ?? { x: 2.5, y: 5.5, z: 2.0 };
+        charDirLight.position.set(ld.x, ld.y, ld.z);
+      } else {
+        const fc = new THREE.Color(room.lighting.fogColor ?? "#090d12");
+        scene.background = fc;
+        scene.fog = new THREE.FogExp2(fc, room.lighting.fogDensity);
+        if (shadowCatcherFloor) shadowCatcherFloor.visible = false;
+        if (ambientLight) ambientLight.color.set(0xd8e4f0);
+        charDirLight.position.set(2.5, 5.5, 2.0);
+      }
+
+      for (const child of roomGroup.children) {
+        if (child.userData.keepVisibleIn25d) continue;
+        child.traverse((obj) => {
+          const mesh = obj as THREE.Mesh;
+          if (!mesh.isMesh || !mesh.material) return;
+          mesh.renderOrder = is25d ? -1 : 0;
+          const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+          for (const mt of mats) {
+            mt.colorWrite = !is25d;
+            mt.depthWrite = true;
+          }
+        });
+      }
+    };
+
+    const exportCameraGuide = () => {
+      const s = simRef.current;
+      const room = getRoom(s.roomId);
+      const cam = room.cameras.find((c) => c.id === s.activeCamId) ?? room.cameras[0];
+      if (!cam) return;
+
+      const prevForce = forceBlockoutRef.current;
+      const prevPlayerVis = playerRig.root.visible;
+      const prevFpVis = fpWeaponGroup.visible;
+      const prevDustVis = dustPoints?.visible ?? false;
+      const prevRainVis = rainLines?.visible ?? false;
+      const prevZoneVis = debugZoneGroup?.visible ?? false;
+      const prevColVis = debugCollisionGroup?.visible ?? false;
+      const prevAmbInt = ambientLight?.intensity ?? 0.5;
+      const prevEnVis = enemies.map((e) => e.rig.root.visible);
+
+      forceBlockoutRef.current = true;
+      lastBackdropStateKey = "";
+      syncBackdropAndDepthProxies(room, cam.id, false);
+      scene.fog = null;
+
+      playerRig.root.visible = false;
+      fpWeaponGroup.visible = false;
+      if (dustPoints) dustPoints.visible = false;
+      if (rainLines) rainLines.visible = false;
+      if (debugZoneGroup) debugZoneGroup.visible = false;
+      if (debugCollisionGroup) debugCollisionGroup.visible = false;
+      enemies.forEach((e) => {
+        e.rig.root.visible = false;
+      });
+      if (ambientLight) ambientLight.intensity = 0.85;
+
+      camera.fov = cam.fov;
+      camera.position.set(cam.pos.x, cam.pos.y, cam.pos.z);
+      camera.lookAt(cam.target.x, cam.target.y, cam.target.z);
+      camera.updateProjectionMatrix();
+
+      renderer.setSize(1280, 720, false);
+      renderer.render(scene, camera);
+      const dataUrl = canvas.toDataURL("image/png");
+
+      const curW = classicRes ? 480 : 800;
+      const curH = classicRes ? 270 : 450;
+      renderer.setSize(curW, curH, false);
+      playerRig.root.visible = prevPlayerVis;
+      fpWeaponGroup.visible = prevFpVis;
+      if (dustPoints) dustPoints.visible = prevDustVis;
+      if (rainLines) rainLines.visible = prevRainVis;
+      if (debugZoneGroup) debugZoneGroup.visible = prevZoneVis;
+      if (debugCollisionGroup) debugCollisionGroup.visible = prevColVis;
+      enemies.forEach((e, idx) => {
+        e.rig.root.visible = prevEnVis[idx] ?? true;
+      });
+      if (ambientLight) ambientLight.intensity = prevAmbInt;
+      forceBlockoutRef.current = prevForce;
+      lastBackdropStateKey = "";
+      syncBackdropAndDepthProxies(room, cam.id, false);
+
+      const link = document.createElement("a");
+      link.download = `${episode.slug}__${room.id}__${cam.id}__guide.png`;
+      link.href = dataUrl;
+      link.click();
     };
 
     sceneCtxRef.current = {
@@ -953,6 +1388,7 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
       docMeshes,
       doorMeshes,
       loadRoom,
+      exportCameraGuide,
     };
 
     const initialSave = episode.saveMode === "save-room" ? loadEpisodeSave(episode) : null;
@@ -1273,13 +1709,13 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
           return;
         }
 
-        // Classic RE1 door transition
+        // Classic RE2 3D door opening transition
         audio.playSfx("door");
         setGamePhase("door-transition");
         setTimeout(() => {
           loadRoom(door.toRoomId, door.toSpawn);
           setGamePhase("exploring");
-        }, 620);
+        }, 1250);
       }
     };
 
@@ -1344,6 +1780,20 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
       if (dustPoints) {
         dustPoints.rotation.y += dt * 0.04;
       }
+      if (rainLines) {
+        const attr = rainLines.geometry.getAttribute("position") as THREE.BufferAttribute;
+        const arr = attr.array as Float32Array;
+        const rh = room.size.h;
+        for (let i = 0; i < arr.length; i += 6) {
+          arr[i + 1] -= dt * 11.5;
+          arr[i + 4] -= dt * 11.5;
+          if (arr[i + 1] < 0) {
+            arr[i + 1] = rh;
+            arr[i + 4] = rh - 0.42;
+          }
+        }
+        attr.needsUpdate = true;
+      }
 
       // Storm lightning flash & thunder in rainy rooms
       if (room.weather === "rain") {
@@ -1364,10 +1814,10 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
       // Flickering corridor ceiling light
       if (roomAccentLight) {
         if (room.lighting.flickerLight) {
-          const flick = Math.sin(now * 0.023) * Math.sin(now * 0.071) > 0.55 ? 0.22 : 1.15;
+          const flick = Math.sin(now * 0.023) * Math.sin(now * 0.071) > 0.55 ? 0.3 : 1.75;
           roomAccentLight.intensity = flick;
         } else {
-          roomAccentLight.intensity = 1.1;
+          roomAccentLight.intensity = 1.75;
         }
       }
 
@@ -1418,7 +1868,8 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
       }
 
       if (currentPhase === "exploring") {
-        playerRig.root.visible = true;
+        const isFp = firstPersonRef.current;
+        playerRig.root.visible = !isFp;
         s.elapsedSeconds += dt;
 
         // Flashlight toggle & drain
@@ -1433,10 +1884,35 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
         }
 
         // Movement & Aim
+        const wasAiming = s.isAiming;
         s.isAiming = snap.aim;
+        if (!s.isAiming) {
+          s.aimFocusTimer = 0;
+          if (wasAiming) s.aimPosture = "mid";
+        } else {
+          if (s.aimPostureCooldown > 0) s.aimPostureCooldown -= dt;
+          if (!isFp && s.aimPostureCooldown <= 0) {
+            if (snap.moveY < -0.55) {
+              s.aimPosture = s.aimPosture === "low" ? "mid" : "high";
+              s.aimPostureCooldown = 0.22;
+            } else if (snap.moveY > 0.55) {
+              s.aimPosture = s.aimPosture === "high" ? "mid" : "low";
+              s.aimPostureCooldown = 0.22;
+            }
+          }
+          if (Math.abs(snap.moveX) > 0.15) {
+            s.aimFocusTimer = Math.max(0, s.aimFocusTimer - dt * 2.2);
+          } else {
+            s.aimFocusTimer = Math.min(0.9, s.aimFocusTimer + dt);
+          }
+        }
         const moveMag = Math.hypot(snap.moveX, snap.moveY);
 
-        if (s.isAiming) {
+        // In 1st person, allow shooting directly without holding right-click aim
+        if (s.shootCooldown > 0) s.shootCooldown -= dt;
+        const canFireNow = isFp ? snap.shootJustPressed : s.isAiming && snap.shootJustPressed;
+
+        if (s.isAiming || canFireNow) {
           const wSpec = WEAPON_SPECS[s.equippedWeapon];
           let bestEn: EnemyRuntime | null = null;
           let bestDist = wSpec.range + 0.5;
@@ -1444,18 +1920,23 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
             if (en.state === "dead") continue;
             const d = Math.hypot(en.x - s.playerX, en.z - s.playerZ);
             if (d < bestDist && hasLineOfSight(room, s.playerX, s.playerZ, en.x, en.z)) {
+              if (isFp) {
+                const aimDiff = Math.abs(angleDiff(s.playerYaw, Math.atan2(en.x - s.playerX, en.z - s.playerZ)));
+                if (aimDiff > 0.28) continue;
+              }
               bestDist = d;
               bestEn = en;
             }
           }
-          if (bestEn) {
-            const targetYaw = Math.atan2(bestEn.x - s.playerX, bestEn.z - s.playerZ);
-            s.playerYaw += angleDiff(s.playerYaw, targetYaw) * Math.min(1, dt * 14);
-          } else if (Math.abs(snap.moveX) > 0.15) {
-            s.playerYaw -= snap.moveX * dt * 2.6;
+          if (!isFp) {
+            if (bestEn) {
+              const targetYaw = Math.atan2(bestEn.x - s.playerX, bestEn.z - s.playerZ);
+              s.playerYaw += angleDiff(s.playerYaw, targetYaw) * Math.min(1, dt * 14);
+            } else if (Math.abs(snap.moveX) > 0.15) {
+              s.playerYaw -= snap.moveX * dt * 2.6;
+            }
           }
 
-          if (s.shootCooldown > 0) s.shootCooldown -= dt;
           if (snap.shootJustPressed && s.shootCooldown <= 0) {
             audio.startAtmosphere(room.weather === "rain");
 
@@ -1478,9 +1959,16 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
                 s.shotgunAmmo -= 1;
                 setShotgunAmmo(s.shotgunAmmo);
               }
+              const isFocused = s.aimFocusTimer >= 0.88;
+              s.aimFocusTimer = 0;
               s.shotsFired += 1;
               s.shootCooldown = wSpec.cooldown;
-              if (wSpec.usesAmmo !== "none") s.muzzleTimer = 0.085;
+              if (wSpec.usesAmmo !== "none") {
+                s.muzzleTimer = 0.085;
+                window.setTimeout(() => {
+                  audioRef.current?.playSfx("shell", 0.25);
+                }, 260);
+              }
               audio.playSfx(
                 s.equippedWeapon === "shotgun" ? "shotgun" : s.equippedWeapon === "knife" ? "knife" : "shot"
               );
@@ -1493,7 +1981,7 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
 
               const laserBonus =
                 s.upgrades.has("laser_sight") && s.equippedWeapon !== "knife" ? 1.2 : 1.0;
-              const dmg = Math.round(wSpec.damage * laserBonus);
+              const focusBonus = isFocused ? 1.5 : 1.0;
 
               const targets =
                 s.equippedWeapon === "shotgun"
@@ -1513,9 +2001,23 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
                     : [];
 
               for (const tgt of targets) {
+                const isCrawler = tgt.def.archetype === "crawler";
+                const postureMult =
+                  isCrawler
+                    ? s.aimPosture === "low"
+                      ? 1.35
+                      : s.aimPosture === "high"
+                        ? 0.5
+                        : 0.9
+                    : s.aimPosture === "high"
+                      ? 1.25
+                      : s.aimPosture === "low"
+                        ? 0.8
+                        : 1.0;
+                const dmg = Math.max(1, Math.round(wSpec.damage * laserBonus * focusBonus * postureMult));
                 tgt.hp -= dmg;
                 audio.playSfx("hit");
-                hitBurst.position.set(tgt.x, tgt.def.archetype === "crawler" ? 0.45 : 1.2, tgt.z);
+                hitBurst.position.set(tgt.x, isCrawler ? 0.45 : 1.2, tgt.z);
                 hitBurstTimer = 0.16;
                 const pushYaw = Math.atan2(tgt.x - s.playerX, tgt.z - s.playerZ);
                 const pushed = resolveCollision(
@@ -1532,20 +2034,33 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
                   tgt.rig.root.rotation.x = -Math.PI / 2;
                   tgt.rig.root.position.y = 0.14;
                   s.defeatedEnemies.add(tgt.def.id);
+                  s.defeatedEnemyPoses.set(tgt.def.id, { x: tgt.x, z: tgt.z, yaw: tgt.yaw });
+                  spawnBloodPool(tgt.x, tgt.z);
                 } else {
                   tgt.state = "staggered";
-                  tgt.stateTimer = s.equippedWeapon === "shotgun" ? 0.6 : 0.35;
+                  const baseStagger = s.equippedWeapon === "shotgun" ? 0.6 : 0.35;
+                  tgt.stateTimer = baseStagger * (isFocused ? 2.0 : s.aimPosture === "high" && !isCrawler ? 1.45 : 1.0);
                 }
               }
             }
           }
-        } else if (moveMag > 0.12) {
+        }
+        if ((isFp || !s.isAiming) && moveMag > 0.12) {
           audio.startAtmosphere(room.weather === "rain");
-          const speed = snap.run ? 3.85 : 2.4;
+          const speed = snap.run ? 4.0 : 2.55;
           let vx = 0;
           let vz = 0;
 
-          if (tankControlsRef.current) {
+          if (isFp) {
+            const fwdX = Math.sin(s.playerYaw);
+            const fwdZ = Math.cos(s.playerYaw);
+            const rightX = -fwdZ;
+            const rightZ = fwdX;
+            const normX = snap.moveX / Math.max(1, moveMag);
+            const normY = -snap.moveY / Math.max(1, moveMag);
+            vx = (fwdX * normY + rightX * normX) * speed;
+            vz = (fwdZ * normY + rightZ * normX) * speed;
+          } else if (tankControlsRef.current) {
             s.playerYaw -= snap.moveX * dt * 2.8;
             const fwd = -snap.moveY;
             vx = Math.sin(s.playerYaw) * fwd * speed;
@@ -1578,7 +2093,10 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
             s.walkCycle += dt * (snap.run ? 11 : 7);
             s.stepTimer -= dt;
             if (s.stepTimer <= 0) {
-              audio.playSfx("step");
+              audio.playStep(
+                room.floorMaterial ?? (room.environment === "outdoor" ? "asphalt" : "concrete"),
+                snap.run
+              );
               s.stepTimer = snap.run ? 0.28 : 0.42;
             }
           }
@@ -1587,23 +2105,37 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
           s.holdingMoveAcrossCut = false;
         }
 
-        // Camera zone switching
-        const forced = forcedCamRef.current;
-        const desiredCam =
-          (forced ? room.cameras.find((c) => c.id === forced) : null) ??
-          room.cameras.find((c) => pointInRect(s.playerX, s.playerZ, c.zone)) ??
-          room.cameras[0];
-
-        if (desiredCam && desiredCam.id !== s.activeCamId) {
-          s.activeCamId = desiredCam.id;
-          setActiveCamId(desiredCam.id);
-          if (moveMag > 0.12) s.holdingMoveAcrossCut = true;
-        }
-        if (desiredCam) {
-          camera.fov = desiredCam.fov;
-          camera.position.set(desiredCam.pos.x, desiredCam.pos.y, desiredCam.pos.z);
-          camera.lookAt(desiredCam.target.x, desiredCam.target.y, desiredCam.target.z);
+        if (isFp) {
+          const bob = s.isMoving ? Math.sin(s.walkCycle * 2) * 0.032 : 0;
+          const eyeY = 1.62 + bob;
+          camera.fov = s.isAiming ? 56 : 68;
+          camera.position.set(s.playerX, eyeY, s.playerZ);
+          const cosP = Math.cos(s.playerPitch);
+          camera.lookAt(
+            s.playerX + Math.sin(s.playerYaw) * cosP * 4,
+            eyeY + Math.sin(s.playerPitch) * 4,
+            s.playerZ + Math.cos(s.playerYaw) * cosP * 4
+          );
           camera.updateProjectionMatrix();
+        } else {
+          // Camera zone switching
+          const forced = forcedCamRef.current;
+          const desiredCam =
+            (forced ? room.cameras.find((c) => c.id === forced) : null) ??
+            room.cameras.find((c) => pointInRect(s.playerX, s.playerZ, c.zone)) ??
+            room.cameras[0];
+
+          if (desiredCam && desiredCam.id !== s.activeCamId) {
+            s.activeCamId = desiredCam.id;
+            setActiveCamId(desiredCam.id);
+            if (moveMag > 0.12) s.holdingMoveAcrossCut = true;
+          }
+          if (desiredCam) {
+            camera.fov = desiredCam.fov;
+            camera.position.set(desiredCam.pos.x, desiredCam.pos.y, desiredCam.pos.z);
+            camera.lookAt(desiredCam.target.x, desiredCam.target.y, desiredCam.target.z);
+            camera.updateProjectionMatrix();
+          }
         }
 
         // Interaction prompt & trigger
@@ -1778,7 +2310,12 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
         );
       }
       if (s.isAiming) {
-        playerRig.armR.rotation.x = -Math.PI / 2;
+        playerRig.armR.rotation.x =
+          s.aimPosture === "high"
+            ? -Math.PI / 2 - 0.38
+            : s.aimPosture === "low"
+              ? -Math.PI / 2 + 0.42
+              : -Math.PI / 2;
         playerRig.legL.rotation.x = 0;
         playerRig.legR.rotation.x = 0;
       } else if (s.isMoving) {
@@ -1843,24 +2380,58 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
 
       const flicker = s.battery > 0 && s.battery < 15 && Math.sin(now * 0.04) > 0.65 ? 0.3 : 1;
       const tacBoost = s.upgrades.has("tactical_flashlight") ? 1.4 : 1.0;
-      flashlight.distance = 11 * tacBoost;
-      flashlight.intensity = s.flashlightOn && s.battery > 0 ? 3.8 * tacBoost * flicker : 0;
-      flashlight.position.set(s.playerX, 1.35, s.playerZ);
+      flashlight.distance = 16 * tacBoost;
+      flashlight.angle = Math.PI / 4.2;
+      flashlight.intensity = s.flashlightOn && s.battery > 0 ? 5.2 * tacBoost * flicker : 0;
+      const lightY = firstPersonRef.current ? 1.54 : 1.35;
+      const cosP = firstPersonRef.current ? Math.cos(s.playerPitch) : 1;
+      const sinP = firstPersonRef.current ? Math.sin(s.playerPitch) : -0.05;
+      flashlight.position.set(s.playerX, lightY, s.playerZ);
       flashlightTarget.position.set(
-        s.playerX + Math.sin(s.playerYaw) * 5,
-        1.1,
-        s.playerZ + Math.cos(s.playerYaw) * 5
+        s.playerX + Math.sin(s.playerYaw) * cosP * 5,
+        lightY + sinP * 5,
+        s.playerZ + Math.cos(s.playerYaw) * cosP * 5
       );
       emergencyLight.position.set(s.playerX, 1.4, s.playerZ);
-      emergencyLight.intensity = s.flashlightOn && s.battery > 0 ? 0.55 : 0.9;
+      emergencyLight.intensity = s.flashlightOn && s.battery > 0 ? 0.85 : 1.15;
 
       // Throttle HUD numeric sync to ~6Hz
       hudSyncTimer -= dt;
       if (hudSyncTimer <= 0) {
         hudSyncTimer = 0.16;
         setBattery(Math.round(s.battery));
+        setAimHud({
+          active: s.isAiming,
+          posture: s.aimPosture,
+          focus: Number((s.aimFocusTimer / 0.9).toFixed(2)),
+        });
         if (isDebug) setDebugPos({ x: Number(s.playerX.toFixed(2)), z: Number(s.playerZ.toFixed(2)) });
       }
+
+      // Update 1st-person weapon viewmodel
+      const showFpGun = firstPersonRef.current && currentPhase === "exploring" && s.equippedWeapon !== "knife";
+      fpWeaponGroup.visible = showFpGun;
+      if (showFpGun) {
+        const swayX = s.isMoving ? Math.sin(s.walkCycle) * 0.012 : 0;
+        const swayY = s.isMoving ? Math.abs(Math.cos(s.walkCycle)) * 0.012 : 0;
+        const recoil = s.shootCooldown > 0 ? Math.min(1, s.shootCooldown * 2.5) * 0.055 : 0;
+        fpWeaponGroup.position.set(
+          (s.isAiming ? 0.14 : 0.22) + swayX,
+          (s.isAiming ? -0.15 : -0.2) - swayY,
+          -0.38 + recoil
+        );
+        fpWeaponGroup.rotation.x = recoil * 2.2;
+        fpFlash.visible = s.muzzleTimer > 0;
+      }
+
+      // Sync 2.5D Pre-Rendered Backdrop + Depth Proxies + Debug Collision Wireframe
+      if (debugCollisionGroup) {
+        debugCollisionGroup.visible = showCollisionWireRef.current;
+      }
+      const altBackdropActive =
+        s.lightningFlash > 0.1 ||
+        Boolean(room.lighting.flickerLight && Math.sin(now * 0.023) * Math.sin(now * 0.071) > 0.55);
+      syncBackdropAndDepthProxies(room, s.activeCamId, altBackdropActive);
 
       renderer.render(scene, camera);
     };
@@ -1869,6 +2440,9 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
 
     return () => {
       cancelAnimationFrame(rafId);
+      canvas.removeEventListener("click", onCanvasClick);
+      window.removeEventListener("mousemove", onMouseMove);
+      document.removeEventListener("pointerlockchange", onPointerLockChange);
       input.detach(canvas);
       audio.dispose();
       renderer.dispose();
@@ -2024,75 +2598,94 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
         </div>
       )}
 
-      {/* Door Transition Blackout */}
+      {/* Classic RE2 Pre-Rendered Door Opening Transition */}
       {phase === "door-transition" && (
-        <div className="fixed inset-0 z-30 flex items-center justify-center bg-black">
-          <span className="ps1-serif text-xs tracking-[0.35em] text-zinc-400 animate-pulse uppercase">
-            Abrindo Porta...
+        <div className="fixed inset-0 z-30 flex flex-col items-center justify-center bg-black overflow-hidden">
+          <div className="relative flex items-center justify-center" style={{ perspective: "760px" }}>
+            {/* Door Frame Shadow */}
+            <div className="h-72 w-40 sm:h-80 sm:w-44 border-4 border-zinc-900 bg-black shadow-[0_0_60px_rgba(0,0,0,1)]">
+              {/* Swinging 3D Door */}
+              <div
+                className="re2-door-anim relative h-full w-full border-2 border-[#3b2a1e]"
+                style={{
+                  background:
+                    "linear-gradient(135deg, #4b3424 0%, #2d1e14 55%, #170f0a 100%)",
+                  boxShadow: "inset 0 0 24px rgba(0,0,0,0.85)",
+                }}
+              >
+                <div className="mx-3 mt-4 h-24 border border-[#24170f] bg-[#362418]/70 shadow-inner" />
+                <div className="mx-3 mt-4 h-28 border border-[#24170f] bg-[#2c1d13]/70 shadow-inner" />
+                {/* Brass Doorknob */}
+                <div className="absolute right-2.5 top-1/2 -translate-y-1/2 h-3 w-3 rounded-full bg-amber-300 shadow-[0_0_8px_rgba(251,191,36,0.75)]" />
+              </div>
+            </div>
+          </div>
+          <span className="mt-6 ps1-mono text-[10px] tracking-[0.4em] text-zinc-500 uppercase">
+            {currentRoom.nameNative}
           </span>
         </div>
       )}
 
-      {/* Top HUD (PS1 Survival Horror Style) */}
-      <div className="pointer-events-none fixed top-0 left-0 right-0 z-20 flex items-start justify-between gap-2 p-2.5 sm:p-3.5">
-        {/* Left: Compact EKG Condition + Room Plaque */}
-        <div className="pointer-events-auto flex items-stretch gap-1.5">
+      {/* Top HUD (RE2 Remake Minimal Tactical Style) */}
+      <div className="pointer-events-none fixed top-0 left-0 right-0 z-20 flex items-start justify-between gap-2 p-3 sm:p-4">
+        {/* Left: Compact EKG Condition + Subtle Room Plaque */}
+        <div className="pointer-events-auto flex items-stretch gap-2">
           <div className="ps1-frame p-1">
             <Ps1EkgMonitor hp={hp} compact />
           </div>
           <div className="hidden sm:flex ps1-frame px-3 py-1 flex-col justify-center">
-            <span className="ps1-zh text-sm font-bold text-emerald-300 leading-tight">
+            <span className="ps1-zh text-sm text-zinc-100 leading-tight">
               {currentRoom.nameNative}
             </span>
-            <span className="ps1-body text-xs text-zinc-200 leading-tight">
+            <span className="ps1-body text-[11px] uppercase tracking-wider text-zinc-400 leading-tight">
               {currentRoom.namePt}
             </span>
           </div>
         </div>
 
-        {/* Right: Weapon + Ammo + Map + Flashlight + System Controls */}
+        {/* Right: Weapon + Ammo + Flashlight + System Controls */}
         <div className="pointer-events-auto flex items-stretch gap-1.5">
           <button
             type="button"
             onClick={() => inputRef.current?.triggerTouchAction("cycleWeapon")}
-            className="ps1-frame px-3 py-1 flex items-center gap-2 text-left hover:border-emerald-400/60 cursor-pointer"
+            className="ps1-frame px-3 py-1 flex items-center gap-2.5 text-left hover:border-white/40 transition-colors cursor-pointer"
             title="Trocar arma [R]"
           >
             <Crosshair
-              className={`h-4 w-4 ${hasLaserSight && equippedWeapon !== "knife" ? "text-red-400" : "text-[#60a5fa]"}`}
+              className={`h-3.5 w-3.5 ${hasLaserSight && equippedWeapon !== "knife" ? "text-red-400" : "text-zinc-300"}`}
             />
             <div className="leading-none">
-              <div className="ps1-mono text-[10px] text-zinc-300">
+              <div className="ps1-mono text-[10px] tracking-wider text-zinc-400">
                 {WEAPON_SPECS[equippedWeapon].namePt.toUpperCase()}
                 {hasLaserSight && equippedWeapon !== "knife" ? " · LASER" : ""}
               </div>
-              <div className="ps1-mono text-sm font-bold text-[#60a5fa]">
-                {equippedWeapon === "knife" ? "∞" : equippedWeapon === "shotgun" ? `${shotgunAmmo} 12G` : `${ammo} 9mm`}
+              <div className="ps1-mono text-sm font-semibold text-white mt-0.5">
+                {equippedWeapon === "knife" ? "∞" : equippedWeapon === "shotgun" ? `${shotgunAmmo} / 12G` : `${ammo} / 9mm`}
               </div>
             </div>
           </button>
           <button
             type="button"
             onClick={() => setGamePhase(phase === "map" ? "exploring" : "map")}
-            className="ps1-btn px-2.5 py-1.5 ps1-mono text-xs text-emerald-300 flex items-center gap-1 cursor-pointer"
+            className="ps1-btn px-2.5 py-1.5 ps1-mono text-[11px] tracking-wider uppercase text-zinc-200 flex items-center gap-1.5 cursor-pointer"
             title="Mapa [M]"
           >
-            <MapIcon className="h-3.5 w-3.5" />
+            <MapIcon className="h-3.5 w-3.5 text-zinc-300" />
             <span className="hidden sm:inline">Mapa</span>
           </button>
-          <div className="ps1-frame px-3 py-1 flex items-center gap-2">
+          <div className="ps1-frame px-2.5 py-1 flex items-center gap-2">
             <Flashlight
-              className={`h-4 w-4 ${
+              className={`h-3.5 w-3.5 ${
                 flashlightOn ? "text-amber-300" : "text-zinc-500"
               }`}
             />
             <div className="leading-none">
-              <div className="ps1-mono text-[10px] text-zinc-300">
+              <div className="ps1-mono text-[9px] tracking-wider text-zinc-400">
                 {flashlightOn ? "ON" : "OFF"}
               </div>
               <div
-                className={`ps1-mono text-sm font-bold ${
-                  battery <= 20 ? "text-red-400" : "text-emerald-300"
+                className={`ps1-mono text-xs font-semibold mt-0.5 ${
+                  battery <= 20 ? "text-red-400" : "text-zinc-200"
                 }`}
               >
                 {battery}%
@@ -2106,42 +2699,44 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
               setMuted(next);
               audioRef.current?.setMuted(next);
             }}
-            className="ps1-btn px-2.5 py-1.5 text-zinc-200 cursor-pointer"
+            className="ps1-btn px-2.5 py-1.5 text-zinc-300 cursor-pointer"
             title={muted ? "Ativar som" : "Mutar som"}
           >
-            {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+            {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
           </button>
           <button
             type="button"
             onClick={toggleFullscreen}
-            className="hidden sm:flex ps1-btn px-2.5 py-1.5 items-center text-zinc-200 cursor-pointer"
+            className="hidden sm:flex ps1-btn px-2.5 py-1.5 items-center text-zinc-300 cursor-pointer"
             title="Tela cheia"
           >
-            <Maximize2 className="h-4 w-4" />
+            <Maximize2 className="h-3.5 w-3.5" />
           </button>
           <button
             type="button"
             onClick={() => setGamePhase(phase === "paused" ? "exploring" : "paused")}
-            className="ps1-btn px-3 py-1.5 ps1-body text-xs sm:text-sm font-semibold text-zinc-100 flex items-center gap-1.5 cursor-pointer"
+            className="ps1-btn px-3 py-1.5 ps1-mono text-[11px] uppercase tracking-wider text-zinc-200 flex items-center gap-1.5 cursor-pointer"
           >
             <Pause className="h-3.5 w-3.5" /> Menu
           </button>
         </div>
       </div>
 
-      {/* Debug Panel (?debug=1) */}
+      {/* Debug & 2.5D RE2 Backdrop Studio Panel (?debug=1) */}
       {isDebug && (
-        <div className="fixed left-3 top-16 z-30 rounded border border-amber-500/60 bg-black/85 p-2.5 font-mono text-[11px] text-amber-200">
-          <div className="font-bold text-amber-400 mb-1">
-            DEBUG · Room: {currentRoomId} · Cam: {activeCamId} · ({debugPos.x}, {debugPos.z})
+        <div className="fixed left-3 top-16 z-30 max-w-md rounded border border-amber-500/60 bg-black/90 p-2.5 font-mono text-[11px] text-amber-200 space-y-1.5">
+          <div className="font-bold text-amber-400">
+            ESTÚDIO RE2 2.5D · Room: {currentRoomId} · Cam: {activeCamId} · ({debugPos.x}, {debugPos.z})
           </div>
-          <div className="flex flex-wrap gap-1 mb-1">
+          <div className="flex flex-wrap gap-1">
             {episode.rooms.map((r) => (
               <button
                 key={r.id}
                 type="button"
                 onClick={() => sceneCtxRef.current?.loadRoom(r.id, { x: 0, z: 0, yaw: 0 })}
-                className="rounded bg-zinc-800 px-1.5 py-0.5 hover:bg-amber-600/40"
+                className={`rounded px-1.5 py-0.5 cursor-pointer ${
+                  r.id === currentRoomId ? "bg-amber-700 text-white" : "bg-zinc-800 hover:bg-amber-600/40"
+                }`}
               >
                 {r.id}
               </button>
@@ -2154,7 +2749,7 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
                 forcedCamRef.current = null;
                 setForcedCamId(null);
               }}
-              className={`rounded px-1.5 py-0.5 ${!forcedCamId ? "bg-emerald-700" : "bg-zinc-800"}`}
+              className={`rounded px-1.5 py-0.5 cursor-pointer ${!forcedCamId ? "bg-emerald-700" : "bg-zinc-800"}`}
             >
               Auto
             </button>
@@ -2166,46 +2761,170 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
                   forcedCamRef.current = c.id;
                   setForcedCamId(c.id);
                 }}
-                className={`rounded px-1.5 py-0.5 ${forcedCamId === c.id ? "bg-amber-600" : "bg-zinc-800"}`}
+                className={`rounded px-1.5 py-0.5 cursor-pointer ${
+                  forcedCamId === c.id ? "bg-amber-600 text-white" : "bg-zinc-800"
+                }`}
               >
-                {c.id}
+                {c.id} {c.backdropUrl ? "🖼" : ""}
               </button>
             ))}
+          </div>
+          <div className="flex flex-wrap gap-1.5 pt-1 border-t border-amber-500/30">
+            <button
+              type="button"
+              onClick={() => sceneCtxRef.current?.exportCameraGuide()}
+              className="rounded bg-emerald-700 hover:bg-emerald-600 px-2 py-1 text-white font-bold cursor-pointer"
+              title="Exporta o frame 1280x720 limpo desta câmera fixa para guiar a IA"
+            >
+              📸 Baixar Guia PNG (1280×720)
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const cam = currentRoom.cameras.find((c) => c.id === activeCamId) ?? currentRoom.cameras[0];
+                const propList = currentRoom.props.map((p) => p.preset).join(", ") || "furniture";
+                const promptStr = [
+                  `Pre-rendered 1998 Resident Evil 2 / Resident Evil 1 Remake survival horror background, 16:9 widescreen (1280x720).`,
+                  `Location: ${currentRoom.namePt} (theme: ${currentRoom.theme}, ${currentRoom.environment ?? "indoor"}, weather: ${currentRoom.weather ?? "none"}).`,
+                  `STRICT PERSPECTIVE: Match the exact camera height, floor plane, wall angles, doors, and furniture placement (${propList}) of the reference blockout guide image.`,
+                  `Atmosphere: moody late-90s pre-rendered CG lighting, dramatic pools of light, deep shadows, worn realistic textures, dampness, subtle film grain, baked ambient occlusion.`,
+                  `CRITICAL RULES: ZERO people, ZERO characters, ZERO monsters, ZERO readable text/letters/Chinese characters on signs (leave sign plaques blank or worn).`,
+                ].join(" ");
+                void navigator.clipboard?.writeText(promptStr);
+                showToast("Prompt RE2 copiado para a área de transferência!");
+              }}
+              className="rounded bg-amber-700 hover:bg-amber-600 px-2 py-1 text-white font-bold cursor-pointer"
+            >
+              📋 Copiar Prompt RE2
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowCollisionWire((v) => !v)}
+              className={`rounded px-2 py-1 cursor-pointer ${
+                showCollisionWire ? "bg-cyan-600 text-white" : "bg-zinc-800 text-cyan-200"
+              }`}
+            >
+              Wireframe Colisão: {showCollisionWire ? "ON" : "OFF"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setForceBlockout((v) => !v)}
+              className={`rounded px-2 py-1 cursor-pointer ${
+                forceBlockout ? "bg-purple-600 text-white" : "bg-zinc-800 text-purple-200"
+              }`}
+            >
+              Ver Blockout 3D: {forceBlockout ? "ON" : "OFF"}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* First-Person Crosshair & Pointer Lock Hint */}
+      {phase === "exploring" && firstPerson && (
+        <>
+          <div className="pointer-events-none fixed inset-0 z-20 flex items-center justify-center">
+            <div className="h-2 w-2 rounded-full border border-emerald-300/80 bg-white/70 shadow-[0_0_6px_rgba(0,0,0,0.9)]" />
+          </div>
+          {!pointerLocked && device === "keyboard" && (
+            <div className="pointer-events-none fixed bottom-20 left-1/2 z-20 -translate-x-1/2 rounded border border-zinc-600/70 bg-black/75 px-3 py-1 font-mono text-[11px] text-zinc-200">
+              Clique na tela para travar o mouse (ESC para soltar)
+            </div>
+          )}
+        </>
+      )}
+
+      {/* Episode Intro Screen */}
+      {phase === "intro" && (
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/92 backdrop-blur-sm p-4">
+          <div className="w-full max-w-lg ps1-frame p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <span className="ps1-mono text-[11px] tracking-[0.2em] text-zinc-400 uppercase">
+                HSK {episode.level} · {episode.format.toUpperCase()} · {episode.estimatedMinutes} MIN
+              </span>
+              <span className="ps1-zh text-sm text-amber-200/90">{episode.titleNative}</span>
+            </div>
+
+            <div className="space-y-1.5">
+              <h1 className="ps1-serif text-xl sm:text-2xl font-semibold tracking-wide text-zinc-100">{episode.titlePt}</h1>
+              <p className="ps1-body text-sm text-zinc-400 leading-relaxed">{episode.subtitlePt}</p>
+            </div>
+
+            <div className="ps1-frame-inset p-4 space-y-2 text-xs sm:text-sm">
+              <div className="ps1-mono text-[11px] uppercase tracking-widest text-amber-400/90">Mistério Central</div>
+              <p className="text-zinc-200 leading-relaxed">{episode.mysteryQuestionPt}</p>
+              <div className="pt-1.5 ps1-mono text-[11px] uppercase tracking-widest text-emerald-400/90">Objetivo</div>
+              <p className="text-zinc-300 leading-relaxed">{episode.goal.descriptionPt}</p>
+            </div>
+
+            <div className="text-[11px] text-zinc-400 ps1-mono leading-relaxed border-t border-white/10 pt-3">
+              {firstPerson
+                ? "1ª Pessoa: WASD mover · Mouse olhar · Esq. atirar · Dir. mirar · E interagir · L lanterna · I bolsa"
+                : "Câmera Fixa: WASD mover · Shift correr · Q / Botão Dir. mirar · F / Esq. atirar · E interagir · L lanterna · I bolsa"}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setGamePhase("exploring");
+                if (firstPersonRef.current) {
+                  canvasRef.current?.requestPointerLock?.();
+                }
+              }}
+              className="w-full ps1-btn py-3 ps1-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-white cursor-pointer"
+            >
+              Começar Episódio
+            </button>
           </div>
         </div>
       )}
 
       {/* Toast Message */}
       {toastMsg && (
-        <div className="pointer-events-none fixed top-16 left-1/2 z-30 -translate-x-1/2 ps1-frame px-4 py-2 ps1-body text-sm sm:text-base font-medium text-[#4ade80]">
-          <span className="mr-1.5 ps1-blink">▶</span>
+        <div className="pointer-events-none fixed top-16 left-1/2 z-30 -translate-x-1/2 ps1-frame px-4 py-2 ps1-body text-xs sm:text-sm tracking-wide text-zinc-100">
           {toastMsg}
         </div>
       )}
 
-      {/* Bottom Interaction Prompt + Control Legend */}
-      {phase === "exploring" && (
-        <div className="pointer-events-none fixed bottom-3 left-0 right-0 z-20 flex flex-col items-center gap-2 px-4">
-          {prompt && (
-            <button
-              type="button"
-              onClick={() => inputRef.current?.triggerTouchAction("interact")}
-              className="pointer-events-auto ps1-frame flex items-center gap-2.5 px-4 py-2.5 ps1-body text-sm sm:text-base font-medium text-zinc-100 hover:brightness-110 cursor-pointer"
-            >
-              <span className="text-[#4ade80] ps1-blink">▶</span>
-              <span className="ps1-frame-inset px-2.5 py-0.5 ps1-mono text-xs sm:text-sm font-bold text-[#4ade80]">
-                {getPromptGlyph("interact", device)}
-              </span>
-              <span>{prompt.label}</span>
-            </button>
-          )}
-          <div className="hidden md:flex items-center gap-3 ps1-frame-inset px-3 py-1 ps1-mono text-xs text-zinc-300">
-            <span>Mover: WASD</span>
-            <span>Mirar: {getPromptGlyph("aim", device)}</span>
-            <span>Atirar: {getPromptGlyph("shoot", device)}</span>
-            <span>Bolsa: {getPromptGlyph("inventory", device)}</span>
-            <span>Lanterna: {getPromptGlyph("flashlight", device)}</span>
+      {/* RE2 Remake Aim Posture & Focus Shot Indicator */}
+      {phase === "exploring" && aimHud.active && !firstPerson && (
+        <div className="pointer-events-none fixed bottom-20 left-1/2 z-20 -translate-x-1/2 ps1-frame px-3.5 py-2 flex items-center gap-3">
+          <span className="ps1-mono text-[10px] uppercase tracking-widest text-zinc-300">
+            MIRA:{" "}
+            <strong className="text-white">
+              {aimHud.posture === "high" ? "ALTA (W)" : aimHud.posture === "low" ? "BAIXA (S)" : "RETA"}
+            </strong>
+          </span>
+          <div className="h-1.5 w-20 bg-zinc-800 overflow-hidden rounded-[1px]">
+            <div
+              className={`h-full transition-all duration-100 ${
+                aimHud.focus >= 0.98 ? "bg-emerald-400" : "bg-amber-300"
+              }`}
+              style={{ width: `${Math.round(aimHud.focus * 100)}%` }}
+            />
           </div>
+          <span
+            className={`ps1-mono text-[10px] uppercase tracking-wider ${
+              aimHud.focus >= 0.98 ? "text-emerald-400 font-semibold" : "text-zinc-400"
+            }`}
+          >
+            {aimHud.focus >= 0.98 ? "FOCADO" : "FOCANDO"}
+          </span>
+        </div>
+      )}
+
+      {/* Bottom Interaction Prompt (Clean RE2 Remake — no noisy legend bar) */}
+      {phase === "exploring" && prompt && (
+        <div className="pointer-events-none fixed bottom-6 left-0 right-0 z-20 flex justify-center px-4">
+          <button
+            type="button"
+            onClick={() => inputRef.current?.triggerTouchAction("interact")}
+            className="pointer-events-auto ps1-frame flex items-center gap-2.5 px-4 py-2 ps1-body text-sm font-medium text-zinc-100 hover:border-white/45 transition-colors cursor-pointer"
+          >
+            <span className="border border-white/30 bg-white/10 px-2 py-0.5 ps1-mono text-xs font-bold text-white rounded-[2px]">
+              {getPromptGlyph("interact", device)}
+            </span>
+            <span>{prompt.label}</span>
+          </button>
         </div>
       )}
 
@@ -2307,31 +3026,27 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
 
       {/* READING OVERLAY (Documents, Notes & Signs — danger frozen) */}
       {phase === "reading" && (activeDoc || activeSign) && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/85 p-3 sm:p-4 overflow-y-auto">
-          <div
-            className={`w-full max-w-2xl p-5 sm:p-6 ${
-              activeDoc ? "ps1-file-paper" : "ps1-frame"
-            }`}
-          >
-            <div className="flex items-start justify-between gap-3 border-b border-zinc-700/70 pb-3">
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto">
+          <div className="w-full max-w-2xl p-6 sm:p-8 wendu-reading-card">
+            <div className="flex items-start justify-between gap-4 border-b border-zinc-700/60 pb-4">
               <div>
-                <p className="ps1-mono text-xs uppercase tracking-[0.2em] text-amber-400">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-amber-400/90">
                   {activeDoc
                     ? activeDoc.isSecret
-                      ? "SECRET FILE // ARQUIVO SECRETO"
-                      : "CASE FILE // DOCUMENTO"
+                      ? "ARQUIVO SECRETO"
+                      : "DOCUMENTO"
                     : activeSign?.style === "warning"
-                    ? "WARNING SIGN // AVISO"
+                    ? "AVISO"
                     : activeSign?.style === "exit"
-                    ? "EXIT SIGN // SAÍDA"
-                    : "PLAQUE // PLACA NO AMBIENTE"}
+                    ? "SAÍDA"
+                    : "PLACA NO AMBIENTE"}
                 </p>
-                <h2 className="mt-1 ps1-zh text-xl sm:text-2xl font-bold text-amber-100">
-                  {activeDoc
-                    ? `${activeDoc.titleNative}`
-                    : activeSign?.text}
+                <h2 className="mt-1.5 flex flex-wrap items-baseline gap-2">
+                  <span className="ps1-zh text-2xl sm:text-3xl text-amber-200">
+                    {activeDoc ? activeDoc.titleNative : activeSign?.text}
+                  </span>
                   {activeDoc && (
-                    <span className="ps1-body text-base sm:text-lg font-medium text-zinc-200 ml-2">
+                    <span className="ps1-body text-sm sm:text-base font-medium text-zinc-400">
                       — {activeDoc.titlePt}
                     </span>
                   )}
@@ -2345,34 +3060,34 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
                   setInspectedToken(null);
                   setGamePhase("exploring");
                 }}
-                className="ps1-btn px-3.5 py-1.5 ps1-mono text-xs sm:text-sm text-zinc-100 cursor-pointer shrink-0"
+                className="ps1-btn px-3 py-1.5 ps1-mono text-[11px] uppercase tracking-wider text-zinc-200 cursor-pointer shrink-0"
               >
                 Fechar [Esc]
               </button>
             </div>
 
-            <div className="mt-4 space-y-3.5 text-2xl sm:text-3xl text-zinc-100">
+            <div className="mt-5 space-y-4 text-[26px] sm:text-[32px] text-zinc-100">
               {activeDoc ? (
                 activeDoc.lines.map((line, i) => (
-                  <div key={i} className="space-y-1.5 border-b border-zinc-800/40 pb-2.5 last:border-none">
-                    <div className="flex items-start justify-between gap-3">
+                  <div key={i} className="space-y-2 border-b border-white/10 pb-3.5 last:border-none">
+                    <div className="flex items-start justify-between gap-4">
                       <InteractiveTokenLine
                         tokens={line.tokens}
                         adapter={adapter}
                         onInspectToken={handleInspectToken}
-                        className="ps1-zh leading-relaxed"
+                        className="ps1-zh"
                       />
                       <button
                         type="button"
                         onClick={() => handleSpeak(line.text)}
-                        className="ps1-btn shrink-0 p-2 text-zinc-200 cursor-pointer"
+                        className="ps1-btn shrink-0 p-2 text-zinc-300 hover:text-white cursor-pointer"
                         title="Ouvir frase"
                       >
                         <Volume2 className="h-4 w-4" />
                       </button>
                     </div>
                     {showTranslation && (
-                      <p className="ps1-body text-base text-amber-200/90 leading-relaxed">
+                      <p className="ps1-body text-sm sm:text-base text-amber-200/85 leading-relaxed">
                         {line.translationPt}
                       </p>
                     )}
@@ -2380,29 +3095,29 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
                 ))
               ) : (
                 activeSign && (
-                  <div className="ps1-frame-inset p-4 flex items-center justify-between gap-3">
+                  <div className="ps1-frame-inset p-5 flex items-center justify-between gap-4">
                     <InteractiveTokenLine
                       tokens={activeSign.tokens}
                       adapter={adapter}
                       onInspectToken={handleInspectToken}
-                      className="ps1-zh text-2xl sm:text-3xl text-amber-200 leading-relaxed"
+                      className="ps1-zh text-3xl sm:text-4xl text-amber-100"
                     />
                     <button
                       type="button"
                       onClick={() => handleSpeak(activeSign.text)}
-                      className="ps1-btn p-2.5 text-zinc-200 cursor-pointer shrink-0"
+                      className="ps1-btn p-2.5 text-zinc-300 hover:text-white cursor-pointer shrink-0"
                       title="Ouvir placa"
                     >
-                      <Volume2 className="h-4 w-4" />
+                      <Volume2 className="h-5 w-5" />
                     </button>
                   </div>
                 )
               )}
             </div>
 
-            <div className="mt-4 pt-3 border-t border-zinc-800/70 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <span className="ps1-body text-zinc-300">
-                Toque em qualquer palavra para inspecionar (conta no Rank).
+            <div className="mt-5 pt-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+              <span className="ps1-body text-zinc-400">
+                Toque em qualquer palavra para ver pinyin e tradução.
               </span>
               {activeDoc && (
                 <button
@@ -2411,7 +3126,7 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
                     if (!showTranslation) simRef.current.hintsUsed += 2;
                     setShowTranslation((v) => !v);
                   }}
-                  className="ps1-btn px-3 py-1.5 ps1-mono text-xs text-[#4ade80] cursor-pointer"
+                  className="ps1-btn px-3 py-1.5 ps1-mono text-xs text-emerald-300 cursor-pointer"
                 >
                   {showTranslation ? "Ocultar tradução" : "Ver tradução (+2 dicas)"}
                 </button>
@@ -2427,33 +3142,29 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
         </div>
       )}
 
-      {/* DIALOGUE OVERLAY (Classic RE1/PS1 Bottom Box) */}
+      {/* DIALOGUE OVERLAY (RE2 Remake Tactical Bottom Box) */}
       {phase === "dialogue" && activeDialogueNode && (
-        <div className="fixed inset-x-0 bottom-0 z-40 p-2.5 sm:p-5">
-          <div className="mx-auto max-w-2xl">
-            {/* Perched Speaker Nameplate */}
-            <div className="flex items-end justify-between px-1">
-              <div className="ps1-metal-bar px-3.5 py-1">
-                <span className="ps1-serif text-sm sm:text-base font-bold uppercase tracking-widest text-amber-300">
-                  {activeDialogueNode.speakerName}
-                </span>
-              </div>
+        <div className="fixed inset-x-0 bottom-0 z-40 p-3 sm:p-6">
+          <div className="mx-auto max-w-2xl wendu-reading-card p-5 sm:p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
+              <span className="ps1-mono text-xs font-semibold uppercase tracking-[0.22em] text-amber-300">
+                {activeDialogueNode.speakerName}
+              </span>
               <button
                 type="button"
                 onClick={() => handleSpeak(activeDialogueNode.text, activeDialogueNode.audioUrl)}
-                className="ps1-btn flex items-center gap-1.5 px-3 py-1.5 ps1-mono text-xs text-zinc-100 cursor-pointer"
+                className="ps1-btn flex items-center gap-1.5 px-3 py-1 ps1-mono text-[11px] uppercase tracking-wider text-zinc-200 cursor-pointer"
               >
-                <Volume2 className="h-4 w-4 text-[#4ade80]" /> Ouvir
+                <Volume2 className="h-3.5 w-3.5 text-emerald-400" /> Ouvir
               </button>
             </div>
 
-            <div className="ps1-frame p-4 sm:p-5">
-              <div className="text-2xl sm:text-3xl text-white">
+            <div className="text-[24px] sm:text-[28px] text-white">
                 <InteractiveTokenLine
                   tokens={activeDialogueNode.tokens}
                   adapter={adapter}
                   onInspectToken={handleInspectToken}
-                  className="ps1-zh leading-relaxed"
+                  className="ps1-zh"
                 />
               </div>
 
@@ -2497,11 +3208,10 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
                     }}
                     className="ps1-btn self-end px-4 py-2 ps1-body text-sm sm:text-base font-semibold text-zinc-100 flex items-center gap-1.5 cursor-pointer"
                   >
-                    <span className="text-[#4ade80] ps1-blink">▶</span> Continuar
+                    <span className="ps1-mono text-xs text-zinc-300">Continuar</span>
                   </button>
                 )}
               </div>
-            </div>
           </div>
         </div>
       )}
@@ -2518,12 +3228,12 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
         />
       )}
 
-      {/* PUZZLE OVERLAY (Electronic Keypad / Lock Panel) */}
+      {/* PUZZLE OVERLAY (RE2 Remake Electronic Lock Panel) */}
       {phase === "puzzle" && activePuzzle && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/85 p-4">
-          <div className="w-full max-w-md ps1-frame p-4 sm:p-5">
-            <div className="ps1-metal-bar -mx-4 -mt-4 sm:-mx-5 sm:-mt-5 mb-4 px-4 py-2 flex items-center justify-between">
-              <h2 className="ps1-serif text-sm font-bold tracking-wider text-amber-300 uppercase">
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/88 backdrop-blur-sm p-4">
+          <div className="w-full max-w-md ps1-frame p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <h2 className="ps1-mono text-xs font-semibold tracking-[0.2em] text-amber-300 uppercase">
                 {activePuzzle.titlePt}
               </h2>
               <button
@@ -2532,7 +3242,7 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
                   setActivePuzzle(null);
                   setGamePhase("exploring");
                 }}
-                className="ps1-btn px-2 py-0.5 ps1-mono text-[11px] text-zinc-200 cursor-pointer"
+                className="ps1-btn px-2.5 py-1 ps1-mono text-[11px] text-zinc-200 cursor-pointer"
               >
                 ESC
               </button>
@@ -2609,18 +3319,40 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
         />
       )}
 
-      {/* PAUSE MENU (PS1 System Options) */}
+      {/* PAUSE MENU (RE2 Remake System Options) */}
       {phase === "paused" && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/85 p-4">
-          <div className="w-full max-w-md ps1-frame p-4 sm:p-5 space-y-4">
-            <div className="ps1-metal-bar -mx-4 -mt-4 sm:-mx-5 sm:-mt-5 px-4 py-2 flex items-center justify-between">
-              <h2 className="ps1-serif text-sm font-bold tracking-widest text-zinc-100 uppercase">
-                OPTIONS — {episode.titlePt}
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/88 backdrop-blur-sm p-4">
+          <div className="w-full max-w-md ps1-frame p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <h2 className="ps1-mono text-xs font-semibold tracking-[0.2em] text-zinc-100 uppercase">
+                OPÇÕES — {episode.titlePt}
               </h2>
-              <span className="ps1-mono text-[10px] text-emerald-300">PAUSED</span>
+              <span className="ps1-mono text-[10px] tracking-widest text-emerald-400">PAUSADO</span>
             </div>
 
             <div className="space-y-2 text-sm">
+              <button
+                type="button"
+                onClick={() => setFirstPerson((v) => !v)}
+                className="w-full ps1-frame-inset flex items-center justify-between px-3 py-2 cursor-pointer"
+              >
+                <span className="ps1-serif text-zinc-200">Câmera em 1ª Pessoa (Mouse)</span>
+                <span className={`ps1-mono text-xs font-bold ${firstPerson ? "text-[#4ade80]" : "text-zinc-500"}`}>
+                  {firstPerson ? "ON" : "OFF"}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setMouseSens((s) => (s === 0.65 ? 1.0 : s === 1.0 ? 1.45 : 0.65))}
+                className="w-full ps1-frame-inset flex items-center justify-between px-3 py-2 cursor-pointer"
+              >
+                <span className="ps1-serif text-zinc-200">Sensibilidade do Mouse</span>
+                <span className="ps1-mono text-xs font-bold text-[#4ade80]">
+                  {mouseSens === 0.65 ? "BAIXA" : mouseSens === 1.0 ? "NORMAL" : "ALTA"}
+                </span>
+              </button>
+
               <button
                 type="button"
                 onClick={() => setTankControls((v) => !v)}
@@ -2637,7 +3369,7 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
                 onClick={() => setClassicRes((v) => !v)}
                 className="w-full ps1-frame-inset flex items-center justify-between px-3 py-2 cursor-pointer"
               >
-                <span className="ps1-serif text-zinc-200">Resolução PS1 (320×180)</span>
+                <span className="ps1-serif text-zinc-200">Resolução PS1 (480×270)</span>
                 <span className={`ps1-mono text-xs font-bold ${classicRes ? "text-[#4ade80]" : "text-zinc-500"}`}>
                   {classicRes ? "ON" : "OFF"}
                 </span>
@@ -2735,10 +3467,10 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
         </div>
       )}
 
-      {/* STORAGE BOX MODAL (Save Room Chest) */}
+      {/* STORAGE BOX MODAL (RE2 Remake Item Box) */}
       {storageOpen && phase === "inventory" && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs">
-          <div className="ps1-panel w-full max-w-2xl p-5 space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/88 p-4 backdrop-blur-sm">
+          <div className="ps1-frame w-full max-w-2xl p-5 space-y-4">
             <div className="flex items-center justify-between border-b border-zinc-700 pb-2">
               <div>
                 <h2 className="ps1-serif text-lg font-bold text-[#e6c875]">Baú de Itens (Save Room)</h2>

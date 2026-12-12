@@ -1,199 +1,201 @@
-/* PS1 Survival Horror UI System (RE1 / RE2 inspired)
+/* RE2 Remake Tactical Survival Horror UI System
    Scoped to .ps1-ui-root so it never leaks into the rest of WenDu. */
 
 .ps1-ui-root {
-  --ps1-navy-deep: #050816;
-  --ps1-navy-mid: #0a1029;
-  --ps1-navy-slot: #091038;
-  --ps1-slate-metal: #1b2030;
-  --ps1-green-inspect: #0f2f20;
-  --ps1-green-bright: #4ade80;
-  --ps1-amber: #facc15;
-  --ps1-red: #ef4444;
-  --ps1-cyan: #60a5fa;
-  --ps1-bevel-light: #7c849b;
-  --ps1-bevel-dark: #10131c;
+  --re2-bg-deep: rgba(7, 9, 12, 0.94);
+  --re2-bg-panel: rgba(13, 16, 21, 0.9);
+  --re2-bg-recessed: rgba(8, 10, 14, 0.88);
+  --re2-bg-slot: rgba(18, 22, 29, 0.84);
+  --re2-border: rgba(255, 255, 255, 0.13);
+  --re2-border-subtle: rgba(255, 255, 255, 0.08);
+  --re2-border-strong: rgba(255, 255, 255, 0.42);
+  --re2-green: #34d399;
+  --re2-amber: #f59e0b;
+  --re2-red: #ef4444;
+  --re2-text: #f1f5f9;
+  --re2-muted: #94a3b8;
 }
 
-/* Classic PS1 3D Metallic Bevel Frame */
+/* Primary Tactical Glass/Matte Panel */
 .ps1-frame {
-  background: linear-gradient(180deg, #0b1128 0%, #050816 100%);
-  border-top: 2px solid var(--ps1-bevel-light);
-  border-left: 2px solid var(--ps1-bevel-light);
-  border-right: 2px solid #262b3a;
-  border-bottom: 2px solid #181c28;
+  background: var(--re2-bg-panel);
+  border: 1px solid var(--re2-border);
   box-shadow:
-    0 0 0 1px #030408,
-    inset 0 0 0 1px #04060d,
-    0 8px 24px rgba(0, 0, 0, 0.85);
-  border-radius: 0;
+    0 12px 32px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  border-radius: 2px;
 }
 
+/* Recessed Sub-panel */
 .ps1-frame-inset {
-  background: #060a1a;
-  border-top: 2px solid #141824;
-  border-left: 2px solid #141824;
-  border-right: 2px solid #596178;
-  border-bottom: 2px solid #596178;
-  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.75);
-  border-radius: 0;
+  background: var(--re2-bg-recessed);
+  border: 1px solid var(--re2-border-subtle);
+  box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.55);
+  border-radius: 2px;
 }
 
+/* Subtle Header Strip */
 .ps1-metal-bar {
-  background: linear-gradient(180deg, #32384b 0%, #1c202d 50%, #131620 100%);
-  border-top: 2px solid #8a92aa;
-  border-left: 2px solid #767e96;
-  border-right: 2px solid #1b1f2b;
-  border-bottom: 2px solid #12151f;
-  box-shadow: 0 0 0 1px #040509;
+  background: rgba(18, 22, 29, 0.96);
+  border-bottom: 1px solid var(--re2-border);
   border-radius: 0;
 }
 
+/* Dark Spotlight Inspection Stage */
 .ps1-inspect-green {
-  background: radial-gradient(circle at 35% 45%, #16442e 0%, #0b2418 75%, #07170f 100%);
-  border-top: 2px solid #16241d;
-  border-left: 2px solid #16241d;
-  border-right: 2px solid #637087;
-  border-bottom: 2px solid #637087;
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.55);
+  background: radial-gradient(
+    circle at 35% 45%,
+    rgba(32, 40, 50, 0.72) 0%,
+    rgba(11, 14, 18, 0.96) 78%
+  );
+  border: 1px solid var(--re2-border);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.72);
+  border-radius: 2px;
 }
 
+/* Inventory Slot */
 .ps1-slot {
-  background: linear-gradient(180deg, #0d164a 0%, #060b29 100%);
-  border-top: 2px solid #1c2659;
-  border-left: 2px solid #1c2659;
-  border-right: 2px solid #4d598a;
-  border-bottom: 2px solid #4d598a;
-  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.7);
-  transition: border-color 120ms ease, background 120ms ease;
+  background: var(--re2-bg-slot);
+  border: 1px solid var(--re2-border-subtle);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.45);
+  border-radius: 2px;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease,
+    box-shadow 120ms ease;
 }
 
 .ps1-slot:hover,
 .ps1-slot[data-selected="true"] {
-  background: linear-gradient(180deg, #16246d 0%, #0a123d 100%);
-  border-top-color: #79e29c;
-  border-left-color: #79e29c;
-  border-right-color: #2f855a;
-  border-bottom-color: #2f855a;
+  background: rgba(30, 36, 46, 0.92);
+  border-color: rgba(248, 250, 252, 0.78);
+  box-shadow:
+    0 0 0 1px rgba(248, 250, 252, 0.18),
+    inset 0 0 16px rgba(255, 255, 255, 0.04);
 }
 
+/* Horizontal RE2 Remake Top Tabs */
 .ps1-tab {
-  background: linear-gradient(180deg, #272c3c 0%, #151824 100%);
-  border-top: 2px solid #6f778f;
-  border-left: 2px solid #6f778f;
-  border-right: 2px solid #141722;
-  border-bottom: 2px solid #141722;
-  color: #9aa2b8;
-  text-shadow: 1px 1px 0 #000;
-  font-family: Georgia, "Times New Roman", serif;
-  letter-spacing: 0.12em;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #64748b;
+  font-family: var(--font-ui), system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.22em;
+  transition:
+    color 120ms ease,
+    border-color 120ms ease;
+}
+
+.ps1-tab:hover {
+  color: #cbd5e1;
 }
 
 .ps1-tab[data-active="true"] {
-  background: linear-gradient(180deg, #3e465e 0%, #232838 100%);
-  border-top-color: #cbd2e6;
-  border-left-color: #cbd2e6;
   color: #f8fafc;
+  border-bottom-color: #f8fafc;
 }
 
+/* Clean Tactical Button */
 .ps1-btn {
-  background: linear-gradient(180deg, #22283a 0%, #111522 100%);
-  border-top: 2px solid #6f7894;
-  border-left: 2px solid #6f7894;
-  border-right: 2px solid #121520;
-  border-bottom: 2px solid #121520;
-  box-shadow: 0 0 0 1px #030408;
-  color: #e4e8f4;
-  text-shadow: 1px 1px 0 #000;
-  transition: filter 100ms ease, transform 60ms ease;
+  background: rgba(22, 26, 34, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 2px;
+  color: #e2e8f0;
+  transition:
+    background-color 110ms ease,
+    border-color 110ms ease,
+    color 110ms ease,
+    transform 60ms ease;
 }
 
 .ps1-btn:hover {
-  filter: brightness(1.18);
-  border-top-color: #93c5fd;
-  border-left-color: #93c5fd;
+  background: rgba(34, 40, 52, 0.96);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #ffffff;
 }
 
 .ps1-btn:active {
   transform: translateY(1px);
-  border-top-color: #121520;
-  border-left-color: #121520;
-  border-right-color: #6f7894;
-  border-bottom-color: #6f7894;
 }
 
 .ps1-btn-danger {
-  background: linear-gradient(180deg, #5c1414 0%, #300909 100%);
-  border-top: 2px solid #dc5b5b;
-  border-left: 2px solid #dc5b5b;
-  border-right: 2px solid #240606;
-  border-bottom: 2px solid #240606;
-  box-shadow: 0 0 0 1px #000;
-  color: #fee2e2;
-  text-shadow: 1px 1px 0 #000;
+  background: rgba(127, 29, 29, 0.55);
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  border-radius: 2px;
+  color: #fecaca;
+  transition:
+    background-color 110ms ease,
+    border-color 110ms ease;
 }
 
 .ps1-btn-danger:hover {
-  filter: brightness(1.2);
+  background: rgba(153, 27, 27, 0.78);
+  border-color: rgba(248, 113, 113, 0.85);
+  color: #ffffff;
 }
 
-/* Classic PS1 Retro Serif (for titles/headers) & Clean Body Font */
+/* Typography */
 .ps1-serif {
-  font-family: Georgia, "Times New Roman", serif;
-  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.9);
+  font-family: var(--font-ui), system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.06em;
 }
 
 .ps1-body {
   font-family: var(--font-ui), system-ui, -apple-system, sans-serif;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
 }
 
 .ps1-mono {
-  font-family: var(--font-mono), "Courier New", monospace;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.9);
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 .ps1-zh {
-  font-family: var(--font-zh-book), "Noto Serif SC", "Songti SC", serif;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  font-family: var(--font-zh-school), "LXGW WenKai", "KaiTi", "STKaiti", serif;
+  font-weight: 400;
+  font-synthesis: none;
 }
 
-/* Scanlined Navy Backdrop for Inventory / Menus */
+/* Unified RE2 Remake Document / Dialogue Card */
+.wendu-reading-card {
+  background: rgba(11, 13, 17, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 2px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(10px);
+}
+
+/* Fullscreen Tactical Backdrop for Inventory / Menus */
 .ps1-inventory-bg {
-  background:
-    repeating-linear-gradient(
-      0deg,
-      rgba(0, 0, 0, 0.24) 0px,
-      rgba(0, 0, 0, 0.24) 1px,
-      transparent 1px,
-      transparent 3px
-    ),
-    radial-gradient(ellipse at center, #10163a 0%, #070a1e 75%, #03040c 100%);
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    rgba(22, 27, 36, 0.92) 0%,
+    rgba(8, 10, 14, 0.97) 70%,
+    rgba(4, 5, 8, 0.99) 100%
+  );
+  backdrop-filter: blur(8px);
 }
 
-/* Aged Case File / Parchment Note Surface */
+/* Aged Case File Reader Surface */
 .ps1-file-paper {
-  background: linear-gradient(180deg, #1d1b16 0%, #14120f 100%);
-  border-top: 2px solid #857964;
-  border-left: 2px solid #857964;
-  border-right: 2px solid #242019;
-  border-bottom: 2px solid #1c1914;
-  box-shadow:
-    0 0 0 1px #050504,
-    inset 0 0 32px rgba(0, 0, 0, 0.55);
+  background: linear-gradient(180deg, rgba(22, 20, 18, 0.96) 0%, rgba(14, 13, 12, 0.98) 100%);
+  border: 1px solid rgba(214, 194, 158, 0.22);
+  border-radius: 2px;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.65);
 }
 
-/* EKG Monitor Lines & Sweep */
+/* EKG Monitor Grid */
 .ps1-ekg-grid {
   background:
     repeating-linear-gradient(
       0deg,
-      rgba(255, 255, 255, 0.07) 0px,
-      rgba(255, 255, 255, 0.07) 1px,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
       transparent 1px,
-      transparent 4px
+      transparent 6px
     ),
-    #020503;
+    rgba(6, 9, 11, 0.92);
 }
 
 @keyframes ps1-ekg-scroll {
@@ -224,4 +226,33 @@
 
 .ps1-blink {
   animation: ps1-cursor-blink 0.9s steps(1, end) infinite;
+}
+
+/* Classic Resident Evil 2 Pre-Rendered Door Opening Transition */
+@keyframes re2-door-sequence {
+  0% {
+    transform: perspective(760px) translateZ(-90px) rotateY(0deg);
+    opacity: 0;
+  }
+  18% {
+    transform: perspective(760px) translateZ(0px) rotateY(0deg);
+    opacity: 1;
+  }
+  32% {
+    transform: perspective(760px) translateZ(20px) rotateY(-6deg);
+    opacity: 1;
+  }
+  82% {
+    transform: perspective(760px) translateZ(130px) rotateY(-82deg);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(760px) translateZ(210px) rotateY(-88deg);
+    opacity: 0;
+  }
+}
+
+.re2-door-anim {
+  transform-origin: left center;
+  animation: re2-door-sequence 1.25s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
 }

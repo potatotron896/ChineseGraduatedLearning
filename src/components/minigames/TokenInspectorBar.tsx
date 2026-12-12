@@ -21,7 +21,7 @@ export function InteractiveTokenLine({
   const resolved = adapter.resolveTokens(tokens);
 
   return (
-    <span className={`inline-flex flex-wrap items-baseline gap-x-0.5 leading-relaxed ${className}`}>
+    <span className={`inline-flex flex-wrap items-baseline gap-x-1 leading-[1.75] ${className}`}>
       {resolved.map((tok, i) => {
         const clickable = Boolean(tok.meaningPt);
         if (!clickable) {
@@ -36,7 +36,7 @@ export function InteractiveTokenLine({
             key={`${tok.surface}-${i}`}
             type="button"
             onClick={() => onInspectToken(tok)}
-            className="px-0.5 border-b border-emerald-500/35 hover:bg-emerald-500/25 hover:text-[#4ade80] hover:border-[#4ade80] focus:outline-none focus:bg-emerald-500/30 transition-colors cursor-pointer"
+            className="px-0.5 rounded hover:bg-emerald-500/20 hover:text-emerald-300 focus:outline-none focus:bg-emerald-500/25 transition-colors cursor-pointer"
             title="Clique para inspecionar (conta no Rank)"
           >
             {tok.surface}

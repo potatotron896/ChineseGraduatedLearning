@@ -5,6 +5,7 @@ export type MinigameSaveMode = "none" | "save-room";
 export type MinigameRank = "S" | "A" | "B" | "C";
 
 export type GamePhase =
+  | "intro"
   | "exploring"
   | "hiding"
   | "reading"
@@ -93,12 +94,19 @@ export interface RoomDoor {
   isExitGoal?: boolean;
 }
 
+export type FloorSurfaceMaterial = "wood" | "tile" | "concrete" | "asphalt" | "carpet" | "metal" | "water";
+
 export interface CameraDef {
   id: string;
   pos: Vec3;
   target: Vec3;
   fov: number;
   zone: Rect;
+  // 2.5D Pre-Rendered Backdrop Pipeline (RE2 / RE1 Remake style)
+  backdropUrl?: string;
+  backdropAltUrl?: string;
+  ambientCharacterTint?: string;
+  characterLightDir?: Vec3;
 }
 
 export interface RoomDef {
@@ -107,6 +115,7 @@ export interface RoomDef {
   nameNative: string;
   theme: RoomTheme;
   environment?: "indoor" | "outdoor";
+  floorMaterial?: FloorSurfaceMaterial;
   size: { w: number; d: number; h: number };
   props: RoomProp[];
   signs: RoomSign[];

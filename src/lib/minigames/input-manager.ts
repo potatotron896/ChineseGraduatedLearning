@@ -143,7 +143,8 @@ export class UnifiedInputManager {
     const justKey = (code: string) => this.keys.has(code) && !this.prevKeys.has(code);
     const justMouse = (btn: number) => this.mouseButtons.has(btn) && !this.prevMouseButtons.has(btn);
 
-    let shootJustPressed = justKey("KeyF") || (aim && justMouse(0)) || this.touchQueue.shoot;
+    const isLocked = typeof document !== "undefined" && Boolean(document.pointerLockElement);
+    let shootJustPressed = justKey("KeyF") || ((aim || isLocked) && justMouse(0)) || this.touchQueue.shoot;
     let interactJustPressed = justKey("KeyE") || justKey("Space") || justKey("Enter") || this.touchQueue.interact;
     let inventoryJustPressed = justKey("KeyI") || justKey("Tab") || this.touchQueue.inventory;
     let flashlightJustPressed = justKey("KeyL") || this.touchQueue.flashlight;

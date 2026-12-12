@@ -7,6 +7,8 @@
  * - Heartbeat pulse on DANGER HP / hiding tension
  * - Neural voice playback (msedge-tts MP3) with SpeechSynthesis fallback
  */
+import type { FloorSurfaceMaterial } from "@/types/minigame";
+
 export type SfxKind =
   | "step"
   | "door"
@@ -14,6 +16,7 @@ export type SfxKind =
   | "pickup"
   | "shot"
   | "shotgun"
+  | "shell"
   | "knife"
   | "empty"
   | "hit"
@@ -34,6 +37,9 @@ export class MinigameAudioEngine {
   private rainSrc: AudioBufferSourceNode | null = null;
   private rainGain: GainNode | null = null;
   private voiceAudio: HTMLAudioElement | null = null;
+  private saveRoomTimer: number | null = null;
+  private saveRoomStep = 0;
+  private isSaveRoom = false;
 
   public bgmVolume = 0.3;
   public sfxVolume = 0.65;
@@ -110,8 +116,149 @@ export class MinigameAudioEngine {
 
   public setMuted(m: boolean): void {
     this.muted = m;
-    if (this.droneGain) this.droneGain.gain.value = m ? 0 : this.bgmVolume * 0.14;
+    if (this.droneGain) {
+      this.droneGain.gain.value = m || this.isSaveRoom ? 0 : this.bgmVolume * 0.14;
+    }
     if (this.rainGain) this.rainGain.gain.value = m ? 0 : this.bgmVolume * 0.22;
+  }
+
+  /**
+   * Crossfades between tense corridor drone and serene Save-Room arpeggio.
+   */
+  public setSaveRoom(active: boolean): void {
+    if (this.isSaveRoom === active) return;
+    this.isSaveRoom = active;
+
+    if (this.droneGain && this.ctx) {
+      this.droneGain.gain.setTargetAtTime(
+        this.muted || active ? 0 : this.bgmVolume * 0.14,
+        this.ctx.currentTime,
+        0.25
+      );
+    }
+
+    if (active) {
+      if (this.saveRoomTimer === null && typeof window !== "undefined") {
+        // Serene Am9 -> Fmaj7 Save-Room arpeggio
+        const notes = [220, 261.63, 329.63, 493.88, 174.61, 220, 261.63, 329.63];
+        this.saveRoomStep = 0;
+        this.saveRoomTimer = window.setInterval(() => {
+          if (this.muted || !this.isSaveRoom) return;
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          const freq = notes[this.saveRoomStep % notes.length];
+          this.saveRoomStep += 1;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(this.bgmVolume * 0.11, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.88);
+        }, 620);
+      }
+    } else if (this.saveRoomTimer !== null && typeof window !== "undefined") {
+      window.clearInterval(this.saveRoomTimer);
+      this.saveRoomTimer = null;
+    }
+  }
+
+  /**
+   * Plays surface-specific footsteps based on room.floorMaterial.
+   */
+  public playStep(material: FloorSurfaceMaterial = "concrete", running = false, pan = 0): void {
+    if (this.muted) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const vol = this.sfxVolume * (running ? 0.24 : 0.16);
+    const outNode: AudioNode =
+      typeof ctx.createStereoPanner === "function" && Math.abs(pan) > 0.05
+        ? (() => {
+            const p = ctx.createStereoPanner();
+            p.pan.value = Math.max(-1, Math.min(1, pan));
+            p.connect(ctx.destination);
+            return p;
+          })()
+        : ctx.destination;
+
+    const jitter = 0.94 + Math.random() * 0.12;
+
+    // Short filtered noise transient for surface texture
+    const dur = material === "water" ? 0.14 : material === "carpet" ? 0.065 : 0.075;
+    const len = Math.floor(ctx.sampleRate * dur);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      const t = i / len;
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, material === "water" ? 1.5 : 2.8);
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buf;
+    const filter = ctx.createBiquadFilter();
+    filter.type = material === "carpet" || material === "wood" ? "lowpass" : "bandpass";
+    filter.frequency.value =
+      material === "tile"
+        ? 1750 * jitter
+        : material === "metal"
+          ? 2100 * jitter
+          : material === "water"
+            ? 1100 * jitter
+            : material === "asphalt"
+              ? 920 * jitter
+              : material === "carpet"
+                ? 300 * jitter
+                : material === "wood"
+                  ? 460 * jitter
+                  : 680 * jitter;
+    const nGain = ctx.createGain();
+    nGain.gain.value = vol * (material === "carpet" ? 0.55 : 0.95);
+    noise.connect(filter);
+    filter.connect(nGain);
+    nGain.connect(outNode);
+    noise.start(now);
+
+    // Body resonance oscillator
+    const osc = ctx.createOscillator();
+    const oGain = ctx.createGain();
+    osc.type = material === "metal" ? "square" : material === "tile" ? "sine" : "triangle";
+    const startFreq =
+      material === "wood"
+        ? 98 * jitter
+        : material === "tile"
+          ? 240 * jitter
+          : material === "metal"
+            ? 320 * jitter
+            : 115 * jitter;
+    osc.frequency.setValueAtTime(startFreq, now);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(38, startFreq * 0.42), now + 0.06);
+    oGain.gain.setValueAtTime(vol * (material === "carpet" ? 0.35 : 0.75), now);
+    oGain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+    osc.connect(oGain);
+    oGain.connect(outNode);
+    osc.start(now);
+    osc.stop(now + 0.075);
+
+    // Occasional subtle wood creak
+    if (material === "wood" && Math.random() < 0.32) {
+      const creak = ctx.createOscillator();
+      const cGain = ctx.createGain();
+      creak.type = "sawtooth";
+      creak.frequency.setValueAtTime(190 + Math.random() * 55, now + 0.02);
+      creak.frequency.linearRampToValueAtTime(145, now + 0.11);
+      cGain.gain.setValueAtTime(vol * 0.16, now + 0.02);
+      cGain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      creak.connect(cGain);
+      cGain.connect(outNode);
+      creak.start(now + 0.02);
+      creak.stop(now + 0.125);
+    }
   }
 
   /**
@@ -216,6 +363,21 @@ export class MinigameAudioEngine {
         osc.start(now);
         osc.stop(now + 0.5);
         break;
+      case "shell": {
+        // Brass 9mm shell casing bouncing twice on the floor
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(2450, now);
+        osc.frequency.setValueAtTime(2880, now + 0.065);
+        gain.gain.setValueAtTime(vol * 0.13, now);
+        gain.gain.exponentialRampToValueAtTime(0.002, now + 0.045);
+        gain.gain.setValueAtTime(vol * 0.08, now + 0.065);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.115);
+        osc.connect(gain);
+        gain.connect(outNode);
+        osc.start(now);
+        osc.stop(now + 0.12);
+        break;
+      }
       case "step":
         osc.type = "triangle";
         osc.frequency.setValueAtTime(110 + Math.random() * 25, now);
@@ -333,6 +495,10 @@ export class MinigameAudioEngine {
 
   public dispose(): void {
     try {
+      if (this.saveRoomTimer !== null && typeof window !== "undefined") {
+        window.clearInterval(this.saveRoomTimer);
+        this.saveRoomTimer = null;
+      }
       this.droneOsc?.stop();
       this.droneOsc?.disconnect();
       this.droneGain?.disconnect();

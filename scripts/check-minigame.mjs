@@ -115,6 +115,15 @@ function validateEpisode(ep, zhLex) {
       if (!inBounds(cam.pos, 0.2)) {
         errors.push(`[${room.id}] Camera "${cam.id}" is too close to or outside wall.`);
       }
+      for (const key of ["backdropUrl", "backdropAltUrl"]) {
+        const url = cam[key];
+        if (url) {
+          const diskPath = path.join(ROOT, "public", url.replace(/^\//, ""));
+          if (!fs.existsSync(diskPath)) {
+            errors.push(`[${room.id}] Camera "${cam.id}" ${key} file not found on disk: public/${url.replace(/^\//, "")}`);
+          }
+        }
+      }
       if (cam.pos.y < 1.2 || cam.pos.y > room.size.h - 0.15) {
         warnings.push(`[${room.id}] Camera "${cam.id}" height y=${cam.pos.y} outside recommended [1.2, ${room.size.h - 0.15}].`);
       }

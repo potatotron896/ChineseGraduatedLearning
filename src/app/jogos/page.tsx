@@ -99,12 +99,19 @@ export default function JogosHubPage() {
                 </div>
               </div>
 
-              <div className="mt-5 flex items-center gap-2 pt-3 border-t border-border/60">
+              <div className="mt-5 flex flex-wrap items-center gap-2 pt-3 border-t border-border/60">
                 <Link
                   href={`/jogos/${ep.slug}`}
                   className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-jade px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 transition-opacity"
                 >
-                  <Play className="h-4 w-4" /> Jogar Episódio
+                  <Play className="h-4 w-4" /> Jogar Episódio (RE2)
+                </Link>
+                <Link
+                  href={`/jogos/${ep.slug}?mode=2d`}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-border px-3 py-2.5 text-sm text-ink-muted hover:text-ink hover:border-jade/60"
+                  title="Modo alternativo Top-Down 2D"
+                >
+                  2D
                 </Link>
                 <Link
                   href={`/stories/${ep.storySlug}`}

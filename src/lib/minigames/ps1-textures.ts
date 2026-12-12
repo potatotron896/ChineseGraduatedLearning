@@ -40,7 +40,7 @@ function makeCanvasTexture(
  * 64x64 procedural surface textures (no text) with 5-bit PS1 color quantization.
  */
 export function getSurfaceTexture(
-  kind: "wall" | "floor" | "ceiling" | "wood" | "metal" | "fabric",
+  kind: "wall" | "floor" | "ceiling" | "wood" | "metal" | "fabric" | "asphalt",
   theme: RoomTheme = "police_station",
   repeatX = 1,
   repeatY = 1
@@ -104,22 +104,67 @@ export function getSurfaceTexture(
             b = 68 + n;
           }
         } else {
-          r = (molding ? 58 : 92) + n + damp;
-          g = (molding ? 54 : 90) + n + damp;
-          b = (molding ? 48 : 82) + n + damp;
+          // old_apartment: faded vertical striped wallpaper + warm dark wood baseboard
+          const stripe = Math.floor(x / 8) % 2 === 0 ? 10 : -4;
+          if (molding) {
+            r = 64 + n;
+            g = 46 + n;
+            b = 32 + n;
+          } else if (lowerPanel) {
+            r = (panelSeam ? 48 : 74) + n + damp;
+            g = (panelSeam ? 36 : 56) + n + damp;
+            b = (panelSeam ? 24 : 38) + n + damp;
+          } else {
+            r = 104 + stripe + n;
+            g = 94 + stripe + n;
+            b = 72 + stripe + n;
+          }
+        }
+      } else if (kind === "asphalt") {
+        const speckle = rand() > 0.88 ? 22 : rand() < 0.1 ? -14 : 0;
+        const wet = Math.sin(x * 0.14) * Math.cos(y * 0.16) > 0.55 ? -10 : 0;
+        const stripe = x >= 29 && x <= 34 && y % 32 < 18;
+        if (stripe) {
+          r = 158 + n;
+          g = 128 + n;
+          b = 46 + n;
+        } else {
+          r = 42 + n + speckle + wet;
+          g = 45 + n + speckle + wet;
+          b = 52 + n + speckle + wet;
         }
       } else if (kind === "floor") {
         const tile = (Math.floor(x / 16) + Math.floor(y / 16)) % 2 === 0;
         const grout = x % 16 === 0 || y % 16 === 0;
-        if (grout) {
+        if (theme === "old_apartment") {
+          // Warm worn parquet floorboards
+          const plank = Math.floor(x / 16);
+          const seam = x % 16 === 0 || (y + plank * 19) % 32 === 0;
+          const grain = Math.floor(Math.sin(y * 0.35 + x * 0.9) * 7);
+          r = (seam ? 36 : 86 + grain + plank * 3) + n;
+          g = (seam ? 24 : 58 + grain) + n;
+          b = (seam ? 16 : 36 + Math.floor(grain / 2)) + n;
+        } else if (theme === "bookstore") {
+          // Rich dark timber planks
+          const plank = Math.floor(y / 16);
+          const seam = y % 16 === 0 || (x + plank * 21) % 32 === 0;
+          r = (seam ? 28 : 74 + plank * 2) + n;
+          g = (seam ? 18 : 46) + n;
+          b = (seam ? 12 : 28) + n;
+        } else if (grout) {
           r = 28;
           g = 30;
           b = 32;
         } else if (theme === "police_station") {
-          const base = tile ? 68 : 54;
+          const base = tile ? 74 : 52;
           r = base + n;
-          g = base + 4 + n;
-          b = base + 8 + n;
+          g = base + 5 + n;
+          b = base + 12 + n;
+        } else if (theme === "hospital") {
+          const base = tile ? 92 : 80;
+          r = base - 4 + n;
+          g = base + 8 + n;
+          b = base + 2 + n;
         } else {
           const base = tile ? 74 : 62;
           r = base + n;
@@ -350,7 +395,7 @@ export function getSignTexture(
   const charCount = Array.from(text).length;
   const fontSize = charCount <= 2 ? 62 : charCount <= 4 ? 46 : charCount <= 6 ? 34 : 28;
   ctx.fillStyle = palette.fg;
-  ctx.font = `700 ${fontSize}px "Noto Sans SC", "Microsoft YaHei", sans-serif`;
+  ctx.font = `700 ${fontSize}px "LXGW WenKai", "KaiTi", "STKaiti", "Noto Serif SC", serif`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(text, w / 2, h / 2 + 2);
