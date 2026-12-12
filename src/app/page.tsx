@@ -21,6 +21,7 @@ import { STORIES } from "@/data/stories";
 import { getMinigameByStorySlug } from "@/data/minigames";
 import { useUser } from "@/context/UserContext";
 import { HskDistributionBar, getHskStyle } from "@/components/HskDistributionBar";
+import { RegisteredUsersCounter } from "@/components/RegisteredUsersCounter";
 import {
   buildKnownVocabulary,
   computeStoryComprehension,
@@ -256,10 +257,13 @@ export default function CatalogPage() {
       {/* Scholarly Hero / Intro */}
       <section className="pb-6 sm:pb-8 border-b border-border">
         <div className="max-w-3xl">
-          <div className="inline-flex flex-wrap items-center gap-1.5 sm:gap-2 px-2.5 py-1 rounded-full bg-jade-soft border border-jade-border text-jade text-[11px] sm:text-xs font-semibold mb-3">
-            <span>Novo Padrão HSK 3.0</span>
-            <span>·</span>
-            <span>Proporção Controlada de Vocabulário</span>
+          <div className="flex flex-wrap items-center gap-2 mb-3">
+            <div className="inline-flex flex-wrap items-center gap-1.5 sm:gap-2 px-2.5 py-1 rounded-full bg-jade-soft border border-jade-border text-jade text-[11px] sm:text-xs font-semibold">
+              <span>Novo Padrão HSK 3.0</span>
+              <span>·</span>
+              <span>Proporção Controlada de Vocabulário</span>
+            </div>
+            <RegisteredUsersCounter variant="pill" />
           </div>
           <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-ink">
             Leitura Graduada de Mandarim com Áudio e Etimologia

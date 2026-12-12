@@ -319,3 +319,22 @@ export async function saveUserAccount(account: StoredUserAccount): Promise<void>
   const filePath = path.join(LOCAL_DIR, `${clean}.json`);
   fs.writeFileSync(filePath, payload, "utf8");
 }
+
+export async function countRegisteredUsers(): Promise<number> {
+  if (getStorageMode() === "neon-postgres") {
+    const sql = getNeonClient();
+    await ensureSchema(sql);
+    const rows = await sql`
+      SELECT COUNT(*)::int AS total
+      FROM users
+    `;
+    return Number(rows[0]?.total ?? 0);
+  }
+
+  if (!fs.existsSync(LOCAL_DIR)) {
+    return 0;
+  }
+
+  const entries = fs.readdirSync(LOCAL_DIR, { withFileTypes: true });
+  return entries.filter((entry) => entry.isFile() && entry.name.endsWith(".json")).length;
+}
