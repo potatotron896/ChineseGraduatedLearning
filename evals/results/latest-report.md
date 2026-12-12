@@ -1,6 +1,6 @@
 # Relatório de Evals — WenDu (文读)
 
-> Atualizado em: 2026-12-11T01:15:49.422Z
+> Atualizado em: 2026-12-12T22:00:56.666Z
 
 ## 1. Resumo Determinístico (Última Rodada)
 
@@ -450,6 +450,11 @@
 | `bench-caso2-v8-run3` | `ch-2` | HSK 1.5 | 3/3 | ✅ | 4.5 | 4.3 | — | **4.4/5** | ✅ | 2026-12-11 |
 | `bench-caso2-v8-run4` | `ch-2` | HSK 1.5 | 2/3 | ✅ | 5 | 4.8 | — | **4.9/5** | ✅ | 2026-12-11 |
 | `bench-caso2-v8-run5` | `ch-2` | HSK 1.5 | 3/3 | ✅ | 5 | 4.6 | — | **4.8/5** | ✅ | 2026-12-11 |
+| `parque-dos-dinossauros` | `ch-1` | HSK 1.5 | 2/3 | ✅ | 4.5 | 4.5 | — | **4.5/5** | ✅ | 2026-12-12 |
+| `parque-dos-dinossauros` | `ch-2` | HSK 1.5 | 2/3 | ✅ | 4.8 | 4.5 | — | **4.65/5** | ✅ | 2026-12-12 |
+| `parque-dos-dinossauros` | `ch-3` | HSK 1.5 | 2/3 | ✅ | 4.8 | 4.5 | — | **4.65/5** | ✅ | 2026-12-12 |
+| `parque-dos-dinossauros` | `ch-4` | HSK 1.5 | 2/3 | ✅ | 4.9 | 4.5 | — | **4.7/5** | ✅ | 2026-12-12 |
+| `parque-dos-dinossauros` | `ch-5` | HSK 1.5 | 2/3 | ✅ | 4.7 | 4.5 | — | **4.6/5** | ✅ | 2026-12-12 |
 
 ## 6. Histórico Recente (Determinístico)
 

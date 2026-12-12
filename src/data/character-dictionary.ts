@@ -4969,6 +4969,179 @@ export const CHARACTER_DICTIONARY: Record<string, CharacterEtymology> = {
       { symbol: "日", pinyin: "rì", meaningPt: "cobertura", role: "estrutural" },
       { symbol: "取", pinyin: "qǔ", meaningPt: "pegar / reunir", role: "semântico" }
     ]
+  },
+  "船": {
+    char: "船",
+    pinyin: "chuán",
+    hskLevel: 1,
+    isolatedMeaningPt: "barco / navio",
+    formationExplanationPt: "Composto fono-semântico: radical 舟 (barco/canoa) à esquerda + 铅 abreviado (㕣, indicando som e movimento pela água) à direita.",
+    components: [
+      { symbol: "舟", pinyin: "zhōu", meaningPt: "barco / embarcação", role: "semântico" },
+      { symbol: "㕣", pinyin: "yǎn", meaningPt: "componente fonético", role: "fonético" }
+    ],
+    commonExamples: [{ word: "大船", pinyin: "dàchuán", meaningPt: "navio grande" }]
+  },
+  "恐": {
+    char: "恐",
+    pinyin: "kǒng",
+    hskLevel: 3,
+    isolatedMeaningPt: "medo / temer / assustador",
+    formationExplanationPt: "Composto fono-semântico: radical 心 (coração/emoção) na base + 巩 (gǒng, componente fonético) no topo → medo no coração.",
+    components: [
+      { symbol: "巩", pinyin: "gǒng", meaningPt: "componente fonético", role: "fonético" },
+      { symbol: "心", pinyin: "xīn", meaningPt: "coração / sentimento", role: "semântico" }
+    ],
+    commonExamples: [{ word: "恐龙", pinyin: "kǒnglóng", meaningPt: "dinossauro" }]
+  },
+  "龙": {
+    char: "龙",
+    pinyin: "lóng",
+    hskLevel: 3,
+    isolatedMeaningPt: "dragão",
+    formationExplanationPt: "Pictograma estilizado (simplificado de 龍) representando a figura sinuosa de um dragão mitológico chinês.",
+    components: [
+      { symbol: "龙", pinyin: "lóng", meaningPt: "dragão", role: "pictográfico" }
+    ],
+    commonExamples: [{ word: "恐龙", pinyin: "kǒnglóng", meaningPt: "dinossauro" }]
+  },
+  "虽": {
+    char: "虽",
+    pinyin: "suī",
+    hskLevel: 2,
+    isolatedMeaningPt: "embora / apesar de",
+    formationExplanationPt: "Simplificado de 雖: traz 口 (boca/fala) no topo + 虫 (inseto/criatura) na base, usado hoje como conjunção concessiva.",
+    components: [
+      { symbol: "口", pinyin: "kǒu", meaningPt: "boca / fala", role: "estrutural" },
+      { symbol: "虫", pinyin: "chóng", meaningPt: "inseto / criatura", role: "estrutural" }
+    ],
+    commonExamples: [{ word: "虽然", pinyin: "suīrán", meaningPt: "embora" }]
+  },
+  "因": {
+    char: "因",
+    pinyin: "yīn",
+    hskLevel: 2,
+    isolatedMeaningPt: "causa / motivo / por causa de",
+    formationExplanationPt: "Originalmente representava uma pessoa (大) deitada sobre uma esteira/almofada (囗), passando por extensão ao sentido de 'base' e 'causa'.",
+    components: [
+      { symbol: "囗", pinyin: "wéi", meaningPt: "esteira / contorno", role: "pictográfico" },
+      { symbol: "大", pinyin: "dà", meaningPt: "pessoa", role: "pictográfico" }
+    ],
+    commonExamples: [{ word: "因为", pinyin: "yīnwèi", meaningPt: "porque" }]
+  },
+  "所": {
+    char: "所",
+    pinyin: "suǒ",
+    hskLevel: 2,
+    isolatedMeaningPt: "lugar / partícula nominalizadora",
+    formationExplanationPt: "Composto de 户 (porta) à esquerda + 斤 (machado) à direita: originalmente o som de cortar madeira diante de uma morada, depois 'lugar'.",
+    components: [
+      { symbol: "户", pinyin: "hù", meaningPt: "porta / morada", role: "semântico" },
+      { symbol: "斤", pinyin: "jīn", meaningPt: "machado", role: "semântico" }
+    ],
+    commonExamples: [{ word: "所以", pinyin: "suǒyǐ", meaningPt: "por isso" }]
+  },
+  "正": {
+    char: "正",
+    pinyin: "zhèng",
+    hskLevel: 2,
+    isolatedMeaningPt: "correto / reto / exatamente agora",
+    formationExplanationPt: "Originalmente uma linha (一) sobre um pé (止) marchando em direção a um alvo, significando 'reto', 'certo' e 'bem na hora'.",
+    components: [
+      { symbol: "一", pinyin: "yī", meaningPt: "linha / alvo", role: "estrutural" },
+      { symbol: "止", pinyin: "zhǐ", meaningPt: "pé / parar", role: "semântico" }
+    ],
+    commonExamples: [{ word: "正在", pinyin: "zhèngzài", meaningPt: "estar fazendo agora" }]
+  },
+  "它": {
+    char: "它",
+    pinyin: "tā",
+    hskLevel: 2,
+    isolatedMeaningPt: "ele / ela (para animais e objetos)",
+    formationExplanationPt: "Originalmente pictograma de uma cobra escondida sob um teto (宀); hoje é o pronome neutro de 3ª pessoa para animais e coisas.",
+    components: [
+      { symbol: "宀", pinyin: "mián", meaningPt: "teto / abrigo", role: "estrutural" },
+      { symbol: "匕", pinyin: "bǐ", meaningPt: "forma curva (cobra)", role: "pictográfico" }
+    ]
+  },
+  "身": {
+    char: "身",
+    pinyin: "shēn",
+    hskLevel: 1,
+    isolatedMeaningPt: "corpo / tronco",
+    formationExplanationPt: "Pictograma de um corpo humano de perfil com o tronco destacado.",
+    components: [
+      { symbol: "身", pinyin: "shēn", meaningPt: "corpo humano", role: "pictográfico" }
+    ],
+    commonExamples: [{ word: "身体", pinyin: "shēntǐ", meaningPt: "corpo / saúde" }]
+  },
+  "体": {
+    char: "体",
+    pinyin: "tǐ",
+    hskLevel: 1,
+    isolatedMeaningPt: "corpo / forma / sistema",
+    formationExplanationPt: "Composto de 亻 (pessoa) à esquerda + 本 (raiz/base) à direita → a estrutura fundamental de uma pessoa, seu corpo.",
+    components: [
+      { symbol: "亻", pinyin: "rén", meaningPt: "pessoa", role: "semântico" },
+      { symbol: "本", pinyin: "běn", meaningPt: "raiz / base", role: "semântico" }
+    ],
+    commonExamples: [{ word: "身体", pinyin: "shēntǐ", meaningPt: "corpo" }]
+  },
+  "吃": {
+    char: "吃",
+    pinyin: "chī",
+    hskLevel: 1,
+    isolatedMeaningPt: "comer / devorar",
+    formationExplanationPt: "Composto fono-semântico: radical 口 (boca) à esquerda + 乞 (qǐ, fonético) à direita → levar alimento à boca, comer.",
+    components: [
+      { symbol: "口", pinyin: "kǒu", meaningPt: "boca", role: "semântico" },
+      { symbol: "乞", pinyin: "qǐ", meaningPt: "componente fonético", role: "fonético" }
+    ],
+    commonExamples: [{ word: "吃东西", pinyin: "chī dōngxi", meaningPt: "comer algo" }]
+  },
+  "重": {
+    char: "重",
+    pinyin: "zhòng",
+    hskLevel: 2,
+    isolatedMeaningPt: "pesado / grave / importante",
+    formationExplanationPt: "Composto tradicionalmente interpretado como uma pessoa carregando uma bolsa pesada sobre a terra (土).",
+    components: [
+      { symbol: "千", pinyin: "qiān", meaningPt: "pessoa / carga", role: "estrutural" },
+      { symbol: "里", pinyin: "lǐ", meaningPt: "terra / peso", role: "semântico" }
+    ]
+  },
+  "嘴": {
+    char: "嘴",
+    pinyin: "zuǐ",
+    hskLevel: 2,
+    isolatedMeaningPt: "boca / focinho",
+    formationExplanationPt: "Composto fono-semântico: radical 口 (boca) à esquerda + 觜 (zī, bico/chifre, fonético) à direita.",
+    components: [
+      { symbol: "口", pinyin: "kǒu", meaningPt: "boca", role: "semântico" },
+      { symbol: "觜", pinyin: "zī", meaningPt: "bico / componente fonético", role: "fonético" }
+    ]
+  },
+  "跟": {
+    char: "跟",
+    pinyin: "gēn",
+    hskLevel: 1,
+    isolatedMeaningPt: "com / seguir / calcanhar",
+    formationExplanationPt: "Composto fono-semântico: radical ⻊ (足, pé) à esquerda + 艮 (gěn, fonético) à direita → calcanhar; por extensão, 'seguir' e a preposição 'com'.",
+    components: [
+      { symbol: "⻊", pinyin: "zú", meaningPt: "pé", role: "semântico" },
+      { symbol: "艮", pinyin: "gěn", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "按": {
+    char: "按",
+    pinyin: "àn",
+    hskLevel: 2,
+    isolatedMeaningPt: "apertar / pressionar / conforme",
+    formationExplanationPt: "Composto fono-semântico: radical 扌 (手, mão) à esquerda + 安 (ān, fonético) à direita → pressionar com a mão.",
+    components: [
+      { symbol: "扌", pinyin: "shǒu", meaningPt: "mão", role: "semântico" },
+      { symbol: "安", pinyin: "ān", meaningPt: "componente fonético", role: "fonético" }
+    ]
   }
 };
 

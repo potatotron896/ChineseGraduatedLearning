@@ -3788,6 +3788,7 @@ function e(
 }
 
 Object.assign(WORD_LEXICON, {
+  "恐龙": e("kǒnglóng", 4, "dinossauro", "substantivo", "Formada por 恐 (temível/assustador) + 龙 (dragão) → 'dragão temível', ou seja, dinossauro."),
   "这件": e("zhè jiàn", 2, "este (assunto)", "demonstrativo + classificador", "这 (este) + 件 (classificador de assuntos)."),
   "其实": e("qíshí", 2, "na verdade", "advérbio", "其 (seu/isso) + 实 (realidade) → na verdade."),
   "拿起": e("náqǐ", 2, "pegar / erguer", "verbo + complemento", "拿 (pegar) + 起 (levantar) → erguer com a mão."),

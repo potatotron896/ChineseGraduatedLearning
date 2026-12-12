@@ -1,0 +1,62 @@
+{
+  "slug": "parque-dos-dinossauros",
+  "chapterId": "ch-5",
+  "step": 1.5,
+  "evaluator": "ide-subagents",
+  "maxAttempts": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "deterministic": {
+        "pass": false,
+        "warningsCount": 6,
+        "sentenceCount": 34,
+        "totalHanzi": 453,
+        "distribution": [
+          { "level": 1, "count": 278, "percentage": 75.7 },
+          { "level": 2, "count": 74, "percentage": 20.2 },
+          { "level": 3, "count": 4, "percentage": 1.1 },
+          { "level": 6, "count": 11, "percentage": 3.0 }
+        ],
+        "warnings": [
+          "Frases > 18 hanzi: s6(19), s12(20), s20(19), s23(19), s31(23)",
+          "Palavra de revisão \"咬\" apareceu 1x (mínimo 2)",
+          "Palavras temáticas somam 3.5% (máx. 3%): 恐龙, 血",
+          "HSK 1: 78.5% (meta ≥ 88%)",
+          "HSK 2: 20.9% (meta ≤ 12%)",
+          "HSK 3+: 0.6% (meta ≤ 0%)"
+        ]
+      },
+      "qualitative": {
+        "coherence": 4.8,
+        "naturalness": 3.6,
+        "criticalPlotHoles": 0,
+        "issues": []
+      },
+      "changesSummary": "Corrigidos tempo/aspecto (站起来了), objeto concreto (椅子), 不下雨了, 外面什么也没有, e equilibradas palavras HSK 2 e @theme ≤ 3%."
+    },
+    {
+      "attempt": 2,
+      "deterministic": {
+        "pass": true,
+        "warningsCount": 0,
+        "sentenceCount": 36,
+        "totalHanzi": 371,
+        "distribution": [
+          { "level": 1, "count": 261, "percentage": 85.6 },
+          { "level": 2, "count": 35, "percentage": 11.5 },
+          { "level": 3, "count": 3, "percentage": 1.0 },
+          { "level": 6, "count": 6, "percentage": 2.0 }
+        ],
+        "warnings": []
+      },
+      "qualitative": {
+        "coherence": 4.7,
+        "naturalness": 4.5,
+        "criticalPlotHoles": 0,
+        "issues": []
+      },
+      "changesSummary": ""
+    }
+  ]
+}
