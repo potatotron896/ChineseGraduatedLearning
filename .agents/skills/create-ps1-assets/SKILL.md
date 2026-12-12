@@ -1,11 +1,13 @@
 ---
 name: create-ps1-assets
-description: Protocolo para projetar, modelar, texturizar, animar e validar props, personagens e modelos .glb no estilo PS1 / Metal Gear Solid / Resident Evil 2 para o WenDu (文读). Cobre as 6 técnicas de realismo low-poly (texturas desgastadas, Vertex Color / AO bakeado, proporções reais, paleta anos 90, silhuetas sem blocos maciços e assimetria), contrato técnico da engine (pivô, weapon_socket, clipes de animação, orçamento de triângulos), fluxo via Blender MCP ou script procedural e inspeção obrigatória em /jogos/inspetor. Use sempre que o usuário pedir para criar, melhorar ou converter props, móveis, árvores, armas, inimigos ou personagens 3D/.glb.
+description: Protocolo para projetar, modelar, texturizar, animar e validar props (individuais ou em Prop Kits / Texture Atlas de 1 a 16 itens), personagens e modelos .glb no estilo PS1 / Metal Gear Solid / Resident Evil 2 para o WenDu (文读). Cobre as 6 técnicas de realismo low-poly (texturas desgastadas, Vertex Color / AO bakeado, proporções reais, paleta anos 90, silhuetas sem blocos maciços e assimetria), contrato técnico da engine (pivô, weapon_socket, clipes de animação, orçamento de triângulos), fluxo via Blender MCP ou script procedural e inspeção obrigatória em /jogos/inspetor. Use sempre que o usuário pedir para criar, melhorar ou converter props, prop kits, móveis, árvores, armas, inimigos ou personagens 3D/.glb.
 ---
 
 # Skill: Criação de Props e Modelos PS1 (`create-ps1-assets`)
 
 Use esta skill para criar ou refinar **props, móveis, armas, árvores, personagens e monstros** em `.glb` (via **Blender MCP** ou **gerador procedural**) para os minijogos 3D do WenDu.
+
+> **Regra anti-duplicação (obrigatória):** Antes de modelar ou gerar qualquer prop/kit, leia [public/models/minigames/CATALOG.md](file:///c:/Users/Marlo/OneDrive/Documentos/Git/ChineseGraduatedLearning/public/models/minigames/CATALOG.md) para ver o que já existe no repositório. Nunca recrie props já catalogados (a menos que seja pedido um refinamento explícito); priorize sempre **props inéditos** a cada rodada.
 
 ---
 
@@ -56,15 +58,18 @@ No PS1 (Silent Hill, RE, MGS1), **80% do realismo vem da foto esmagada em baixa 
 
 1. **Fonte da imagem (sem perspectiva):**
    - Usar foto real frontal ou gerar imagem pedindo **`orthographic front view, flat lighting, seamless/isolated texture`** (ex.: madeira velha, aço escovado, frente de rádio antigo, monitor CRT, rótulo de remédio, caixa de papelão).
-2. **O "Downgrade" PS1 (script Python/Pillow ou Node):**
-   - Aplicar um leve **Sharpen** antes de reduzir (para os detalhes não virarem borrão).
-   - Reduzir para **`128×128` ou `256×256`** (`64×64` para props pequenos).
-   - **Quantizar cores** (paleta de 16–256 cores ou **15-bit RGB555**).
-   - Aplicar **dithering sutil** (*Ordered/Bayer* ou *Floyd-Steinberg* leve) para dar granulação clássica de PS1.
-3. **Geometria + UV direto ao ponto:**
+2. **O "Downgrade" PS1 (`scripts/ps1-texture-downgrade.py`):**
+   - Rodar `python scripts/ps1-texture-downgrade.py <input> <output> --size <64|128|256|512> --dither 10`: aplica **UnsharpMask** antes de reduzir (para detalhes não virarem borrão), redimensiona, quantiza em **15-bit RGB555** e aplica **Bayer dithering 4×4**.
+3. **Modo Prop Kit — Texture Atlas (1 a 16 props por vez):**
+   - Conforme o escopo do pedido, agrupe de **1 a 16 props** temáticos em **uma única imagem / Texture Atlas** (ex.: *Kit Escritório 90s*, *Kit Delegacia*, *Kit Hospital*) para economizar geração de imagem e compartilhar **1 único material** na engine (`draw calls` mínimos):
+     - **1 prop isolado (`64×64` ou `128×128`):** peça única/herói ou personagem.
+     - **Kit `2×2` (2–4 props, atlas `256×256` → `128×128`/prop):** props grandes/detalhados (CRT, rádio, armário, máquina de venda).
+     - **Kit `3×3` ou `4×4` (5–16 props, atlas `256×256` → `64×64`/prop ou `512×512` → `128×128`/prop):** kits completos de cenário (caixas, extintor, telefone, luminária, pastas, livros, quadros, latas). Nunca passe de **16 props** por imagem para a IA não misturar ou perder a vista ortográfica.
+   - **Regras do Atlas:** peça grid explícito no prompt (`"NxN orthographic front-view sprite sheet, flat lighting, uniform solid dark gray background, generous spacing between items, no cast shadows"`) e deixe **~4–8% de margem** nas UVs de cada célula para evitar sangramento de pixel.
+4. **Geometria + UV direto ao ponto:**
    - Modelar a silhueta básica (`20–200` tris para props, `600–2.000` para personagens) usando primitivas/extrusões limpas.
-   - Mapear UVs com **`Project from View`** ou **Box Mapping**, ajustando as faces diretamente sobre a foto (estilo Crocotile 3D / Blender anos 90).
-4. **Material sem PBR moderno:**
+   - Mapear UVs com **`Project from View`** ou **Box Mapping**, ajustando as faces diretamente sobre a célula correspondente do atlas/foto (estilo Crocotile 3D / Blender anos 90).
+5. **Material sem PBR moderno:**
    - Filtragem travada em **`Closest` / `NearestFilter`** (sem *bilinear blur* e sem mipmaps).
    - **Sem Normal Map** e com **Roughness alto** (`0.85–0.98`, quase fosco) — o contraste e a sombra da própria foto fazem o trabalho da luz.
 
@@ -93,3 +98,4 @@ Após criar ou atualizar qualquer `.glb` ou prop:
    - Contagem de triângulos dentro do orçamento.
    - Para personagens: testar todos os clipes (`idle`, `walk`, `aim_pistol`, `aim_shotgun`, `idle_shotgun`, `death`) com a arma correspondente encaixada no `weapon_socket`.
 3. Rodar `npx tsc --noEmit` e `node scripts/check-minigame.mjs <slug>` se houve alteração em código de episódio/engine.
+4. **Atualizar o catálogo:** registrar todo novo prop, Prop Kit, personagem ou Texture Atlas criado em [public/models/minigames/CATALOG.md](file:///c:/Users/Marlo/OneDrive/Documentos/Git/ChineseGraduatedLearning/public/models/minigames/CATALOG.md) (ID, arquivo `.glb`, tema e textura/atlas usado) para evitar repetições futuras.

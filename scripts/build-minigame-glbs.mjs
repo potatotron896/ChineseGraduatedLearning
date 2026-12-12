@@ -172,7 +172,15 @@ function createPixelCanvas(w = 64, h = 64) {
     }
   };
   const toTexture = () => {
-    const tex = new THREE.DataTexture(new Uint8Array(buf), w, h, THREE.RGBAFormat);
+    // Flip rows vertically so row 0 (top of 2D canvas) maps to v=1 (top of PlaneGeometry/SphereGeometry) when flipY=false in glTF
+    const flipped = new Uint8Array(w * h * 4);
+    const rowBytes = w * 4;
+    for (let y = 0; y < h; y++) {
+      const srcOff = y * rowBytes;
+      const dstOff = (h - 1 - y) * rowBytes;
+      flipped.set(buf.subarray(srcOff, srcOff + rowBytes), dstOff);
+    }
+    const tex = new THREE.DataTexture(flipped, w, h, THREE.RGBAFormat);
     tex.magFilter = THREE.NearestFilter;
     tex.minFilter = THREE.NearestFilter;
     tex.generateMipmaps = false;
@@ -1093,7 +1101,8 @@ function decodePngToDataTexture(pngPath) {
     }
     for (let px = 0; px < width; px++) {
       const sIdx = rowOut + px * bpp;
-      const dIdx = (y * width + px) * 4;
+      // Flip Y so top of PNG (y=0) maps to v=1 (top of PlaneGeometry) in glTF
+      const dIdx = ((height - 1 - y) * width + px) * 4;
       rgba[dIdx] = recon[sIdx];
       rgba[dIdx + 1] = recon[sIdx + 1];
       rgba[dIdx + 2] = recon[sIdx + 2];

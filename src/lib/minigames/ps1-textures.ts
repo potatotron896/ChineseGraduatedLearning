@@ -168,6 +168,38 @@ export function getSurfaceTexture(
   ctx.putImageData(img, 0, 0);
   const tex = makeCanvasTexture(canvas, repeatX, repeatY, false);
   textureCache.set(key, tex);
+
+  // Upgrade asynchronously with real CC0 photo-texture if present in /models/minigames/textures/cc0/
+  const cc0Map: Partial<Record<string, string>> = {
+    "wall:police_station": "dirty_plaster.png",
+    "wall:hospital": "floor_tiles.png",
+    "wall:bookstore": "brick_wall.png",
+    "wall:old_apartment": "cardboard.png",
+    "floor:police_station": "floor_tiles.png",
+    "floor:hospital": "floor_tiles.png",
+    "floor:bookstore": "dark_wood.png",
+    "floor:old_apartment": "dark_wood.png",
+    "ceiling:police_station": "concrete_wall.png",
+    "ceiling:hospital": "concrete_wall.png",
+    "ceiling:bookstore": "dark_wood.png",
+    "ceiling:old_apartment": "concrete_wall.png",
+    wood: "dark_wood.png",
+    metal: "rusty_metal.png",
+  };
+  const cc0File = cc0Map[`${kind}:${theme}`] ?? cc0Map[kind];
+  if (cc0File && typeof Image !== "undefined") {
+    const photo = new Image();
+    photo.onload = () => {
+      canvas.width = photo.width || 128;
+      canvas.height = photo.height || 128;
+      const c2 = canvas.getContext("2d");
+      if (!c2) return;
+      c2.drawImage(photo, 0, 0, canvas.width, canvas.height);
+      tex.needsUpdate = true;
+    };
+    photo.src = `/models/minigames/textures/cc0/${cc0File}`;
+  }
+
   return tex;
 }
 
