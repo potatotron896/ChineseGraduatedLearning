@@ -2787,7 +2787,7 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
                   `Pre-rendered 1998 Resident Evil 2 / Resident Evil 1 Remake survival horror background, 16:9 widescreen (1280x720).`,
                   `Location: ${currentRoom.namePt} (theme: ${currentRoom.theme}, ${currentRoom.environment ?? "indoor"}, weather: ${currentRoom.weather ?? "none"}).`,
                   `STRICT PERSPECTIVE: Match the exact camera height, floor plane, wall angles, doors, and furniture placement (${propList}) of the reference blockout guide image.`,
-                  `Atmosphere: moody late-90s pre-rendered CG lighting, dramatic pools of light, deep shadows, worn realistic textures, dampness, subtle film grain, baked ambient occlusion.`,
+                  `Atmosphere: moody late-90s pre-rendered CG LOW-KEY CHIAROSCURO lighting — 50% of the frame in deep shadows (unlit corners, ceiling edges, under furniture) contrasting with 1-2 localized pools of light (NEVER evenly lit, NO bright flat fill), strong light falloff, worn realistic textures, dampness, subtle film grain, baked ambient occlusion.`,
                   `CRITICAL RULES: ZERO people, ZERO characters, ZERO monsters, ZERO readable text/letters/Chinese characters on signs (leave sign plaques blank or worn).`,
                 ].join(" ");
                 void navigator.clipboard?.writeText(promptStr);

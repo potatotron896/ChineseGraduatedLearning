@@ -14,6 +14,7 @@ Use esta skill para produzir **1 câmera pré-renderizada por vez** com qualidad
 3. **PROIBIDO texto/Hanzi gerado por IA no fundo.** A IA nunca deve tentar escrever caracteres chineses ou letreiros na imagem (fica borrado e ilegível). Peça placas em branco/desgastadas no fundo; o texto real em Mandarim é renderizado com nitidez cirúrgica pela engine (`RoomSign` com fonte escolar `LXGW WenKai`).
 4. **Zero pessoas ou monstros desenhados no fundo.** Protagonista, NPCs vivos, inimigos e itens coletáveis são sempre entidades 3D reais em runtime.
 5. **Integração de luz e sombra do personagem.** Toda câmera com `backdropUrl` deve ajustar `ambientCharacterTint` e `characterLightDir` para que a cor do boneco 3D e a sombra projetada no `ShadowMaterial` do piso batam com a iluminação da arte.
+6. **Chiaroscuro obrigatório (Equilíbrio 45–60% Sombra / Luz Focada).** **NUNCA** gere salas uniformemente iluminadas ("evenly lit"). Entre **45% e 60% do quadro** deve estar em penumbra ou sombra profunda (cantos das paredes, teto, corredores distantes e embaixo dos móveis), contrastando com **1 a 2 focos de luz localizados** (ex.: abajur quente sobre a mesa, tubo fluorescente fraco ou arandela na parede) que guiam o olhar do jogador sem cegar o ambiente.
 
 ---
 
@@ -38,7 +39,7 @@ Use o subagente `image-generator` (passando o Guia PNG de referência sempre que
 Pre-rendered 1998 Resident Evil 2 / Resident Evil 1 Remake survival horror background, 16:9 widescreen (1280x720).
 Location: <descrição rica do ambiente: ex. modest 1990s locksmith apartment on the 6th floor / dark wet Raccoon City corridor>.
 STRICT PERSPECTIVE & LAYOUT: Match the exact camera height, floor plane, wall corners, doorways, and primary furniture volumes (<lista de props>) shown in the reference blockout guide.
-Visual Style & Lighting: late-90s Capcom pre-rendered CG environment (3ds Max / Mental Ray aesthetic), dramatic pools of warm tungsten or cold fluorescent light, deep atmospheric shadows, baked ambient occlusion in corners, worn wood/plaster/tile textures, subtle moisture and lived-in 1990s clutter (cables, stains, moldings, baseboards, ceiling pipes), subtle film grain.
+Visual Style & Lighting: late-90s Capcom pre-rendered CG environment (3ds Max / Mental Ray aesthetic), LOW-KEY CHIAROSCURO LIGHTING — 50% of the frame in deep, moody shadows (unlit corners, ceiling edges, far corridor depths, under furniture) contrasting with 1–2 localized pools of warm tungsten or dim cold fluorescent light (NEVER evenly lit, NO bright flat fill light), strong light falloff, baked ambient occlusion, worn wood/plaster/tile textures, subtle moisture and lived-in 1990s clutter, subtle film grain.
 CRITICAL RULES: Empty room — ZERO people, ZERO characters, ZERO zombies/monsters, ZERO floating UI, ZERO readable text or Chinese characters (keep wall signboards blank/weathered metal or wood).
 ```
 
