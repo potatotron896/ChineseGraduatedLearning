@@ -125,7 +125,7 @@ export const PARQUE_PART2: StoryChapter[] = [
         promptZh: "白____上都是血。",
         promptPinyin: "Bái ____ shàng dōu shì xuè.",
         promptPt: "Complete com a palavra que significa 'parede':",
-        targetVocab: "墙",
+        targetVocab: { hanzi: "墙", pinyin: "qiáng", meaningPt: "parede / muro", hskLevel: 2 },
         options: [
           { id: "a", labelPt: "墙 (qiáng)" },
           { id: "b", labelPt: "灯 (dēng)" },
@@ -236,7 +236,7 @@ export const PARQUE_PART2: StoryChapter[] = [
         promptZh: "大卫手一按，楼里的灯都____了！",
         promptPinyin: "Dàwèi shǒu yí àn, lóu lǐ de dēng dōu ____ le!",
         promptPt: "Complete com a palavra que significa 'acender / brilhar':",
-        targetVocab: "亮",
+        targetVocab: { hanzi: "亮", pinyin: "liàng", meaningPt: "brilhar / acender", hskLevel: 2 },
         options: [
           { id: "a", labelPt: "亮 (liàng)" },
           { id: "b", labelPt: "头 (tóu)" },

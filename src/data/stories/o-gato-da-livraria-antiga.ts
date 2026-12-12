@@ -44,13 +44,13 @@ export const STORY_GATO_LIVRARIA: Omit<Story, "hskDistribution" | "totalWords" |
       sentences: [
         {
           id: "g-s1",
-          zhText: "今天下午，天很黑。",
-          pinyinText: "Jīntiān xiàwǔ, tiān hěn hēi.",
-          translationPt: "Hoje à tarde, o céu ficou bem escuro.",
-          literalPt: "Hoje tarde, céu muito escuro.",
+          zhText: "今天下午，要下雨了，天很黑。",
+          pinyinText: "Jīntiān xiàwǔ, yào xiàyǔ le, tiān hěn hēi.",
+          translationPt: "Hoje à tarde, ia chover e o céu estava bem escuro.",
+          literalPt: "Hoje tarde, vai chover [mudança], céu muito escuro.",
           startMs: 0,
           endMs: 0,
-          tokens: tokenize("g-s1", ["今天", "下午", "，", "天", "很", "黑", "。"]),
+          tokens: tokenize("g-s1", ["今天", "下午", "，", "要", "下雨", "了", "，", "天", "很", "黑", "。"]),
         },
         {
           id: "g-s2",
@@ -359,13 +359,13 @@ export const STORY_GATO_LIVRARIA: Omit<Story, "hskDistribution" | "totalWords" |
         },
         {
           id: "g-s29",
-          zhText: "过了一会儿，小猫不睡觉了。",
-          pinyinText: "Guò le yíhuìr, xiǎomāo bú shuìjiào le.",
-          translationPt: "Depois de um momento, a gatinha parou de dormir.",
-          literalPt: "Passou um-instante, gatinha não dorme mais.",
+          zhText: "过了一会儿，小猫醒了，不睡觉了。",
+          pinyinText: "Guò le yíhuìr, xiǎomāo xǐng le, bú shuìjiào le.",
+          translationPt: "Depois de um momento, a gatinha acordou e não dormia mais.",
+          literalPt: "Passou um-instante, gatinha acordou, não dorme mais.",
           startMs: 0,
           endMs: 0,
-          tokens: tokenize("g-s29", ["过", "了", "一会儿", "，", "小猫", "不", "睡觉", "了", "。"]),
+          tokens: tokenize("g-s29", ["过", "了", "一会儿", "，", "小猫", "醒", "了", "，", "不", "睡觉", "了", "。"]),
         },
         {
           id: "g-s30",

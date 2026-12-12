@@ -139,7 +139,7 @@ export const PARQUE_PART1: StoryChapter[] = [
         promptZh: "虽然我们在车里，但是现在很____！",
         promptPinyin: "Suīrán wǒmen zài chē lǐ, dànshì xiànzài hěn ____!",
         promptPt: "Complete com a palavra que significa 'perigoso':",
-        targetVocab: "危险",
+        targetVocab: { hanzi: "危险", pinyin: "wēixiǎn", meaningPt: "perigoso / perigo", hskLevel: 2 },
         options: [
           { id: "a", labelPt: "危险 (wēixiǎn)" },
           { id: "b", labelPt: "声音 (shēngyīn)" },
@@ -259,7 +259,7 @@ export const PARQUE_PART1: StoryChapter[] = [
         promptZh: "那只恐龙____住彼得的腿了。",
         promptPinyin: "Nà zhī kǒnglóng ____ zhù Bǐdé de tuǐ le.",
         promptPt: "Complete com o verbo que significa 'morder':",
-        targetVocab: "咬",
+        targetVocab: { hanzi: "咬", pinyin: "yǎo", meaningPt: "morder", hskLevel: 2 },
         options: [
           { id: "a", labelPt: "咬 (yǎo)" },
           { id: "b", labelPt: "跑 (pǎo)" },
@@ -372,7 +372,7 @@ export const PARQUE_PART1: StoryChapter[] = [
         promptZh: "我虽然腿____，不能跑，但是我能走。",
         promptPinyin: "Wǒ suīrán tuǐ ____, bù néng pǎo, dànshì wǒ néng zǒu.",
         promptPt: "Complete com a palavra que significa 'doer':",
-        targetVocab: "痛",
+        targetVocab: { hanzi: "痛", pinyin: "tòng", meaningPt: "dor / doer", hskLevel: 2 },
         options: [
           { id: "a", labelPt: "痛 (tòng)" },
           { id: "b", labelPt: "逃 (táo)" },
