@@ -25,6 +25,7 @@ import {
   type DocumentDef,
   type EnemyDef,
   type GamePhase,
+  type GameSaveState,
   type GameTextToken,
   type MinigameEpisode,
   type MinigameRank,
@@ -45,6 +46,8 @@ import {
   createPlayerRig,
   createPropMesh,
   createRoomAtmosphereDetails,
+  createSavePointMesh,
+  createStorageBoxMesh,
   setPlayerWeapon,
   type ArticulatedRig,
 } from "@/lib/minigames/ps1-models";
@@ -58,10 +61,15 @@ import {
 } from "@/lib/minigames/input-manager";
 import {
   computeRank,
+  deleteEpisodeSaveEverywhere,
+  fetchEpisodeSave,
   getDifficultyMultipliers,
+  loadEpisodeSave,
   loadPlayerMinigameProfile,
+  persistEpisodeSave,
   recordEpisodeCompletion,
   savePlayerMinigameProfile,
+  syncEpisodeSaveToServer,
   updateProfileAfterRun,
 } from "@/lib/minigames/storage";
 import { useBackgroundMusic } from "@/context/BackgroundMusicContext";
@@ -90,7 +98,7 @@ interface EnemyRuntime {
 }
 
 interface InteractableHint {
-  kind: "door" | "item" | "document" | "puzzle" | "dialogue" | "sign" | "hide";
+  kind: "door" | "item" | "document" | "puzzle" | "dialogue" | "sign" | "hide" | "save-point" | "storage-box";
   id: string;
   label: string;
   x: number;
@@ -161,6 +169,8 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
   const [battery, setBattery] = useState(100);
   const [flashlightOn, setFlashlightOn] = useState(true);
   const [inventory, setInventory] = useState<Array<{ itemId: string; quantity: number }>>([]);
+  const [storageBox, setStorageBox] = useState<Array<{ itemId: string; quantity: number }>>([]);
+  const [storageOpen, setStorageOpen] = useState(false);
   const [device, setDevice] = useState<InputDeviceKind>("keyboard");
   const [prompt, setPrompt] = useState<InteractableHint | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -234,6 +244,8 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
     flags: new Set<string>(),
     encounteredWords: new Set<string>(),
     inventory: [] as Array<{ itemId: string; quantity: number }>,
+    storageBox: [] as Array<{ itemId: string; quantity: number }>,
+    saveCount: 0,
   });
 
   const showToast = useCallback((msg: string) => {
@@ -298,6 +310,134 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
   const diffRef = useRef(diff);
   diffRef.current = diff;
 
+  const buildSaveSnapshot = useCallback((): GameSaveState => {
+    const s = simRef.current;
+    return {
+      saveVersion: 1,
+      episodeId: episode.id,
+      episodeVersion: episode.episodeVersion,
+      language: episode.language,
+      savedAt: new Date().toISOString(),
+      player: {
+        roomId: s.roomId,
+        x: s.playerX,
+        z: s.playerZ,
+        yaw: s.playerYaw,
+        hp: s.hp,
+        maxHp: 100,
+        ammo: s.ammo,
+        shotgunAmmo: s.shotgunAmmo,
+        battery: Math.round(s.battery),
+        hasWeapon: s.unlockedWeapons.includes("pistol") || s.unlockedWeapons.includes("shotgun"),
+        equippedWeapon: s.equippedWeapon,
+        unlockedWeapons: [...s.unlockedWeapons],
+        upgrades: Array.from(s.upgrades),
+      },
+      inventory: s.inventory.map((slot) => ({ ...slot })),
+      storageBox: s.storageBox.map((slot) => ({ ...slot })),
+      worldFlags: {
+        collectedItems: Array.from(s.collectedItems),
+        unlockedDoors: Array.from(s.unlockedDoors),
+        solvedPuzzles: Array.from(s.solvedPuzzles),
+        defeatedEnemies: Array.from(s.defeatedEnemies),
+        readFiles: Array.from(s.readFiles),
+        heardRadios: [],
+        customVars: {},
+      },
+      stats: {
+        elapsedSeconds: Math.round(s.elapsedSeconds),
+        hintsUsed: s.hintsUsed,
+        deaths: s.deaths,
+        shotsFired: s.shotsFired,
+        damageTaken: s.damageTaken,
+        saveCount: s.saveCount,
+      },
+    };
+  }, [episode.episodeVersion, episode.id, episode.language]);
+
+  const applySaveSnapshot = useCallback(
+    (save: GameSaveState, relocated: boolean) => {
+      const s = simRef.current;
+      s.roomId = save.player.roomId;
+      s.playerX = save.player.x;
+      s.playerZ = save.player.z;
+      s.playerYaw = save.player.yaw;
+      s.hp = save.player.hp;
+      s.ammo = save.player.ammo;
+      s.shotgunAmmo = save.player.shotgunAmmo ?? 0;
+      s.battery = save.player.battery;
+      s.equippedWeapon = save.player.equippedWeapon ?? (save.player.hasWeapon ? "pistol" : "knife");
+      s.unlockedWeapons = save.player.unlockedWeapons ?? (save.player.hasWeapon ? ["knife", "pistol"] : ["knife"]);
+      s.upgrades = new Set(save.player.upgrades ?? []);
+      s.inventory = save.inventory.map((slot) => ({ ...slot }));
+      s.storageBox = (save.storageBox ?? []).map((slot) => ({ ...slot }));
+      s.collectedItems = new Set(save.worldFlags.collectedItems);
+      s.unlockedDoors = new Set(save.worldFlags.unlockedDoors);
+      s.solvedPuzzles = new Set(save.worldFlags.solvedPuzzles);
+      s.defeatedEnemies = new Set(save.worldFlags.defeatedEnemies);
+      s.readFiles = new Set(save.worldFlags.readFiles);
+      s.elapsedSeconds = save.stats.elapsedSeconds;
+      s.hintsUsed = save.stats.hintsUsed;
+      s.deaths = save.stats.deaths;
+      s.shotsFired = save.stats.shotsFired;
+      s.damageTaken = save.stats.damageTaken;
+      s.saveCount = save.stats.saveCount;
+
+      setCurrentRoomId(s.roomId);
+      setHp(s.hp);
+      setAmmo(s.ammo);
+      setShotgunAmmo(s.shotgunAmmo);
+      setBattery(Math.round(s.battery));
+      setEquippedWeapon(s.equippedWeapon);
+      setHasLaserSight(s.upgrades.has("laser_sight"));
+      setInventory([...s.inventory]);
+      setStorageBox([...s.storageBox]);
+      setVisitedRoomIds((prev) => (prev.includes(s.roomId) ? prev : [...prev, s.roomId]));
+
+      sceneCtxRef.current?.loadRoom(s.roomId, { x: s.playerX, z: s.playerZ, yaw: s.playerYaw });
+      showToast(
+        relocated
+          ? "Mapa atualizado — progresso restaurado na entrada."
+          : `Progresso restaurado (Save #${s.saveCount || 1}).`
+      );
+    },
+    [showToast]
+  );
+
+  const handleDepositToBox = useCallback(
+    (itemId: string) => {
+      const s = simRef.current;
+      const idx = s.inventory.findIndex((x) => x.itemId === itemId);
+      if (idx === -1) return;
+      const [removed] = s.inventory.splice(idx, 1);
+      const existing = s.storageBox.find((x) => x.itemId === itemId);
+      if (existing) existing.quantity += removed.quantity;
+      else s.storageBox.push({ ...removed });
+      setInventory([...s.inventory]);
+      setStorageBox([...s.storageBox]);
+    },
+    []
+  );
+
+  const handleWithdrawFromBox = useCallback(
+    (itemId: string) => {
+      const s = simRef.current;
+      if (s.inventory.length >= 6 && !s.inventory.some((x) => x.itemId === itemId)) {
+        showToast("Inventário cheio (6/6 slots). Guarde algo primeiro.");
+        return;
+      }
+      const idx = s.storageBox.findIndex((x) => x.itemId === itemId);
+      if (idx === -1) return;
+      const [removed] = s.storageBox.splice(idx, 1);
+      const existing = s.inventory.find((x) => x.itemId === itemId);
+      if (existing) existing.quantity += removed.quantity;
+      else s.inventory.push({ ...removed });
+      setInventory([...s.inventory]);
+      setStorageBox([...s.storageBox]);
+    },
+    [showToast]
+  );
+
   const triggerVictory = useCallback(() => {
     const s = simRef.current;
     const rank = computeRank({
@@ -347,6 +487,9 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
       }),
     }).catch(() => {});
     audioRef.current?.playSfx("unlock");
+    if (episode.saveMode === "save-room") {
+      deleteEpisodeSaveEverywhere(episode.id);
+    }
     setGamePhase("victory");
   }, [adapter, episode, setGamePhase]);
 
@@ -378,6 +521,8 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
     s.flags.clear();
     s.encounteredWords.clear();
     s.inventory = [];
+    s.storageBox = [];
+    s.saveCount = 0;
 
     setHp(100);
     setAmmo(episode.startingAmmo);
@@ -387,6 +532,8 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
     setBattery(100);
     setFlashlightOn(true);
     setInventory([]);
+    setStorageBox([]);
+    setStorageOpen(false);
     setVisitedRoomIds([episode.startRoomId]);
     setVictorySummary(null);
     setActiveDoc(null);
@@ -579,8 +726,9 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
       scene.add(roomAccentLight);
 
       const { w, d, h } = room.size;
+      const isOutdoor = room.environment === "outdoor";
 
-      // Floor, Ceiling, 4 Walls
+      // Floor (always); Ceiling & 4 Walls (indoor rooms only)
       const floor = new THREE.Mesh(
         new THREE.PlaneGeometry(w, d),
         new THREE.MeshLambertMaterial({ map: getSurfaceTexture("floor", room.theme, w / 2, d / 2) })
@@ -588,65 +736,67 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
       floor.rotation.x = -Math.PI / 2;
       roomGroup.add(floor);
 
-      const ceiling = new THREE.Mesh(
-        new THREE.PlaneGeometry(w, d),
-        new THREE.MeshLambertMaterial({ map: getSurfaceTexture("ceiling", room.theme, w / 2, d / 2) })
-      );
-      ceiling.rotation.x = Math.PI / 2;
-      ceiling.position.y = h;
-      roomGroup.add(ceiling);
+      if (!isOutdoor) {
+        const ceiling = new THREE.Mesh(
+          new THREE.PlaneGeometry(w, d),
+          new THREE.MeshLambertMaterial({ map: getSurfaceTexture("ceiling", room.theme, w / 2, d / 2) })
+        );
+        ceiling.rotation.x = Math.PI / 2;
+        ceiling.position.y = h;
+        roomGroup.add(ceiling);
 
-      const wallNS = new THREE.MeshLambertMaterial({ map: getSurfaceTexture("wall", room.theme, w / 2.5, 1) });
-      const wallEW = new THREE.MeshLambertMaterial({ map: getSurfaceTexture("wall", room.theme, d / 2.5, 1) });
+        const wallNS = new THREE.MeshLambertMaterial({ map: getSurfaceTexture("wall", room.theme, w / 2.5, 1) });
+        const wallEW = new THREE.MeshLambertMaterial({ map: getSurfaceTexture("wall", room.theme, d / 2.5, 1) });
 
-      const northWall = new THREE.Mesh(new THREE.PlaneGeometry(w, h), wallNS);
-      northWall.position.set(0, h / 2, -d / 2);
-      const southWall = new THREE.Mesh(new THREE.PlaneGeometry(w, h), wallNS);
-      southWall.position.set(0, h / 2, d / 2);
-      southWall.rotation.y = Math.PI;
-      if (room.weather === "rain" && d >= 4) {
-        // Real window cutout on west wall (-w/2, z=-0.4, width=2.2, y=1.1..2.5)
-        const winZ = -0.4;
-        const winW = 2.2;
-        const winBot = 1.1;
-        const winTop = 2.5;
-        const leftZMin = -d / 2;
-        const leftZMax = winZ - winW / 2;
-        const rightZMin = winZ + winW / 2;
-        const rightZMax = d / 2;
+        const northWall = new THREE.Mesh(new THREE.PlaneGeometry(w, h), wallNS);
+        northWall.position.set(0, h / 2, -d / 2);
+        const southWall = new THREE.Mesh(new THREE.PlaneGeometry(w, h), wallNS);
+        southWall.position.set(0, h / 2, d / 2);
+        southWall.rotation.y = Math.PI;
+        if (room.weather === "rain" && d >= 4) {
+          // Real window cutout on west wall (-w/2, z=-0.4, width=2.2, y=1.1..2.5)
+          const winZ = -0.4;
+          const winW = 2.2;
+          const winBot = 1.1;
+          const winTop = 2.5;
+          const leftZMin = -d / 2;
+          const leftZMax = winZ - winW / 2;
+          const rightZMin = winZ + winW / 2;
+          const rightZMax = d / 2;
 
-        if (leftZMax > leftZMin) {
-          const wLeft = new THREE.Mesh(new THREE.PlaneGeometry(leftZMax - leftZMin, h), wallEW);
-          wLeft.position.set(-w / 2, h / 2, (leftZMin + leftZMax) / 2);
-          wLeft.rotation.y = Math.PI / 2;
-          roomGroup.add(wLeft);
+          if (leftZMax > leftZMin) {
+            const wLeft = new THREE.Mesh(new THREE.PlaneGeometry(leftZMax - leftZMin, h), wallEW);
+            wLeft.position.set(-w / 2, h / 2, (leftZMin + leftZMax) / 2);
+            wLeft.rotation.y = Math.PI / 2;
+            roomGroup.add(wLeft);
+          }
+          if (rightZMax > rightZMin) {
+            const wRight = new THREE.Mesh(new THREE.PlaneGeometry(rightZMax - rightZMin, h), wallEW);
+            wRight.position.set(-w / 2, h / 2, (rightZMin + rightZMax) / 2);
+            wRight.rotation.y = Math.PI / 2;
+            roomGroup.add(wRight);
+          }
+          const wBelow = new THREE.Mesh(new THREE.PlaneGeometry(winW, winBot), wallEW);
+          wBelow.position.set(-w / 2, winBot / 2, winZ);
+          wBelow.rotation.y = Math.PI / 2;
+          roomGroup.add(wBelow);
+          if (h > winTop) {
+            const wAbove = new THREE.Mesh(new THREE.PlaneGeometry(winW, h - winTop), wallEW);
+            wAbove.position.set(-w / 2, winTop + (h - winTop) / 2, winZ);
+            wAbove.rotation.y = Math.PI / 2;
+            roomGroup.add(wAbove);
+          }
+        } else {
+          const westWall = new THREE.Mesh(new THREE.PlaneGeometry(d, h), wallEW);
+          westWall.position.set(-w / 2, h / 2, 0);
+          westWall.rotation.y = Math.PI / 2;
+          roomGroup.add(westWall);
         }
-        if (rightZMax > rightZMin) {
-          const wRight = new THREE.Mesh(new THREE.PlaneGeometry(rightZMax - rightZMin, h), wallEW);
-          wRight.position.set(-w / 2, h / 2, (rightZMin + rightZMax) / 2);
-          wRight.rotation.y = Math.PI / 2;
-          roomGroup.add(wRight);
-        }
-        const wBelow = new THREE.Mesh(new THREE.PlaneGeometry(winW, winBot), wallEW);
-        wBelow.position.set(-w / 2, winBot / 2, winZ);
-        wBelow.rotation.y = Math.PI / 2;
-        roomGroup.add(wBelow);
-        if (h > winTop) {
-          const wAbove = new THREE.Mesh(new THREE.PlaneGeometry(winW, h - winTop), wallEW);
-          wAbove.position.set(-w / 2, winTop + (h - winTop) / 2, winZ);
-          wAbove.rotation.y = Math.PI / 2;
-          roomGroup.add(wAbove);
-        }
-      } else {
-        const westWall = new THREE.Mesh(new THREE.PlaneGeometry(d, h), wallEW);
-        westWall.position.set(-w / 2, h / 2, 0);
-        westWall.rotation.y = Math.PI / 2;
-        roomGroup.add(westWall);
+        const eastWall = new THREE.Mesh(new THREE.PlaneGeometry(d, h), wallEW);
+        eastWall.position.set(w / 2, h / 2, 0);
+        eastWall.rotation.y = -Math.PI / 2;
+        roomGroup.add(northWall, southWall, eastWall);
       }
-      const eastWall = new THREE.Mesh(new THREE.PlaneGeometry(d, h), wallEW);
-      eastWall.position.set(w / 2, h / 2, 0);
-      eastWall.rotation.y = -Math.PI / 2;
-      roomGroup.add(northWall, southWall, eastWall);
 
       // Props & Atmospheric Room Details (pillars, baseboards, pipes, puddles, rain windows, dust)
       roomGroup.add(createRoomAtmosphereDetails(room));
@@ -654,6 +804,19 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
       roomGroup.add(dustPoints);
       for (const prop of room.props) {
         roomGroup.add(createPropMesh(prop));
+      }
+
+      // Save Room: Typewriter Save Point & Item Storage Chest
+      if (room.isSaveRoom) {
+        const sp = room.savePointPos ?? { x: -1.4, y: 0, z: -d / 2 + 1.1 };
+        const spMesh = createSavePointMesh();
+        spMesh.position.set(sp.x, sp.y, sp.z);
+        roomGroup.add(spMesh);
+
+        const sb = room.storageBoxPos ?? { x: 1.4, y: 0, z: -d / 2 + 1.1 };
+        const sbMesh = createStorageBoxMesh();
+        sbMesh.position.set(sb.x, sb.y, sb.z);
+        roomGroup.add(sbMesh);
       }
 
       // Signs (256x128 high-legibility Hanzi/native textures)
@@ -792,7 +955,23 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
       loadRoom,
     };
 
-    loadRoom(episode.startRoomId, episode.startSpawn);
+    const initialSave = episode.saveMode === "save-room" ? loadEpisodeSave(episode) : null;
+    if (initialSave) {
+      applySaveSnapshot(initialSave.save, initialSave.relocated);
+    } else {
+      loadRoom(episode.startRoomId, episode.startSpawn);
+    }
+
+    if (episode.saveMode === "save-room") {
+      void fetchEpisodeSave(episode).then((remote) => {
+        if (!remote) return;
+        const localTime = initialSave ? Date.parse(initialSave.save.savedAt || "") || 0 : 0;
+        const remoteTime = Date.parse(remote.save.savedAt || "") || 0;
+        if (!initialSave || remoteTime > localTime) {
+          applySaveSnapshot(remote.save, remote.relocated);
+        }
+      });
+    }
 
     const findNearestInteractable = (room: RoomDef, px: number, pz: number): InteractableHint | null => {
       const s = simRef.current;
@@ -854,6 +1033,24 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
           z: prop.pos.z,
         });
       }
+      if (room.isSaveRoom) {
+        const sp = room.savePointPos ?? { x: -1.4, y: 0, z: -room.size.d / 2 + 1.1 };
+        consider(Math.hypot(sp.x - px, sp.z - pz), {
+          kind: "save-point",
+          id: "save-point",
+          label: "Salvar Jogo (Máquina de Escrever)",
+          x: sp.x,
+          z: sp.z,
+        });
+        const sb = room.storageBoxPos ?? { x: 1.4, y: 0, z: -room.size.d / 2 + 1.1 };
+        consider(Math.hypot(sb.x - px, sb.z - pz), {
+          kind: "storage-box",
+          id: "storage-box",
+          label: "Abrir Baú de Itens",
+          x: sb.x,
+          z: sb.z,
+        });
+      }
       for (const door of room.doors) {
         consider(
           Math.hypot(door.pos.x - px, door.pos.z - pz),
@@ -888,6 +1085,22 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
     const executeInteraction = (room: RoomDef, hint: InteractableHint) => {
       const s = simRef.current;
       audio.startAtmosphere(room.weather === "rain");
+
+      if (hint.kind === "save-point") {
+        s.saveCount += 1;
+        const snap = buildSaveSnapshot();
+        persistEpisodeSave(snap);
+        void syncEpisodeSaveToServer(snap);
+        audio.playSfx("unlock");
+        showToast(`Jogo salvo! (Save #${s.saveCount})`);
+        return;
+      }
+
+      if (hint.kind === "storage-box") {
+        setStorageOpen(true);
+        setGamePhase("inventory");
+        return;
+      }
 
       if (hint.kind === "item") {
         const item = episode.items.find((i) => i.id === hint.id);
@@ -2517,6 +2730,98 @@ export function Ps1GameCanvas({ episode }: { episode: MinigameEpisode }) {
               >
                 Reiniciar episódio do zero
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* STORAGE BOX MODAL (Save Room Chest) */}
+      {storageOpen && phase === "inventory" && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs">
+          <div className="ps1-panel w-full max-w-2xl p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-zinc-700 pb-2">
+              <div>
+                <h2 className="ps1-serif text-lg font-bold text-[#e6c875]">Baú de Itens (Save Room)</h2>
+                <p className="ps1-mono text-[11px] text-zinc-400">
+                  Guarde ou retire itens entre o inventário (6 slots) e o baú compartilhado.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setStorageOpen(false);
+                  setGamePhase("exploring");
+                }}
+                className="ps1-btn px-3 py-1.5 ps1-mono text-xs text-zinc-200 cursor-pointer"
+              >
+                Fechar
+              </button>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <h3 className="ps1-mono text-xs font-bold text-zinc-300">
+                  Inventário ({inventory.length}/6)
+                </h3>
+                {inventory.length === 0 ? (
+                  <p className="ps1-mono text-xs text-zinc-500">Vazio</p>
+                ) : (
+                  <div className="space-y-1.5">
+                    {inventory.map((slot) => {
+                      const def = episode.items.find((i) => i.id === slot.itemId);
+                      return (
+                        <div
+                          key={slot.itemId}
+                          className="flex items-center justify-between border border-zinc-700 bg-zinc-900/70 px-2.5 py-1.5"
+                        >
+                          <span className="ps1-mono text-xs text-zinc-100">
+                            {def?.nameNative ?? slot.itemId} ({def?.namePt ?? slot.itemId}) ×{slot.quantity}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleDepositToBox(slot.itemId)}
+                            className="ps1-btn px-2 py-0.5 ps1-mono text-[11px] text-amber-300 cursor-pointer"
+                          >
+                            Guardar →
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              <div className="space-y-2">
+                <h3 className="ps1-mono text-xs font-bold text-zinc-300">
+                  Baú ({storageBox.length} tipos)
+                </h3>
+                {storageBox.length === 0 ? (
+                  <p className="ps1-mono text-xs text-zinc-500">Nenhum item guardado</p>
+                ) : (
+                  <div className="space-y-1.5">
+                    {storageBox.map((slot) => {
+                      const def = episode.items.find((i) => i.id === slot.itemId);
+                      return (
+                        <div
+                          key={slot.itemId}
+                          className="flex items-center justify-between border border-zinc-700 bg-zinc-900/70 px-2.5 py-1.5"
+                        >
+                          <span className="ps1-mono text-xs text-zinc-100">
+                            {def?.nameNative ?? slot.itemId} ({def?.namePt ?? slot.itemId}) ×{slot.quantity}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleWithdrawFromBox(slot.itemId)}
+                            className="ps1-btn px-2 py-0.5 ps1-mono text-[11px] text-emerald-300 cursor-pointer"
+                          >
+                            ← Retirar
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>

@@ -36,6 +36,14 @@ Cada sala tem seu sistema local centrado no chão:
 - Deixe sempre margem caminhável `≥ 1.20 m` ao redor de passagens principais e na frente de portas (`1.40 m` livres diante de toda porta).
 - Móveis encostados na parede têm folga `0.02 m` para evitar *z-fighting*.
 
+### Cenários Externos (`environment: "outdoor"`)
+Episódios podem começar ou ter trechos ao ar livre (rua, beco, pátio, estacionamento, plataforma) seguindo o padrão **Silent Hill 1 / RE2 (rua inicial)**:
+- **Sem teto + Neblina como horizonte:** omita o teto (`ceiling`) e combine `scene.background` escuro com `FogExp2` mais denso (`0.08–0.14`) para esconder o fim do mapa naturalmente.
+- **Limites físicos naturais:** nunca use "parede invisível no meio do nada". Delimite a área caminhável com fachadas de prédios, muros, grades de ferro, carros batidos/estacionados, contêineres ou fileiras de `dead_tree`.
+- **Ilhas de luz:** use postes de rua e letreiros (`PointLight` espaçadas) criando poças de luz na escuridão/chuva — guiando o olhar do jogador para portas, placas e itens.
+- **Câmeras externas:** podem subir para **`y = 2.8 – 4.0 m`** (cantos de prédios/postes) ou usar ângulos clássicos de esquina olhando ao longo da calçada, mantendo 100% de cobertura das `CameraZone` e raycast livre.
+- **Portas e transições:** portões de grade, portas de entrada de prédios ou passagens de beco funcionam com a mesma transição de porta (`~0.8 s`).
+
 ---
 
 ## 3. Câmeras Fixas (Estilo Resident Evil 1)

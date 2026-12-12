@@ -106,6 +106,7 @@ export interface RoomDef {
   namePt: string;
   nameNative: string;
   theme: RoomTheme;
+  environment?: "indoor" | "outdoor";
   size: { w: number; d: number; h: number };
   props: RoomProp[];
   signs: RoomSign[];
@@ -120,6 +121,8 @@ export interface RoomDef {
   };
   weather?: "rain" | "none";
   isSaveRoom?: boolean;
+  savePointPos?: Vec3;
+  storageBoxPos?: Vec3;
 }
 
 export interface ItemDef {
@@ -291,8 +294,12 @@ export interface GameSaveState {
     hp: number;
     maxHp: number;
     ammo: number;
+    shotgunAmmo?: number;
     battery: number;
     hasWeapon: boolean;
+    equippedWeapon?: WeaponId;
+    unlockedWeapons?: WeaponId[];
+    upgrades?: UpgradeKind[];
   };
   inventory: Array<{ itemId: string; quantity: number }>;
   storageBox?: Array<{ itemId: string; quantity: number }>;

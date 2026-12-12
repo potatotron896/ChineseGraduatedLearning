@@ -445,47 +445,98 @@ export function createRoomAtmosphereDetails(room: RoomDef): THREE.Group {
   const hw = w / 2;
   const hd = d / 2;
 
+  const isOutdoor = room.environment === "outdoor";
   const metalMat = new THREE.MeshLambertMaterial({ map: getSurfaceTexture("metal", room.theme) });
   const darkTrimMat = new THREE.MeshLambertMaterial({ color: 0x1c2026 });
 
-  // 4 Corner Pillars
-  const pillarGeo = new THREE.BoxGeometry(0.32, h, 0.32);
-  for (const sx of [-1, 1]) {
-    for (const sz of [-1, 1]) {
-      const p = new THREE.Mesh(pillarGeo, darkTrimMat);
-      p.position.set(sx * (hw - 0.16), h / 2, sz * (hd - 0.16));
-      details.add(p);
+  if (isOutdoor) {
+    // Low perimeter curb / iron fence posts so outdoor boundaries look physical, not invisible walls
+    const curbMat = new THREE.MeshLambertMaterial({ color: 0x262a30 });
+    const curbNS = new THREE.BoxGeometry(w + 0.3, 0.35, 0.25);
+    const curbEW = new THREE.BoxGeometry(0.25, 0.35, d + 0.3);
+    const cN = new THREE.Mesh(curbNS, curbMat);
+    cN.position.set(0, 0.175, -hd - 0.12);
+    const cS = new THREE.Mesh(curbNS, curbMat);
+    cS.position.set(0, 0.175, hd + 0.12);
+    const cW = new THREE.Mesh(curbEW, curbMat);
+    cW.position.set(-hw - 0.12, 0.175, 0);
+    const cE = new THREE.Mesh(curbEW, curbMat);
+    cE.position.set(hw + 0.12, 0.175, 0);
+    details.add(cN, cS, cW, cE);
+
+    // Corner streetlamps with warm amber bulbs
+    const lampSpots = [
+      { x: -hw + 0.35, z: -hd + 0.35 },
+      { x: hw - 0.35, z: hd - 0.35 },
+    ];
+    for (const spot of lampSpots) {
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.065, 3.4, 6), darkTrimMat);
+      post.position.set(spot.x, 1.7, spot.z);
+      const bulb = new THREE.Mesh(
+        new THREE.SphereGeometry(0.14, 6, 6),
+        new THREE.MeshBasicMaterial({ color: 0xffe098 })
+      );
+      bulb.position.set(spot.x, 3.38, spot.z);
+      details.add(post, bulb);
     }
+
+    // Distant perimeter building silhouettes & dead trees outside the curb
+    const bldgMat = new THREE.MeshBasicMaterial({ color: 0x0b1018 });
+    const b1 = new THREE.Mesh(new THREE.BoxGeometry(4.5, 6.2, 3.0), bldgMat);
+    b1.position.set(-hw - 3.6, 3.1, -hd * 0.35);
+    const b2 = new THREE.Mesh(new THREE.BoxGeometry(3.2, 5.4, 4.8), bldgMat);
+    b2.position.set(hw + 3.4, 2.7, hd * 0.25);
+    details.add(b1, b2);
+
+    void loadPs1GltfAsset("/models/minigames/props/dead_tree.glb", 3.6).then((tree) => {
+      if (!tree) return;
+      const t1 = tree.clone();
+      t1.position.set(-hw - 1.4, 0, hd * 0.45);
+      const t2 = tree.clone();
+      t2.position.set(hw + 1.5, 0, -hd * 0.4);
+      t2.rotation.y = 2.1;
+      details.add(t1, t2);
+    });
+  } else {
+    // 4 Corner Pillars
+    const pillarGeo = new THREE.BoxGeometry(0.32, h, 0.32);
+    for (const sx of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        const p = new THREE.Mesh(pillarGeo, darkTrimMat);
+        p.position.set(sx * (hw - 0.16), h / 2, sz * (hd - 0.16));
+        details.add(p);
+      }
+    }
+
+    // Baseboards along walls
+    const bbNS = new THREE.BoxGeometry(w, 0.16, 0.05);
+    const bbEW = new THREE.BoxGeometry(0.05, 0.16, d);
+    const bbN = new THREE.Mesh(bbNS, darkTrimMat);
+    bbN.position.set(0, 0.08, -hd + 0.025);
+    const bbS = new THREE.Mesh(bbNS, darkTrimMat);
+    bbS.position.set(0, 0.08, hd - 0.025);
+    const bbW = new THREE.Mesh(bbEW, darkTrimMat);
+    bbW.position.set(-hw + 0.025, 0.08, 0);
+    const bbE = new THREE.Mesh(bbEW, darkTrimMat);
+    bbE.position.set(hw - 0.025, 0.08, 0);
+    details.add(bbN, bbS, bbW, bbE);
+
+    // Ceiling pipes running lengthwise
+    const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, d - 0.4, 6), metalMat);
+    pipe.rotation.x = Math.PI / 2;
+    pipe.position.set(-hw + 0.55, h - 0.14, 0);
+    details.add(pipe);
+
+    // Ceiling fluorescent light housing
+    const fixture = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.08, 0.24), darkTrimMat);
+    fixture.position.set(0, h - 0.05, 0);
+    const tube = new THREE.Mesh(
+      new THREE.BoxGeometry(1.05, 0.04, 0.12),
+      new THREE.MeshBasicMaterial({ color: room.lighting.flickerLight ? 0xffd8b0 : 0xd8f0ff })
+    );
+    tube.position.set(0, h - 0.1, 0);
+    details.add(fixture, tube);
   }
-
-  // Baseboards along walls
-  const bbNS = new THREE.BoxGeometry(w, 0.16, 0.05);
-  const bbEW = new THREE.BoxGeometry(0.05, 0.16, d);
-  const bbN = new THREE.Mesh(bbNS, darkTrimMat);
-  bbN.position.set(0, 0.08, -hd + 0.025);
-  const bbS = new THREE.Mesh(bbNS, darkTrimMat);
-  bbS.position.set(0, 0.08, hd - 0.025);
-  const bbW = new THREE.Mesh(bbEW, darkTrimMat);
-  bbW.position.set(-hw + 0.025, 0.08, 0);
-  const bbE = new THREE.Mesh(bbEW, darkTrimMat);
-  bbE.position.set(hw - 0.025, 0.08, 0);
-  details.add(bbN, bbS, bbW, bbE);
-
-  // Ceiling pipes running lengthwise
-  const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, d - 0.4, 6), metalMat);
-  pipe.rotation.x = Math.PI / 2;
-  pipe.position.set(-hw + 0.55, h - 0.14, 0);
-  details.add(pipe);
-
-  // Ceiling fluorescent light housing
-  const fixture = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.08, 0.24), darkTrimMat);
-  fixture.position.set(0, h - 0.05, 0);
-  const tube = new THREE.Mesh(
-    new THREE.BoxGeometry(1.05, 0.04, 0.12),
-    new THREE.MeshBasicMaterial({ color: room.lighting.flickerLight ? 0xffd8b0 : 0xd8f0ff })
-  );
-  tube.position.set(0, h - 0.1, 0);
-  details.add(fixture, tube);
 
   // Atmospheric floor puddles / stains + scattered papers (visual only, no collision)
   const puddleMat = new THREE.MeshLambertMaterial({
@@ -507,8 +558,8 @@ export function createRoomAtmosphereDetails(room: RoomDef): THREE.Group {
     details.add(sheet);
   }
 
-  // Rainy night windows on west wall with real outdoor diorama (trees, skyline, streetlamp, rain)
-  if (room.weather === "rain" && d >= 4) {
+  // Rainy night windows on west wall with real outdoor diorama (indoor rooms only)
+  if (!isOutdoor && room.weather === "rain" && d >= 4) {
     const winZ = -0.4;
     const winW = 2.2;
     const winBot = 1.1;
@@ -618,8 +669,8 @@ export function createRoomAtmosphereDetails(room: RoomDef): THREE.Group {
     details.add(diorama);
   }
 
-  // Central ornate floor rug for larger rooms (e.g., R.P.D. lobby, bookstore)
-  if (w >= 6 && d >= 6 && (room.theme === "police_station" || room.theme === "bookstore")) {
+  // Central ornate floor rug for larger indoor rooms (e.g., R.P.D. lobby, bookstore)
+  if (!isOutdoor && w >= 6 && d >= 6 && (room.theme === "police_station" || room.theme === "bookstore")) {
     const rugW = Math.min(3.4, w * 0.36);
     const rugD = Math.min(3.4, d * 0.36);
     const rug = new THREE.Mesh(
@@ -1084,5 +1135,63 @@ export function createDocumentMesh(isSecret = false): THREE.Group {
     })
   );
   group.add(paper);
+  return group;
+}
+
+/** Classic Save Room typewriter/desk mesh */
+export function createSavePointMesh(): THREE.Group {
+  const group = new THREE.Group();
+  const woodMat = new THREE.MeshLambertMaterial({ color: 0x3b2a1e });
+  const metalMat = new THREE.MeshLambertMaterial({ color: 0x222830 });
+
+  const top = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.06, 0.55), woodMat);
+  top.position.y = 0.76;
+  group.add(top);
+
+  for (const sx of [-0.38, 0.38]) {
+    for (const sz of [-0.22, 0.22]) {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.74, 0.06), woodMat);
+      leg.position.set(sx, 0.37, sz);
+      group.add(leg);
+    }
+  }
+
+  // Typewriter base + carriage
+  const twBase = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.1, 0.28), metalMat);
+  twBase.position.set(0, 0.84, 0.02);
+  const twRoll = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.38, 8), metalMat);
+  twRoll.rotation.z = Math.PI / 2;
+  twRoll.position.set(0, 0.92, -0.06);
+  const paper = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.22, 0.26),
+    new THREE.MeshBasicMaterial({ color: 0xf2ebd8, side: THREE.DoubleSide })
+  );
+  paper.position.set(0, 1.0, -0.06);
+  paper.rotation.x = -0.25;
+
+  const led = new THREE.Mesh(
+    new THREE.SphereGeometry(0.035, 6, 6),
+    new THREE.MeshBasicMaterial({ color: 0x44ee88 })
+  );
+  led.position.set(0.28, 0.82, 0.16);
+
+  group.add(twBase, twRoll, paper, led);
+  return group;
+}
+
+/** Classic Save Room item storage chest mesh */
+export function createStorageBoxMesh(): THREE.Group {
+  const group = new THREE.Group();
+  const woodMat = new THREE.MeshLambertMaterial({ color: 0x332419 });
+  const trimMat = new THREE.MeshLambertMaterial({ color: 0x705828 });
+
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.54, 0.54), woodMat);
+  body.position.y = 0.27;
+  const lid = new THREE.Mesh(new THREE.BoxGeometry(0.99, 0.12, 0.58), woodMat);
+  lid.position.y = 0.6;
+  const lock = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.14, 0.04), trimMat);
+  lock.position.set(0, 0.52, 0.28);
+
+  group.add(body, lid, lock);
   return group;
 }

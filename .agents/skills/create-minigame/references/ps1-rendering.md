@@ -63,6 +63,7 @@ Para criar cenários densos e realistas mantendo `≤ 8.000` triângulos e `≤ 
 - **Props sem blocos maciços:** a colisão continua sendo a AABB única do `RoomProp`, mas o visual deve ter **vãos reais** (pernas de mesa, prateleiras abertas, cadeiras encaixadas, pilares com base/fuste octogonal/capitel, geradores com tanque cilíndrico). Para props e personagens detalhados, siga a skill **`create-ps1-assets`**.
 - **Wall Dressing & Assimetria:** preencher trechos livres de parede/chão por tema (`police_station`, `hospital`, `bookstore`, `old_apartment`) com quadros emoldurados, extintores, canos, dutos, papéis espalhados e manchas.
 - **Exterior visível pelas janelas (`weather: "rain"`):** abrir recorte real na parede da janela com moldura, travessas, vidro translúcido e **diorama externo noturno** (árvores `dead_tree.glb`, silhuetas de prédios com janelas acesas, poste de rua e chuva).
+- **Salas 100% externas (`environment: "outdoor"`):** omitir o teto e as paredes fechadas; igualar a cor de `scene.background` à cor do `FogExp2` noturno (azul-petróleo/preto) para o horizonte sumir na neblina, e cercar o perímetro com fachadas, grades, postes de luz, carros/lixeiras e árvores `dead_tree.glb`.
 
 - **Props compostos (`room.props`):**
   - `desk` / `monitor_desk`: tampo fino, 4 pernas, gaveteiro, CRT afunilado, teclado, caneca, luminária e cadeira `.glb`.

@@ -52,38 +52,38 @@ Todo `.glb` em `public/models/minigames/` deve obedecer:
 
 ---
 
-## Fluxo de Criação: Photo-Texturing PS1 (Regra dos 80%)
+## Fluxo de Criação: Geometria Composta + Texturas PS1 (360°)
 
-No PS1 (Silent Hill, RE, MGS1), **80% do realismo vem da foto esmagada em baixa resolução com luz/sujeira assadas**, não de malha complexa. Por isso, **prefira geometria simples (20–200 triângulos para props) + photo-texturing** em vez de tentar esculpir microdetalhes na topologia:
+No PS1 (Silent Hill, RE2, MGS1), os props funcionam de qualquer ângulo da câmera porque combinam **silhueta 3D composta (40–250 triângulos)** com **texturas 64×64 / 128×128 envelhecidas e Vertex Color AO**.
 
-1. **Fonte da imagem (sem perspectiva):**
-   - Usar foto real frontal ou gerar imagem pedindo **`orthographic front view, flat lighting, seamless/isolated texture`** (ex.: madeira velha, aço escovado, frente de rádio antigo, monitor CRT, rótulo de remédio, caixa de papelão).
-2. **O "Downgrade" PS1 (`scripts/ps1-texture-downgrade.py`):**
-   - Rodar `python scripts/ps1-texture-downgrade.py <input> <output> --size <64|128|256|512> --dither 10`: aplica **UnsharpMask** antes de reduzir (para detalhes não virarem borrão), redimensiona, quantiza em **15-bit RGB555** e aplica **Bayer dithering 4×4**.
-3. **Modo Prop Kit — Texture Atlas (1 a 16 props por vez):**
-   - Conforme o escopo do pedido, agrupe de **1 a 16 props** temáticos em **uma única imagem / Texture Atlas** (ex.: *Kit Escritório 90s*, *Kit Delegacia*, *Kit Hospital*) para economizar geração de imagem e compartilhar **1 único material** na engine (`draw calls` mínimos):
-     - **1 prop isolado (`64×64` ou `128×128`):** peça única/herói ou personagem.
-     - **Kit `2×2` (2–4 props, atlas `256×256` → `128×128`/prop):** props grandes/detalhados (CRT, rádio, armário, máquina de venda).
-     - **Kit `3×3` ou `4×4` (5–16 props, atlas `256×256` → `64×64`/prop ou `512×512` → `128×128`/prop):** kits completos de cenário (caixas, extintor, telefone, luminária, pastas, livros, quadros, latas). Nunca passe de **16 props** por imagem para a IA não misturar ou perder a vista ortográfica.
-   - **Regras do Atlas:** peça grid explícito no prompt (`"NxN orthographic front-view sprite sheet, flat lighting, uniform solid dark gray background, generous spacing between items, no cast shadows"`) e deixe **~4–8% de margem** nas UVs de cada célula para evitar sangramento de pixel.
-4. **Geometria + UV direto ao ponto:**
-   - Modelar a silhueta básica (`20–200` tris para props, `600–2.000` para personagens) usando primitivas/extrusões limpas.
-   - Mapear UVs com **`Project from View`** ou **Box Mapping**, ajustando as faces diretamente sobre a célula correspondente do atlas/foto (estilo Crocotile 3D / Blender anos 90).
-5. **Material sem PBR moderno:**
+> **Regra anti-adesivo (proibido):** **NUNCA** cole um `PlaneGeometry` com sprite/foto 2D (ou fundo cinza/preto) na frente de um cubo ou cilindro genérico. Isso destrói o modelo em qualquer ângulo que não seja frontal.
+
+1. **Geometria Composta e Curvas Low-Poly (`40–250` tris):**
+   - **Objetos torneados / curvos** (luminárias, hidrantes, extintores, cilindros, tambores, postes): use **`LatheGeometry`** (`8–10` segmentos) com perfil real (base escalonada, haste, ombro, cúpula) em vez de cilindro único.
+   - **Objetos compostos** (carros, bancos de parque, macas, máquinas de escrever, estantes, barricadas): modele as peças separadas com **vãos reais** (rodas, capô/para-brisa chanfrados, ripas com espaço entre si, prateleiras vazadas com livros tortos).
+   - **Móveis fechados** (armários, cofres, arquivos, CRTs, máquinas de venda): use recuo de `2–3 cm` para portas/gavetas/telas + apêndices finos (maçanetas, dobradiças, antenas, cabos).
+2. **Texturas em 360° (CC0 + Procedurais 5-bit):**
+   - Use as texturas CC0 de `public/models/minigames/textures/cc0/` (`dark_wood`, `rusty_metal`, `concrete_wall`, `brick_wall`, `cardboard`, `dirty_plaster`, `floor_tiles`) tingidas por peça, combinadas com **texturas procedurais 5-bit** (`NearestFilter`, sem mipmaps, dithering Bayer/RGB555) para detalhes específicos (telas CRT, listras de barricada, madeira/latão).
+   - **Quando usar foto/textura IA:** apenas em **superfícies planas embutidas dentro de um recesso** (ex.: frente da `vending_machine`, tela de monitor) com UV ajustada exatamente aos limites do painel — **nunca** com fundo solto. Para grades ou detalhes vazados, use geometria real ou canal alpha (`alphaTest: 0.5`).
+   - Se usar Blender, faça **UV Unwrap / Project from View** diretamente nas faces da malha 3D, descartando qualquer fundo.
+3. **AO automático nos vértices:**
+   - Aplique gradiente de *Vertex Color* escurecendo a base (`y ≈ 0`), junções e o underside de tampos/prateleiras.
+4. **Material sem PBR moderno:**
    - Filtragem travada em **`Closest` / `NearestFilter`** (sem *bilinear blur* e sem mipmaps).
-   - **Sem Normal Map** e com **Roughness alto** (`0.85–0.98`, quase fosco) — o contraste e a sombra da própria foto fazem o trabalho da luz.
+   - **Sem Normal Map** e com **Roughness alto** (`0.85–0.98`, quase fosco).
 
-### Caminho A — Via Blender MCP (Preferencial quando conectado)
-1. **Gerar/obter textura frontal** e rodar o downgrade PS1 (`Sharpen` → `128×128` → `RGB555` + *Bayer dither*).
-2. **Modelagem limpa:** silhueta básica (`20–200` tris para props) com `8–12` segmentos em cilindros/curvas e proporções reais.
-3. **UV (`Project from View` / Box):** projetar e alinhar as faces diretamente sobre a textura frontal; opcionalmente assar **Ambient Occlusion** multiplicado na textura.
-4. **Material:** `Closest` interpolation, sem Normal Map, `Roughness ≈ 0.9`.
+### Caminho A — Via Blender MCP ou Blender CLI (`blender --background --python`)
+1. **Modelagem limpa:** silhueta composta (`40–250` tris para props simples; `150–350` tris para veículos/hero props) com `8–10` segmentos em cilindros/curvas e proporções reais. Evite preto puro (`#000`) em latarias/metais; use cinza-chumbo (`#242830`) para manter leitura das curvas e caixas de roda após o bake.
+2. **Texturas & UV Atlas retangular (sem `Smart UV Project`):** projete as faces por vista ortográfica (`Project from View`, descartando 100% do fundo) e empacote o atlas de bake manualmente em **ilhas retangulares alinhadas aos eixos** ocupando 85–95% do canvas `128×128` ou `256×256` (nunca deixe o `Smart UV Project` girar ou espremer portas/letreiros em tiras finas).
+3. **Bake AO + Downgrade PS1:** faça o bake `COMBINED` (luz suave + Ambient Occlusion no chão) no Cycles e passe a textura por `python scripts/ps1-texture-downgrade.py` (RGB555 + dither Bayer 4×4 + UnsharpMask).
+4. **Material:** único material compartilhado com filtragem **`Closest`**, sem Normal Map e `Roughness ≈ 0.85–0.92`.
 5. **Rigging (se personagem):** *Armature* humana com *Weight Paint* suave + `weapon_socket` na mão direita + Actions do contrato.
 6. **Exportação:** exportar `.glb` com texturas embutidas em `public/models/minigames/` (ou `props/`).
+7. **Fluxo econômico (baixo consumo de cota):** priorize as texturas CC0 de `textures/cc0/` ou gere **no máximo 1 foto ortográfica** por *hero prop* (como viatura/máquina), reutilizando o script Blender de projeção + bake + downgrade.
 
 ### Caminho B — Via Script Procedural (`scripts/build-minigame-glbs.mjs` / `src/lib/minigames/ps1-models.ts`)
-1. Usar geometria limpa (evitar bloco único em móveis; usar pernas, tampos, vãos e `sculptGeometry` em curvas).
-2. Aplicar texturas `64×64` ou `128×128` com sombras, costuras, quantização 5-bit e dithering.
+1. Criar um **builder 3D dedicado por prop** (usando `LatheGeometry` para perfis torneados, peças compostas para móveis/veículos/aparelhos, recuos de `2–3 cm`, pivô `y = 0` e `applyVertexAO`).
+2. Aplicar texturas CC0 e/ou texturas procedurais `64×64` / `128×128` com quantização 5-bit (`NearestFilter`).
 3. Rodar `node scripts/build-minigame-glbs.mjs` para regenerar os `.glb`s.
 
 ---

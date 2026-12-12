@@ -21,7 +21,7 @@ Use esta skill para **criar, continuar, revisar ou validar** um minijogo 3D liga
 
 Responda antes de qualquer código (registre em `content/minigames/<slug>/design.md`):
 
-- Há **lugar físico fechado** (prédio, delegacia, vagão, loja)? Há **conflito/ameaça**?
+- Há **lugar físico delimitado** — seja interno (prédio, delegacia, vagão, loja) ou **externo cercado** (beco, pátio, rua interditada, estacionamento, plataforma de estação, trilha cercada)? Há **conflito/ameaça**?
 - Qual formato: `survival` (com inimigos), `escape` (sem combate), `mystery` (investigação)?
 - Qual o objetivo final modular (ver abaixo)?
 - Se a história não permite, **diga que não encaixa** e não force.
@@ -83,7 +83,10 @@ interface MinigameEpisode {
   rewards: { coins: number; achievementId?: string };
 }
 interface Room {
-  id: string; theme: string; size: { w: number; d: number; h: number };
+  id: string; theme: string;
+  environment?: "indoor" | "outdoor"; // padrão "indoor" (sem teto + céu/neblina quando "outdoor")
+  weather?: "none" | "rain" | "fog";
+  size: { w: number; d: number; h: number };
   walls: Box[]; props: Prop[];       // props = colisão + visual (+ hidingSpot opcional)
   doors: { id: string; to: string; lockedBy?: string; at: Vec3 }[];
   cameras: { id: string; pos: Vec3; target: Vec3; fov: number; zone: Rect }[];

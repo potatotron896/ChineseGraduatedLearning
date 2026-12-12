@@ -228,3 +228,43 @@ export function clearEpisodeSave(episodeId: string): void {
   }
 }
 
+export async function syncEpisodeSaveToServer(save: GameSaveState): Promise<void> {
+  try {
+    await fetch("/api/minigames/save", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ save }),
+    });
+  } catch {
+    // offline / guest fallback
+  }
+}
+
+export async function fetchEpisodeSave(
+  episode: MinigameEpisode
+): Promise<{ save: GameSaveState; relocated: boolean } | null> {
+  if (episode.saveMode === "none") return null;
+  const local = loadEpisodeSave(episode);
+  try {
+    const res = await fetch(`/api/minigames/save?episodeId=${encodeURIComponent(episode.id)}`);
+    if (!res.ok) return local;
+    const data = (await res.json()) as { save?: GameSaveState | null };
+    if (!data?.save) return local;
+    const remote = migrateSave(data.save, episode);
+    if (!local) return remote;
+    const localTime = Date.parse(local.save.savedAt || "") || 0;
+    const remoteTime = Date.parse(remote.save.savedAt || "") || 0;
+    return remoteTime >= localTime ? remote : local;
+  } catch {
+    return local;
+  }
+}
+
+export function deleteEpisodeSaveEverywhere(episodeId: string): void {
+  clearEpisodeSave(episodeId);
+  if (typeof window === "undefined") return;
+  void fetch(`/api/minigames/save?episodeId=${encodeURIComponent(episodeId)}`, {
+    method: "DELETE",
+  }).catch(() => {});
+}
+

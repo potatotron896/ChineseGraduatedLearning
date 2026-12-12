@@ -88,6 +88,38 @@ const BUILTIN_GLBS: GlbEntry[] = [
     targetHeight: 2.0,
     fallbackKind: "player",
   },
+  {
+    id: "crawler",
+    label: "Inimigo: Crawler (Licker)",
+    subtitle: "crawler.glb · 0.75 m · 5 clips",
+    url: "/models/minigames/crawler.glb",
+    targetHeight: 0.75,
+    fallbackKind: "zombie",
+  },
+  {
+    id: "desk_lamp",
+    label: "Prop: Luminária de Banqueiro",
+    subtitle: "props/desk_lamp.glb · 0.44 m · Lathe + cúpula curva",
+    url: "/models/minigames/props/desk_lamp.glb",
+    targetHeight: 0.44,
+    fallbackKind: "player",
+  },
+  {
+    id: "typewriter",
+    label: "Prop: Máquina de Escrever (Save)",
+    subtitle: "props/typewriter.glb · 0.28 m · Composta + rolo + papel",
+    url: "/models/minigames/props/typewriter.glb",
+    targetHeight: 0.28,
+    fallbackKind: "player",
+  },
+  {
+    id: "police_car",
+    label: "Prop: Viatura Policial 90s",
+    subtitle: "props/police_car.glb · 1.35 m · 312 tris · 256×256 RGB555 Bake",
+    url: "/models/minigames/props/police_car.glb",
+    targetHeight: 1.35,
+    fallbackKind: "player",
+  },
 ];
 
 interface PropCatalogItem {
