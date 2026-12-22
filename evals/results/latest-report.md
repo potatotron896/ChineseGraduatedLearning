@@ -1,6 +1,6 @@
 # Relatório de Evals — WenDu (文读)
 
-> Atualizado em: 2026-12-12T22:00:56.666Z
+> Atualizado em: 2026-12-22T20:07:31.823Z
 
 ## 1. Resumo Determinístico (Última Rodada)
 
@@ -455,6 +455,9 @@
 | `parque-dos-dinossauros` | `ch-3` | HSK 1.5 | 2/3 | ✅ | 4.8 | 4.5 | — | **4.65/5** | ✅ | 2026-12-12 |
 | `parque-dos-dinossauros` | `ch-4` | HSK 1.5 | 2/3 | ✅ | 4.9 | 4.5 | — | **4.7/5** | ✅ | 2026-12-12 |
 | `parque-dos-dinossauros` | `ch-5` | HSK 1.5 | 2/3 | ✅ | 4.7 | 4.5 | — | **4.6/5** | ✅ | 2026-12-12 |
+| `noite-de-neve-vermelha` | `ch-1` | HSK 1.5 | 2/3 | ✅ | 5 | 4.8 | — | **4.9/5** | ✅ | 2026-12-22 |
+| `noite-de-neve-vermelha` | `ch-2` | HSK 1.5 | 2/3 | ✅ | 5 | 4.9 | — | **4.95/5** | ✅ | 2026-12-22 |
+| `noite-de-neve-vermelha` | `ch-3` | HSK 1.5 | 2/3 | ✅ | 5 | 4.9 | — | **4.95/5** | ✅ | 2026-12-22 |
 
 ## 6. Histórico Recente (Determinístico)
 

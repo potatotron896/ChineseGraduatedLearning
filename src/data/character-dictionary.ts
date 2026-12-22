@@ -4,6 +4,48 @@ import type { CharacterEtymology, HskLevel } from "../types/story";
  * Rich Etymological Character Dictionary (Hanzi -> Formation, Radicals & Isolated Meaning in PT-BR)
  */
 export const CHARACTER_DICTIONARY: Record<string, CharacterEtymology> = {
+  "斯": {
+    char: "斯",
+    pinyin: "sī",
+    hskLevel: 1,
+    isolatedMeaningPt: "este / transliteração fonética (s)",
+    formationExplanationPt: "Fono-semântico (形声): junta 其 (qí, componente fonético) e 斤 (jīn, machado, sentido antigo de 'partir/cortar'); no mandarim moderno é amplamente usado em nomes estrangeiros.",
+    components: [
+      { symbol: "其", pinyin: "qí", meaningPt: "componente fonético", role: "fonético" },
+      { symbol: "斤", pinyin: "jīn", meaningPt: "machado", role: "semântico" }
+    ],
+    commonExamples: [
+      { word: "汉斯", pinyin: "Hànsī", meaningPt: "Hans (nome próprio)" }
+    ]
+  },
+  "爷": {
+    char: "爷",
+    pinyin: "yé",
+    hskLevel: 1,
+    isolatedMeaningPt: "avô / senhor idoso",
+    formationExplanationPt: "Fono-semântico simplificado de 爺: combina 父 (fù, 'pai', semântico) no topo com 卩 (jié, forma simplificada do componente fonético 耶 yé).",
+    components: [
+      { symbol: "父", pinyin: "fù", meaningPt: "pai / figura paterna", role: "semântico" },
+      { symbol: "卩", pinyin: "jié", meaningPt: "componente fonético simplificado", role: "fonético" }
+    ],
+    commonExamples: [
+      { word: "爷爷", pinyin: "yéye", meaningPt: "avô (paterno)" }
+    ]
+  },
+  "妹": {
+    char: "妹",
+    pinyin: "mèi",
+    hskLevel: 1,
+    isolatedMeaningPt: "irmã mais nova",
+    formationExplanationPt: "Fono-semântico (形声): radical 女 (nǚ, 'mulher') à esquerda indica gênero feminino; 未 (wèi, 'ainda não', fonético) sugere a filha mais jovem.",
+    components: [
+      { symbol: "女", pinyin: "nǚ", meaningPt: "mulher", role: "semântico" },
+      { symbol: "未", pinyin: "wèi", meaningPt: "ainda não (fonético)", role: "fonético" }
+    ],
+    commonExamples: [
+      { word: "妹妹", pinyin: "mèimei", meaningPt: "irmã mais nova" }
+    ]
+  },
   "林": {
     char: "林",
     pinyin: "lín",

@@ -29,6 +29,46 @@ function buildChars(word: string, entry: LexiconEntry) {
 
 export const WORD_LEXICON: Record<string, LexiconEntry> = {
   // Nomes próprios e lugares
+  "汉斯": {
+    pinyin: "Hànsī",
+    hskLevel: 1,
+    meaningPt: "Hans (nome próprio)",
+    partOfSpeech: "nome próprio",
+    compoundLogicPt: "Transliteração fonética de Hans: 汉 (Hàn) + 斯 (sī).",
+    charPinyins: ["Hàn", "sī"],
+    charHsks: [1, 1],
+    charMeanings: ["Han (fonético)", "si (fonético)"],
+  },
+  "保罗": {
+    pinyin: "Bǎoluó",
+    hskLevel: 1,
+    meaningPt: "Paul (nome próprio)",
+    partOfSpeech: "nome próprio",
+    compoundLogicPt: "Transliteração fonética de Paul: 保 (Bǎo) + 罗 (luó).",
+    charPinyins: ["Bǎo", "luó"],
+    charHsks: [1, 1],
+    charMeanings: ["proteger (fonético)", "rede (fonético)"],
+  },
+  "爷爷": {
+    pinyin: "yéye",
+    hskLevel: 1,
+    meaningPt: "avô",
+    partOfSpeech: "substantivo",
+    compoundLogicPt: "Reduplicação carinhosa de 爷 (avô/anciâo) → 'avô' (paterno).",
+    charPinyins: ["yé", "ye"],
+    charHsks: [1, 1],
+    charMeanings: ["avô", "avô (tom neutro)"],
+  },
+  "妹妹": {
+    pinyin: "mèimei",
+    hskLevel: 1,
+    meaningPt: "irmã mais nova",
+    partOfSpeech: "substantivo",
+    compoundLogicPt: "Reduplicação de 妹 (irmã mais nova) → 'irmã mais nova'.",
+    charPinyins: ["mèi", "mei"],
+    charHsks: [1, 1],
+    charMeanings: ["irmã mais nova", "irmã mais nova (tom neutro)"],
+  },
   "林明": {
     pinyin: "Lín Míng",
     hskLevel: 1,

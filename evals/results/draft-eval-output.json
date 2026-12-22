@@ -1,6 +1,6 @@
 {
-  "slug": "parque-dos-dinossauros",
-  "chapterId": "ch-5",
+  "slug": "noite-de-neve-vermelha",
+  "chapterId": "ch-3",
   "step": 1.5,
   "evaluator": "ide-subagents",
   "maxAttempts": 3,
@@ -9,50 +9,49 @@
       "attempt": 1,
       "deterministic": {
         "pass": false,
-        "warningsCount": 6,
-        "sentenceCount": 34,
-        "totalHanzi": 453,
+        "warningsCount": 3,
+        "sentenceCount": 39,
+        "totalHanzi": 491,
         "distribution": [
-          { "level": 1, "count": 278, "percentage": 75.7 },
-          { "level": 2, "count": 74, "percentage": 20.2 },
-          { "level": 3, "count": 4, "percentage": 1.1 },
-          { "level": 6, "count": 11, "percentage": 3.0 }
+          { "level": 1, "count": 284, "percentage": 80.2 },
+          { "level": 2, "count": 62, "percentage": 17.5 },
+          { "level": 3, "count": 6, "percentage": 1.7 },
+          { "level": 6, "count": 2, "percentage": 0.6 }
         ],
         "warnings": [
-          "Frases > 18 hanzi: s6(19), s12(20), s20(19), s23(19), s31(23)",
-          "Palavra de revisão \"咬\" apareceu 1x (mínimo 2)",
-          "Palavras temáticas somam 3.5% (máx. 3%): 恐龙, 血",
-          "HSK 1: 78.5% (meta ≥ 88%)",
-          "HSK 2: 20.9% (meta ≤ 12%)",
-          "HSK 3+: 0.6% (meta ≤ 0%)"
+          "HSK 1: 81.6% (meta >= 88%)",
+          "HSK 2: 17.8% (meta <= 12%)",
+          "HSK 3+: 0.6% (meta <= 0%)"
         ]
       },
       "qualitative": {
-        "coherence": 4.8,
-        "naturalness": 3.6,
-        "criticalPlotHoles": 0,
-        "issues": []
+        "coherence": 3.4,
+        "naturalness": 4.0,
+        "criticalPlotHoles": 1,
+        "issues": [
+          { "dimension": "coherence", "detail": "Faltava passagem de tempo antes do amanhecer (deus ex machina temporal); enxergar olhos pretos e gotas de sangue na escuridão total." },
+          { "dimension": "naturalness", "detail": "早上到了 literal, 落 para sangue, 白白的光 ambíguo, 像是爷爷 comparação incompleta." }
+        ]
       },
-      "changesSummary": "Corrigidos tempo/aspecto (站起来了), objeto concreto (椅子), 不下雨了, 外面什么也没有, e equilibradas palavras HSK 2 e @theme ≤ 3%."
+      "changesSummary": "Adicionada passagem de 2 horas e pré-amanhecer (Juiz A -> 5.0/0 furos), aplicadas todas as correções do Juiz B (流, 白色的光, 天亮了, 爷爷的声音) e ajustado vocabulário para HSK 1.5 (pass: true)."
     },
     {
       "attempt": 2,
       "deterministic": {
         "pass": true,
         "warningsCount": 0,
-        "sentenceCount": 36,
-        "totalHanzi": 371,
+        "sentenceCount": 40,
+        "totalHanzi": 466,
         "distribution": [
-          { "level": 1, "count": 261, "percentage": 85.6 },
-          { "level": 2, "count": 35, "percentage": 11.5 },
-          { "level": 3, "count": 3, "percentage": 1.0 },
-          { "level": 6, "count": 6, "percentage": 2.0 }
+          { "level": 1, "count": 296, "percentage": 86.8 },
+          { "level": 2, "count": 40, "percentage": 11.7 },
+          { "level": 3, "count": 5, "percentage": 1.5 }
         ],
         "warnings": []
       },
       "qualitative": {
-        "coherence": 4.7,
-        "naturalness": 4.5,
+        "coherence": 5.0,
+        "naturalness": 4.9,
         "criticalPlotHoles": 0,
         "issues": []
       },
