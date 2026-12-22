@@ -46,4 +46,7 @@
 | Após cap. | Quem sabe o quê | Onde cada um está | Objetos / ferimentos | Tempo decorrido | Vocabulário introduzido |
 |---|---|---|---|---|---|
 | 0 (início) | Anna sabe da regra do avô e do desaparecimento dele. Hans sabe apenas que o avô sumiu; não acredita na lenda. | Hans chegando de carro na casa da montanha; Anna dentro da casa com as luzes acesas. | Carro preso na neve; telefone mudo; sangue e roupa do avô na neve lá fora. | Noite de dezembro de 1964, ~21h. | — |
+| 1 | Hans viu a mão ensanguentada e os olhos totalmente pretos na janela; agora acredita na regra (`门关着，灯开着，他就进不来`). | Hans e Anna dentro da casa com a porta trancada. | Carro preso na neve; telefone quebrado; luz piscou pela primeira vez com o vento forte. | ~22h30 da mesma noite. | `声音`, `灯`, `眼睛`, `血` (`@theme`) |
+| 2 | Hans e Anna sabem que ao amanhecer o velho vai embora. Paul revelou que a luz da casa dele apagou e o velho o feriu na estrada. | Hans, Anna e Paul dentro da casa; todas as luzes apagaram e o velho bate à porta. | Paul ferido e sangrando no rosto e nas mãos; roupas e água quente; energia da casa totalmente cortada. | ~02h00 da madrugada. | `脸`, `跑`, `亮` |
+| 3 (final) | Os três sobreviveram à invasão escondidos no quarto até o amanhecer e viram o velho recuar com a luz do dia; porém ouvem novamente a voz do avô vindo das montanhas. | Hans, Anna e Paul na frente da casa aberta, ao amanhecer, diante da neve manchada de sangue. | Paul ferido mas vivo; porta principal aberta com sangue no chão e na neve. | Amanhecer do dia seguinte (~06h30). | `房间`, `安静`, `害怕` |
 

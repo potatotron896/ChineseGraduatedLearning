@@ -5,6 +5,7 @@ import { STORY_GATO_LIVRARIA } from "./stories/o-gato-da-livraria-antiga";
 import { STORY_PASSAGEIRO_NAO_EXISTE } from "./stories/o-passageiro-que-nao-existe";
 import { STORY_SEXTO_ANDAR_RACCOON } from "./stories/a-ultima-chave-do-sexto-andar";
 import { STORY_PARQUE_DINOSSAUROS } from "./stories/parque-dos-dinossauros";
+import { STORY_NOITE_NEVE_VERMELHA } from "./stories/noite-de-neve-vermelha";
 
 function chars(word: string, pinyins: string[], hsks: (1|2|3|4)[], meanings: string[]) {
   return Array.from(word).map((ch, idx) =>
@@ -381,4 +382,5 @@ export const RAW_STORIES: Omit<Story, "hskDistribution" | "totalWords" | "totalU
   STORY_PASSAGEIRO_NAO_EXISTE,
   STORY_SEXTO_ANDAR_RACCOON,
   STORY_PARQUE_DINOSSAUROS,
+  STORY_NOITE_NEVE_VERMELHA,
 ];

@@ -5299,6 +5299,15 @@ Object.assign(WORD_LEXICON, {
   "想到": e("xiǎngdào", 1, "lembrar de / ocorrer à mente", "verbo + complemento", "Formada por 想 (pensar) + 到 (alcançar) → conseguir pensar em algo ou lembrar."),
   "没什么": e("méi shénme", 1, "não é nada / não há problema", "expressão", "Formada por 没 (não ter) + 什么 (o quê/nada) → 'não é nada demais'."),
   "要不要": e("yào bu yào", 1, "quer ou não quer? / gostaria?", "estrutura A-不-A", "Pergunta direta com 要 (querer) + 不 + 要."),
+  // Vocabulário adicional da história "Noite de Neve Vermelha" (HSK 1.5)
+  "一九六四年": e("yī jiǔ liù sì nián", 1, "ano de 1964", "substantivo de tempo", "Em Mandarim, anos são lidos dígito por dígito seguidos de 年 (ano): 一 (1) 九 (9) 六 (6) 四 (4) 年."),
+  "十二月": e("shí'èr yuè", 1, "dezembro", "substantivo de tempo", "Formada por 十二 (doze) + 月 (mês) → 12º mês do ano, dezembro."),
+  "山里": e("shān lǐ", 1, "nas montanhas / dentro da montanha", "substantivo de lugar", "Formada por 山 (montanha) + 里 (dentro) → interior da região montanhosa."),
+  "打电话": e("dǎ diànhuà", 1, "telefonar / fazer uma ligação", "verbo separável", "Formada por 打 (bater/acionar) + 电话 (telefone, 'fala elétrica') → fazer uma chamada telefônica."),
+  "红红": e("hónghóng", 1, "bem vermelho / avermelhado", "adjetivo reduplicado", "Reduplicação expressiva de 红 (vermelho) → intensifica a cor ('bem vermelhos', como olhos de quem chorou ou está com medo)."),
+  "进不来": e("jìnbulái", 1, "não conseguir entrar", "complemento potencial", "Formada por 进 (entrar) + 不 (não) + 来 (para cá, rumo ao falante) → impossibilidade de entrar no local onde estamos."),
+  "前天": e("qiántiān", 1, "anteontem", "substantivo de tempo", "Formada por 前 (antes/anterior) + 天 (dia) → o dia anterior a ontem."),
+  "点儿": e("diǎnr", 1, "um pouco / um pouquinho", "suavizador/quantificador", "Forma coloquial com retroflexão (儿化) de 点 (ponto/pouco); após adjetivo suaviza um pedido (安静点儿 = fique um pouco mais quieto)."),
 });
 
 export function tokenize(

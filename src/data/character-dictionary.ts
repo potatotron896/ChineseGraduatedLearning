@@ -4,6 +4,33 @@ import type { CharacterEtymology, HskLevel } from "../types/story";
  * Rich Etymological Character Dictionary (Hanzi -> Formation, Radicals & Isolated Meaning in PT-BR)
  */
 export const CHARACTER_DICTIONARY: Record<string, CharacterEtymology> = {
+  "户": {
+    char: "户",
+    pinyin: "hù",
+    hskLevel: 2,
+    isolatedMeaningPt: "porta de folha simples / lar / família",
+    formationExplanationPt: "Pictograma antigo de uma porta de uma única folha (metade de 门 'porta dupla'). Por extensão, passou a designar um lar ou unidade familiar.",
+    components: [
+      { symbol: "户", pinyin: "hù", meaningPt: "porta de folha única", role: "pictográfico" }
+    ],
+    commonExamples: [
+      { word: "窗户", pinyin: "chuānghu", meaningPt: "janela" }
+    ]
+  },
+  "流": {
+    char: "流",
+    pinyin: "liú",
+    hskLevel: 2,
+    isolatedMeaningPt: "fluir / escorrer / corrente",
+    formationExplanationPt: "Fono-semântico (形声): radical 氵 (água) à esquerda indica movimento de líquido; 㐬 à direita atua como componente fonético e evocava fios/correnteza levados pela água.",
+    components: [
+      { symbol: "氵", pinyin: "shuǐ", meaningPt: "água / líquido", role: "semântico" },
+      { symbol: "㐬", pinyin: "liú", meaningPt: "componente fonético (correnteza)", role: "fonético" }
+    ],
+    commonExamples: [
+      { word: "流血", pinyin: "liúxuè", meaningPt: "sangrar / escorrer sangue" }
+    ]
+  },
   "斯": {
     char: "斯",
     pinyin: "sī",
