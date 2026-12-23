@@ -12,6 +12,8 @@
     "minigame:check": "node scripts/check-minigame.mjs",
     "minigame:audio": "node scripts/build-minigame-audio.mjs",
     "minigame:glbs": "node scripts/build-minigame-glbs.mjs",
+    "hsk1:audio": "node scripts/build-hsk1-audio.mjs",
+    "hsk1:check": "node scripts/check-hsk1.mjs",
     "eval": "node evals/run.mjs",
     "eval:report": "node evals/run.mjs --report",
     "quality:build": "node scripts/build-quality-data.mjs",

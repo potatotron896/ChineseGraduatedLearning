@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronRight,
+  ClipboardCheck,
   Cloud,
   Flame,
   Gamepad2,
@@ -113,6 +114,12 @@ export function Header() {
           icon: Layers,
           badge: srsDueCount,
           badgeClass: "bg-cinnabar text-canvas",
+        },
+        {
+          href: "/simulados/hsk1",
+          label: "HSK 1",
+          drawerSubtitle: "Simulados oficiais",
+          icon: ClipboardCheck,
         },
         {
           href: "/jogos",
