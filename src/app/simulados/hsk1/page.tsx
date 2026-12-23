@@ -10,6 +10,7 @@ import {
   Headphones,
   Play,
   ShieldCheck,
+  Shuffle,
   Sparkles,
   Trophy,
   XCircle,
@@ -93,9 +94,66 @@ export default function Hsk1HubPage() {
         </div>
       )}
 
-      {/* Available Exams */}
+      {/* Dynamic Anti-Memorization Exam Hero Card */}
+      <div className="rounded-xl border-2 border-jade bg-surface p-6 sm:p-7 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-jade text-canvas px-2.5 py-0.5 text-[11px] font-bold">
+                <Shuffle className="h-3 w-3" />
+                ANTI-DECOREBA · NOVO A CADA TENTATIVA
+              </span>
+              <span className="text-xs text-muted inline-flex items-center gap-1">
+                <Headphones className="h-3.5 w-3.5" /> 20 Audição
+              </span>
+              <span className="text-xs text-muted inline-flex items-center gap-1">
+                <BookOpen className="h-3.5 w-3.5" /> 20 Leitura
+              </span>
+            </div>
+            <h2 className="text-2xl font-bold text-ink">
+              Prova Dinâmica — HSK 1 (3.0)
+            </h2>
+            <p className="font-zh text-sm text-muted">HSK（一级）随机模拟试卷</p>
+            <p className="text-sm text-muted max-w-2xl leading-relaxed pt-1">
+              Sorteia 40 questões inéditas do banco HSK 1 (3.0) a cada tentativa, alternando
+              automaticamente quais afirmações são Verdadeiras ou Falsas, trocando imagens
+              distratoras e embaralhando todas as letras (A–E).
+            </p>
+          </div>
+          {attempts.some((a) => a.examId === "dinamico") && (
+            <div className="shrink-0 rounded-lg border border-jade-border bg-canvas px-3.5 py-2 text-right">
+              <p className="text-[11px] text-muted">Melhor nota dinâmica</p>
+              <p className="text-lg font-bold text-jade">
+                {attempts
+                  .filter((a) => a.examId === "dinamico")
+                  .reduce((m, a) => Math.max(m, a.totalScore), 0)}{" "}
+                / 200
+              </p>
+            </div>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href="/simulados/hsk1/dinamico?mode=official"
+            className="inline-flex items-center gap-2 rounded-lg bg-jade px-4 py-2.5 text-sm font-semibold text-canvas hover:bg-jade-deep transition-colors"
+          >
+            <ShieldCheck className="h-4 w-4" />
+            Gerar Simulado Oficial
+          </Link>
+          <Link
+            href="/simulados/hsk1/dinamico?mode=practice"
+            className="inline-flex items-center gap-2 rounded-lg border border-border bg-canvas px-4 py-2.5 text-sm font-semibold text-ink hover:border-jade transition-colors"
+          >
+            <Sparkles className="h-4 w-4 text-jade" />
+            Gerar Prática Guiada
+          </Link>
+        </div>
+      </div>
+
+      {/* Available Fixed Reference Exams */}
       <div className="space-y-4">
-        <h2 className="text-lg font-bold text-ink">Simulados Disponíveis</h2>
+        <h2 className="text-lg font-bold text-ink">Simulados Fixos de Referência</h2>
         <div className="grid grid-cols-1 gap-4">
           {HSK1_EXAMS.map((exam) => {
             const examAttempts = attempts.filter((a) => a.examId === exam.id);
@@ -203,7 +261,9 @@ export default function Hsk1HubPage() {
                   )}
                   <div>
                     <p className="font-semibold text-ink">
-                      {HSK1_EXAMS.find((e) => e.id === att.examId)?.titlePt || att.examId}
+                      {att.examId === "dinamico"
+                        ? "Prova Dinâmica — HSK 1 (3.0)"
+                        : HSK1_EXAMS.find((e) => e.id === att.examId)?.titlePt || att.examId}
                     </p>
                     <p className="text-xs text-muted">
                       {new Date(att.completedAt).toLocaleDateString("pt-BR")} · Modo{" "}

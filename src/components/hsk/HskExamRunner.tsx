@@ -39,6 +39,7 @@ import type {
 interface HskExamRunnerProps {
   exam: HskExamDefinition;
   initialMode?: HskExamMode;
+  onRegenerate?: () => void;
 }
 
 type ExamPhase = "intro" | "running" | "results";
@@ -116,7 +117,7 @@ function ImageCard({
   );
 }
 
-export function HskExamRunner({ exam, initialMode }: HskExamRunnerProps) {
+export function HskExamRunner({ exam, initialMode, onRegenerate }: HskExamRunnerProps) {
   const { toggleVocabularyItem, isWordSaved } = useUser();
 
   const [phase, setPhase] = useState<ExamPhase>(initialMode ? "running" : "intro");
@@ -464,11 +465,17 @@ export function HskExamRunner({ exam, initialMode }: HskExamRunnerProps) {
           </Link>
           <button
             type="button"
-            onClick={() => setPhase("intro")}
+            onClick={() => {
+              if (onRegenerate) {
+                onRegenerate();
+              } else {
+                setPhase("intro");
+              }
+            }}
             className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-jade transition-colors"
           >
             <RotateCcw className="h-3.5 w-3.5" />
-            Refazer simulado
+            {onRegenerate ? "Gerar nova prova inédita" : "Refazer simulado"}
           </button>
         </div>
 
