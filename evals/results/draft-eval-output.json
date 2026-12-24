@@ -1,6 +1,6 @@
 {
-  "slug": "noite-de-neve-vermelha",
-  "chapterId": "ch-3",
+  "slug": "a-xicara-do-pai",
+  "chapterId": "ch-4",
   "step": 1.5,
   "evaluator": "ide-subagents",
   "maxAttempts": 3,
@@ -8,54 +8,31 @@
     {
       "attempt": 1,
       "deterministic": {
-        "pass": false,
-        "warningsCount": 3,
-        "sentenceCount": 39,
-        "totalHanzi": 491,
-        "distribution": [
-          { "level": 1, "count": 284, "percentage": 80.2 },
-          { "level": 2, "count": 62, "percentage": 17.5 },
-          { "level": 3, "count": 6, "percentage": 1.7 },
-          { "level": 6, "count": 2, "percentage": 0.6 }
-        ],
-        "warnings": [
-          "HSK 1: 81.6% (meta >= 88%)",
-          "HSK 2: 17.8% (meta <= 12%)",
-          "HSK 3+: 0.6% (meta <= 0%)"
-        ]
-      },
-      "qualitative": {
-        "coherence": 3.4,
-        "naturalness": 4.0,
-        "criticalPlotHoles": 1,
-        "issues": [
-          { "dimension": "coherence", "detail": "Faltava passagem de tempo antes do amanhecer (deus ex machina temporal); enxergar olhos pretos e gotas de sangue na escuridão total." },
-          { "dimension": "naturalness", "detail": "早上到了 literal, 落 para sangue, 白白的光 ambíguo, 像是爷爷 comparação incompleta." }
-        ]
-      },
-      "changesSummary": "Adicionada passagem de 2 horas e pré-amanhecer (Juiz A -> 5.0/0 furos), aplicadas todas as correções do Juiz B (流, 白色的光, 天亮了, 爷爷的声音) e ajustado vocabulário para HSK 1.5 (pass: true)."
-    },
-    {
-      "attempt": 2,
-      "deterministic": {
         "pass": true,
         "warningsCount": 0,
-        "sentenceCount": 40,
-        "totalHanzi": 466,
+        "sentenceCount": 38,
+        "totalHanzi": 484,
         "distribution": [
-          { "level": 1, "count": 296, "percentage": 86.8 },
-          { "level": 2, "count": 40, "percentage": 11.7 },
-          { "level": 3, "count": 5, "percentage": 1.5 }
+          {
+            "level": 1,
+            "count": 319,
+            "percentage": 88.1
+          },
+          {
+            "level": 2,
+            "count": 43,
+            "percentage": 11.9
+          }
         ],
         "warnings": []
       },
       "qualitative": {
-        "coherence": 5.0,
-        "naturalness": 4.9,
+        "coherence": 5,
+        "naturalness": 4.7,
         "criticalPlotHoles": 0,
         "issues": []
       },
-      "changesSummary": ""
+      "changesSummary": "Resolvido furo crítico de horário (voo alterado para 17h), movida cena final da xícara para casa, explicado cuidado dos animais e corrigido 把热茶倒在爸爸的旧杯子里."
     }
   ]
 }

@@ -5211,6 +5211,378 @@ export const CHARACTER_DICTIONARY: Record<string, CharacterEtymology> = {
       { symbol: "扌", pinyin: "shǒu", meaningPt: "mão", role: "semântico" },
       { symbol: "安", pinyin: "ān", meaningPt: "componente fonético", role: "fonético" }
     ]
+  },
+  // Caracteres adicionados para "A Xícara do Pai" (爸爸的杯子)
+  "凡": {
+    char: "凡",
+    pinyin: "fán",
+    hskLevel: 2,
+    isolatedMeaningPt: "comum / ordinário / todo",
+    formationExplanationPt: "Originalmente pictograma de uma bandeja ou vela de barco; passou a designar o que é comum, terreno ou cotidiano.",
+    components: [
+      { symbol: "几", pinyin: "jī", meaningPt: "estrutura externa / mesa baixa", role: "pictográfico" },
+      { symbol: "丶", pinyin: "zhǔ", meaningPt: "marca distintiva", role: "estrutural" }
+    ]
+  },
+  "中": {
+    char: "中",
+    pinyin: "zhōng",
+    hskLevel: 1,
+    isolatedMeaningPt: "meio / centro / dentro",
+    formationExplanationPt: "Ideograma indicativo: um traço vertical (丨) atravessando exatamente o meio de um retângulo (口) → o centro exato.",
+    components: [
+      { symbol: "口", pinyin: "kǒu", meaningPt: "área delimitada", role: "estrutural" },
+      { symbol: "丨", pinyin: "gǔn", meaningPt: "eixo vertical central", role: "semântico" }
+    ]
+  },
+  "国": {
+    char: "国",
+    pinyin: "guó",
+    hskLevel: 1,
+    isolatedMeaningPt: "país / nação / reino",
+    formationExplanationPt: "Ideograma: cercado de fronteiras (囗) protegendo o jade precioso/tesouro do reino (玉) no interior.",
+    components: [
+      { symbol: "囗", pinyin: "wéi", meaningPt: "fronteira / muro", role: "semântico" },
+      { symbol: "玉", pinyin: "yù", meaningPt: "jade / tesouro nacional", role: "semântico" }
+    ]
+  },
+  "爸": {
+    char: "爸",
+    pinyin: "bà",
+    hskLevel: 1,
+    isolatedMeaningPt: "pai / papai",
+    formationExplanationPt: "Composto fono-semântico: radical 父 (fù, pai) no topo + 巴 (bā, fonético) embaixo → papai.",
+    components: [
+      { symbol: "父", pinyin: "fù", meaningPt: "pai (mão segurando cajado)", role: "semântico" },
+      { symbol: "巴", pinyin: "bā", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "星": {
+    char: "星",
+    pinyin: "xīng",
+    hskLevel: 1,
+    isolatedMeaningPt: "estrela / astro",
+    formationExplanationPt: "Composto fono-semântico: 日 (sol/astro luminoso) no topo + 生 (shēng, fonético) embaixo → astro que brilha no céu.",
+    components: [
+      { symbol: "日", pinyin: "rì", meaningPt: "sol / luz celeste", role: "semântico" },
+      { symbol: "生", pinyin: "shēng", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "期": {
+    char: "期",
+    pinyin: "qī",
+    hskLevel: 1,
+    isolatedMeaningPt: "período / prazo / ciclo",
+    formationExplanationPt: "Composto fono-semântico: 其 (qí, fonético) à esquerda + 月 (lua/ciclo mensal) à direita → ciclo de tempo medido pela lua.",
+    components: [
+      { symbol: "其", pinyin: "qí", meaningPt: "componente fonético", role: "fonético" },
+      { symbol: "月", pinyin: "yuè", meaningPt: "lua / tempo", role: "semântico" }
+    ]
+  },
+  "午": {
+    char: "午",
+    pinyin: "wǔ",
+    hskLevel: 1,
+    isolatedMeaningPt: "meio-dia",
+    formationExplanationPt: "Originalmente pictograma de um pilão, emprestado para o sétimo ramo terrestre correspondente ao horário do meio-dia.",
+    components: [
+      { symbol: "午", pinyin: "wǔ", meaningPt: "ramo terrestre do meio-dia", role: "pictográfico" }
+    ]
+  },
+  "响": {
+    char: "响",
+    pinyin: "xiǎng",
+    hskLevel: 2,
+    isolatedMeaningPt: "soar / tocar (telefone) / alto",
+    formationExplanationPt: "Composto fono-semântico: radical 口 (boca/som) à esquerda + 向 (xiàng, fonético) à direita → emitir som audível.",
+    components: [
+      { symbol: "口", pinyin: "kǒu", meaningPt: "boca / som", role: "semântico" },
+      { symbol: "向", pinyin: "xiàng", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "喂": {
+    char: "喂",
+    pinyin: "wèi",
+    hskLevel: 1,
+    isolatedMeaningPt: "alô (ao telefone) / ei / alimentar",
+    formationExplanationPt: "Composto fono-semântico: radical 口 (boca/chamado) à esquerda + 畏 (wèi, fonético) à direita → interjeição usada ao atender o telefone.",
+    components: [
+      { symbol: "口", pinyin: "kǒu", meaningPt: "boca / voz", role: "semântico" },
+      { symbol: "畏", pinyin: "wèi", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "件": {
+    char: "件",
+    pinyin: "jiàn",
+    hskLevel: 1,
+    isolatedMeaningPt: "peça / item / assunto (classificador)",
+    formationExplanationPt: "Ideograma: 亻 (pessoa) + 牛 (boi) → originalmente dividir ou separar porções; hoje classificador para roupas, objetos e assuntos.",
+    components: [
+      { symbol: "亻", pinyin: "rén", meaningPt: "pessoa", role: "semântico" },
+      { symbol: "牛", pinyin: "niú", meaningPt: "boi / unidade", role: "semântico" }
+    ]
+  },
+  "带": {
+    char: "带",
+    pinyin: "dài",
+    hskLevel: 2,
+    isolatedMeaningPt: "levar consigo / faixa / cinto",
+    formationExplanationPt: "Pictograma estilizado de um cinto com pingentes sobre um pano (巾) → cinto; por extensão, carregar algo consigo.",
+    components: [
+      { symbol: "廿/冖", pinyin: "", meaningPt: "ornamentos do cinto", role: "pictográfico" },
+      { symbol: "巾", pinyin: "jīn", meaningPt: "pano / faixa", role: "semântico" }
+    ]
+  },
+  "商": {
+    char: "商",
+    pinyin: "shāng",
+    hskLevel: 1,
+    isolatedMeaningPt: "comércio / negociar / discutir",
+    formationExplanationPt: "Tradicionalmente ligado à dinastia Shang e aos seus mercadores itinerantes; combina som e a ideia de avaliar/negociar.",
+    components: [
+      { symbol: "立", pinyin: "lì", meaningPt: "parte superior estrutural", role: "estrutural" },
+      { symbol: "冋+八+口", pinyin: "", meaningPt: "fala e troca comercial", role: "semântico" }
+    ]
+  },
+  "漂": {
+    char: "漂",
+    pinyin: "piào",
+    hskLevel: 1,
+    isolatedMeaningPt: "bonito (em 漂亮) / flutuar (piāo)",
+    formationExplanationPt: "Composto fono-semântico: radical 氵 (água) à esquerda + 票 (piào, fonético) à direita → originalmente flutuar/lavar na água; em 漂亮 significa limpo e vistoso.",
+    components: [
+      { symbol: "氵", pinyin: "shuǐ", meaningPt: "água", role: "semântico" },
+      { symbol: "票", pinyin: "piào", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "鲜": {
+    char: "鲜",
+    pinyin: "xiān",
+    hskLevel: 2,
+    isolatedMeaningPt: "fresco / saboroso",
+    formationExplanationPt: "Ideograma clássico: 鱼 (peixe) + 羊 (cordeiro) → os dois alimentos mais saborosos e frescos na culinária chinesa tradicional.",
+    components: [
+      { symbol: "鱼", pinyin: "yú", meaningPt: "peixe", role: "semântico" },
+      { symbol: "羊", pinyin: "yáng", meaningPt: "carneiro / ovelha", role: "semântico" }
+    ]
+  },
+  "非": {
+    char: "非",
+    pinyin: "fēi",
+    hskLevel: 2,
+    isolatedMeaningPt: "não / fora do comum (em 非常)",
+    formationExplanationPt: "Pictograma de duas asas voltadas em direções opostas → oposição, negação; em 非常 significa 'fora do comum' (extremamente).",
+    components: [
+      { symbol: "非", pinyin: "fēi", meaningPt: "asas opostas / negação", role: "pictográfico" }
+    ]
+  },
+  "贵": {
+    char: "贵",
+    pinyin: "guì",
+    hskLevel: 2,
+    isolatedMeaningPt: "caro / nobre / valioso",
+    formationExplanationPt: "Contém 贝 (concha usada como moeda na China antiga) na base + parte superior fonética → algo de alto valor monetário ou nobreza.",
+    components: [
+      { symbol: "中+一", pinyin: "", meaningPt: "componente superior (fonético)", role: "fonético" },
+      { symbol: "贝", pinyin: "bèi", meaningPt: "concha / dinheiro", role: "semântico" }
+    ]
+  },
+  "迎": {
+    char: "迎",
+    pinyin: "yíng",
+    hskLevel: 2,
+    isolatedMeaningPt: "receber / acolher / ir ao encontro",
+    formationExplanationPt: "Composto fono-semântico: radical 辶 (caminhar) + 卬 (áng, fonético) → caminhar ao encontro de alguém para recebê-lo.",
+    components: [
+      { symbol: "辶", pinyin: "chuò", meaningPt: "caminhar / movimento", role: "semântico" },
+      { symbol: "卬", pinyin: "áng", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "菜": {
+    char: "菜",
+    pinyin: "cài",
+    hskLevel: 1,
+    isolatedMeaningPt: "verdura / legume / prato cozido",
+    formationExplanationPt: "Composto fono-semântico: radical 艹 (planta/erva) no topo + 采 (cǎi, colher — fonético e semântico) embaixo → vegetais colhidos para comer.",
+    components: [
+      { symbol: "艹", pinyin: "cǎo", meaningPt: "planta / vegetal", role: "semântico" },
+      { symbol: "采", pinyin: "cǎi", meaningPt: "colher (fonético)", role: "fonético" }
+    ]
+  },
+  "满": {
+    char: "满",
+    pinyin: "mǎn",
+    hskLevel: 2,
+    isolatedMeaningPt: "cheio / repleto / satisfeito",
+    formationExplanationPt: "Composto fono-semântico: radical 氵 (água) à esquerda + 满/㒼 (mǎn, fonético) à direita → líquido que preenche um recipiente até a borda.",
+    components: [
+      { symbol: "氵", pinyin: "shuǐ", meaningPt: "água", role: "semântico" },
+      { symbol: "艹+两", pinyin: "mǎn", meaningPt: "componente fonético/estrutural", role: "fonético" }
+    ]
+  },
+  "低": {
+    char: "低",
+    pinyin: "dī",
+    hskLevel: 2,
+    isolatedMeaningPt: "baixo / abaixar",
+    formationExplanationPt: "Composto fono-semântico: radical 亻 (pessoa) à esquerda + 氐 (dī, base/fundo — fonético) à direita → pessoa curvada ou nível baixo.",
+    components: [
+      { symbol: "亻", pinyin: "rén", meaningPt: "pessoa", role: "semântico" },
+      { symbol: "氐", pinyin: "dī", meaningPt: "base (fonético)", role: "fonético" }
+    ]
+  },
+  "语": {
+    char: "语",
+    pinyin: "yǔ",
+    hskLevel: 1,
+    isolatedMeaningPt: "língua / idioma / fala",
+    formationExplanationPt: "Composto fono-semântico: radical 讠 (言, palavra/fala) à esquerda + 吾 (wú, fonético) à direita → linguagem falada.",
+    components: [
+      { symbol: "讠", pinyin: "yán", meaningPt: "palavra / fala", role: "semântico" },
+      { symbol: "吾", pinyin: "wú", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "学": {
+    char: "学",
+    pinyin: "xué",
+    hskLevel: 1,
+    isolatedMeaningPt: "aprender / estudar / ciência",
+    formationExplanationPt: "Ideograma: uma criança (子) sob um teto (冖) com marcas no topo representando mãos/conhecimento transmitido → aprender na escola.",
+    components: [
+      { symbol: "⺌", pinyin: "", meaningPt: "transmissão do saber", role: "pictográfico" },
+      { symbol: "冖", pinyin: "mì", meaningPt: "teto / sala", role: "semântico" },
+      { symbol: "子", pinyin: "zǐ", meaningPt: "criança / aprendiz", role: "semântico" }
+    ]
+  },
+  "校": {
+    char: "校",
+    pinyin: "xiào",
+    hskLevel: 1,
+    isolatedMeaningPt: "escola / instituição de ensino",
+    formationExplanationPt: "Composto fono-semântico: radical 木 (madeira/construção) à esquerda + 交 (jiāo, cruzar/trocar — fonético) à direita → lugar de estudo.",
+    components: [
+      { symbol: "木", pinyin: "mù", meaningPt: "madeira / edifício", role: "semântico" },
+      { symbol: "交", pinyin: "jiāo", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "琪": {
+    char: "琪",
+    pinyin: "qí",
+    hskLevel: 1,
+    isolatedMeaningPt: "jade fino / pedra preciosa (em nomes)",
+    formationExplanationPt: "Composto fono-semântico: radical 王 (玉, jade) à esquerda + 其 (qí, fonético) à direita → tipo de jade precioso, muito usado em nomes próprios.",
+    components: [
+      { symbol: "王 (玉)", pinyin: "yù", meaningPt: "jade", role: "semântico" },
+      { symbol: "其", pinyin: "qí", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "行": {
+    char: "行",
+    pinyin: "xíng",
+    hskLevel: 2,
+    isolatedMeaningPt: "estar bem / servir / caminhar",
+    formationExplanationPt: "Pictograma de um cruzamento de ruas → caminhar, circular; por extensão, 'funcionar' ou 'está bom assim' (就行).",
+    components: [
+      { symbol: "行", pinyin: "xíng", meaningPt: "cruzamento de caminhos", role: "pictográfico" }
+    ]
+  },
+  "教": {
+    char: "教",
+    pinyin: "jiāo",
+    hskLevel: 2,
+    isolatedMeaningPt: "ensinar / instruir",
+    formationExplanationPt: "Ideograma: 孝 (aprendiz/filial) à esquerda + 攵 (mão segurando vara de instrução) à direita → guiar e ensinar alunos.",
+    components: [
+      { symbol: "孝", pinyin: "xiào", meaningPt: "aluno / respeito filial", role: "semântico" },
+      { symbol: "攵", pinyin: "pū", meaningPt: "mão guiando", role: "semântico" }
+    ]
+  },
+  "课": {
+    char: "课",
+    pinyin: "kè",
+    hskLevel: 2,
+    isolatedMeaningPt: "aula / lição / curso",
+    formationExplanationPt: "Composto fono-semântico: radical 讠 (palavra/fala) à esquerda + 果 (guǒ, fruto/resultado — fonético) à direita → instrução oral, aula.",
+    components: [
+      { symbol: "讠", pinyin: "yán", meaningPt: "fala / ensino", role: "semântico" },
+      { symbol: "果", pinyin: "guǒ", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "陪": {
+    char: "陪",
+    pinyin: "péi",
+    hskLevel: 2,
+    isolatedMeaningPt: "acompanhar / fazer companhia",
+    formationExplanationPt: "Composto fono-semântico: radical 阝 (阜, colina/apoio) à esquerda + 咅 (pǒu, fonético) à direita → ficar ao lado dando apoio e companhia.",
+    components: [
+      { symbol: "阝", pinyin: "fù", meaningPt: "encosta / apoio", role: "semântico" },
+      { symbol: "咅", pinyin: "pǒu", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "摇": {
+    char: "摇",
+    pinyin: "yáo",
+    hskLevel: 2,
+    isolatedMeaningPt: "balançar / sacudir / abanar",
+    formationExplanationPt: "Composto fono-semântico: radical 扌 (mão) à esquerda + 䍃 (yáo, fonético) à direita → mover de um lado para o outro (摇头 = balançar a cabeça).",
+    components: [
+      { symbol: "扌", pinyin: "shǒu", meaningPt: "mão", role: "semântico" },
+      { symbol: "䍃", pinyin: "yáo", meaningPt: "componente fonético", role: "fonético" }
+    ]
+  },
+  "影": {
+    char: "影",
+    pinyin: "yǐng",
+    hskLevel: 1,
+    isolatedMeaningPt: "sombra / imagem / filme",
+    formationExplanationPt: "Composto fono-semântico: 景 (jǐng, luz/cena — fonético) à esquerda + 彡 (raios/traços de luz) à direita → projeção de luz e sombra (电影 = filme).",
+    components: [
+      { symbol: "景", pinyin: "jǐng", meaningPt: "cena / luz (fonético)", role: "fonético" },
+      { symbol: "彡", pinyin: "shān", meaningPt: "raios / linhas de sombra", role: "semântico" }
+    ]
+  },
+  "叔": {
+    char: "叔",
+    pinyin: "shū",
+    hskLevel: 2,
+    isolatedMeaningPt: "tio (irmão mais novo do pai)",
+    formationExplanationPt: "Originalmente mostrava uma mão (又) colhendo grãos; emprestado para designar o tio paterno mais jovem (叔叔).",
+    components: [
+      { symbol: "尗", pinyin: "shū", meaningPt: "componente fonético", role: "fonético" },
+      { symbol: "又", pinyin: "yòu", meaningPt: "mão", role: "estrutural" }
+    ]
+  },
+  "终": {
+    char: "终",
+    pinyin: "zhōng",
+    hskLevel: 2,
+    isolatedMeaningPt: "fim / finalmente",
+    formationExplanationPt: "Composto fono-semântico: radical 纟 (fio de seda) à esquerda + 冬 (dōng, inverno/fim do ano — fonético) à direita → a ponta final de um fio (终于 = finalmente).",
+    components: [
+      { symbol: "纟", pinyin: "sī", meaningPt: "fio de seda", role: "semântico" },
+      { symbol: "冬", pinyin: "dōng", meaningPt: "inverno / fim (fonético)", role: "fonético" }
+    ]
+  },
+  "于": {
+    char: "于",
+    pinyin: "yú",
+    hskLevel: 2,
+    isolatedMeaningPt: "em / para / em relação a (em 终于)",
+    formationExplanationPt: "Preposição clássica muito usada em compostos modernos como 终于 (finalmente) e 关于 (sobre).",
+    components: [
+      { symbol: "于", pinyin: "yú", meaningPt: "partícula/preposição", role: "estrutural" }
+    ]
+  },
+  "场": {
+    char: "场",
+    pinyin: "chǎng",
+    hskLevel: 2,
+    isolatedMeaningPt: "campo / pátio / local aberto",
+    formationExplanationPt: "Composto fono-semântico: radical 土 (terra/chão) à esquerda + 𠃓 (yáng, fonético) à direita → terreno amplo e plano (机场 = aeroporto).",
+    components: [
+      { symbol: "土", pinyin: "tǔ", meaningPt: "terra / terreno", role: "semântico" },
+      { symbol: "𠃓", pinyin: "yáng", meaningPt: "componente fonético", role: "fonético" }
+    ]
   }
 };
 
