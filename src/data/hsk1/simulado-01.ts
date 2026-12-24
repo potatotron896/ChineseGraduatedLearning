@@ -41,7 +41,7 @@ export const HSK1_SIMULADO_01: HskExamDefinition = {
       titlePt: "Audição · Parte 3",
       titleZh: "听力 · 第三部分",
       instructionPt:
-        "Ouça cada diálogo curto entre duas pessoas e associe-o à imagem correspondente (A–E).",
+        "Ouça cada diálogo curto entre duas pessoas e associe-o à imagem correspondente (A–F · 1 opção sobra).",
       questionNumbers: [11, 12, 13, 14, 15],
       sharedImages: [
         { label: "A", imageId: "doctor-hospital" },
@@ -49,6 +49,7 @@ export const HSK1_SIMULADO_01: HskExamDefinition = {
         { label: "C", imageId: "buying-fruit" },
         { label: "D", imageId: "working-computer" },
         { label: "E", imageId: "watching-movie" },
+        { label: "F", imageId: "supermarket-shopping" },
       ],
     },
     {
@@ -80,7 +81,7 @@ export const HSK1_SIMULADO_01: HskExamDefinition = {
       titlePt: "Leitura · Parte 2",
       titleZh: "阅读 · 第二部分",
       instructionPt:
-        "Leia cada frase e associe-a à imagem correta (A–E).",
+        "Leia cada frase e associe-a à imagem correta (A–F · 1 opção sobra).",
       questionNumbers: [26, 27, 28, 29, 30],
       sharedImages: [
         { label: "A", imageId: "student-backpack" },
@@ -88,6 +89,7 @@ export const HSK1_SIMULADO_01: HskExamDefinition = {
         { label: "C", imageId: "eating-noodles" },
         { label: "D", imageId: "hotel-room" },
         { label: "E", imageId: "library-books" },
+        { label: "F", imageId: "swimming-pool" },
       ],
     },
     {
@@ -97,7 +99,7 @@ export const HSK1_SIMULADO_01: HskExamDefinition = {
       titlePt: "Leitura · Parte 3",
       titleZh: "阅读 · 第三部分",
       instructionPt:
-        "Leia cada pergunta ou fala e associe-a à resposta mais natural (A–E).",
+        "Leia cada pergunta ou fala e associe-a à resposta mais natural (A–F · 1 opção sobra).",
       questionNumbers: [31, 32, 33, 34, 35],
       sharedTextOptions: [
         {
@@ -130,6 +132,12 @@ export const HSK1_SIMULADO_01: HskExamDefinition = {
           pinyin: "Tā zài fángjiān lǐ xuéxí ne.",
           translationPt: "Ele está estudando no quarto.",
         },
+        {
+          label: "F",
+          hanzi: "明天不冷，也不会下雨。",
+          pinyin: "Míngtiān bù lěng, yě bú huì xiàyǔ.",
+          translationPt: "Amanhã não faz frio e também não vai chover.",
+        },
       ],
     },
     {
@@ -139,7 +147,7 @@ export const HSK1_SIMULADO_01: HskExamDefinition = {
       titlePt: "Leitura · Parte 4",
       titleZh: "阅读 · 第四部分",
       instructionPt:
-        "Escolha a palavra correta no banco (A–E) para completar a lacuna de cada frase ou diálogo.",
+        "Escolha a palavra correta no banco (A–F · 1 palavra sobra) para completar a lacuna de cada frase ou diálogo.",
       questionNumbers: [36, 37, 38, 39, 40],
       sharedTextOptions: [
         { label: "A", hanzi: "天气", pinyin: "tiānqì", translationPt: "clima / tempo" },
@@ -147,6 +155,7 @@ export const HSK1_SIMULADO_01: HskExamDefinition = {
         { label: "C", hanzi: "喝", pinyin: "hē", translationPt: "beber" },
         { label: "D", hanzi: "星期", pinyin: "xīngqī", translationPt: "semana / dia da semana" },
         { label: "E", hanzi: "喜欢", pinyin: "xǐhuan", translationPt: "gostar" },
+        { label: "F", hanzi: "超市", pinyin: "chāoshì", translationPt: "supermercado" },
       ],
     },
   ],

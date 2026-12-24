@@ -18,7 +18,7 @@ import type {
 } from "@/types/hsk-exam";
 
 const LETTERS_3: ("A" | "B" | "C")[] = ["A", "B", "C"];
-const LETTERS_5: ("A" | "B" | "C" | "D" | "E")[] = ["A", "B", "C", "D", "E"];
+const LETTERS_6: ("A" | "B" | "C" | "D" | "E" | "F")[] = ["A", "B", "C", "D", "E", "F"];
 
 function shuffle<T>(arr: readonly T[]): T[] {
   const copy = [...arr];
@@ -117,12 +117,13 @@ export function generateDynamicHsk1Exam(runNumber = 1): HskExamDefinition {
   }
 
   // -------------------------------------------------------------------------
-  // 3. LISTENING PART 3 (Q11-15): 5 diálogos + 5 imagens compartilhadas (A-E)
+  // 3. LISTENING PART 3 (Q11-15): 5 diálogos + 6 imagens compartilhadas (A-F, 1 distrator)
   // -------------------------------------------------------------------------
-  const ldiItems = pickDistinct(BANK_LISTENING_DIALOGUE_IMG, 5, (x) => x.imageId);
-  const ldiShuffledImgs = shuffle(ldiItems.map((i) => i.imageId));
+  const ldiPicked6 = pickDistinct(BANK_LISTENING_DIALOGUE_IMG, 6, (x) => x.imageId);
+  const ldiItems = ldiPicked6.slice(0, 5);
+  const ldiShuffledImgs = shuffle(ldiPicked6.map((i) => i.imageId));
   const ldiSharedImages: HskImageOption[] = ldiShuffledImgs.map((imageId, idx) => ({
-    label: LETTERS_5[idx],
+    label: LETTERS_6[idx],
     imageId,
   }));
 
@@ -206,12 +207,13 @@ export function generateDynamicHsk1Exam(runNumber = 1): HskExamDefinition {
   });
 
   // -------------------------------------------------------------------------
-  // 6. READING PART 2 (Q26-30): 5 frases + 5 imagens compartilhadas (A-E)
+  // 6. READING PART 2 (Q26-30): 5 frases + 6 imagens compartilhadas (A-F, 1 distrator)
   // -------------------------------------------------------------------------
-  const rmiItems = pickDistinct(BANK_READING_MATCH_IMG, 5, (x) => x.imageId);
-  const rmiShuffledImgs = shuffle(rmiItems.map((i) => i.imageId));
+  const rmiPicked6 = pickDistinct(BANK_READING_MATCH_IMG, 6, (x) => x.imageId);
+  const rmiItems = rmiPicked6.slice(0, 5);
+  const rmiShuffledImgs = shuffle(rmiPicked6.map((i) => i.imageId));
   const rmiSharedImages: HskImageOption[] = rmiShuffledImgs.map((imageId, idx) => ({
-    label: LETTERS_5[idx],
+    label: LETTERS_6[idx],
     imageId,
   }));
 
@@ -232,12 +234,13 @@ export function generateDynamicHsk1Exam(runNumber = 1): HskExamDefinition {
   }
 
   // -------------------------------------------------------------------------
-  // 7. READING PART 3 (Q31-35): 5 perguntas + 5 respostas compartilhadas (A-E)
+  // 7. READING PART 3 (Q31-35): 5 perguntas + 6 respostas compartilhadas (A-F, 1 distrator)
   // -------------------------------------------------------------------------
-  const rdlItems = pickDistinct(BANK_READING_DIALOGUE, 5, (x) => x.topicGroup);
-  const rdlShuffledReplies = shuffle(rdlItems);
+  const rdlPicked6 = pickDistinct(BANK_READING_DIALOGUE, 6, (x) => x.topicGroup);
+  const rdlItems = rdlPicked6.slice(0, 5);
+  const rdlShuffledReplies = shuffle(rdlPicked6);
   const rdlSharedOptions: HskTextOption[] = rdlShuffledReplies.map((item, idx) => ({
-    label: LETTERS_5[idx],
+    label: LETTERS_6[idx],
     hanzi: item.replyHanzi,
     pinyin: item.replyPinyin,
     translationPt: item.replyTranslationPt,
@@ -245,7 +248,7 @@ export function generateDynamicHsk1Exam(runNumber = 1): HskExamDefinition {
 
   for (const item of rdlItems) {
     const replyIdx = rdlShuffledReplies.findIndex((r) => r.id === item.id);
-    const label = LETTERS_5[replyIdx];
+    const label = LETTERS_6[replyIdx];
     questions.push({
       number: qNum++,
       section: "reading",
@@ -261,12 +264,13 @@ export function generateDynamicHsk1Exam(runNumber = 1): HskExamDefinition {
   }
 
   // -------------------------------------------------------------------------
-  // 8. READING PART 4 (Q36-40): 5 lacunas + banco de 5 palavras (A-E)
+  // 8. READING PART 4 (Q36-40): 5 lacunas + banco de 6 palavras (A-F, 1 distrator)
   // -------------------------------------------------------------------------
-  const rfbItems = pickDistinct(BANK_READING_FILL_BLANK, 5, (x) => x.slotGroup);
-  const rfbShuffledWords = shuffle(rfbItems);
+  const rfbPicked6 = pickDistinct(BANK_READING_FILL_BLANK, 6, (x) => x.slotGroup);
+  const rfbItems = rfbPicked6.slice(0, 5);
+  const rfbShuffledWords = shuffle(rfbPicked6);
   const rfbSharedOptions: HskTextOption[] = rfbShuffledWords.map((item, idx) => ({
-    label: LETTERS_5[idx],
+    label: LETTERS_6[idx],
     hanzi: item.wordHanzi,
     pinyin: item.wordPinyin,
     translationPt: item.wordTranslationPt,
@@ -274,7 +278,7 @@ export function generateDynamicHsk1Exam(runNumber = 1): HskExamDefinition {
 
   for (const item of rfbItems) {
     const wordIdx = rfbShuffledWords.findIndex((w) => w.id === item.id);
-    const label = LETTERS_5[wordIdx];
+    const label = LETTERS_6[wordIdx];
     questions.push({
       number: qNum++,
       section: "reading",
@@ -319,7 +323,7 @@ export function generateDynamicHsk1Exam(runNumber = 1): HskExamDefinition {
       titlePt: "Audição · Parte 3",
       titleZh: "听力 · 第三部分",
       instructionPt:
-        "Ouça cada diálogo curto entre duas pessoas e associe-o à imagem correspondente (A–E).",
+        "Ouça cada diálogo curto entre duas pessoas e associe-o à imagem correspondente (A–F · 1 opção sobra).",
       questionNumbers: [11, 12, 13, 14, 15],
       sharedImages: ldiSharedImages,
     },
@@ -349,7 +353,7 @@ export function generateDynamicHsk1Exam(runNumber = 1): HskExamDefinition {
       partType: "reading_match_img",
       titlePt: "Leitura · Parte 2",
       titleZh: "阅读 · 第二部分",
-      instructionPt: "Leia cada frase e associe-a à imagem correta (A–E).",
+      instructionPt: "Leia cada frase e associe-a à imagem correta (A–F · 1 opção sobra).",
       questionNumbers: [26, 27, 28, 29, 30],
       sharedImages: rmiSharedImages,
     },
@@ -359,7 +363,7 @@ export function generateDynamicHsk1Exam(runNumber = 1): HskExamDefinition {
       partType: "reading_match_dialogue",
       titlePt: "Leitura · Parte 3",
       titleZh: "阅读 · 第三部分",
-      instructionPt: "Leia cada pergunta ou fala e associe-a à resposta mais natural (A–E).",
+      instructionPt: "Leia cada pergunta ou fala e associe-a à resposta mais natural (A–F · 1 opção sobra).",
       questionNumbers: [31, 32, 33, 34, 35],
       sharedTextOptions: rdlSharedOptions,
     },
@@ -370,7 +374,7 @@ export function generateDynamicHsk1Exam(runNumber = 1): HskExamDefinition {
       titlePt: "Leitura · Parte 4",
       titleZh: "阅读 · 第四部分",
       instructionPt:
-        "Escolha a palavra correta no banco (A–E) para completar a lacuna de cada frase ou diálogo.",
+        "Escolha a palavra correta no banco (A–F · 1 palavra sobra) para completar a lacuna de cada frase ou diálogo.",
       questionNumbers: [36, 37, 38, 39, 40],
       sharedTextOptions: rfbSharedOptions,
     },

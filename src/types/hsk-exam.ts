@@ -37,15 +37,17 @@ export interface HskImageAsset {
   tagsHsk: string[];
 }
 
+export type HskOptionLabel6 = "A" | "B" | "C" | "D" | "E" | "F";
+
 export interface HskTextOption {
-  label: "A" | "B" | "C" | "D" | "E";
+  label: HskOptionLabel6;
   hanzi: string;
   pinyin: string;
   translationPt?: string;
 }
 
 export interface HskImageOption {
-  label: "A" | "B" | "C" | "D" | "E";
+  label: HskOptionLabel6;
   imageId: string;
 }
 
@@ -77,11 +79,11 @@ export interface ListeningImg3Question extends HskBaseQuestion {
   correctAnswer: "A" | "B" | "C";
 }
 
-/** Listening Parte 3 (Q11-15): diálogo curto + banco compartilhado de 5 imagens (A-E) */
+/** Listening Parte 3 (Q11-15): diálogo curto + banco compartilhado de imagens (A-E ou A-F) */
 export interface ListeningMatchImgQuestion extends HskBaseQuestion {
   partType: "listening_match_img";
   audioLines: HskAudioLine[];
-  correctAnswer: "A" | "B" | "C" | "D" | "E";
+  correctAnswer: HskOptionLabel6;
 }
 
 /** Listening Parte 4 (Q16-20): fala/diálogo + pergunta + 3 opções de texto (A, B, C) */
@@ -102,25 +104,25 @@ export interface ReadingTfQuestion extends HskBaseQuestion {
   correctAnswer: "T" | "F";
 }
 
-/** Reading Parte 2 (Q26-30): frase escrita + banco compartilhado de 5 imagens (A-E) */
+/** Reading Parte 2 (Q26-30): frase escrita + banco compartilhado de imagens (A-E ou A-F) */
 export interface ReadingMatchImgQuestion extends HskBaseQuestion {
   partType: "reading_match_img";
   promptHanzi: string;
   promptPinyin: string;
   promptTranslationPt: string;
-  correctAnswer: "A" | "B" | "C" | "D" | "E";
+  correctAnswer: HskOptionLabel6;
 }
 
-/** Reading Parte 3 (Q31-35): pergunta/fala escrita + banco compartilhado de 5 respostas (A-E) */
+/** Reading Parte 3 (Q31-35): pergunta/fala escrita + banco compartilhado de respostas (A-E ou A-F) */
 export interface ReadingMatchDialogueQuestion extends HskBaseQuestion {
   partType: "reading_match_dialogue";
   promptHanzi: string;
   promptPinyin: string;
   promptTranslationPt: string;
-  correctAnswer: "A" | "B" | "C" | "D" | "E";
+  correctAnswer: HskOptionLabel6;
 }
 
-/** Reading Parte 4 (Q36-40): frase/diálogo com lacuna (____) + banco compartilhado de 5 palavras (A-E) */
+/** Reading Parte 4 (Q36-40): frase/diálogo com lacuna (____) + banco compartilhado de palavras (A-E ou A-F) */
 export interface ReadingFillBlankQuestion extends HskBaseQuestion {
   partType: "reading_fill_blank";
   /** Use "（  ）" para marcar a lacuna */
@@ -130,7 +132,7 @@ export interface ReadingFillBlankQuestion extends HskBaseQuestion {
   /** Opcional: se for mini-diálogo A/B, linha B separada */
   secondLineHanzi?: string;
   secondLinePinyin?: string;
-  correctAnswer: "A" | "B" | "C" | "D" | "E";
+  correctAnswer: HskOptionLabel6;
 }
 
 export type HskQuestion =

@@ -115,9 +115,9 @@ export default function Hsk1HubPage() {
             </h2>
             <p className="font-zh text-sm text-muted">HSK（一级）随机模拟试卷</p>
             <p className="text-sm text-muted max-w-2xl leading-relaxed pt-1">
-              Sorteia 40 questões inéditas do banco HSK 1 (3.0) a cada tentativa, alternando
-              automaticamente quais afirmações são Verdadeiras ou Falsas, trocando imagens
-              distratoras e embaralhando todas as letras (A–E).
+              Sorteia 40 questões inéditas do banco expandido HSK 1 (3.0) a cada tentativa,
+              alternando automaticamente quais afirmações são Verdadeiras ou Falsas, adicionando
+              opção distratora extra (A–F) nas associações e embaralhando todas as alternativas.
             </p>
           </div>
           {attempts.some((a) => a.examId === "dinamico") && (

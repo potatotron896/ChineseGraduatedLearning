@@ -227,5 +227,119 @@ export const HSK1_IMAGE_BANK: Record<string, HskImageAsset> = {
     altPt: "Estantes cheias de livros em uma biblioteca silenciosa com mesa de leitura",
     tagsHsk: ["图书馆", "书", "看书", "学习"],
   },
+
+  // --- Folha 7 (Novas cenas HSK 1 3.0) ---
+  "supermarket-shopping": {
+    id: "supermarket-shopping",
+    src: "/images/hsk1/supermarket-shopping.webp",
+    altPt: "Uma pessoa empurrando um carrinho de compras cheio no supermercado",
+    tagsHsk: ["超市", "买东西", "商店", "买"],
+  },
+  "airport-luggage": {
+    id: "airport-luggage",
+    src: "/images/hsk1/airport-luggage.webp",
+    altPt: "Um viajante puxando mala dentro de um aeroporto moderno com avião na janela",
+    tagsHsk: ["机场", "飞机", "旅游", "去"],
+  },
+  "taking-bus": {
+    id: "taking-bus",
+    src: "/images/hsk1/taking-bus.webp",
+    altPt: "Um ônibus urbano parado no ponto com um passageiro embarcando",
+    tagsHsk: ["公共汽车", "坐车", "汽车", "上班"],
+  },
+  "swimming-pool": {
+    id: "swimming-pool",
+    src: "/images/hsk1/swimming-pool.webp",
+    altPt: "Uma pessoa nadando em uma piscina azul com óculos de natação",
+    tagsHsk: ["游泳", "运动", "水", "夏天"],
+  },
+  "running-park": {
+    id: "running-park",
+    src: "/images/hsk1/running-park.webp",
+    altPt: "Um jovem correndo em trajes esportivos por uma trilha no parque",
+    tagsHsk: ["跑步", "运动", "公园", "早上"],
+  },
+  "drinking-water": {
+    id: "drinking-water",
+    src: "/images/hsk1/drinking-water.webp",
+    altPt: "Uma pessoa segurando um copo transparente bebendo água",
+    tagsHsk: ["喝水", "水", "杯子", "渴"],
+  },
+
+  // --- Folha 8 (Novas cenas HSK 1 3.0) ---
+  "eating-dumplings": {
+    id: "eating-dumplings",
+    src: "/images/hsk1/eating-dumplings.webp",
+    altPt: "Um prato branco de guiozas chineses (jiaozi) com molho e hashis",
+    tagsHsk: ["饺子", "吃", "中国菜", "好吃"],
+  },
+  "birthday-cake": {
+    id: "birthday-cake",
+    src: "/images/hsk1/birthday-cake.webp",
+    altPt: "Um bolo de aniversário decorado com morangos e velas acesas na mesa",
+    tagsHsk: ["生日", "快乐", "蛋糕", "高兴"],
+  },
+  "snowing-winter": {
+    id: "snowing-winter",
+    src: "/images/hsk1/snowing-winter.webp",
+    altPt: "Uma pessoa de cachecol e casaco sob flocos de neve no inverno",
+    tagsHsk: ["下雪", "冷", "冬天", "天气"],
+  },
+  "singing-song": {
+    id: "singing-song",
+    src: "/images/hsk1/singing-song.webp",
+    altPt: "Uma jovem sorridente cantando com microfone e notas musicais ao redor",
+    tagsHsk: ["唱歌", "歌", "高兴", "音乐"],
+  },
+  "taking-photo": {
+    id: "taking-photo",
+    src: "/images/hsk1/taking-photo.webp",
+    altPt: "Um turista sorrindo segurando uma câmera fotográfica tirando foto",
+    tagsHsk: ["照相", "照片", "旅游", "好玩"],
+  },
+  "washing-hands": {
+    id: "washing-hands",
+    src: "/images/hsk1/washing-hands.webp",
+    altPt: "Uma pessoa lavando as mãos com água e sabão na pia",
+    tagsHsk: ["洗手", "手", "水", "干净"],
+  },
+
+  // --- Folha 9 (Novas cenas HSK 1 3.0) ---
+  "playing-basketball": {
+    id: "playing-basketball",
+    src: "/images/hsk1/playing-basketball.webp",
+    altPt: "Dois jovens jogando basquete em uma quadra ao ar livre",
+    tagsHsk: ["打篮球", "球", "运动", "朋友"],
+  },
+  "reading-newspaper": {
+    id: "reading-newspaper",
+    src: "/images/hsk1/reading-newspaper.webp",
+    altPt: "Um senhor sentado em uma poltrona lendo um jornal dobrado",
+    tagsHsk: ["报纸", "看", "爷爷", "早上"],
+  },
+  "drinking-milk": {
+    id: "drinking-milk",
+    src: "/images/hsk1/drinking-milk.webp",
+    altPt: "Um copo transparente de leite branco ao lado de uma caixa de leite na mesa",
+    tagsHsk: ["牛奶", "喝", "早饭", "杯子"],
+  },
+  "clock-12pm": {
+    id: "clock-12pm",
+    src: "/images/hsk1/clock-12pm.webp",
+    altPt: "Um relógio de parede analógico marcando exatamente doze horas",
+    tagsHsk: ["十二", "点", "中午", "时间"],
+  },
+  "opening-door": {
+    id: "opening-door",
+    src: "/images/hsk1/opening-door.webp",
+    altPt: "Uma pessoa abrindo a porta de madeira de casa para receber alguém",
+    tagsHsk: ["开门", "门", "请进", "家"],
+  },
+  "giving-gift": {
+    id: "giving-gift",
+    src: "/images/hsk1/giving-gift.webp",
+    altPt: "Uma caixa de presente embrulhada com laço vermelho sendo entregue a alguém",
+    tagsHsk: ["礼物", "送", "给", "生日"],
+  },
 };
 

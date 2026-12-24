@@ -377,7 +377,7 @@ export function HskExamRunner({ exam, initialMode, onRegenerate }: HskExamRunner
               <ul className="mt-3 space-y-1 text-xs text-muted">
                 <li>• Parte 1 (Q1–5): Frase falada + imagem (✓ / ✕)</li>
                 <li>• Parte 2 (Q6–10): Frase falada + 3 imagens (A–C)</li>
-                <li>• Parte 3 (Q11–15): 5 diálogos + 5 imagens (A–E)</li>
+                <li>• Parte 3 (Q11–15): 5 diálogos + 6 imagens (A–F)</li>
                 <li>• Parte 4 (Q16–20): Fala + pergunta + 3 opções texto</li>
               </ul>
             </div>
@@ -392,9 +392,9 @@ export function HskExamRunner({ exam, initialMode, onRegenerate }: HskExamRunner
               </p>
               <ul className="mt-3 space-y-1 text-xs text-muted">
                 <li>• Parte 1 (Q21–25): Palavra/frase + imagem (✓ / ✕)</li>
-                <li>• Parte 2 (Q26–30): 5 frases + 5 imagens (A–E)</li>
-                <li>• Parte 3 (Q31–35): 5 perguntas + 5 respostas (A–E)</li>
-                <li>• Parte 4 (Q36–40): 5 lacunas + banco de palavras</li>
+                <li>• Parte 2 (Q26–30): 5 frases + 6 imagens (A–F)</li>
+                <li>• Parte 3 (Q31–35): 5 perguntas + 6 respostas (A–F)</li>
+                <li>• Parte 4 (Q36–40): 5 lacunas + banco de 6 palavras (A–F)</li>
               </ul>
             </div>
           </div>
@@ -1055,11 +1055,11 @@ export function HskExamRunner({ exam, initialMode, onRegenerate }: HskExamRunner
           </>
         )}
 
-        {/* 3. LISTENING PART 3: DIALOGUE + SHARED 5 IMAGES (A-E) */}
+        {/* 3. LISTENING PART 3: DIALOGUE + SHARED IMAGES (A-F) */}
         {currentQuestion.partType === "listening_match_img" && (
           <>
             {renderAudioControls(currentQuestion)}
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
               {(currentPart.sharedImages || []).map((opt) => (
                 <ImageCard
                   key={opt.label}
@@ -1146,7 +1146,7 @@ export function HskExamRunner({ exam, initialMode, onRegenerate }: HskExamRunner
                 {currentQuestion.promptHanzi}
               </p>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
               {(currentPart.sharedImages || []).map((opt) => (
                 <ImageCard
                   key={opt.label}
@@ -1162,7 +1162,7 @@ export function HskExamRunner({ exam, initialMode, onRegenerate }: HskExamRunner
           </>
         )}
 
-        {/* 7. READING PART 3: DIALOGUE PROMPT + SHARED 5 RESPONSES (A-E) */}
+        {/* 7. READING PART 3: DIALOGUE PROMPT + SHARED RESPONSES (A-F) */}
         {currentQuestion.partType === "reading_match_dialogue" && (
           <>
             <div className="rounded-lg border border-border bg-canvas p-5 space-y-1.5">
@@ -1181,7 +1181,7 @@ export function HskExamRunner({ exam, initialMode, onRegenerate }: HskExamRunner
 
             <div className="space-y-2.5">
               <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-                Escolha a resposta correspondente (A–E)
+                Escolha a resposta correspondente (A–{(currentPart.sharedTextOptions || []).length === 6 ? "F · 1 opção sobra" : "E"})
               </p>
               <div className="grid grid-cols-1 gap-2.5">
                 {(currentPart.sharedTextOptions || []).map((opt) => {
@@ -1285,7 +1285,7 @@ export function HskExamRunner({ exam, initialMode, onRegenerate }: HskExamRunner
               })()}
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
               {(currentPart.sharedTextOptions || []).map((opt) => {
                 const selected = currentAnswer === opt.label;
                 const usedBy = sharedUsageMap.get(opt.label);
